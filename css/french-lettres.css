@@ -1,0 +1,195 @@
+/* Lettres d'Amour. Decorative layers stay separate from the editable invitation. */
+body.theme-french-romance {
+  --texture: url("../img/plantillas/french-romance/fr-paper-texture.webp");
+  --letter: url("../img/plantillas/french-romance/fr-letter-paper.webp");
+  --envelope: url("../img/plantillas/french-romance/fr-envelope-rose.webp");
+  --seal: url("../img/plantillas/french-romance/fr-wax-seal-rose.webp");
+  --stamp: url("../img/plantillas/french-romance/fr-postage-stamp.webp");
+  --ink: #59413c;
+  --text-main: var(--ink);
+  --rose-ink: #825950;
+  background: #efe2d2 var(--texture) center / 600px;
+}
+body.theme-french-romance .invite-shell { max-width: 1160px; background: transparent; box-shadow: none; }
+body.theme-french-romance #envelope-overlay {
+  background: #efe2d2 var(--texture) center / 650px;
+  transition: none;
+}
+body.theme-french-romance #envelope-stage {
+  width: min(74vw, 430px, 53vh);
+  height: auto;
+  aspect-ratio: 1250/947;
+}
+body.theme-french-romance .envelope-box {
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(2px 9px 6px #573c322c);
+}
+body.theme-french-romance :is(.envelope-flap,.envelope-pocket) {
+  inset: 0;
+  width: 100%; height: 100%;
+  background: var(--envelope) center / 100% 100% no-repeat;
+  border: none; border-radius: 0;
+}
+body.theme-french-romance .envelope-pocket { clip-path: polygon(0 0,50% 70%,100% 0,100% 100%,0 100%); }
+body.theme-french-romance .envelope-flap {
+  clip-path: polygon(0 0,100% 0,100% 3%,50% 71%,0 3%);
+  transition-delay: .14s;
+}
+body.theme-french-romance :is(.envelope-pocket,.envelope-box,.envelope-flap,.wax-seal,.envelope-letter)::before,
+body.theme-french-romance :is(.envelope-pocket,.envelope-box,.envelope-flap,.wax-seal,.envelope-letter)::after { display:none; }
+body.theme-french-romance .envelope-letter {
+  background: var(--letter) center / 100% 100% no-repeat;
+  border: none; box-shadow: none;
+}
+body.theme-french-romance #wax-seal {
+  background: var(--seal) center / contain no-repeat;
+  top: 62%; border: 0; box-shadow: none; animation: none;
+}
+body.theme-french-romance #wax-seal > * { opacity: 0; }
+body.theme-french-romance #envelope-overlay:has(.opening) { animation: fr-reveal .34s 1.21s ease both; }
+@keyframes fr-reveal { from { opacity: 1; } to { opacity: 0; } }
+body.theme-french-romance #hero {
+  isolation: isolate; display: grid; place-items: center;
+  min-height: min(800px, 100svh); padding: 64px 8% 84px;
+  background: transparent;
+}
+body.theme-french-romance #hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: url("../img/plantillas/french-romance/fr-silk-ribbon.webp") 71% 75% / min(85%,760px) auto no-repeat,
+              var(--envelope) 30% 74% / min(72%,650px) auto no-repeat;
+  transform: rotate(-9deg); filter: drop-shadow(1px 5px 4px #624a3930);
+}
+body.theme-french-romance #hero .hero-content {
+  width: min(100%,520px); min-height: 510px;
+  padding: 65px clamp(22px,6vw,65px) 57px;
+  background: var(--letter) center / 100% 100% no-repeat;
+  box-shadow: none; filter: drop-shadow(2px 6px 6px #684a3530);
+}
+body.theme-french-romance #hero .hero-content::before {
+  inset: -18px -8% auto auto; width: 23%; height: 46%; border: none;
+  transform: rotate(18deg);
+  background: url("../img/plantillas/french-romance/fr-dried-flowers.webp") top / contain no-repeat;
+}
+body.theme-french-romance #hero .hero-content::after {
+  inset: auto auto -18px 4%; width: 14%; height: 75px;
+  background: var(--seal) center / contain no-repeat;
+}
+body.theme-french-romance #hero-ornament { display:none; }
+body.theme-french-romance #hero .hero-script,
+body.theme-french-romance #hero .hero-amp { font: italic 500 1.55rem/1.1 var(--font-body); }
+body.theme-french-romance #hero .hero-names {
+  --names-size: clamp(42px,8vw,72px); font-weight: 500; line-height: .96;
+  text-transform:none; letter-spacing:-.045em;
+}
+body.theme-french-romance #hero .hero-names span { padding:0; }
+body.theme-french-romance #hero .hero-date-pill { margin-top: 21px; font-size: .88rem; letter-spacing: .14em; }
+body.theme-french-romance #hero .hero-kicker { font: italic 500 1.15rem/1.4 var(--font-body); }
+body.theme-french-romance #hero .hero-footnote { margin-top: 13px; }
+body.theme-french-romance.has-hero-photo #hero-bg {
+  position: absolute; inset: auto 3% 6% auto; width: clamp(72px,16vw,188px);
+  height: auto; min-height: 0; aspect-ratio: 4/5; transform: rotate(8deg);
+  border: 5px solid #fff9ee; border-bottom-width: 15px; margin:0;
+  box-shadow: 1px 4px 8px #61483438; z-index: 1;
+}
+body.theme-french-romance .section { background: transparent; padding-block: clamp(52px,8vw,94px); }
+body.theme-french-romance .section::before,
+body.theme-french-romance .section-title::after { display:none; }
+body.theme-french-romance .section-title { margin-bottom: 20px; font-style: italic; }
+body.theme-french-romance .section .eyebrow { letter-spacing:.19em; }
+body.theme-french-romance .countdown-grid {
+  background: var(--letter) center / 100% 100% no-repeat; padding: 21px 12px;
+}
+body.theme-french-romance .section:not(.section-alt) .cd-box { background: transparent; border: 0; box-shadow: none; }
+body.theme-french-romance #sec-story {
+  margin-inline:auto; max-width:800px; padding-inline:12%;
+  background: var(--letter) center / 88% 95% no-repeat,
+    url("../img/plantillas/french-romance/fr-vintage-letter.webp") left bottom / 42% 78% no-repeat;
+}
+body.theme-french-romance #sec-story::after {
+  content:''; position:absolute; bottom:4%; right:5%; width:55px; height:56px;
+  background:url("../img/plantillas/french-romance/fr-pressed-flower.webp") center / contain no-repeat;
+}
+body.theme-french-romance #sec-location {
+  padding-top:clamp(170px,26vw,320px);
+  background: url("../img/plantillas/french-romance/fr-paris-landscape.webp") center top / min(100%,850px) auto no-repeat;
+}
+body.theme-french-romance #sec-location > :is(.eyebrow,.section-title,.section-text) {
+  background:#faf0df; max-width:630px; margin:0 auto; padding:7px 12px;
+}
+body.theme-french-romance #sec-rsvp { background: var(--envelope) center 76% / min(95%,680px) auto no-repeat; }
+body.theme-french-romance #rsvp-form {
+  position:relative; margin:28px auto; max-width:540px; padding:88px clamp(24px,6vw,56px) 45px;
+  background:var(--stamp) right 9% top 25px / 36px auto no-repeat, var(--letter) center / 100% 100% no-repeat;
+  border:0; box-shadow:none; filter:drop-shadow(1px 5px 5px #58433728);
+}
+body.theme-french-romance #rsvp-form label { font:600 1rem/1.45 var(--font-body); letter-spacing:.035em; text-transform:none; }
+body.theme-french-romance #rsvp-form :is(input:not([type=checkbox]),select,textarea) {
+  max-width:100%; min-width:0; border:0; border-bottom:1px solid #ac8d7f; border-radius:0;
+  background-color:transparent; color:var(--ink); font:500 1.1rem/1.4 var(--font-body);
+}
+body.theme-french-romance #rsvp-form :focus-visible { outline:2px solid #825950; outline-offset:3px; }
+@media(max-width:600px) {
+  body.theme-french-romance #hero { padding:52px 7% 84px; }
+  body.theme-french-romance #hero .hero-content { padding-inline:28px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.theme-french-romance #envelope-overlay,
+  body.theme-french-romance #envelope-overlay * { animation:none !important; transition:none !important; }
+  body.theme-french-romance #envelope-stage.opening :is(.envelope-letter,.envelope-flap) { transform:none; }
+}
+body.theme-french-romance #hero h1[tabindex="-1"]:focus { outline:none; }
+body.theme-french-romance #wax-seal:focus:not(:focus-visible) { outline:none; }
+@media(max-width:600px) {
+  body.theme-french-romance #hero::before {
+    background-position:65% 90%, 32% 89%;
+    background-size:98% auto, 92% auto;
+  }
+}
+
+/* La firma comparte el papel continuo del fondo de la invitación. */
+body.theme-french-romance .invite-footer {
+  background: transparent;
+  border: 0;
+  padding: 12px 24px 40px;
+  color: var(--ink);
+  text-align: center;
+}
+body.theme-french-romance .invite-footer::before {
+  position: static;
+  display: block;
+  width: 35px;
+  height: 36px;
+  margin: 0 auto 14px;
+  background: url("../img/plantillas/french-romance/fr-pressed-flower.webp") center / contain no-repeat;
+  transform: rotate(-12deg);
+}
+body.theme-french-romance #footer-names {
+  margin: 0;
+  font: italic 500 clamp(31px, 5vw, 45px)/1.16 var(--font-body);
+  letter-spacing: -.025em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+body.theme-french-romance #footer-date {
+  margin: 7px 0 0;
+  font: 600 14px/1.5 var(--font-body);
+  letter-spacing: .14em;
+}
+body.theme-french-romance #share-wa-btn {
+  margin: 0;
+  background: transparent;
+  color: var(--rose-ink);
+  border: 0;
+  box-shadow: none;
+  text-transform: none;
+  font: 600 17px/1.4 var(--font-body) !important;
+  letter-spacing: .02em;
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+body.theme-french-romance .footer-legal {
+  margin-top: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}

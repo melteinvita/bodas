@@ -144,6 +144,7 @@
   function hideEnvelope() {
     var overlay = el('envelope-overlay');
     if (overlay) overlay.classList.add('hidden');
+    if (el('invite-shell') && el('invite-shell').inert) el('invite-shell').inert = false;
     document.body.classList.remove('envelope-locked');
   }
 
@@ -152,6 +153,7 @@
     var stage = el('envelope-stage');
     if (!overlay) return;
     overlay.classList.remove('hidden');
+    if (document.body.classList.contains('theme-french-romance')) el('invite-shell').inert = true;
     if (stage) stage.classList.remove('opening');
     document.body.classList.add('envelope-locked');
   }
@@ -178,7 +180,28 @@
     var envStyle = styles.indexOf(d.envelopeStyle) !== -1 ? d.envelopeStyle : 'marfil';
     overlay.className = 'envelope-overlay env-' + envStyle + (overlay.classList.contains('hidden') ? ' hidden' : '');
 
-    if (!d.useEnvelope) {
+    var french = document.body.classList.contains('theme-french-romance');
+    var memoryKey = 'melteinvita:french-opening:v2:' + (isDemo ? 'demo' : isPreview ? 'preview:' + slug : 'invitation:' + slug);
+    function remember() {
+      markOpened();
+      if (french) {
+        try { localStorage.setItem(memoryKey, '1'); } catch (e) {}
+      }
+    }
+    function finishOpening() {
+      hideEnvelope();
+      if (french) {
+        var heading = el('hero').querySelector('h1');
+        heading.tabIndex = -1;
+        heading.focus({preventScroll: true});
+      }
+    }
+    if (french && !replayParam) {
+      try {
+        if (localStorage.getItem(memoryKey) === '1') { hideEnvelope(); return; }
+      } catch (e) {}
+    }
+    if (!d.useEnvelope && !french) {
       hideEnvelope();
       return;
     }
@@ -201,18 +224,19 @@
     var openEnvelope = function () {
       if (stage.classList.contains('opening')) return;
       stage.classList.add('opening');
-      markOpened();
-      document.body.classList.remove('envelope-locked');
+      remember();
+      if (!french) document.body.classList.remove('envelope-locked');
       if (d.musicEnabled) startMusic();
       window.setTimeout(function () {
-        overlay.classList.add('hidden');
-      }, 1150);
+        if (french) finishOpening();
+        else overlay.classList.add('hidden');
+      }, french ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 1550) : 1150);
     };
 
     seal.onclick = openEnvelope;
     skip.onclick = function () {
-      markOpened();
-      hideEnvelope();
+      remember();
+      finishOpening();
       if (d.musicEnabled) startMusic();
     };
 
