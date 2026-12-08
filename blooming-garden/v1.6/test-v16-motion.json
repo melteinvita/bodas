@@ -1,0 +1,29 @@
+[
+  {
+    "mode": "bloom",
+    "opening_ms": 5853,
+    "arrival": true,
+    "closing": true,
+    "repeat": true,
+    "replayed": true,
+    "errors": []
+  },
+  {
+    "mode": "petal",
+    "opening_ms": 5846,
+    "arrival": true,
+    "closing": true,
+    "repeat": true,
+    "replayed": true,
+    "errors": []
+  },
+  {
+    "mode": "vow",
+    "opening_ms": 5829,
+    "arrival": true,
+    "closing": true,
+    "repeat": true,
+    "replayed": true,
+    "errors": []
+  }
+]

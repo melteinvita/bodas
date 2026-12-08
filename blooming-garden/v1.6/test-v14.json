@@ -1,0 +1,195 @@
+[
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 320
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 360
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 375
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 390
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 414
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 430
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 768
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "bloom",
+    "width": 1440
+  },
+  {
+    "mode": "bloom",
+    "rsvp": true,
+    "song": true,
+    "repeat": true,
+    "reduced": true
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 320
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 360
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 375
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 390
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 414
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 430
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 768
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "petal",
+    "width": 1440
+  },
+  {
+    "mode": "petal",
+    "rsvp": true,
+    "song": true,
+    "repeat": true,
+    "reduced": true
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 320
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 360
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 375
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 390
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 414
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 430
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 768
+  },
+  {
+    "overflow": false,
+    "images": true,
+    "font": true,
+    "mode": "vow",
+    "width": 1440
+  },
+  {
+    "mode": "vow",
+    "rsvp": true,
+    "song": true,
+    "repeat": true,
+    "reduced": true
+  },
+  {
+    "full_motion": true,
+    "errors": []
+  }
+]

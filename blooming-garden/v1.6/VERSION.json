@@ -1,0 +1,256 @@
+{
+  "version": "1.6",
+  "identity": "Blooming Garden — The Enchanted Experience",
+  "approval": "pending user artistic approval; 9.5 target not certified",
+  "opening_original_git_blob": "be82dde65527dfc8c4738e6572c31fa85ffa3181",
+  "opening": "V1.1.1 source unchanged; retains authorized V1.2.1 typography refinement",
+  "compositions": [
+    "bloom",
+    "petal",
+    "vow"
+  ],
+  "originals_count": 33,
+  "core": "frontend local demo; no backend",
+  "new_assets": [
+    {
+      "id": "bg-20",
+      "original": "BG-20 — The Garden Path.jpeg",
+      "dimensions": [
+        2048,
+        1152
+      ],
+      "alpha": false,
+      "optimized": "bg-20.webp",
+      "optimized_dimensions": [
+        1600,
+        900
+      ],
+      "kib": 449.1,
+      "original_sha256": "00a32bba80b929d92d2ad026f5c246dba9125c2e1b1f35920b3177151bdd9684"
+    },
+    {
+      "id": "bg-21",
+      "original": "BG-21 — The Ceremony.jpeg",
+      "dimensions": [
+        1637,
+        2048
+      ],
+      "alpha": false,
+      "optimized": "bg-21.webp",
+      "optimized_dimensions": [
+        1239,
+        1550
+      ],
+      "kib": 531.2,
+      "original_sha256": "f69bfc7f8e45c0e9123d7ab3c48727809dbb30eaef5d141c495624c3a42ca1de"
+    },
+    {
+      "id": "bg-22",
+      "original": "BG-22 — The Garden Banquet.webp",
+      "dimensions": [
+        2048,
+        1152
+      ],
+      "alpha": false,
+      "optimized": "bg-22.webp",
+      "optimized_dimensions": [
+        1600,
+        900
+      ],
+      "kib": 292.6,
+      "original_sha256": "cae94394d4001b20fe46c4c36c385b3e4f881664cc84445967ec77f8e8bb1716"
+    },
+    {
+      "id": "bg-23a",
+      "original": "BG-23A — Peony & Sage.webp",
+      "dimensions": [
+        2048,
+        682
+      ],
+      "alpha": true,
+      "optimized": "bg-23a.webp",
+      "optimized_dimensions": [
+        950,
+        219
+      ],
+      "kib": 39.2,
+      "original_sha256": "63e2cd3f1168e9f30ea4c243f58075c81c3c3c0b6d31509c470eaf0640eafdae"
+    },
+    {
+      "id": "bg-23b",
+      "original": "BG-23B — Lavender & White.webp",
+      "dimensions": [
+        2048,
+        682
+      ],
+      "alpha": true,
+      "optimized": "bg-23b.webp",
+      "optimized_dimensions": [
+        950,
+        258
+      ],
+      "kib": 54.3,
+      "original_sha256": "a672163027c2f756ba14ed47c80311a10d1aece84702e6875c1bf58b6ddf3f07"
+    },
+    {
+      "id": "bg-23c",
+      "original": "BG-23C — Hydrangea & Leaves.webp",
+      "dimensions": [
+        2048,
+        682
+      ],
+      "alpha": true,
+      "optimized": "bg-23c.webp",
+      "optimized_dimensions": [
+        950,
+        249
+      ],
+      "kib": 50.8,
+      "original_sha256": "f882c7988da4f6ba38b59a4cab70531a16584611661c44534f5198f789651c69"
+    },
+    {
+      "id": "bg-24",
+      "original": "BG-24 — The Sound of Love.webp",
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "alpha": true,
+      "optimized": "bg-24.webp",
+      "optimized_dimensions": [
+        950,
+        984
+      ],
+      "kib": 124.8,
+      "original_sha256": "974ca4e813ea175a98b18740aadcb727da034bbdbec9a2100eb010cd2b57ed94"
+    },
+    {
+      "id": "bg-25",
+      "original": "BG-25 — Letters for Tomorrow.png",
+      "dimensions": [
+        1637,
+        2048
+      ],
+      "alpha": true,
+      "optimized": "bg-25.webp",
+      "optimized_dimensions": [
+        1119,
+        1400
+      ],
+      "kib": 78.9,
+      "original_sha256": "d05340a21ee4c49a36ebe1c62e5433cd686f929c2a761f0e5caba1ec8e6af096"
+    },
+    {
+      "id": "bg-26",
+      "original": "BG-26 — The RSVP Card.png",
+      "dimensions": [
+        1536,
+        2048
+      ],
+      "alpha": true,
+      "optimized": "bg-26.webp",
+      "optimized_dimensions": [
+        1050,
+        1400
+      ],
+      "kib": 45.4,
+      "original_sha256": "680894b2215b2474d35a7ef4aeb5b9c39acac429e8f6ebcaa420e2d4e5f29b3e"
+    },
+    {
+      "id": "bg-27a",
+      "original": "BG-27A — Peony.png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "alpha": true,
+      "optimized": "bg-27a.webp",
+      "optimized_dimensions": [
+        791,
+        1050
+      ],
+      "kib": 101.9,
+      "original_sha256": "30bf70511cd0abbe2095b24e4a846719033c6aadc995fb241bb7824f3586374e"
+    },
+    {
+      "id": "bg-27b",
+      "original": "BG-27B — Hydrangea.png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "alpha": true,
+      "optimized": "bg-27b.webp",
+      "optimized_dimensions": [
+        755,
+        1050
+      ],
+      "kib": 116.1,
+      "original_sha256": "65276efa077af6ddc40f6143bd353547a4af6d88d0b9db906de197c2e42007f3"
+    },
+    {
+      "id": "bg-27c",
+      "original": "BG-27C — Lavender.webp",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha": true,
+      "optimized": "bg-27c.webp",
+      "optimized_dimensions": [
+        363,
+        1050
+      ],
+      "kib": 92.9,
+      "original_sha256": "1bd102ab4476336dd29a524f83f3cabf91222594a58854e288848ab32b2067e3"
+    },
+    {
+      "id": "bg-27d",
+      "original": "BG-27D — Sage Foliage.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha": true,
+      "optimized": "bg-27d.webp",
+      "optimized_dimensions": [
+        577,
+        1050
+      ],
+      "kib": 88.0,
+      "original_sha256": "17dbc2ef8049a01bd0f8597fd87388fca3fd511e8a3367e2e49a4524c8975507"
+    },
+    {
+      "id": "bg-28",
+      "original": "BG-28 — The Last Light.jpeg",
+      "dimensions": [
+        2048,
+        1152
+      ],
+      "alpha": false,
+      "optimized": "bg-28.webp",
+      "optimized_dimensions": [
+        1600,
+        900
+      ],
+      "kib": 459.2,
+      "original_sha256": "288be407f842f90f75a2c1d71a2954510244de1237e47ab666efa9ee44062487"
+    }
+  ],
+  "v15_changes": [
+    "desktop two-column Bloom/Petal",
+    "monogram refinement",
+    "countdown",
+    "RSVP receipt and choice states",
+    "letter counter",
+    "reduced-motion respecting animations",
+    "long-name responsive interior"
+  ],
+  "v16_changes": [
+    "legible dynamic monogram with botanical signature",
+    "post-opening staggered arrival for all three compositions",
+    "subtle silk and photo responses",
+    "refined farewell with dynamic names and date",
+    "visible focus and reduced motion"
+  ]
+}

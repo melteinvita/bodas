@@ -1,0 +1,53 @@
+[
+  {
+    "mode": "bloom",
+    "no": true,
+    "yes": true,
+    "invalid_menu": true,
+    "message": true,
+    "counter": "22 / 1000",
+    "countdown": true,
+    "names_fit": [
+      true,
+      true,
+      true
+    ],
+    "closed": true,
+    "errors": []
+  },
+  {
+    "mode": "petal",
+    "no": true,
+    "yes": true,
+    "invalid_menu": true,
+    "message": true,
+    "counter": "22 / 1000",
+    "countdown": true,
+    "names_fit": [
+      true,
+      true,
+      true
+    ],
+    "closed": true,
+    "errors": []
+  },
+  {
+    "mode": "vow",
+    "no": true,
+    "yes": true,
+    "invalid_menu": true,
+    "message": true,
+    "counter": "22 / 1000",
+    "countdown": true,
+    "names_fit": [
+      true,
+      true,
+      true
+    ],
+    "closed": true,
+    "errors": []
+  },
+  {
+    "original_git_blob": "be82dde65527dfc8c4738e6572c31fa85ffa3181"
+  }
+]

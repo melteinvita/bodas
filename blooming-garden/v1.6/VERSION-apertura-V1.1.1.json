@@ -1,0 +1,87 @@
+{
+  "version": "V1.1.1",
+  "approval": "apertura artística aprobada; interior provisional; CORE pendiente",
+  "date": "2026-12-08",
+  "html_sha256": "8c2b10d54ee8f57cf210f099bdd6feef743fc70a06329c9f8b558b27bbc0c496",
+  "github_blob": "be82dde65527dfc8c4738e6572c31fa85ffa3181",
+  "originals": [
+    {
+      "id": "BG-01",
+      "file": "originales/bg-01-garden.webp",
+      "bytes": 888078,
+      "sha256": "f22573af06229130766942a4cec84bc913d2349985e2dd782fc7c56451ad211e"
+    },
+    {
+      "id": "BG-02",
+      "file": "originales/bg-02-envelope-master.png",
+      "bytes": 5180424,
+      "sha256": "aabb0522217f50166df3bc1f4e7361f5ba38f4e13acce05bb2447343f2476e9c"
+    },
+    {
+      "id": "BG-03",
+      "file": "originales/bg-03-envelope-back.webp",
+      "bytes": 343424,
+      "sha256": "b15a0316f63e9d88f1fcac61480fb84456cab3d12c01b11a9347a9d9a32fc5a5"
+    },
+    {
+      "id": "BG-04",
+      "file": "originales/bg-04-envelope-front.png",
+      "bytes": 2386674,
+      "sha256": "2008d18e39230733a085b35b847b1f1c32902305b8a9fd0046d1c8bc5f0dd931"
+    },
+    {
+      "id": "BG-05",
+      "file": "originales/bg-05-envelope-flap.png",
+      "bytes": 3745083,
+      "sha256": "5fec9f220110bed03410b56aa92d2d8cde737dec27e730bcf3ab3f72227b6f52"
+    },
+    {
+      "id": "BG-06",
+      "file": "originales/bg-06-floral-liner.webp",
+      "bytes": 1015960,
+      "sha256": "a1f3368597f54b0c75188f86ec1135267327ae05a0efa05f6d4c1b523f1fc87f"
+    },
+    {
+      "id": "BG-07",
+      "file": "originales/bg-07-letter.png",
+      "bytes": 3101434,
+      "sha256": "d123a7095639f0c63179d46be5aa1c1a571b2bf4cf7df502af41c1cb1846dc1c"
+    },
+    {
+      "id": "BG-08",
+      "file": "originales/bg-08-silk-ribbon.png",
+      "bytes": 660107,
+      "sha256": "81cda0f1393743e0a3274dec51dd8519904a975f8a95fd59bf999724bd4d27a5"
+    },
+    {
+      "id": "BG-09",
+      "file": "originales/bg-09-wax-seal.webp",
+      "bytes": 40850,
+      "sha256": "1bc395e9c0a78a9f42ef4be0f9414a4f14b3d383a31839a4025be76f4b8f59b1"
+    },
+    {
+      "id": "BG-10",
+      "file": "originales/bg-10-antique-key.webp",
+      "bytes": 240764,
+      "sha256": "810adf5acec8a1b620e5ebf172ad4a852f95b7f65432a4256ef76baa81fb0ef6"
+    },
+    {
+      "id": "BG-11",
+      "file": "originales/bg-11-foreground-flowers.webp",
+      "bytes": 266988,
+      "sha256": "f87dce0895ac6672f3301a97f9af45c4f49221c83e88f802ec2b6db9ca4b8d1f"
+    },
+    {
+      "id": "BG-12",
+      "file": "originales/bg-12-wisteria.webp",
+      "bytes": 938770,
+      "sha256": "4abc7a4608f1f0176cc65c9b6918b6b82fdc5ab302d4c1fdef355d92538b9632"
+    },
+    {
+      "id": "BG-13",
+      "file": "originales/bg-13-closed-envelope.webp",
+      "bytes": 261580,
+      "sha256": "09da56e0f509b2d34826c33cebff7b00a145505d7f6424556b6ac726bf311856"
+    }
+  ]
+}

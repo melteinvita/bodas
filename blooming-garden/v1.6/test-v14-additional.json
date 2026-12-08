@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "bloom",
+    "message_before": true,
+    "message_after_closed": true,
+    "rsvp_no": true
+  },
+  {
+    "mode": "petal",
+    "message_before": true,
+    "message_after_closed": true,
+    "rsvp_no": true
+  },
+  {
+    "mode": "vow",
+    "message_before": true,
+    "message_after_closed": true,
+    "rsvp_no": true
+  }
+]

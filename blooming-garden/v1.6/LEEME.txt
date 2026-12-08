@@ -1,0 +1,1 @@
+Descomprime el ZIP completo. Abre ABRIR_INVITACIONES.html con Chrome o Edge (no con el visor del chat). Elige The Bloom, The Petal o The Vow. Funciona sin internet. Editor experimental separado. Las respuestas son demostraciones locales, no envíos reales.

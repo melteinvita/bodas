@@ -1,0 +1,12 @@
+[
+  {
+    "blocked": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/blooming_v15/ABRIR_INVITACIONES.html\nCall log:\n  - navigating to \"file:///mnt/data/blooming_v15/ABRIR_INVITACIONES.html\", waiting until \"load\"\n"
+  },
+  {
+    "http": [
+      {
+        "blocked": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:40343/ABRIR_INVITACIONES.html\nCall log:\n  - navigating to \"http://127.0.0.1:40343/ABRIR_INVITACIONES.html\", waiting until \"load\"\n"
+      }
+    ]
+  }
+]
