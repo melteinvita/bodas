@@ -1,0 +1,83 @@
+{
+  "320": {
+    "result": "static",
+    "frame": "48",
+    "width": 320,
+    "viewport": 320,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  },
+  "360": {
+    "result": "animated",
+    "frame": "48",
+    "width": 360,
+    "viewport": 360,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  },
+  "375": {
+    "result": "salto",
+    "frame": "1",
+    "width": 375,
+    "viewport": 375,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  },
+  "390": {
+    "result": "animated",
+    "frame": "48",
+    "width": 390,
+    "viewport": 390,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": [],
+    "RSVP_si": "Respuesta guardada en esta demostración: 2 plaza(s).",
+    "RSVP_no": "Respuesta guardada en esta demostración: 0 plaza(s).",
+    "EN": [
+      "en",
+      "Which song should we absolutely play?"
+    ],
+    "durante": "We're getting married today.",
+    "despues": "Thank you for being there.",
+    "recarga_abre_sobre": true
+  },
+  "414": {
+    "result": "animated",
+    "frame": "48",
+    "width": 414,
+    "viewport": 414,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  },
+  "430": {
+    "result": "animated",
+    "frame": "48",
+    "width": 430,
+    "viewport": 430,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  },
+  "768": {
+    "result": "animated",
+    "frame": "48",
+    "width": 768,
+    "viewport": 768,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  },
+  "1440": {
+    "result": "animated",
+    "frame": "48",
+    "width": 1440,
+    "viewport": 1440,
+    "focus": "H1",
+    "unloaded": 0,
+    "errors": []
+  }
+}

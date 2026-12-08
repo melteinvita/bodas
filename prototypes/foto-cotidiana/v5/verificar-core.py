@@ -1,0 +1,63 @@
+import json,sys
+from pathlib import Path
+sys.path.insert(0,str(Path('qa-deps').resolve()))
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+ for mode in ('moment','essence'):
+  p=b.new_page(viewport={'width':390,'height':844},accept_downloads=True)
+  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+  p.add_init_script('Object.defineProperty(navigator, "canShare", {value:()=>false})')
+  p.goto(Path(mode+'.html').resolve().as_uri())
+  p.locator('#open').click();p.wait_for_function("!document.querySelector('#mail').open")
+  print(mode,p.locator('#fecha').inner_text()[-125:],flush=True)
+  p.locator('#sec-gifts').scroll_into_view_if_needed();p.locator('#sec-gifts').screenshot(path=mode+'-regalos.png')
+  p.locator('#brindis').screenshot(path=mode+'-brindis.png')
+  out={}
+  p.locator('.open-reply').click()
+  p.locator('#rsvp-name').fill('Invitada QA')
+  p.locator('#rsvp-consent').check()
+  p.locator('#rsvp-submit').click()
+  p.locator('#mc-guest input').first.fill('September - Earth, Wind & Fire')
+  print(p.locator('#mc-guest button').all_text_contents())
+  p.locator('#mc-guest button').first.click()
+  p.locator('#mc-guest summary').click()
+  p.locator('#mc-guest textarea').first.fill('Dedicatoria de prueba')
+  p.locator('#mc-guest details button').click()
+  p.locator('#mc-open-panel').click()
+  p.locator('[data-tab=memories]').click()
+  out['mensaje_antes']=p.locator('#mc-panel-content').inner_text()
+  p.locator('#mc-panel-close').click()
+  p.locator('#mc-stage').select_option('day')
+  p.locator('#mc-open-panel').click()
+  p.locator('[data-tab=memories]').click()
+  out['mensaje_durante']=p.locator('#mc-panel-content').inner_text()
+  p.locator('[data-tab=music]').click()
+  out['cancion_guardada']=p.locator('#mc-panel-content').inner_text()
+  p.locator('#mc-panel-close').click()
+  p.locator('#mc-day input[type=file]').set_input_files('foto-demostracion.webp')
+  p.locator('#mc-day input[type=checkbox]').check()
+  p.get_by_role('button',name='Guardar Polaroid').click()
+  p.wait_for_function("document.querySelector('#mc-day').innerText.includes('1 /')")
+  p.locator('#mc-open-panel').click()
+  p.locator('[data-tab=photos]').click()
+  out['album']=p.locator('#mc-panel-content').inner_text()
+  p.locator('[data-tab=tables]').click()
+  out['mesas']=p.locator('#mc-panel-content').inner_text()
+  p.locator('#mc-screen').click()
+  out['proyeccion']=p.locator('#mc-projection').is_visible()
+  p.locator('#mc-project-close').click()
+  p.locator('#mc-stage').select_option('after')
+  out['agradecimiento']=p.locator('#mc-day h2').inner_text()
+  with p.expect_download():p.locator('#save-keepsake').click()
+  out['postal']=True
+  p.locator('#mc-stage').select_option('anniversary')
+  out['aniversario']=p.locator('#mc-day h2').inner_text()
+  p.locator('#mc-stage').select_option('expired')
+  out['invitacion_oculta_al_expirar']=p.locator('#invitation').is_hidden()
+  out['errores']=errors
+  assert 'Mensaje sellado' in out['mensaje_antes'] and 'Dedicatoria de prueba' in out['mensaje_durante']
+  assert 'September' in out['cancion_guardada'] and out['proyeccion'] and out['invitacion_oculta_al_expirar'] and not errors
+  Path('core-'+mode+'.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
+  p.close()
+
