@@ -24,3 +24,9 @@ Paquete original: Mediterranean_Organic_V1.06.zip, 27919119 bytes, SHA-256 `5bc9
 
 ## Alcance
 Congelar estética aprobada. Sin fusionar a main ni desplegar. La integración con CORE y la persistencia de formularios permanecen pendientes; fuentes remotas no verificadas en pruebas.
+
+## Verificación de los ZIP recuperados (8 de diciembre de 2026)
+- Ambos ZIP recibidos coinciden byte a byte (SHA-256 y tamaño) con los paquetes indicados en el manifiesto.
+- 45 archivos de recursos/código (22 originales, 6 preparados, 10 archivos de código/documentación y 7 capturas) y 4 HTML de demos/editor; integridad ZIP correcta.
+- Ejecutado `source/assemble.py` con los recursos recuperados: las tres demos y el editor regenerados son idénticos byte a byte a los cuatro HTML entregados.
+- La estética V1.06 queda congelada; la transferencia de los dos ZIP a esta rama sigue pendiente. Este control no equivale a un respaldo completo ni a una prueba nueva de navegador.
