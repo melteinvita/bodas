@@ -1,0 +1,158 @@
+[
+  {
+    "path": "demos/Blooming_Garden_V1.6_bloom.html",
+    "size": 9208543,
+    "sha256": "7af3b2c839e60251813bea20ef2237739e743b48be323df2b19ed0794ad64942",
+    "git_blob": "584b08034cb8024652f965e0c2b2a9b1d4a1d542",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part01",
+        "sha256": "95d799f02244bf939bc2afd0a2a331bfe6b07bb3c922af6881f401b501401ef5"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part02",
+        "sha256": "4e0bc6d295dd79deeb1fbf549f7a76c9a51f65608213a574da5a4c0787a364c6"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part03",
+        "sha256": "ec35bdb97e342fd07e72beb0729b8b046a6ad245808f84c5940f31b418dd377d"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part04",
+        "sha256": "6e6d46391ea235b7521405c17b37fff0d1541af2ba4c80ffc9f66126ad7633ba"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part05",
+        "sha256": "1fb59a9d84f76ef4201839e13b0a48fecdd6abe91185bfd8dd5c2da3ba7d1b65"
+      }
+    ]
+  },
+  {
+    "path": "demos/Blooming_Garden_V1.6_petal.html",
+    "size": 8862889,
+    "sha256": "6eec4e6ad6f6c99973a0268e7b5c34897878bdc719d1ec4e2030d808f2aa5a47",
+    "git_blob": "ec71b2590e1f737f616874abc3bf69d96df76c28",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part01",
+        "sha256": "95d799f02244bf939bc2afd0a2a331bfe6b07bb3c922af6881f401b501401ef5"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part02",
+        "sha256": "01d00c5048c439e1be204d28973e47c19036ae18d85456decafcd627b195c34d"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part03",
+        "sha256": "0150a078bd7725685849e519afb78ff309dfc3efc1953621fe25f2641e757c24"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part04",
+        "sha256": "9ca06ebdf4f20975775bc65d783730dca7152be537addabfb1c834761a135ca3"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part05",
+        "sha256": "cf73361200ef0f5243f8f7388e34507cab2c9efb04f814a69049be6585ee01de"
+      }
+    ]
+  },
+  {
+    "path": "demos/Blooming_Garden_V1.6_vow.html",
+    "size": 8616495,
+    "sha256": "bb8088304c6c9ccc32b85e755a7a69880401f96fb3124c484cfe691d658cb5b6",
+    "git_blob": "f6a1d45abda32859fbb607ee680dbd1c253c5c2a",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part01",
+        "sha256": "95d799f02244bf939bc2afd0a2a331bfe6b07bb3c922af6881f401b501401ef5"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part02",
+        "sha256": "da652cea365e4313f9eadcf81ea13243dfa86030affbab75e736db6cc611e0f5"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part03",
+        "sha256": "59e094bd9c0add6230dc27f6159747f24b9da06efc56b4c5367073a72998bc4c"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part04",
+        "sha256": "766581e3d8257fdffebecd40ba1b99872f1c82504ec421661b366ccc5a27ed40"
+      },
+      {
+        "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part05",
+        "sha256": "49695647f38d04b3a9d7499ee9528e7539ddbf7b2e700cdd1aa136c863bdd8a5"
+      }
+    ]
+  },
+  {
+    "path": "originales/BG-25 — Letters for Tomorrow.png",
+    "size": 5077214,
+    "sha256": "d05340a21ee4c49a36ebe1c62e5433cd686f929c2a761f0e5caba1ec8e6af096",
+    "git_blob": "1a0bc7833c67af341b8197ccf819c44e46b04e00",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/originales/BG-25 — Letters for Tomorrow.png.part01",
+        "sha256": "3a66db641e5cd78ac6d13111645d2f14f9c8bbf81a5c51a04773ff3f937c10ba"
+      },
+      {
+        "path": "respaldo-fragmentado/originales/BG-25 — Letters for Tomorrow.png.part02",
+        "sha256": "82465707ecb07aa75db09b5824ce8f81d602bb5d56c5477e49a01bf99eb8ad7d"
+      },
+      {
+        "path": "respaldo-fragmentado/originales/BG-25 — Letters for Tomorrow.png.part03",
+        "sha256": "d6a5cae7a0f46f0aec2ebbf065906c7f6637df113514ea85ddf01bd487e0d048"
+      }
+    ]
+  },
+  {
+    "path": "originales/BG-26 — The RSVP Card.png",
+    "size": 3992920,
+    "sha256": "680894b2215b2474d35a7ef4aeb5b9c39acac429e8f6ebcaa420e2d4e5f29b3e",
+    "git_blob": "bc7dd1f20f7ed259458fa843351e7bb959bb26ad",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/originales/BG-26 — The RSVP Card.png.part01",
+        "sha256": "8043eab0ebbca42a5b7eba78663a2f13fd360df21631aa5f48199fc78d3bb602"
+      },
+      {
+        "path": "respaldo-fragmentado/originales/BG-26 — The RSVP Card.png.part02",
+        "sha256": "b79914969e2711dff8c70f172fc7f1049477b8986199f2143adf7d57c578ef22"
+      }
+    ]
+  },
+  {
+    "path": "originales/bg-02-envelope-master.png",
+    "size": 5180424,
+    "sha256": "aabb0522217f50166df3bc1f4e7361f5ba38f4e13acce05bb2447343f2476e9c",
+    "git_blob": "a28e1e8833fcfa7794278c857a0bf89a3cd97a99",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/originales/bg-02-envelope-master.png.part01",
+        "sha256": "ead43874acd7042305a4c063d465b4127632bee2e159c704adc824f6689a4ada"
+      },
+      {
+        "path": "respaldo-fragmentado/originales/bg-02-envelope-master.png.part02",
+        "sha256": "f61e422618d7d2d159d8fe2941836739f35d81c7337446b886f085c507617201"
+      },
+      {
+        "path": "respaldo-fragmentado/originales/bg-02-envelope-master.png.part03",
+        "sha256": "1390861666b93e829b022c1b245c1cbc8d6858f9cf0fbcd62a13c43605d0cdf4"
+      }
+    ]
+  },
+  {
+    "path": "originales/bg-05-envelope-flap.png",
+    "size": 3745083,
+    "sha256": "5fec9f220110bed03410b56aa92d2d8cde737dec27e730bcf3ab3f72227b6f52",
+    "git_blob": "a938d3d9def8b9fa50745ac1c7aa557cbbcb76f2",
+    "parts": [
+      {
+        "path": "respaldo-fragmentado/originales/bg-05-envelope-flap.png.part01",
+        "sha256": "50fec0b06dfcb3130a734b8bf674496e45d0edbf0fd4308cee14f7f18b29f1da"
+      },
+      {
+        "path": "respaldo-fragmentado/originales/bg-05-envelope-flap.png.part02",
+        "sha256": "323255af4383fce48dc2beccc735cf43e53c78b015b52d6e7facc50ef053722a"
+      }
+    ]
+  }
+]

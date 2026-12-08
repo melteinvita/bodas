@@ -1,0 +1,1008 @@
+{
+  "version": "1.6",
+  "original_file_count": 137,
+  "original_total_bytes": 96084153,
+  "original_opening_blob": "be82dde65527dfc8c4738e6572c31fa85ffa3181",
+  "files": [
+    {
+      "path": "demos/Blooming_Garden_V1.6_bloom.html",
+      "sha": "584b08034cb8024652f965e0c2b2a9b1d4a1d542",
+      "size": 9208543,
+      "storage": "fragmented"
+    },
+    {
+      "path": "demos/Blooming_Garden_V1.6_petal.html",
+      "sha": "ec71b2590e1f737f616874abc3bf69d96df76c28",
+      "size": 8862889,
+      "storage": "fragmented"
+    },
+    {
+      "path": "demos/Blooming_Garden_V1.6_vow.html",
+      "sha": "f6a1d45abda32859fbb607ee680dbd1c253c5c2a",
+      "size": 8616495,
+      "storage": "fragmented"
+    },
+    {
+      "path": "ABRIR_INVITACIONES.html",
+      "sha": "960ff438170214fcf46f8bff3b77fb6e10251169",
+      "size": 1664,
+      "storage": "direct"
+    },
+    {
+      "path": "Blooming_Garden_Apertura_V1.1.1.html",
+      "sha": "be82dde65527dfc8c4738e6572c31fa85ffa3181",
+      "size": 3730035,
+      "storage": "direct"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha": "2f6b805c530e02ec72ad87b0845a98187efa77b6",
+      "size": 1006,
+      "storage": "direct"
+    },
+    {
+      "path": "LEEME.txt",
+      "sha": "a3cbfac6ce903d088a7d93b988344f26f2c42f3f",
+      "size": 257,
+      "storage": "direct"
+    },
+    {
+      "path": "README.md",
+      "sha": "20c35b7d4a90ee7ef859f9f1575df453557300b9",
+      "size": 1388,
+      "storage": "direct"
+    },
+    {
+      "path": "VERSION-apertura-V1.1.1.json",
+      "sha": "2c81ed7eb0a1fc24d6c78f758ab0d4502b959db6",
+      "size": 2789,
+      "storage": "direct"
+    },
+    {
+      "path": "VERSION.json",
+      "sha": "4deef25cf992107fc35122b2566bb45daf421ec7",
+      "size": 6263,
+      "storage": "direct"
+    },
+    {
+      "path": "assets-v14.json",
+      "sha": "9202364bf2daa3f44021a34ff13b102ed94b3b55",
+      "size": 4820,
+      "storage": "direct"
+    },
+    {
+      "path": "build.py",
+      "sha": "36c21aed89a01ff617df5ef2d7943f7612ea6393",
+      "size": 3816,
+      "storage": "direct"
+    },
+    {
+      "path": "design-qa.md",
+      "sha": "c22e5a85ba18be1e6775270f81893e3c510a4cc5",
+      "size": 951,
+      "storage": "direct"
+    },
+    {
+      "path": "editor.html",
+      "sha": "1ae4f3c1743396a22dc0b5ea746c43db0304ebac",
+      "size": 5720,
+      "storage": "direct"
+    },
+    {
+      "path": "interior.css",
+      "sha": "8f2824a79b6dedfbf2cc147a373dd01dc91a43bc",
+      "size": 42675,
+      "storage": "direct"
+    },
+    {
+      "path": "interior.html",
+      "sha": "c1d611689cca5be07c2c7260fd8db36faabe02df",
+      "size": 8221,
+      "storage": "direct"
+    },
+    {
+      "path": "interior.js",
+      "sha": "d3baa9c932c7c99e2c6d7d1676e1bc4086f92e98",
+      "size": 6520,
+      "storage": "direct"
+    },
+    {
+      "path": "test-menu-v15.json",
+      "sha": "a2d0389473fb35d4a01ffab621b82e9d1b289e94",
+      "size": 512,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v14-additional.json",
+      "sha": "b00008d162853595aab8ce627ebdeea81861445b",
+      "size": 336,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v14.json",
+      "sha": "91828b9725b6b36a9d907865eca7e8ca1c9f504e",
+      "size": 2948,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v15-extra.json",
+      "sha": "d0d40ab3638e51faa095ff89567eecdbf6e5e894",
+      "size": 854,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v15.json",
+      "sha": "91828b9725b6b36a9d907865eca7e8ca1c9f504e",
+      "size": 2948,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v16-extra.json",
+      "sha": "d0d40ab3638e51faa095ff89567eecdbf6e5e894",
+      "size": 854,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v16-motion.json",
+      "sha": "4b681acd98e99f963a883598d9bafa6a0cd0be00",
+      "size": 465,
+      "storage": "direct"
+    },
+    {
+      "path": "test-v16.json",
+      "sha": "91828b9725b6b36a9d907865eca7e8ca1c9f504e",
+      "size": 2948,
+      "storage": "direct"
+    },
+    {
+      "path": "verify-extra-v15.py",
+      "sha": "b9b8defb4173a850b2d77f1ee880d658b2615a6f",
+      "size": 2988,
+      "storage": "direct"
+    },
+    {
+      "path": "verify-extra-v16.py",
+      "sha": "48cbf9f0cdd8338fc1aacf0ef7c6efa5c53b5782",
+      "size": 2988,
+      "storage": "direct"
+    },
+    {
+      "path": "verify-v14.py",
+      "sha": "61ce3aeb4b00434b10fbcb3013dbcb325a477536",
+      "size": 3027,
+      "storage": "direct"
+    },
+    {
+      "path": "verify-v15.py",
+      "sha": "67c48f8c987a314e89481e6595b59e3a8795c8ab",
+      "size": 3027,
+      "storage": "direct"
+    },
+    {
+      "path": "verify-v16.py",
+      "sha": "6fc67d90cab5cc32f1a3a697c3f6edf5bcf791c2",
+      "size": 3027,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/README.txt",
+      "sha": "feda5d93876812f6640fac85d23a1d50e19cf134",
+      "size": 96,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-14-couple-portrait.webp",
+      "sha": "52c9d9b9b827ab882c4868cdd4ca8ca4ef73df2e",
+      "size": 239936,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-15-couple-garden-walk.webp",
+      "sha": "00e10a459bef54e119959ccf5b34f69abd2ebaeb",
+      "size": 392542,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-16-petal-botanical-border.webp",
+      "sha": "f393339bd198415d8bb9e48e1bf69b4f435e5d7e",
+      "size": 264936,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-17-petal-silk-bow.webp",
+      "sha": "57474bc1bf2533a3c25fcd83d889a083bbf8f5bf",
+      "size": 99976,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-18-vow-botanical-arch.webp",
+      "sha": "b9dcc24ba4e66e7181c338dc8cd7225b2ca259f2",
+      "size": 262410,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-19-vow-wildflower-meadow.webp",
+      "sha": "94962eb8f95c552df4f6a162b4751ec06724cdd5",
+      "size": 245906,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-20.webp",
+      "sha": "2989e245e13d3910d79b7bcfdbfe2684ca9d3a81",
+      "size": 459850,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-21.webp",
+      "sha": "0ab8e264e56250e443706478788ae4e059df1d23",
+      "size": 543970,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-22.webp",
+      "sha": "e4cf95a22fc1c0a623c45ba622516848b4e55e88",
+      "size": 299672,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-23a.webp",
+      "sha": "a69a2aa5f42fad00b75d6e7755b8eecbdc9ad026",
+      "size": 40182,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-23b.webp",
+      "sha": "312804c4cab88f19e23a812122d7e39b316de2cd",
+      "size": 55558,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-23c.webp",
+      "sha": "0c4b571a97fd53b18e169bf437263537f08c9e80",
+      "size": 52012,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-24.webp",
+      "sha": "f5bdceb688c81466088f9554aaf0d68066303aeb",
+      "size": 127826,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-25.webp",
+      "sha": "e76ad23b89359f902fa8895dc662d1fb2403805b",
+      "size": 80840,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-26.webp",
+      "sha": "22b570c1d13bd2f4e66c9df0bbec2401edb1ffa4",
+      "size": 46496,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-27a.webp",
+      "sha": "79588b56d4b64439eddfd3d427d93b64653ec563",
+      "size": 104368,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-27b.webp",
+      "sha": "903f1339402ae24d5e20226a0b7a050c0a55b5a8",
+      "size": 118922,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-27c.webp",
+      "sha": "b22a15496e8ead3bf64939e24ea04f2f8d56407d",
+      "size": 95128,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-27d.webp",
+      "sha": "12e0faa4f0a43ce9d9d6a94be39a65538a36a1bc",
+      "size": 90062,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/bg-28.webp",
+      "sha": "f527ec604b986771a9b4a2812d79be230fdca8fb",
+      "size": 470258,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/garden-editorial-bg01.webp",
+      "sha": "c0174b80d257574d6ab75e11b979a21078f4a13d",
+      "size": 212658,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/paper-derived-bg07.webp",
+      "sha": "e8ceda086aad09ad2c31a7cc662855b8d669e57a",
+      "size": 3036,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/petal-border-bottom.webp",
+      "sha": "c00940a7d752c8ad9d61577d2fa6ce7a53ff53db",
+      "size": 124140,
+      "storage": "direct"
+    },
+    {
+      "path": "assets/petal-border-top.webp",
+      "sha": "7029e2f23c870df11579d4e9bd7d7bbadc902d06",
+      "size": 131980,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/banquet-1440.png",
+      "sha": "9c4d2ebe42723707b9681174fed4013df991e193",
+      "size": 1104609,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/banquet-390.png",
+      "sha": "525a79d7016d99ebee3cf786ea422685479c9760",
+      "size": 299736,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/bloom-1440.png",
+      "sha": "a0407f3cce56aac43272de89db422d42bf01bdde",
+      "size": 1501018,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/bloom-390.png",
+      "sha": "6a8beb79f2614f147122bbaf973133f079ae8624",
+      "size": 455710,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/bloom-motion-390.png",
+      "sha": "958c88fac995fdf95dc0f998840c4000b8dea6e5",
+      "size": 456167,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/ceremony-1440.png",
+      "sha": "f0146224869ef986043cb7b6e821fc7e26ef45d1",
+      "size": 478646,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/ceremony-390.png",
+      "sha": "3af6f69f2e89639a63e4aef9b0f7f9e3a9a3263a",
+      "size": 470669,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/closing-1440.png",
+      "sha": "5a8e6632554e35cd8a7f61feefca02a038b9af10",
+      "size": 1928768,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/closing-390.png",
+      "sha": "67e41438aaaa70fa4d42067eb18b629c31e9077c",
+      "size": 452540,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/interior-v16.jpg",
+      "sha": "8727ebdb0cea87d2433cebe042ad174ef8fc4b6f",
+      "size": 304523,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/letter-1440.png",
+      "sha": "911453caf5925b02a43624291f73b6d25388747a",
+      "size": 108875,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/letter-390.png",
+      "sha": "64f03bab283ab5e52638315af40c8fea5b9010bf",
+      "size": 105103,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/nombres-largos-320.png",
+      "sha": "4169513a023731b7b3c5cb7feff84f03d990839d",
+      "size": 269897,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/path-1440.png",
+      "sha": "3e4dec778bcebaa917f5136091bf3925188b90a2",
+      "size": 1552290,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/path-390.png",
+      "sha": "2a5b57cd408b8512db45f503c8dd0d68da93c6b3",
+      "size": 348327,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/petal-1440.png",
+      "sha": "28792b73047e4980a302f2dd7ebdc2bff3be50cf",
+      "size": 1207305,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/petal-390.png",
+      "sha": "de4bbcb69cf24de851db3f54823bf5d713bf16ad",
+      "size": 346071,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/petal-motion-390.png",
+      "sha": "6a3d2c925041b1a8f306fd19068a7293428726f2",
+      "size": 332455,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/rsvp-1440.png",
+      "sha": "c6b7632e26c69065837424f39eb4b9196d59b273",
+      "size": 528953,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/rsvp-390.png",
+      "sha": "ea982c8eef85e56c3f0bfdc1cf429c2fb59130dc",
+      "size": 217651,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/rsvp-confirmado-390.png",
+      "sha": "aeddcff7c1d84d635afd71ae6c9ba950c22ceb6f",
+      "size": 334220,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/song-1440.png",
+      "sha": "c084bb63cd8d90ff6a65e7f111ba43f1fa8b7eaa",
+      "size": 271316,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/song-390.png",
+      "sha": "b4646f1d555cf4588e376793f57bd4bd7f8eef4c",
+      "size": 202748,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/tres-portadas-v16.jpg",
+      "sha": "55036671c0438b3a2de6c90748e117ecb9a5aacf",
+      "size": 279522,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/vow-1440.png",
+      "sha": "2c1576e17716c0a205add89292d185d0f735b800",
+      "size": 1307640,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/vow-390.png",
+      "sha": "3c1b1890da4b8dcc5f8b78227ae3128f20e81064",
+      "size": 269880,
+      "storage": "direct"
+    },
+    {
+      "path": "capturas/vow-motion-390.png",
+      "sha": "184121d2d3b03dd4bc45baba5b6558a67a1f6287",
+      "size": 269541,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/01.webp",
+      "sha": "0bda9245f70b21451109a3dfca41d1e27037037b",
+      "size": 447366,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/02.webp",
+      "sha": "b803d33a87221aa7c4956febc38960dc9582480b",
+      "size": 104098,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/03.webp",
+      "sha": "8754ae4212ad7ceef78b6da77a6261e015ebeb3a",
+      "size": 99554,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/04.webp",
+      "sha": "38ecdafc45d16a1922270e0814d715636a2fbc0c",
+      "size": 30874,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/05.webp",
+      "sha": "a796c22beadf5efe80eb1e733276b4c0db404375",
+      "size": 103074,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/06.webp",
+      "sha": "ad7007a2ddfef5c7f2d3ccda271792311ade6492",
+      "size": 268166,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/07.webp",
+      "sha": "11ec37f6b9030d7e06d141a8b7c431e1f446680e",
+      "size": 72214,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/08.webp",
+      "sha": "e3abd56cedb5fe55416d7e571345e714444de082",
+      "size": 25436,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/09.webp",
+      "sha": "cbfe4151649ba9a51a706bad92fb29a2c1a58110",
+      "size": 11450,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/10.webp",
+      "sha": "2365022436dbbbfa0afc3e2a8aad4639738867bd",
+      "size": 85534,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/11.webp",
+      "sha": "05b61cfcbe2f3d68b4d8d73d5c78f0b1d5b2ed0f",
+      "size": 97424,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/12.webp",
+      "sha": "45f334fa90ee7f8fed3cdb072fd58937e3a8a133",
+      "size": 277862,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/13-face.webp",
+      "sha": "b76bbb2e21d3a60f850589db37a3d30ee4b465a9",
+      "size": 9082,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/13-reverse.webp",
+      "sha": "4b7994bb4f5cbba8a6a64586065c53670c0c8de5",
+      "size": 46980,
+      "storage": "direct"
+    },
+    {
+      "path": "optimizados/13.webp",
+      "sha": "8a34d963d5525033cf0f6ac81e716c06ebd55ec7",
+      "size": 62182,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-20 — The Garden Path.jpeg",
+      "sha": "4025d7940873e011a1e0cf18c48bf7499df0edf5",
+      "size": 1019824,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-21 — The Ceremony.jpeg",
+      "sha": "40d63f776517498c0c3855483ab81a34594ad97f",
+      "size": 1250108,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-22 — The Garden Banquet.webp",
+      "sha": "8c846d537caf4f18e50a217043de4acc3473d44c",
+      "size": 583192,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-23A — Peony & Sage.webp",
+      "sha": "913e0b8bde1ee0ec822339d30a119a0717ae369c",
+      "size": 87194,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-23B — Lavender & White.webp",
+      "sha": "5019a0e42015f05f7eeb054f37c0724718744915",
+      "size": 106890,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-23C — Hydrangea & Leaves.webp",
+      "sha": "eb3ed998cbb2788671f9c2727b30aa701c9fae18",
+      "size": 100782,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-24 — The Sound of Love.webp",
+      "sha": "5d4a5085bacf71cd060a5ff5b1e6b9244e5c21d3",
+      "size": 239722,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-25 — Letters for Tomorrow.png",
+      "sha": "1a0bc7833c67af341b8197ccf819c44e46b04e00",
+      "size": 5077214,
+      "storage": "fragmented"
+    },
+    {
+      "path": "originales/BG-26 — The RSVP Card.png",
+      "sha": "bc7dd1f20f7ed259458fa843351e7bb959bb26ad",
+      "size": 3992920,
+      "storage": "fragmented"
+    },
+    {
+      "path": "originales/BG-27A — Peony.png",
+      "sha": "bb842060fb0f142f77756cfa0aa62454494154ef",
+      "size": 1756108,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-27B — Hydrangea.png",
+      "sha": "a182ac7b2c47bbb850ff1bdf9e568e9729de1ee7",
+      "size": 2374343,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-27C — Lavender.webp",
+      "sha": "2d87eaf610847fe36804d5682bbe610d669e0f7a",
+      "size": 121776,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-27D — Sage Foliage.png",
+      "sha": "f01eb9cecec585a545d5c9eb903e679efe9cb104",
+      "size": 713119,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/BG-28 — The Last Light.jpeg",
+      "sha": "7c5839c5d4610ca58308708930805bac35056151",
+      "size": 1024835,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-01-garden.webp",
+      "sha": "02a1fa2d47363f9f51e8d343e285452647698daa",
+      "size": 888078,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-02-envelope-master.png",
+      "sha": "a28e1e8833fcfa7794278c857a0bf89a3cd97a99",
+      "size": 5180424,
+      "storage": "fragmented"
+    },
+    {
+      "path": "originales/bg-03-envelope-back.webp",
+      "sha": "f7d41a2a9cf821ba77aedd5ab2e283951208c0db",
+      "size": 343424,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-04-envelope-front.png",
+      "sha": "59152ccb5e382a756341ab2567b8780162f75882",
+      "size": 2386674,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-05-envelope-flap.png",
+      "sha": "a938d3d9def8b9fa50745ac1c7aa557cbbcb76f2",
+      "size": 3745083,
+      "storage": "fragmented"
+    },
+    {
+      "path": "originales/bg-06-floral-liner.webp",
+      "sha": "068b22ccaf6df4ceb579cadfc89ea6ef04c7a498",
+      "size": 1015960,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-07-letter.png",
+      "sha": "22ee52050d69de89fc6659367fa6bc689aecc9e6",
+      "size": 3101434,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-08-silk-ribbon.png",
+      "sha": "204c9d86009866e11bb19120c347df4ba69940ef",
+      "size": 660107,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-09-wax-seal.webp",
+      "sha": "17ee7ebb610629297bd3461ba316d0e35511506e",
+      "size": 40850,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-10-antique-key.webp",
+      "sha": "b0676f362a3e2a8841e0f60907c08ee4b6e5a075",
+      "size": 240764,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-11-foreground-flowers.webp",
+      "sha": "9d829f5ab7d5e1f34e17c3a4045d87e5a72e6dee",
+      "size": 266988,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-12-wisteria.webp",
+      "sha": "e5107be45bdf17ecf52275696f63441c121fe8cf",
+      "size": 938770,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-13-closed-envelope.webp",
+      "sha": "5a21ddd16405637238557db22795dec577462296",
+      "size": 261580,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-14-couple-portrait.webp",
+      "sha": "acf54cef44ed094f176cb68f2c7bc0228f6684d4",
+      "size": 567048,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-15-couple-garden-walk.webp",
+      "sha": "21c90f247efbaf089e40c3d58208ed9df5704cb0",
+      "size": 733402,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-16-petal-botanical-border.webp",
+      "sha": "6eb3689d57a6f0c9cc10b58900221872d2ec7bb3",
+      "size": 652888,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-17-petal-silk-bow.webp",
+      "sha": "2816d2ee94c9263713a92050d5ac86ced7c752f9",
+      "size": 372990,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-18-vow-botanical-arch.webp",
+      "sha": "8ac9c4a29953066da94552cb8a7de58bba02395a",
+      "size": 581660,
+      "storage": "direct"
+    },
+    {
+      "path": "originales/bg-19-vow-wildflower-meadow.png",
+      "sha": "b09ee5edb21b96f0606cb2636f55fbfcd1f45a31",
+      "size": 1647094,
+      "storage": "direct"
+    },
+    {
+      "path": "referencias/Blooming_Garden_boceto.webp",
+      "sha": "4ed559254f6d2c3e1b89fd6f74fae5525b5a4a7c",
+      "size": 360612,
+      "storage": "direct"
+    },
+    {
+      "path": "referencias/the-bloom-recorte.png",
+      "sha": "0dd0d7168ace96b1707c47945f9fc0f1e0aa91bb",
+      "size": 121969,
+      "storage": "direct"
+    },
+    {
+      "path": "referencias/the-petal-recorte.png",
+      "sha": "0017ae891b27251c1c9d01ad34e35e21af86ee22",
+      "size": 115090,
+      "storage": "direct"
+    },
+    {
+      "path": "referencias/the-vow-recorte.png",
+      "sha": "2ba768d4a0ec83479ac1bf21a50ba7936fc0b2b6",
+      "size": 103945,
+      "storage": "direct"
+    },
+    {
+      "path": "vistas/bloom.png",
+      "sha": "6a8beb79f2614f147122bbaf973133f079ae8624",
+      "size": 455710,
+      "storage": "direct"
+    },
+    {
+      "path": "vistas/petal.png",
+      "sha": "de4bbcb69cf24de851db3f54823bf5d713bf16ad",
+      "size": 346071,
+      "storage": "direct"
+    },
+    {
+      "path": "vistas/vow.png",
+      "sha": "00ac1e1b5fcd3fd485ef2969afbc718acc4bd0d5",
+      "size": 268301,
+      "storage": "direct"
+    }
+  ],
+  "preview_files": [
+    {
+      "path": "preview/petal.html",
+      "sha": "06858512f481b20c832f602ab7fda84862506df0",
+      "size": 650130,
+      "batch": 22
+    },
+    {
+      "path": "preview/index.html",
+      "sha": "5880cbdc5b2e11116636fd73bfb4ef5574496cbc",
+      "size": 808,
+      "batch": 22
+    },
+    {
+      "path": "preview/bloom.html",
+      "sha": "855d55681a7fc93d15c13c58c864f8187cb5a1ef",
+      "size": 650264,
+      "batch": 22
+    },
+    {
+      "path": "preview/vow.html",
+      "sha": "eb9d0136a114ca99619b94b07be420b59f7e1f90",
+      "size": 649979,
+      "batch": 22
+    }
+  ],
+  "fragments": [
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part01",
+      "sha": "5d338243af1fa96785be207f6015882aa3a81e8e",
+      "size": 2016000,
+      "batch": 0
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part02",
+      "sha": "3f17e88fd4b980be0182a1ceecaab8e21b2e890b",
+      "size": 2016000,
+      "batch": 0
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part03",
+      "sha": "12a883e89451c6c8b8b8d2c529556cd80dbf5cb4",
+      "size": 2016000,
+      "batch": 0
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part04",
+      "sha": "6820b3d8a2d0d18cd094fe573bd788b1d665786f",
+      "size": 2016000,
+      "batch": 0
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_bloom.html.part05",
+      "sha": "0f8c6d5361d734eb492819cbe324828a3be0cd21",
+      "size": 1144543,
+      "batch": 0
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part01",
+      "sha": "5d338243af1fa96785be207f6015882aa3a81e8e",
+      "size": 2016000,
+      "batch": 1
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part02",
+      "sha": "86d03c8c8ff29b326e1cb65127898934390eb3d1",
+      "size": 2016000,
+      "batch": 1
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part03",
+      "sha": "ba77b978a0e0ceb1cc71ef10719d7b61d9408880",
+      "size": 2016000,
+      "batch": 1
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part04",
+      "sha": "31d53b071dd520eb6c401cb5ab05f08d2cd851c3",
+      "size": 2016000,
+      "batch": 1
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_petal.html.part05",
+      "sha": "34a4ae2b3e5790c5fa5349093c1641a0e4a0be38",
+      "size": 798889,
+      "batch": 1
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part01",
+      "sha": "5d338243af1fa96785be207f6015882aa3a81e8e",
+      "size": 2016000,
+      "batch": 2
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part02",
+      "sha": "36e4611702677b9d0170c66fa92f69d8549e2dde",
+      "size": 2016000,
+      "batch": 2
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part03",
+      "sha": "ca5fee0e574d0b4ebdc23d11179d45e363a6b0b3",
+      "size": 2016000,
+      "batch": 2
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part04",
+      "sha": "174dad18d7ccc4357c22356f1e86ceeea8ebc6c3",
+      "size": 2016000,
+      "batch": 2
+    },
+    {
+      "path": "respaldo-fragmentado/demos/Blooming_Garden_V1.6_vow.html.part05",
+      "sha": "588335e0f9fbf57170dd739497e241ed3e12b0f2",
+      "size": 552495,
+      "batch": 2
+    },
+    {
+      "path": "respaldo-fragmentado/originales/BG-25 — Letters for Tomorrow.png.part01",
+      "sha": "ddca1aa52b7a756d939dd4f400901d031adf666a",
+      "size": 2016000,
+      "batch": 11
+    },
+    {
+      "path": "respaldo-fragmentado/originales/BG-25 — Letters for Tomorrow.png.part02",
+      "sha": "ce3bb9be6218299712343ba25e80f9b05d84bce5",
+      "size": 2016000,
+      "batch": 11
+    },
+    {
+      "path": "respaldo-fragmentado/originales/BG-25 — Letters for Tomorrow.png.part03",
+      "sha": "ac95338716dfe19f26185095814f56705b08f904",
+      "size": 1045214,
+      "batch": 11
+    },
+    {
+      "path": "respaldo-fragmentado/originales/BG-26 — The RSVP Card.png.part01",
+      "sha": "b9101b7603783e458c4b7253d3b374e1db9477e6",
+      "size": 2016000,
+      "batch": 12
+    },
+    {
+      "path": "respaldo-fragmentado/originales/BG-26 — The RSVP Card.png.part02",
+      "sha": "435533b3cf0046a9cf1f1097389cb6dba3fe11b7",
+      "size": 1976920,
+      "batch": 12
+    },
+    {
+      "path": "respaldo-fragmentado/originales/bg-02-envelope-master.png.part01",
+      "sha": "f6a2cc1db09eb16ee93b1129d9ef2b12cb1d5e55",
+      "size": 2016000,
+      "batch": 15
+    },
+    {
+      "path": "respaldo-fragmentado/originales/bg-02-envelope-master.png.part02",
+      "sha": "6402dad9bfafee16960e3c312e88240064dd23fd",
+      "size": 2016000,
+      "batch": 15
+    },
+    {
+      "path": "respaldo-fragmentado/originales/bg-02-envelope-master.png.part03",
+      "sha": "c98426acfe54c6820447158727f66ee6b8c68781",
+      "size": 1148424,
+      "batch": 15
+    },
+    {
+      "path": "respaldo-fragmentado/originales/bg-05-envelope-flap.png.part01",
+      "sha": "a10daeac972481fc8f77dd47ac1ead35593da47d",
+      "size": 2016000,
+      "batch": 17
+    },
+    {
+      "path": "respaldo-fragmentado/originales/bg-05-envelope-flap.png.part02",
+      "sha": "c6997f13647ef9c345d1af80619d0c2744a04866",
+      "size": 1729083,
+      "batch": 17
+    }
+  ]
+}
