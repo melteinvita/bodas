@@ -92,3 +92,8 @@ Fases 1–5 cerradas en su alcance. Fase 6: armonización MELTEINVITA CORE, pane
 - Auditoría CI run 48365513179 completada: 114/114, 0 errores registrados, primera pantalla interior 0% diferencia a 12 combinaciones. Capturas 390 revisadas; pendiente aprobación estética. No fusionar, no desplegar en producción. Siguiente: aprobar el sobre artesanal antes de modificar interior Signature y retomar fase 6.
 
 - Cierre técnico del candidato V3.1: consultar docs/black-tie-v31-artisan-case.md. Artefacto 16314468251. Sin cambios de producción. Próximo: aprobación estética del sobre; después rediseñar Signature, sin tocar los otros interiores.
+
+## Refinamiento V3.2 — 2026-12-09
+- Anderson ve V3.1 mejorada, pero desea un detalle de exclusividad. V3.2 conserva ambos candidatos y los tres interiores; nuevo CSS limitado a #intro, esquinas en relieve seco mediante SVG, medallón sobrio con iniciales grabadas, mayor grosor y sombras de contacto, trama textil fina y carta marfil con cantos. No nuevos materiales fotográficos. Commit 623b5b5a9edfce081c0bcc1e08ce1280b51ecfbd.
+- Entradas independientes editorial-case-v3.2.html, private-moment-case-v3.2.html y signature-case-v3.2.html. No fusión, no despliegue. Auditoría CI run 48367537562, pendiente de verificar resultado. Ver docs/black-tie-v32-handfinished-case.md.
+- Próxima: aprobación estética V3.2 tras comparación con V3.1; después renovar solamente interior Signature A Private Promise.
