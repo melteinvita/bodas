@@ -18,6 +18,18 @@ jobs:
       - name: Verify unchanged original
         run: |
           echo '6ac405967934886025caf146da71f3c34fa1c577793b3661a5766777226c04ca  black-tie-private-gala-v2.7.2.html' | sha256sum -c
+      - name: Check lossless extracted assets
+        run: |
+          python3 - <<'PY'
+          import base64, re, pathlib
+          original = pathlib.Path('black-tie-private-gala-v2.7.2.html').read_text()
+          names = ['polaroid-memories.webp','gala-crystal.webp','hero-hotel.webp','paper.webp','seal.webp','gala-editorial-normal.woff2','gala-editorial-italic.woff2','couple-portrait.webp','couple-dance.webp','gala-lamp.webp','dress-code.webp','concierge.webp','private-letter.webp','final-ballroom.webp']
+          embedded = re.findall(r'data:[^;,]+;base64,([A-Za-z0-9+/=]+)',original)
+          assert len(embedded) == len(names)
+          for name, encoded in zip(names,embedded):
+              assert (pathlib.Path('prototypes/black-tie/assets')/name).read_bytes() == base64.b64decode(encoded), name
+          print('ASSET_BYTES: 14/14 identical')
+          PY
       - name: Install browser
         run: |
           npm install --no-save playwright pngjs
@@ -57,6 +69,13 @@ jobs:
               await test('secret local save',async()=>{await page.locator('details').filter({has:page.locator('#secret-form')}).locator('summary').click();await page.locator('#secret-text').fill('Mensaje de prueba');await page.locator('#secret-form button').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('black-tie-demo-message')).message),'Mensaje de prueba')});
               await test('replay and reduced motion',async()=>{await page.locator('#replay').click();await page.locator('#reduce').check();await page.locator('#open').click();await page.locator('#intro').waitFor({state:'hidden'});assert.equal(await page.locator('#page').evaluate(x=>x.inert),false)});
               await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=Math.max(300,innerHeight*.8)){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}window.scrollTo(0,0)});await page.screenshot({path:'audit-evidence/'+width+'-full.png',fullPage:true,animations:'disabled'});
+              await test('custom crop treatment and extra photo',async()=>{
+                const p=await context.newPage();
+                await p.route('**/editorial-config.js',route=>route.fulfill({contentType:'application/javascript',body:'window.BLACK_TIE_EDITORIAL={hero:{src:"assets/couple-dance.webp",x:25,y:70,treatment:"none"},portrait:{src:"assets/couple-portrait.webp",x:65,y:30,treatment:"mono"},additional:[{src:"assets/couple-dance.webp",alt:"Test photo",caption:"Extra"}]};'}));
+                await p.goto(url);await p.locator('#skip').click();
+                const hero=p.locator('[data-couple-photo="hero"]');assert.equal(await hero.evaluate(e=>getComputedStyle(e).objectPosition),'25% 70%');assert.equal(await hero.evaluate(e=>getComputedStyle(e).filter),'none');
+                const extra=p.locator('#editorial-extra button');assert.equal(await extra.count(),1);await extra.click();assert.equal(await p.locator('#photo-dialog').evaluate(e=>e.open),true);await p.locator('#close-photo').click();await p.close();
+              });
               results.push({width,loadMs,errors,checks});
               for(const stage of ['intro','hero']){
                 const buffers=[];
