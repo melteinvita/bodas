@@ -2,7 +2,7 @@ name: French Romance V3 adaptive audit
 on:
   push:
     branches: [feature/french-romance-v3-adaptive]
-    paths: ['invitacion.html', 'js/invite.js', 'js/french-adaptive.js', 'css/french-adaptive.css', 'tools/qa/french-v3-audit.cjs', '.github/workflows/french-v3-audit.yml']
+    paths: ['invitacion.html', 'js/invite.js', 'js/french-adaptive.js', 'css/french-adaptive.css', 'js/core-demo.js', 'js/core-demo-panel.js', 'css/core-demo.css', 'core-demo-panel.html', 'tools/qa/french-v3-audit.cjs', '.github/workflows/french-v3-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read
