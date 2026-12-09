@@ -95,5 +95,9 @@ Fases 1–5 cerradas en su alcance. Fase 6: armonización MELTEINVITA CORE, pane
 
 ## Refinamiento V3.2 — 2026-12-09
 - Anderson ve V3.1 mejorada, pero desea un detalle de exclusividad. V3.2 conserva ambos candidatos y los tres interiores; nuevo CSS limitado a #intro, esquinas en relieve seco mediante SVG, medallón sobrio con iniciales grabadas, mayor grosor y sombras de contacto, trama textil fina y carta marfil con cantos. No nuevos materiales fotográficos. Commit 623b5b5a9edfce081c0bcc1e08ce1280b51ecfbd.
-- Entradas independientes editorial-case-v3.2.html, private-moment-case-v3.2.html y signature-case-v3.2.html. No fusión, no despliegue. Auditoría CI run 48367537562, pendiente de verificar resultado. Ver docs/black-tie-v32-handfinished-case.md.
+- Entradas independientes editorial-case-v3.2.html, private-moment-case-v3.2.html y signature-case-v3.2.html. No fusión, no despliegue. Auditoría inicial 48367537562 falló en dependencias Ubuntu 26; corregida en a06c64e18ba34b7bedf2ab6cf8e9c66e540831c3 fijando Ubuntu 24.04. Run 48367709975: 126/126, 0 errores, 0% diferencia primera pantalla. Ver docs/black-tie-v32-handfinished-case.md.
 - Próxima: aprobación estética V3.2 tras comparación con V3.1; después renovar solamente interior Signature A Private Promise.
+
+## V3.3 — The Private Presentation, 2026-12-09
+- Anderson aprobó visualmente V3.2 como base y pidió una escena lujosa con efecto joya y revelación teatral contenida. Implementación V3.3 commit 9de1bc1a867663574db9d2baf7f4cd1c2821514f; tres entradas independientes *-case-v3.3.html, CSS exclusivo #intro, motor aislado con cambio único de 1900 a 2750ms. Materiales compartidos, broche con reflejo único, banda y puertas secuenciales, bandeja forrada con cantos bronce y carta elevada. Sin bucles, partículas, sonido ni segundo toque.
+- V3.2 y anteriores intactas. Interiores congelados. Auditoría CI run 48369433139, resultados pendientes. Ver docs/black-tie-v33-ceremonial-case.md. Próxima: comprobar apertura y aprobar estética V3.3; sólo después renovar interior Signature A Private Promise. No producción ni merge.
