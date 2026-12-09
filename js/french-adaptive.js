@@ -33,6 +33,7 @@ function prepare(d,isDemo){
  if(composition==='promesses'||!photos.length){composition='promesses';photos=[];}
  d.frenchCompositionResolved=composition;
  d.frenchViewPhotos=photos;
+ if(isDemo&&window.MelCoreEvent)window.MelCoreEvent.configureWedding(d);
 }
 function options(d,src){
  const value=(d.frenchPhotoSettings&&d.frenchPhotoSettings[src])||{};
