@@ -32,3 +32,6 @@ Black Tie fase 6 cerrada en alcance local validado (48/48). No crear paneles esp
 
 ## Metodología universal — decisión 2026-12-09
 Anderson establece como estándar obligatorio para todas las invitaciones el proceso de finalización en 10 fases de Black Tie y un protocolo artístico previo con boceto visual obligatorio, tomando el Jardín como referencia de proceso. Consultar docs/MELTEINVITA-ESTANDAR-INVITACIONES.md. Aplicar sin alterar la identidad de cada diseño.
+
+## Protección de la experiencia artística — decisión 2026-12-09
+No sacrificar arte ni apertura aprobada por métricas de rendimiento. La regla de optimización y excepciones documentadas figura en MELTEINVITA-ESTANDAR-INVITACIONES.md. Anderson autoriza cerrar Black Tie sin más experimentos de optimización individual; auditoría conjunta de rendimiento en alojamiento definitivo. No cambia el contrato funcional CORE ni autoriza despliegue.
