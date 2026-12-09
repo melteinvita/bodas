@@ -1,0 +1,117 @@
+name: Black Tie A Private Promise audit
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-promise-audit.yml', 'prototypes/black-tie/private-promise*', 'prototypes/black-tie/assets/v3.1/black-tie-private-promise.webp']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged original
+        run: |
+          echo '6ac405967934886025caf146da71f3c34fa1c577793b3661a5766777226c04ca  black-tie-private-gala-v2.7.2.html' | sha256sum -c
+      - name: Check lossless extracted assets
+        run: |
+          python3 - <<'PY'
+          import base64, re, pathlib
+          original = pathlib.Path('black-tie-private-gala-v2.7.2.html').read_text()
+          names = ['polaroid-memories.webp','gala-crystal.webp','hero-hotel.webp','paper.webp','seal.webp','gala-editorial-normal.woff2','gala-editorial-italic.woff2','couple-portrait.webp','couple-dance.webp','gala-lamp.webp','dress-code.webp','concierge.webp','private-letter.webp','final-ballroom.webp']
+          embedded = re.findall(r'data:[^;,]+;base64,([A-Za-z0-9+/=]+)',original)
+          assert len(embedded) == len(names)
+          for name, encoded in zip(names,embedded):
+              assert (pathlib.Path('prototypes/black-tie/assets')/name).read_bytes() == base64.b64decode(encoded), name
+          print('ASSET_BYTES: 14/14 identical')
+          PY
+      - name: Verify new supplied still life and unchanged V3.3 intro
+        run: |
+          echo '87e4b396d4bf4b8c7e59967b6c482648ac9b0b8a76257f124dbf1a0cf53840fc  prototypes/black-tie/assets/v3.1/black-tie-private-promise.webp' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('prototypes/black-tie')
+          old=(p/'signature-case-v3.3.html').read_text()
+          new=(p/'private-promise.html').read_text()
+          def intro(s):
+              return s[s.index('id="intro"'):s.index('<main id="page"')]
+          assert intro(old)==intro(new)
+          assert 'src="case-v3.3-engine.js"' in new
+          assert 'href="case-v3.3.css"' in new
+          assert not any(n in new for n in ('couple-portrait.webp','couple-dance.webp'))
+          print('V3.3 intro markup and engine preserved')
+          PY
+      - name: Install browser
+        run: |
+          npm install --no-save playwright pngjs
+          npx playwright install --with-deps chromium
+      - name: Browser audit
+        shell: bash
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/blacktie-http.log 2>&1 &
+          cat > audit-original.cjs <<'EOF'
+          const {chromium,devices}=require('playwright');
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            const results=[];
+            const root='http://127.0.0.1:8123/';const url=root+'prototypes/black-tie/private-promise.html';const {PNG}=require('pngjs');const fidelity=[];
+            for(const width of [320,390,768,1440]){
+              const context=await browser.newContext({viewport:{width,height:width<768?844:900},acceptDownloads:true});
+              const page=await context.newPage();
+              page.setDefaultTimeout(5000);const errors=[],requests=[];page.on('request',req=>requests.push(req.url()));page.on('pageerror',e=>errors.push(String(e)));
+              const checks=[];
+              const test=async(name,fn)=>{try{await fn();checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:String(e).slice(0,250)})}};
+              const start=Date.now();await page.goto(url);await page.evaluate(()=>document.fonts.ready);
+              const loadMs=Date.now()-start;
+              await page.screenshot({path:'audit-evidence/'+width+'-intro.png'});
+              await test('intro locks page',async()=>assert.equal(await page.locator('#page').evaluate(x=>x.inert),true));
+              await test('case opens automatically',async()=>{await page.locator('#case-open').click();await page.locator('#intro').waitFor({state:'hidden',timeout:6000});assert.equal(await page.locator('#page').evaluate(x=>x.inert),false)});
+              await page.waitForTimeout(1000);await page.screenshot({path:'audit-evidence/'+width+'-hero.png'});await page.locator('.promise-chapter-heading').scrollIntoViewIfNeeded();await page.waitForTimeout(350);await page.locator('#portraits').screenshot({path:'audit-evidence/'+width+'-promise.png',animations:'disabled'});await page.evaluate(()=>window.scrollTo(0,0));
+              await test('names monogram and direct RSVP',async()=>{assert.equal(await page.locator('#n1').textContent(),'Alicia');assert.equal(await page.locator('#n2').textContent(),'Martín');assert.ok(await page.locator('.signature-emblem svg').isVisible());assert.equal(await page.locator('.signature-cta').getAttribute('href'),'#rsvp')});
+              await test('no horizontal overflow',async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)));
+              await test('mobile long names and CTA fit',async()=>{await page.locator('#n1').evaluate(e=>e.textContent='María Alejandra');await page.locator('#n2').evaluate(e=>e.textContent='Alejandro Sebastián');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.locator('#n1').evaluate(e=>e.textContent='Alicia');await page.locator('#n2').evaluate(e=>e.textContent='Martín');assert.ok(await page.locator('.signature-cta').isVisible())});
+              await test('visible images loaded after scroll',async()=>{for(const image of await page.locator('img:visible').all()){if(!await image.getAttribute('src'))continue;await image.scrollIntoViewIfNeeded();await image.evaluate(i=>i.decode());assert.ok(await image.evaluate(i=>i.naturalWidth>0))}});
+              await test('guest photo preview retained',async()=>{await page.locator('details').filter({has:page.locator('#photo')}).locator('summary').click();await page.locator('#photo').setInputFiles({name:'guest-test.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf2sAAAAASUVORK5CYII=','base64')});const preview=page.locator('#photo-preview');assert.ok(await preview.isVisible());assert.match(await preview.getAttribute('src'),/^blob:/);await page.locator('#photo').setInputFiles([]);assert.ok(await preview.isHidden())});
+              await test('language English and Valencian',async()=>{await page.locator('#lang').selectOption('en');assert.equal(await page.locator('html').getAttribute('lang'),'en');await page.locator('#lang').selectOption('val');assert.equal(await page.locator('html').getAttribute('lang'),'ca');await page.locator('#lang').selectOption('es')});
+              await test('calendar download',async()=>{const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#calendar').click()]);assert.match(download.suggestedFilename(),/\.ics$/)});
+              await test('RSVP with companion and song',async()=>{await page.locator('#guest').fill('Invitado Auditoría');await page.locator('#next-step').click();await page.locator('#companions').selectOption('1');await page.locator('#c1name').fill('Acompañante');await page.locator('#c1meal').selectOption('veggie');await page.locator('#c1allergy').fill('Nueces');await page.locator('#next-step').click();await page.locator('#song').fill('Canción de prueba');await page.locator('[name=consent]').check();await page.locator('#rsvp-form button[type=submit]').click();const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('black-tie-demo-rsvp')));assert.equal(saved.name,'Invitado Auditoría');assert.equal(saved.c1name,'Acompañante');assert.equal(saved.song,'Canción de prueba')});
+              await test('secret local save',async()=>{await page.locator('details').filter({has:page.locator('#secret-form')}).locator('summary').click();await page.locator('#secret-text').fill('Mensaje de prueba');await page.locator('#secret-form button').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('black-tie-demo-message')).message),'Mensaje de prueba')});
+              await test('replay and reduced motion',async()=>{await page.locator('#replay').click();await page.locator('#reduce').check();await page.locator('#open').click();await page.locator('#intro').waitFor({state:'hidden'});assert.equal(await page.locator('#page').evaluate(x=>x.inert),false)});
+              await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=Math.max(300,innerHeight*.8)){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}window.scrollTo(0,0)});await page.screenshot({path:'audit-evidence/'+width+'-full.png',fullPage:true,animations:'disabled'});
+              await test('no couple photos in DOM or network',async()=>{assert.equal(await page.locator('[data-photo], [data-couple-photo], [data-moment-photo]').count(),0);assert.ok(!(await page.locator('img[src]').evaluateAll(imgs=>imgs.map(i=>i.src))).some(src=>/couple-(portrait|dance)/.test(src)));assert.ok(!requests.some(src=>/couple-(portrait|dance)/.test(src)))});
+              await test('custom promises and safe plain text',async()=>{const p=await context.newPage();p.setDefaultTimeout(5000);await p.route('**/signature-config.js',route=>route.fulfill({contentType:'application/javascript',body:'window.BLACK_TIE_SIGNATURE={es:{signatureLead:"Nuestra promesa <b>literal</b> & juntos",signaturePromise:"Una vida compartida."},en:{signaturePromise:"A life together."}};'}));await p.goto(url);await p.locator('#skip').click();assert.equal(await p.locator('[data-t="signatureLead"]').textContent(),'Nuestra promesa <b>literal</b> & juntos');assert.equal(await p.locator('[data-t="signatureLead"] b').count(),0);assert.equal(await p.locator('[data-t="signaturePromise"]').textContent(),'Una vida compartida.');await p.locator('#lang').selectOption('en');assert.equal(await p.locator('[data-t="signaturePromise"]').textContent(),'A life together.');await p.close()});
+              await test('architecture and marriage still life loaded',async()=>{for(const selector of ['.promise-architecture img','.promise-still img']){const i=page.locator(selector);await i.scrollIntoViewIfNeeded();await i.evaluate(x=>x.decode());assert.ok(await i.evaluate(x=>x.naturalWidth>0))}assert.equal(await page.locator('.promise-still img').getAttribute('src'),'assets/v3.1/black-tie-private-promise.webp')});
+              await test('new text translated',async()=>{await page.locator('#lang').selectOption('en');assert.equal(await page.locator('[data-t="promiseWedding"]').textContent(),'We are getting married');await page.locator('#lang').selectOption('val');assert.equal(await page.locator('[data-t="promiseWedding"]').textContent(),'Ens casem');await page.locator('#lang').selectOption('es')});
+              results.push({width,loadMs,errors,checks});console.log('WIDTH_RESULTS '+JSON.stringify(results.at(-1)));fs.writeFileSync('audit-evidence/results.json',JSON.stringify(results,null,2));
+              for(const stage of ['intro','hero']){
+                const buffers=[];
+                for(const path of ['prototypes/black-tie/signature-case-v3.3.html','prototypes/black-tie/signature-case-v3.3.html','prototypes/black-tie/private-promise.html']){
+                  const p=await context.newPage();p.setDefaultTimeout(5000);await p.emulateMedia({reducedMotion:'reduce'});await p.goto(root+path);await p.evaluate(()=>document.fonts.ready);
+                  if(stage==='hero'){await p.locator('#skip').click();await p.locator('#intro').waitFor({state:'hidden'})}
+                  await p.waitForTimeout(300);
+                  buffers.push(await p.screenshot({animations:'disabled'}));await p.close();
+                }
+                const images=buffers.map(buffer=>PNG.sync.read(buffer));
+                function difference(a,b){assert.equal(a.width,b.width);assert.equal(a.height,b.height);let pixels=0;for(let i=0;i<a.data.length;i+=4){if(a.data[i]!==b.data[i]||a.data[i+1]!==b.data[i+1]||a.data[i+2]!==b.data[i+2]||a.data[i+3]!==b.data[i+3])pixels++}return pixels/(a.width*a.height)}
+                fidelity.push({width,stage,referenceDifference:difference(images[0],images[1]),editorialDifference:difference(images[0],images[2])});console.log('WIDTH_FIDELITY '+JSON.stringify(fidelity.at(-1)));fs.writeFileSync('audit-evidence/fidelity.json',JSON.stringify(fidelity,null,2));
+              }
+              await context.close();
+            }
+            console.log('FIDELITY '+JSON.stringify(fidelity));fs.writeFileSync('audit-evidence/fidelity.json',JSON.stringify(fidelity,null,2));await browser.close();fs.writeFileSync('audit-evidence/results.json',JSON.stringify(results,null,2));console.log('AUDIT_RESULTS '+JSON.stringify(results));if(results.some(r=>r.errors.length||r.checks.some(c=>!c.pass))||fidelity.some(r=>r.referenceDifference>0.001||r.stage==='intro'&&r.editorialDifference>0.001))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node audit-original.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-private-promise-audit
+          path: audit-evidence/
+          retention-days: 7
