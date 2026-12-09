@@ -50,6 +50,28 @@ try:
                 assert download.value.suggested_filename.endswith(".png")
                 if mode!="story":
                     expect(page.locator(".postal-initials")).to_have_text("C / M")
+                if width==390:
+                    page.locator('#invitation [data-mel-lang="en"]').first.click()
+                    expect(page.locator("html")).to_have_attribute("lang","en")
+                    expect(page.locator(".rsvp-quick")).to_have_text("RSVP ↗")
+                    page.locator('#invitation [data-mel-lang="es"]').first.click()
+                    page.locator("#mc-open-panel").click()
+                    page.locator('[data-tab="settings"]').click()
+                    panel=page.locator("#mc-panel-content")
+                    expect(panel).to_contain_text("Composición y fotos de portada")
+                    if mode=="essence":
+                        assert panel.locator('input[type="file"]').count()==0
+                    else:
+                        uploads=panel.locator('input[type="file"]')
+                        uploads.first.set_input_files(ROOT/"img/foto-demostracion.webp")
+                        expect(page.locator("img.hero-photo")).to_have_attribute("src", __import__("re").compile(r"^blob:"))
+                        uploads.last.set_input_files([ROOT/"img/foto-demostracion.webp"]*(2 if mode=="story" else 1))
+                        expect(page.locator("#foto-extra-preview img")).to_have_count(2 if mode=="story" else 1)
+                        panel.get_by_role("button",name="Restaurar fotografías de demostración").click()
+                        expect(page.locator("#foto-extra-preview")).to_have_count(0)
+                        assert not page.locator("img.hero-photo").get_attribute("src").startswith("blob:")
+                    page.locator("#mc-panel-close").click()
+                    assert page.evaluate("FOTO_WEDDING_START")== "2027-06-19T18:30:00+02:00"
                 assert not errors, (mode,width,errors)
                 print(f"{mode} {width}px PASS",flush=True)
                 page.close()
