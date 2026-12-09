@@ -1,0 +1,61 @@
+# MELTEINVITA — Auditoría maestra de la colección
+Fecha: 2026-12-09. Inventario inicial, no certificación comercial.
+Rama documental independiente: audit/coleccion-2026-12-09. Base: respaldo Black Tie 5ee95b059b5ce12e497c7a82b8107c369d34d908. No fusionar, desplegar ni alterar estética aprobada.
+
+## Fuentes normativas
+- [Estándar V1.0](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/docs/MELTEINVITA-ESTANDAR-INVITACIONES.md)
+- [CORE](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/docs/MELTEINVITA-CORE-PRINCIPIOS.md)
+Se enumeraron las ramas (26) y los árboles completos de los siete candidatos y main, sin truncamiento. No aparecen estos documentos en los otros seis candidatos ni en main. No se ha comprobado exhaustivamente toda rama histórica. Política vigente: 18 meses desde boda, mensajes al inicio, un panel/CORE; primer aniversario de cápsula solo hipótesis demo. No aprobar cambios de política.
+
+## Inventario fijado a commits
+| Identidad / versión | Rama de referencia | SHA | Composiciones / entradas |
+|---|---|---|---|
+| Foto Cotidiana V5.2 | backup/foto-cotidiana-v5.2-2026-12-09 | 3d13e7daa7618ec2df441903b5ecfc9950d89a77 | The Story (v4.1/index.html), The Moment (v5/moment.html), The Essence (v5/essence.html), dentro de prototypes/foto-cotidiana |
+| French Romance V3.09 | backup/french-romance-v3.09-2026-12-09 | 913a5cc90612f1f4809b3a02b94f830481555d6b | La Galerie, Le Souvenir, Les Promesses; motor invitacion.html compartido |
+| Black Tie V3.4 Final | backup/black-tie-v3.4-final-2026-12-09 | 5ee95b059b5ce12e497c7a82b8107c369d34d908 | The Editorial, The Private Moment, The Signature — A Private Promise |
+| Édition Noire V0.9 | feature/edition-noire-v1 | 8c3f65b515998c7c542008043a70cfc09f98531e | edition-noire/photographic.html, intimate.html, typographic.html |
+| After Midnight V1.03 | feature/after-midnight-v1 | a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4 | after-midnight/portrait.html, memory.html, vow.html |
+| Mediterranean Organic V1.06 | feature/mediterranean-organic-v1 | 5abe7ecac8bec217d4068415b91ef2ce66e993f5 | The Roots, The Keepsake, The Promise; mediterranean-organic/ |
+| Blooming Garden V1.6 | feature/blooming-garden-v1-6 | f63bd724069ac163076a3c9049a4f56b3c279f80 | Bloom, Petal, Vow; blooming-garden/v1.6/preview/ |
+
+Las 21 composiciones están identificadas por archivos y documentación; no se han renderizado las 21 en esta sesión. Las ramas de trabajo actuales Foto V5.2, French V3 y Black V3 coinciden con sus respaldos fechados. Las cuatro restantes no tienen rama backup fechada específica visible en el listado; no confundir con ausencia de paquetes ZIP u otros respaldos históricos.
+
+## Matriz inicial de 70 fases
+V = SUPERADA Y VERIFICADA; R = REALIZADA, PENDIENTE DE VERIFICACIÓN; I = INCOMPLETA; N = NO INICIADA; B = BLOQUEADA; E = CERRADA CON EXCEPCIÓN AUTORIZADA; NA = NO APLICABLE JUSTIFICADO.
+Los estados conservadores de fase completa no niegan las pruebas parciales realizadas. I incluye requisitos de fase todavía pendientes y ausencia de evidencia de cierre; no implica que todos sus pasos estén sin hacer. V reconoce evidencias recuperadas del proceso previo y contraste de referencias actuales, no repetición de todas las pruebas.
+| Identidad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Foto Cotidiana | R | R | I | I | I | I | I | I | I | I |
+| French Romance | V | V | R | R | R | I | I | I | I | I |
+| Black Tie | V | V | V | V | V | V | E | V | E | V |
+| Édition Noire | I | R | I | I | R | I | I | I | I | I |
+| After Midnight | I | R | R | R | R | I | I | I | I | I |
+| Mediterranean Organic | R | R | R | R | R | I | I | I | I | I |
+| Blooming Garden | R | R | R | R | R | I | I | I | I | I |
+Total: 10 V, 2 E, 21 R, 37 I. 12/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. El respaldo autorizado de French V3.09 no implica cierre de las diez fases; conservarlo. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
+
+## Evidencias y pendientes por identidad
+### Black Tie
+[Estado](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/ESTADO-BLACK-TIE-V3.md), [cierre fase 10](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/docs/black-tie-phase10.md). Verificados vía API los runs 48403236251 (teclado 180/180 según informe), 48403236410 (CORE/fidelidad 52/52), 48403236522 (72 escaneos), 48403235951 (84/84), 48403235825 (144/144); todos completed/success, head 7cf9d73128f39178328e33b1fb01847b894f806d. Comparación con respaldo: únicamente documentos, workflow de exportación y herramienta QA; archivos del producto sin cambios. Notas históricas artísticas 9,41/9,41/9,39; rendimiento lento 7,5/7,0/7,0. Cierre por alcance explícito, sin elevar notas ni repetir optimizaciones. CORE demo validado; no producción. No intervenir.
+
+### French Romance
+[Estado V3](https://github.com/melteinvita/bodas/blob/913a5cc90612f1f4809b3a02b94f830481555d6b/ESTADO-V3.md). Run [48322025245](https://github.com/melteinvita/bodas/actions/runs/48322025245) confirmado completed/success, head 8b57dbf1a404ccca0f82b679d7f6d3d5d0a79c60. Comparación con respaldo: solo ESTADO-V3.md cambió. V3.08 102/102 documentadas; medias artísticas históricas 9,2/9,1/9,2, personalización 8,8, CORE local 8,6 (no trasladar a V3.09 sin reevaluación). Aprobación artística y respaldo autorizados; no autorización para afirmar 9,5. Verificar adaptación, integración local completa según nuevo contrato, accesibilidad, idiomas, rendimiento, cobertura de motores. CORE local con datos ficticios; backend central fuera de alcance.
+
+### Foto Cotidiana
+[README](https://github.com/melteinvita/bodas/blob/3d13e7daa7618ec2df441903b5ecfc9950d89a77/prototypes/foto-cotidiana/v5/README.md), [auditoría CORE](https://github.com/melteinvita/bodas/blob/3d13e7daa7618ec2df441903b5ecfc9950d89a77/prototypes/foto-cotidiana/v5/auditoria-core.md). Árbol actual: entradas 19.973/20.080/20.662 bytes, total 60.715; recursos externos compartidos. README recoge 18 comparaciones píxel a píxel V5/V5.1, pruebas táctiles Chrome y confirmación de The Essence en Android físico. Evidencia histórica no basta para cubrir V5.2 completo. Valenciano pendiente, adaptación fotográfica/editor pendiente, CORE local parcialmente probado. Sin calificación nueva.
+
+### Édition Noire — prioridad activa
+[NOTAS V0.9](https://github.com/melteinvita/bodas/blob/8c3f65b515998c7c542008043a70cfc09f98531e/edition-noire/NOTAS.md). Cuatro HTML autónomos, uno editor; tres invitados localizados y leídos mediante extracción compacta sin volcar datos URI. Tamaños Git: 805.877, 805.873, 805.876 bytes; cada uno contiene 9 data URI Base64, 703.622 caracteres codificados por HTML. Señales estáticas de ES/EN/valenciano, movimiento reducido, RSVP, Polaroid, cápsula, calendario, foco, menú/alergias; no se detecta texto localStorage, IndexedDB ni playlist. Estas señales no prueban funcionalidades ni su ausencia definitiva. Blobs photographic 9547a26a519a359181038e48fd63fa24e8f659f3, intimate 099089e4f6d9ecb15fba20fd08671bd7ccf0fd84, typographic d8a9762a997c1281f20a3ee5e96477ea1f7e5d10. NOTAS registra 12 combinaciones Chromium a 360/390/768/1440, RSVP negativo/edición, modo sin foto personal y editor con 1px; no cubre auditoría exhaustiva de idiomas, RSVP afirmativo, animación ni accesibilidad. La nota de aprobación artística en repo está pendiente: reconciliar con decisión posterior del responsable antes de cambiar nada. Sin nota nueva.
+Siguiente acción exacta: crear línea base independiente de 8c3f65b, preservar HTML y editor, recuperar referencias aprobadas y recursos originales; extraer inventario/hash de data URI fuera del contexto y comprobar equivalencia y funcionamiento real antes de externalizar. Probar 320/390/768/1440, ES/EN/VAL, RSVP afirmativo/negativo, apertura, fotos adaptables, sin imágenes rotas ni overflow, teclado y movimiento reducido. Completar informe fase 1 antes de modificar implementación. No sustituir tacones ni otros materiales aprobados.
+
+### After Midnight
+[NOTAS](https://github.com/melteinvita/bodas/blob/a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4/after-midnight/NOTAS.md), [design-qa](https://github.com/melteinvita/bodas/blob/a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4/after-midnight/design-qa.md). NOTAS confirma aprobación posterior; QA anterior todavía dice pendiente. 45 combinaciones Chromium documentadas, editor cuatro fotos probado, no máximo de 12, ni otros motores, rendimiento o accesibilidad exhaustiva. HTML ~2,48 MB cada uno. Capturas y JSON originales no presentes en esa rama según NOTAS. CORE pendiente, no recrear arte. Sin nota nueva.
+
+### Mediterranean Organic
+[README](https://github.com/melteinvita/bodas/blob/5abe7ecac8bec217d4068415b91ef2ce66e993f5/mediterranean-organic/README.md). Aprobación 8/12, 49 archivos recuperados, 22 originales, SHA-256 de ZIP y reconstrucción idéntica documentados en commit 776e6b8; no repetida comprobación binaria hoy. HTML invitados ~4,23 MB; editor ~6,35 MB. CORE y persistencia pendientes. Apertura en dos pasos aprobada históricamente; documentar conflicto con criterio universal de un gesto, solicitar decisión de alcance si necesario, no alterar sin permiso. Sin nota nueva.
+
+### Blooming Garden
+[README V1.6](https://github.com/melteinvita/bodas/blob/f63bd724069ac163076a3c9049a4f56b3c279f80/blooming-garden/v1.6/README.md), [QA](https://github.com/melteinvita/bodas/blob/f63bd724069ac163076a3c9049a4f56b3c279f80/blooming-garden/v1.6/design-qa.md). 24 combinaciones Chromium documentadas, sobre ~5,83 s según sondeo, RSVP/música/mensajes simulados; idiomas, mesas, álbum, proyección, playlist, cápsula y CORE pendientes según docs. Tres previews ~650 KB; respaldo fragmentado/manifiesto en árbol. Aprobación artística pendiente en documentación. Sin nota nueva.
+
+## Límites de la auditoría inicial
+No se han ejecutado nuevos navegadores ni capturas, descargado artefactos de CI o comprobado dispositivos físicos hoy. Los resultados históricos se indican como documentados; únicamente los seis runs enumerados se consultaron en vivo. Sin puntuaciones nuevas ni certificación comercial. Matriz CORE detallada de 21 composiciones, notas por 19 criterios y previsualizaciones verificadas quedan para las fases correspondientes. Prioridad: Édition Noire, After Midnight, Mediterranean, Blooming, Foto, French, Black únicamente cierre. No cargar Base64 en conversación. Guardar avances en esta rama documental; ramas de producto independientes.
