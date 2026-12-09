@@ -81,6 +81,26 @@
     banner.appendChild(text);
     banner.appendChild(actions);
     document.body.appendChild(banner);
+    // Compact informational notice for French Romance, not a change to storage policy.
+    if (document.body.classList.contains('theme-french-romance') && document.body.dataset.frComposition) {
+      banner.classList.add('fr-cookie-compact');
+      var copy = {
+        es: ['Almacenamiento técnico', 'Guardamos el idioma y los datos técnicos necesarios. Sin publicidad ni analítica.', 'Más información', 'Entendido', 'Cerrar', 'Información sobre almacenamiento técnico'],
+        val: ['Emmagatzematge tècnic', 'Guardem l’idioma i les dades tècniques necessàries. Sense publicitat ni analítica.', 'Més informació', 'Entés', 'Tancar', 'Informació sobre emmagatzematge tècnic'],
+        en: ['Technical storage', 'We store your language and necessary technical data. No advertising or analytics.', 'More information', 'Got it', 'Close', 'Technical storage information']
+      };
+      var apply = function(lang) {
+        if (!banner || !banner.classList.contains('fr-cookie-compact')) return;
+        var c = copy[lang] || copy.es;
+        title.textContent = c[0];
+        link.textContent = c[2];
+        text.replaceChildren(document.createTextNode(c[1] + ' '), link);
+        ok.textContent = c[3]; close.textContent = c[4];
+        banner.setAttribute('aria-label', c[5]);
+      };
+      apply(document.documentElement.lang);
+      document.addEventListener('idioma:cambiado', function(e) { apply(e.detail.lang); });
+    }
   }
 
   function init() {

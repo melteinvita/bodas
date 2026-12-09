@@ -194,3 +194,27 @@ body.theme-french-romance[data-fr-composition] #fr-rsvp-link{min-height:44px}
  body.theme-french-romance[data-fr-composition="promesses"] #fr-vow{font-size:19px;line-height:1.36;margin-bottom:8px}
  body.theme-french-romance[data-fr-composition="promesses"] #fr-letter-names{font-size:22px;margin-bottom:9px}
 }
+
+/* V3.06 – fine refinements only; original stationery and layouts preserved. */
+body.theme-french-romance[data-fr-composition] .fr-cookie-compact.cookie-banner{max-width:380px;padding:8px 12px;bottom:max(9px,env(safe-area-inset-bottom));box-shadow:0 3px 14px #513b361b;background:#fff8ebf5;font:400 12px/1.35 system-ui,sans-serif}
+body.theme-french-romance[data-fr-composition] .fr-cookie-compact strong{font-size:12px;margin:0 0 3px;color:#513b36}
+body.theme-french-romance[data-fr-composition] .fr-cookie-compact p{margin:0 0 4px;line-height:1.35}
+body.theme-french-romance[data-fr-composition] .fr-cookie-compact .cookie-actions{justify-content:flex-end;gap:4px}
+body.theme-french-romance[data-fr-composition] .fr-cookie-compact .cookie-actions button{min-height:44px;padding:5px 13px;font-size:12px;border-radius:2px}
+body.theme-french-romance[data-fr-composition] .fr-cookie-compact .cookie-actions button:not(.primary){border-color:transparent;background:transparent;text-decoration:underline}
+body.theme-french-romance[data-fr-composition] .env-top-hint{font-weight:600;color:#67443e;letter-spacing:.045em}
+body.theme-french-romance[data-fr-composition] .env-skip-btn{min-height:44px;color:#67443e;font-size:13px;font-weight:600}
+body.theme-french-romance[data-fr-composition] .timeline-time{font-size:15px;line-height:1.4;font-weight:700;color:#67443e;letter-spacing:.06em}
+body.theme-french-romance[data-fr-composition] .timeline-title{font-size:22px;line-height:1.3;color:#513b36}
+body.theme-french-romance[data-fr-composition] .timeline-place{font-size:17px;line-height:1.45;color:#67443e}
+body.theme-french-romance[data-fr-composition] .cd-label{font-size:12px;color:#67443e;letter-spacing:.02em}
+body.theme-french-romance[data-fr-composition] .companions-head small{font-size:15px;line-height:1.45;color:#67443e}
+body.theme-french-romance[data-fr-composition] #rsvp-form .consent-label span{font:500 16px/1.5 var(--font-body);color:#513b36}
+body.theme-french-romance[data-fr-composition] #rsvp-consent{width:20px;height:20px;flex-shrink:0;accent-color:#794b43}
+body.theme-french-romance[data-fr-composition] #rsvp-form .privacy-note{font-size:14px;line-height:1.5}
+body.theme-french-romance[data-fr-composition] #rsvp-form .privacy-note a{color:#67443e;text-decoration:underline}
+body.theme-french-romance[data-fr-composition] #sec-story .section-title{max-width:16ch;margin-inline:auto;line-height:1.15;text-wrap:balance}
+body.theme-french-romance[data-fr-composition] #story-text{max-width:34ch;white-space:pre-line}
+body.theme-french-romance[data-fr-composition] #mc-song-jump{display:inline-flex;min-height:44px;align-items:center;color:#67443e;text-decoration:underline;font:600 16px/1.35 var(--font-body)}
+body.theme-french-romance[data-fr-composition] #mel-core-demo{scroll-margin-top:24px}
+body.theme-french-romance[data-fr-composition] #rsvp-song-group:has(#rsvp-song:disabled){display:none!important}

@@ -39,6 +39,7 @@ function status(){const n=node('p','','mc-status');n.setAttribute('role','status
 function renderGuest(lang){
  const root=document.getElementById('mel-core-demo');if(!root)return;
  const t=copy[lang]||copy.es,d=read(),now=phase(d);root.replaceChildren();root.hidden=now==='expired';
+ const jump=document.getElementById('mc-song-jump');if(jump){jump.textContent=t.music;jump.hidden=now!=='before';}
  root.append(node('p',t.tag,'mc-kicker'),node('h2',t.music),node('p',t.demo,'mc-demo-notice'));
  if(now!=='before'){root.append(node('p',t.phase));return}
  const music=node('div',null,'mc-card'),song=input();song.id='mc-song';song.maxLength=160;
@@ -55,7 +56,7 @@ function renderGuest(lang){
  const areas=[];for(const [type,label] of [['wedding',t.wedding],['anniversary',t.capsule]]){const a=node('textarea');a.id='mc-letter-'+type;a.maxLength=500;a.rows=3;a.value=d.letters.find(m=>m.type===type)?.body||'';areas.push([type,a]);letter.append(field(label,a))}
  const out=status();letter.append(btn(t.seal,()=>{const state=read();if(phase(state)!=='before')return;state.letters=areas.filter(([_,a])=>a.value.trim()).map(([type,a])=>({type,body:a.value.trim()}));out.textContent=save(state)?t.saved:t.failed}),out);root.append(letter);
 }
-function initGuest(event){if(new URLSearchParams(location.search).get('demo')!=='french-romance'||event.detail?.data?.template!=='french-romance')return;let root=document.getElementById('mel-core-demo');if(!root){root=node('section',null,'section mc-demo');root.id='mel-core-demo';document.getElementById('sec-rsvp').after(root)}renderGuest(event.detail.lang||document.documentElement.lang||'es')}
+function initGuest(event){if(new URLSearchParams(location.search).get('demo')!=='french-romance'||event.detail?.data?.template!=='french-romance')return;let root=document.getElementById('mel-core-demo');if(!root){root=node('section',null,'section mc-demo');root.id='mel-core-demo';document.getElementById('sec-rsvp').after(root)}const old=document.getElementById('rsvp-song');if(old){old.value='';old.disabled=true;const box=document.getElementById('rsvp-song-group');if(box)box.hidden=true;let jump=document.getElementById('mc-song-jump');if(!jump){jump=node('a','');jump.id='mc-song-jump';jump.href='#mel-core-demo';document.getElementById('sec-rsvp').append(jump)}}renderGuest(event.detail.lang||document.documentElement.lang||'es')}
 document.addEventListener('wedding:rendered',initGuest);
 document.addEventListener('idioma:cambiado',e=>renderGuest(e.detail.lang));
 window.addEventListener('storage',e=>{if(e.key===KEY)renderGuest(document.documentElement.lang||'es')});
