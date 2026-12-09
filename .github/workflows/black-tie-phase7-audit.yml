@@ -2,7 +2,7 @@ name: Black Tie phase 7 performance and accessibility
 on:
   push:
     branches: [feature/black-tie-v3-adaptive]
-    paths: ['.github/workflows/black-tie-phase7-audit.yml','tools/qa/black-tie-phase7.cjs']
+    paths: ['.github/workflows/black-tie-phase7-audit.yml','tools/qa/black-tie-phase7.cjs','prototypes/black-tie/*-core.html','prototypes/black-tie/core-guest-adapter.js']
   workflow_dispatch:
 permissions:
   contents: read

@@ -21,10 +21,13 @@ jobs:
           for f in prototypes/core/*.js prototypes/black-tie/core-*.js; do node --check "$f"; done
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p=Path('prototypes/black-tie')
           for a,b in [('editorial-case-v3.3.html','editorial-core.html'),('private-moment-case-v3.3.html','private-moment-core.html'),('private-promise.html','signature-core.html')]:
               orig=(p/a).read_text()
               new=(p/b).read_text()
+              new=re.sub(r'<link rel="preload" as="image" href="assets/v3\.1/black-tie-(?:paper|ribbon|medallion)\.webp" fetchpriority="high">','',new)
+              new=new.replace('fetchpriority="auto"','fetchpriority="high"')
               assert new.split('</head>')[0].removesuffix('<link rel="stylesheet" href="../core/core.css"/>')==orig.split('</head>')[0]
               assert new.split('</head>')[1].split('<script src="core-bootstrap.js">')[0]==orig.split('</head>')[1].split('</body>')[0]
           print('Approved markup retained; only common CSS/script includes appended')

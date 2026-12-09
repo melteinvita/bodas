@@ -18,4 +18,14 @@ $('#lang').addEventListener('change',()=>{refresh();document.dispatchEvent(new C
 document.dispatchEvent(new CustomEvent('wedding:rendered',{detail:{data:{...conf,n1:wedding.n1,n2:wedding.n2,sections:{rsvp:true}},lang:lang()}}));
 window.addEventListener('storage',e=>{if(e.key===core.key)refresh()});let last=core.phase(core.read());setInterval(()=>{const now=core.phase(core.read());if(now!==last){last=now;refresh();MelCoreEvent.renderGuest()}},30000);
 const d=core.read();$('#secret-text').value=d.letters.find(x=>x.owner===core.guest(d)&&x.type==='wedding')?.body||'';area.value=d.letters.find(x=>x.owner===core.guest(d)&&x.type==='anniversary')?.body||'';refresh();
+
+function syncAccessibleNames(){
+ const language=lang(),openWord=language==='en'?'Open invitation':language==='val'?'Obrir invitació':'Abrir invitación',photoWord=language==='en'?'Enlarge photograph':language==='val'?'Ampliar fotografia':'Ampliar fotografía';
+ const envelope=$('#case-open');
+ if(envelope){const visible=envelope.innerText.trim().replace(/\s+/g,' ');envelope.setAttribute('aria-label',[openWord,visible].filter(Boolean).join(' · '))}
+ document.querySelectorAll('#page button[data-photo]').forEach(button=>{const visible=button.innerText.trim().replace(/\s+/g,' '),alt=button.querySelector('img')?.alt||'';button.setAttribute('aria-label',[photoWord,visible||alt].filter(Boolean).join(' · '))});
+}
+syncAccessibleNames();
+$('#lang').addEventListener('change',syncAccessibleNames);
+
 })();

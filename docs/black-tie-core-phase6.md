@@ -3,3 +3,5 @@ Base estética congelada. Referencia French Romance v3.09. Tres nuevas entradas 
 
 ## Decisión de arquitectura 2026-12-09
 **Un solo panel. Un solo CORE. Todas las invitaciones.** Panel visual universal en página principal; editor definitivo central, no por plantilla. Ver MELTEINVITA-CORE-PRINCIPIOS.md. Auditoría inicial 48374510684: 47/48, 0 errores JS, 24 comparaciones de estuche y portada exactas. La prueba de foto leyó IndexedDB antes de confirmar el resultado; hipótesis de sincronización del test, no defecto descartado. Se sustituye espera asíncrona por sondeo de resultado resuelto. Pendiente nueva ejecución. El bloque de edición fotográfica universal se transfiere al proyecto principal, no se declara implementado. Fase 7 comienza con auditoría sin cerrar artificialmente la 6.
+
+Run 48375692486: 48/48, cero errores, álbum y proyección comprobados. Cierre del alcance local probado; editor universal y backend pendientes del panel principal.
