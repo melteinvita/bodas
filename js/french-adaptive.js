@@ -23,6 +23,11 @@ const demoNarrative={
  val:{galerie:{message:'Hi ha instants que voldríem guardar per sempre. El més bonic està per arribar, i volem viure’l amb tu.',story:'Una vesprada qualsevol es va convertir en la nostra primera història. Des d’aleshores hem col·leccionat rialles, camins i xicotets moments. Ara volem afegir un record més: el dia que ens donem el sí, envoltats de les persones que estimem.',title:'Instants que ens han portat ací'},souvenir:{message:'No necessitem un àlbum perfecte per recordar el que sentim. Ens basta saber que estaràs al nostre costat este dia.',story:'De tot el que guardem, ens quedem amb les coses menudes: una conversa interminable, un café compartit, una mirada que ho deia tot. Esta invitació és un altre d’eixos records, i porta el teu nom.',title:'Els xicotets records',note:'El més bonic d’una fotografia és tot el que ens fa recordar.'},promesses:{message:'T’escrivim esta carta perquè hi ha coses que mereixen quedar-se en el paper. Hem triat caminar junts, i ens faria feliços que estigueres prop quan ens prometem un futur.',story:'La nostra història s’ha escrit a poc a poc, entre paraules, silencis i gestos quotidians. Hui comencem una pàgina nova. Gràcies per formar part de les anteriors i acompanyar-nos en la que ve.',title:'La història que continuem escrivint'}},
  en:{galerie:{message:'Some moments are worth keeping forever. The loveliest is still to come, and we want to share it with you.',story:'An ordinary afternoon became the beginning of our story. Since then we have collected laughter, journeys and little moments. Now we want to add one more memory: the day we say yes, surrounded by the people we love.',title:'The moments that brought us here'},souvenir:{message:'We do not need a perfect album to remember how we feel. Knowing you will be beside us on this day is enough.',story:'Of all the things we keep, we treasure the little ones: an endless conversation, a shared coffee, a glance that said everything. This invitation is another of those memories, and it has your name on it.',title:'The little memories',note:'The loveliest thing about a photograph is everything it brings back.'},promesses:{message:'We are writing you this letter because some things deserve to stay on paper. We have chosen to walk together, and it would make us happy to have you near when we promise each other a future.',story:'Our story has been written slowly, in words, silences and everyday gestures. Today we begin a new page. Thank you for being part of the earlier ones and for joining us in the next.',title:'The story we keep writing'}}
 };
+const chapterCopy={
+ es:{galerie:'Las imágenes guardan instantes; las palabras, todo lo que sentimos.',souvenir:'Un recuerdo pequeño puede guardar una historia inmensa.',promesses:'Las palabras también son recuerdos.'},
+ val:{galerie:'Les imatges guarden instants; les paraules, tot el que sentim.',souvenir:'Un record menut pot guardar una història immensa.',promesses:'Les paraules també són records.'},
+ en:{galerie:'Photographs hold moments; words hold everything we feel.',souvenir:'A little keepsake can hold a whole story.',promesses:'Words are memories, too.'}
+};
 const el=id=>document.getElementById(id);
 const safe=src=>window.safeUrl(src,{image:true});
 function prepare(d,isDemo){
@@ -68,6 +73,8 @@ function translate(){
  const letterSign=el('fr-letter-sign');if(letterSign)letterSign.textContent=e.sign;
  const letterNames=el('fr-letter-names');if(letterNames)letterNames.textContent=[data.n1,data.n2].filter(Boolean).join(' & ');
  const title=el('sec-gallery')?.querySelector('h2');if(title)title.textContent=e.gallery;
+ const bridge=el('fr-story-bridge');if(bridge)bridge.textContent=(chapterCopy[lang]||chapterCopy.es)[document.body.dataset.frComposition]||'';
+ document.querySelectorAll('#gallery-grid .fr-memory-caption').forEach(n=>{n.textContent=[data.n1,data.n2].filter(Boolean).join(' & ');});
  const caption=el('fr-location-caption');if(caption)caption.textContent=e.illustration;
  const folio=el('fr-folio');if(folio)folio.textContent=e[document.body.dataset.frComposition]||e.promesses;
  const note=el('fr-note');if(note)note.textContent=data.frenchDedication||e.note;
@@ -86,8 +93,9 @@ function resetLayout(){
  const {hero,card,bg,children,gallery,galleryNext,galleryParent}=originalLayout;
  children.forEach(n=>card.appendChild(n));hero.insertBefore(bg,card);
  const title=gallery.querySelector('h2');if(title){title.setAttribute('data-i18n','gallery');if(window.Idiomas)title.textContent=window.Idiomas.t('gallery')||'Galería';}
+ gallery.classList.remove('fr-story-inset');
  if(galleryNext&&galleryNext.parentNode===galleryParent)galleryParent.insertBefore(gallery,galleryNext);else galleryParent.appendChild(gallery);
- ['fr-head','fr-details','fr-letter-note','fr-photo-spread','fr-story-signature'].forEach(id=>el(id)?.remove());
+ ['fr-head','fr-details','fr-letter-note','fr-photo-spread','fr-story-signature','fr-story-bridge'].forEach(id=>el(id)?.remove());
  ['fr-rsvp-link','fr-monogram','fr-folio','fr-demo-label','fr-location-caption','fr-envelope-sender'].forEach(id=>el(id)?.remove());
  bg.replaceChildren();bg.hidden=false;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;originalLayout=null;data=null;
 }
@@ -120,7 +128,7 @@ function render(d,language){
  if(photos.length){
    const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority='high';
    applyPhoto(img,d,photos[0],d.frenchViewSlots?.[0]);
-   img.addEventListener('error',()=>{bg.hidden=true;body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
+   img.addEventListener('error',()=>{if(!img.isConnected)return;bg.hidden=true;gallery.hidden=true;gallery.querySelector('#gallery-grid')?.replaceChildren();body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
    img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');bg.dataset.orientation=img.naturalWidth/img.naturalHeight>1.15?'landscape':img.naturalWidth/img.naturalHeight<.88?'portrait':'square';},{once:true});
    img.src=photos[0];bg.appendChild(img);
  }
@@ -128,8 +136,17 @@ function render(d,language){
  const galleryTitle=gallery.querySelector('h2');if(galleryTitle)galleryTitle.removeAttribute('data-i18n');
  gallery.querySelectorAll('img').forEach((img,i)=>{applyPhoto(img,d,photos[i+1],d.frenchViewSlots?.[i+1]);img.addEventListener('error',()=>{img.parentElement.hidden=true;if(![...gallery.querySelectorAll('.gallery-item')].some(n=>!n.hidden))gallery.hidden=true;},{once:true});});
  const story=el('sec-story');
- story.after(gallery);
- const signature=create('div','fr-story-signature',story);
+ const bridge=create('p','fr-story-bridge',story);
+ const storyText=el('story-text');storyText.after(bridge);
+ // Keep the photographs in the couple's own letter, rather than a detached gallery.
+ const integrated=body.dataset.frComposition==='galerie'&&!story.hidden&&!gallery.hidden;
+ gallery.classList.toggle('fr-story-inset',integrated);
+ if(integrated)bridge.after(gallery);else story.after(gallery);
+ gallery.querySelectorAll('.gallery-item').forEach(item=>{
+   let caption=item.querySelector('.fr-memory-caption');
+   if(!caption){caption=document.createElement('span');caption.className='fr-memory-caption';item.append(caption);}
+ });
+ const signature=create('div','fr-story-signature',story);story.append(signature);
  const sign=create('span','fr-sign-label',signature);
  const names=create('strong','fr-sign-names',signature);names.textContent=[d.n1,d.n2].filter(Boolean).join(' & ');
  const location=el('sec-location');
