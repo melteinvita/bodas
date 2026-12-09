@@ -22,7 +22,7 @@ const d=core.read();$('#secret-text').value=d.letters.find(x=>x.owner===core.gue
 function syncAccessibleNames(){
  const language=lang(),openWord=language==='en'?'Open invitation':language==='val'?'Obrir invitació':'Abrir invitación',photoWord=language==='en'?'Enlarge photograph':language==='val'?'Ampliar fotografia':'Ampliar fotografía';
  const envelope=$('#case-open');
- if(envelope){const visible=envelope.innerText.trim().replace(/\s+/g,' ');envelope.setAttribute('aria-label',[openWord,visible].filter(Boolean).join(' · '))}
+ if(envelope){for(const layer of envelope.children)layer.setAttribute('aria-hidden','true');const visible=[...envelope.querySelectorAll('.card-edition,.monogram,.card-caption,.medal-stars')].map(x=>x.textContent.trim()).join(' ');const raw=envelope.textContent.trim().replace(/\s+/g,' ');envelope.setAttribute('aria-label',[openWord,visible,raw].filter(Boolean).join(' · '))}
  document.querySelectorAll('#page button[data-photo]').forEach(button=>{const visible=button.innerText.trim().replace(/\s+/g,' '),alt=button.querySelector('img')?.alt||'';button.setAttribute('aria-label',[photoWord,visible||alt].filter(Boolean).join(' · '))});
 }
 syncAccessibleNames();

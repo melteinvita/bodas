@@ -1,0 +1,50 @@
+name: Black Tie texture optimization experiment
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-texture-experiment.yml','tools/qa/black-tie-textures.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Create non-destructive candidates
+        run: |
+          mkdir -p audit-evidence/candidates
+          python3 -m pip install --break-system-packages Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import json
+          p=Path('prototypes/black-tie/assets/v3.1')
+          results=[]
+          for name,quality in [('paper',78),('ribbon',80),('ivory',82)]:
+              original=p/f'black-tie-{name}.webp'
+              candidate=Path('audit-evidence/candidates')/original.name
+              with Image.open(original) as im:
+                  im.save(candidate,'WEBP',quality=quality,method=6)
+                  results.append({'name':name,'dimensions':im.size,'original':original.stat().st_size,'candidate':candidate.stat().st_size})
+          Path('audit-evidence/texture-sizes.json').write_text(json.dumps(results,indent=2))
+          print('TEXTURE_SIZES',json.dumps(results))
+          PY
+      - name: Install browser
+        run: |
+          npm install --no-save playwright pngjs
+          npx playwright install --with-deps chromium
+      - name: Compare original versus test-only candidates
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/texture-http.log 2>&1 &
+          node tools/qa/black-tie-textures.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-texture-experiment
+          path: audit-evidence/
+          retention-days: 7

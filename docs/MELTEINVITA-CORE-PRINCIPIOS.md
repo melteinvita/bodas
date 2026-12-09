@@ -23,3 +23,9 @@ Priorizar en el proyecto principal. No crear variantes particulares por invitaci
 
 ## Límites
 El CORE local no garantiza autenticación, confidencialidad, separación real entre usuarios ni sincronización remota. El almacenamiento del navegador y los controles visuales no sustituyen autorización del servidor. No usar datos de bodas reales en estas demos.
+
+## Orden de desarrollo acordado
+1. Terminar y validar la colección de invitaciones y sus composiciones, con formularios de invitados y contratos CORE compartidos.
+2. Construir la página comercial principal de MELTEINVITA.
+3. Construir el panel universal de novios y la integración segura del CORE, una sola vez para todas las invitaciones.
+Black Tie fase 6 cerrada en alcance local validado (48/48). No crear paneles específicos definitivos. Las ampliaciones de CORE se decidirán en el proyecto central.
