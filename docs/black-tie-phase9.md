@@ -20,3 +20,36 @@ Anderson indica que debe terminarse fase 7 antes de puntuación final. Fase 9 en
 ## Cierre técnico fase 7 y regresión fase 8 — 2026-12-09
 CORE run 48397673163, job 148638437795: 52/52, 0 errores. Comparación de Moment frente a referencia con el mismo CSS de contraste aplicado: remaining=0 en 320/390/768/1440. Diferencia intencional de color frente a original, media absoluta 0,16349/0,13900/0,08637/0,05285 (escala 0–255). Se confirma el fallo anterior de sincronización de estilos de referencia, no se modifica umbral ni producto. Evidencias reales: artefacto 16331781473, capturas de tres portadas a 390px, Moment antes/referencia corregida/candidato a cuatro anchuras, marfil Signature, resultados JSON. Los tres colores/materiales ligeros conservan originales; contraste de seis elementos Moment 24 medidas >=5,67:1; auditoría 4/4 (48396662838). Accesibilidad/adaptación 84/84 (48396663062), 0 violaciones axe detectadas en estados examinados; cross-engine 144/144 (48396663005) tras aplicar contraste, 0 errores. Las auditorías se solapan y no equivalen a certificación integral. Experimento de carga en etapas descartado según 18 mediciones, no incorporado. Producto estable V3.4 con corrección de contraste commit 01631ce32364d682b34073ce26fc98a7e0c08366, sin cambios de invitación posteriores.
 Fase 7 cerrada en alcance de optimización y regresión de prototipo: no quedan fallos de las comprobaciones ejecutadas. Fase 8 validada para esa misma versión. Límites explícitos: contraste manual completo y estados no escaneados no certificados, pruebas de lectores de pantalla y móviles físicos pendientes, rendimiento de red lenta aún mejorable (LCP candidato 4,948/6,624/6,352 s; no RUM ni CWV); confirmar en hosting definitivo. No asignar nota >=9 automáticamente. Evaluación de rendimiento y accesibilidad restante bajo estándar de fase 9, no aprobación comercial ni despliegue. Usuario debe revisar capturas y versión actualizada. CORE central/editor universal/backend siguen fuera del alcance. Sin merge ni producción.
+
+## Fase 9 — primera matriz de valoración (2026-12-09)
+Se reabre fase 9 tras cierre técnico de fase 7 y validación fase 8. Base de producto V3.4 + contraste commit 01631ce32364d682b34073ce26fc98a7e0c08366, documentación e035804afc93f488b7e8b9cdd3d18cbc2a1da874. Estética congelada. Revisión de capturas reales a 390 px del artefacto 16331781473 y escritorio de Chromium del artefacto 16332780692.
+Los recuentos 52/52, 84/84, 144/144 son comprobaciones superadas/ejecutadas, no notas; se solapan y no constituyen una certificación. 84 corresponde a 3 composiciones × 4 anchuras × 7 comprobaciones. 144 corresponde a 3 motores × 2 perfiles × 3 composiciones × 8 grupos de comprobación.
+### Valoración artística provisional, escala subjetiva 1–10
+Se aplican mismos ocho criterios de fases 3–5 para comparar; décimas son juicio editorial, no precisión de instrumento. Las notas no son certificación ni sustituyen aprobación de Anderson.
+| Criterio | Editorial | Private Moment | Signature |
+|---|---:|---:|---:|
+| Primera impresión (estuche común) | 9,3 | 9,3 | 9,3 |
+| Identidad | 9,6 | 9,5 | 9,5 |
+| Originalidad/dirección creativa | 9,4 | 9,5 | 9,4 |
+| Protagonismo de los novios | 9,5 | 9,4 | 9,3 |
+| Composición | 9,4 | 9,3 | 9,4 |
+| Tipografía | 9,2 | 9,3 | 9,3 |
+| Paleta | 9,5 | 9,5 | 9,5 |
+| Emoción | 9,4 | 9,5 | 9,4 |
+| Media redondeada | 9,41 | 9,41 | 9,39 |
+Editorial: retrato de baile protagonista integrado en arquitectura, nombres monumentales, fondo de hotel rico pero algo competido, CTA bajo primer pliegue a 390 px. Private Moment: correspondencia marfil, retrato pequeño y dedicatoria, mayor legibilidad con contraste corregido; carta larga antes del CTA móvil. Signature: arquitectura y tarjeta propia sin fotos personales, jerarquía clara y CTA visible a 390 px, alianzas y carta como capítulo de promesa. La captura desktop de fase 8 se tomó con h1 y frase de Signature todavía transparentes durante animación (CSS .17s/.7s y .27s/.65s); la captura estable de móvil muestra los nombres. No usar frame transitorio como portada final. Nueva prueba específica verifica opacidad, nombres, captura estable, acceso a RSVP y replay/reduced motion a 320/390/768/1440. 48 checks previstos, no ejecutados aún. No cambiar animación o arte por esa captura sin prueba.
+### Aspectos técnicos (provisionales, alcance local)
+| Criterio | Editorial | Private Moment | Signature |
+|---|---:|---:|---:|
+| Apertura/movimiento | Pendiente nueva evidencia | Pendiente | Pendiente |
+| Lectura móvil | 9,0 | 9,1 | 9,2 |
+| Navegación y RSVP | 9,0 | 9,0 | 9,3 |
+| Adaptación de recursos por configuración | 9,1 | 9,2 | 9,2 |
+| CORE invitado demo local | 9,2 | 9,2 | 9,2 |
+| Estabilidad comprobada | 9,4 | 9,4 | 9,4 |
+| Rendimiento lento de laboratorio | 7,5 | 7,0 | 7,0 |
+| Accesibilidad completa | No evaluable completamente | No evaluable completamente | No evaluable completamente |
+| Panel universal y backend | Fuera de alcance de plantilla | Fuera de alcance | Fuera de alcance |
+La nota de rendimiento es evaluación provisional conservadora, por LCP candidato en perfil lento 4,948/6,624/6,352 s y ~1,25–1,35 MB; no es CWV de campo. No declarar objetivo mínimo 9 conseguido. En accesibilidad los tests automatizados y el contraste corregido pasan, pero persisten incompletos y no hay lector de pantalla ni dispositivo físico; no asignar nota final. Las notas de adaptación cubren configuración probada, no editor universal; CORE incluye solo flujos locales probados, no seguridad/servidor. No calcular promedio global de criterios pendientes. Objetivo artístico global 9,5 aún no alcanzado en valoración provisional, sin modificar arte aprobado. La diferencia <0,1 entre composiciones no es significativa.
+### Siguiente decisión
+Recuperar evidencias de la nueva prueba de llegada/estado estable y medir posición CTA. Si se verifica defecto corregirlo de forma aislada y con aprobación si afecta estética. No dar por cerrada fase 9 por recuentos de pruebas. Valorar con Anderson acceso más directo a RSVP en móvil y rendimiento antes de cierre; pruebas físicas/hosting y accesibilidad completa permanecen pendientes. No fusionar, ni producción. Panel principal central según regla universal.
