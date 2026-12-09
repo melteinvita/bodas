@@ -25,3 +25,10 @@ main{max-width:620px}.folio{font-size:10px;letter-spacing:.13em;font-weight:600}
 .rsvp-quick:focus-visible,.open-reply:focus-visible{outline:2px solid #712f30;outline-offset:4px}
 .open-reply{scroll-margin-top:24px}
 @media (max-width:620px){.hero-title .hero-hint{font-size:13px}.folio{font-size:11px;letter-spacing:.095em}.week-label{font-size:11px;letter-spacing:.12em}.date-caption p{font-size:12px;max-width:95px}.reply-card .note,.place .demo{font-size:12px}.mc-field{font-size:13px}}
+
+/* Optional additional photographs: no space when not supplied. */
+.foto-extra-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:32px 0 0;align-items:start}
+.foto-extra-preview figure{margin:0;padding:7px 7px 20px;background:#fff9ed;box-shadow:2px 6px 12px #362b2526;transform:rotate(-1.5deg)}
+.foto-extra-preview figure:nth-child(even){transform:rotate(1.5deg)}
+.foto-extra-preview img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
+.moment .foto-extra-preview{grid-template-columns:minmax(0,1fr);max-width:230px;margin-inline:auto}
