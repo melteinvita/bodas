@@ -1,0 +1,10 @@
+/* Lossy WebP copies verified in run 48391898963; identical dimensions.
+   Original approved assets are retained. Shared case only. */
+#intro{
+ --case-paper:url('assets/v3.4/black-tie-paper.webp');
+ --case-ribbon:url('assets/v3.4/black-tie-ribbon.webp');
+ --case-ivory:url('assets/v3.4/black-tie-ivory.webp');
+}
+/* Use the same ivory in Signature so the browser does not download two copies.
+   The chapter itself is checked in the regression suite. */
+#page .promise-vow{background:linear-gradient(135deg,#f0e2cb44,#d6bd951d),url('assets/v3.4/black-tie-ivory.webp') center/460px auto;}

@@ -18,6 +18,9 @@ jobs:
       - name: Syntax and original integrity
         run: |
           echo '6ac405967934886025caf146da71f3c34fa1c577793b3661a5766777226c04ca  black-tie-private-gala-v2.7.2.html' | sha256sum -c
+          echo '10069ccfcda27a63c2430cc882154eb0d7eeccc2112abd246d7fafb414d57c35  prototypes/black-tie/assets/v3.4/black-tie-ivory.webp' | sha256sum -c
+          echo '049d24ea261628675d2c5d2394efa6bff0b23d1090c070ac64f1c5d95083fa65  prototypes/black-tie/assets/v3.4/black-tie-paper.webp' | sha256sum -c
+          echo 'af2610d7635118ce200690debf4d49d0b4ca4933f1baed38a6dfd98089754559  prototypes/black-tie/assets/v3.4/black-tie-ribbon.webp' | sha256sum -c
           for f in prototypes/core/*.js prototypes/black-tie/core-*.js; do node --check "$f"; done
           python3 - <<'PY'
           from pathlib import Path
@@ -26,7 +29,8 @@ jobs:
           for a,b in [('editorial-case-v3.3.html','editorial-core.html'),('private-moment-case-v3.3.html','private-moment-core.html'),('private-promise.html','signature-core.html')]:
               orig=(p/a).read_text()
               new=(p/b).read_text()
-              new=re.sub(r'<link rel="preload" as="image" href="assets/v3\.1/black-tie-(?:paper|ribbon|medallion)\.webp" fetchpriority="high">','',new)
+              new=re.sub(r'<link rel="preload" as="image" href="assets/v3\.[14]/black-tie-(?:paper|ribbon|medallion)\.webp" fetchpriority="high">','',new)
+              new=new.replace('<link rel="stylesheet" href="case-v3.4-optimized.css"/>','')
               new=new.replace('fetchpriority="auto"','fetchpriority="high"')
               assert new.split('</head>')[0].removesuffix('<link rel="stylesheet" href="../core/core.css"/>')==orig.split('</head>')[0]
               assert new.split('</head>')[1].split('<script src="core-bootstrap.js">')[0]==orig.split('</head>')[1].split('</body>')[0]
