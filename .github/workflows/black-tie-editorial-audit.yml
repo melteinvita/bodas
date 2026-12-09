@@ -76,23 +76,23 @@ jobs:
                 const hero=p.locator('[data-couple-photo="hero"]');assert.equal(await hero.evaluate(e=>getComputedStyle(e).objectPosition),'25% 70%');assert.equal(await hero.evaluate(e=>getComputedStyle(e).filter),'none');
                 const extra=p.locator('#editorial-extra button');assert.equal(await extra.count(),1);await extra.click();assert.equal(await p.locator('#photo-dialog').evaluate(e=>e.open),true);await p.locator('#close-photo').click();await p.close();
               });
-              results.push({width,loadMs,errors,checks});
+              results.push({width,loadMs,errors,checks});console.log('WIDTH_RESULTS '+JSON.stringify(results.at(-1)));fs.writeFileSync('audit-evidence/results.json',JSON.stringify(results,null,2));
               for(const stage of ['intro','hero']){
                 const buffers=[];
                 for(const path of ['black-tie-private-gala-v2.7.2.html','prototypes/black-tie/reference.html','prototypes/black-tie/editorial.html']){
-                  const p=await context.newPage();await p.emulateMedia({reducedMotion:'reduce'});await p.goto(root+path);await p.evaluate(()=>document.fonts.ready);
+                  const p=await context.newPage();p.setDefaultTimeout(5000);await p.emulateMedia({reducedMotion:'reduce'});await p.goto(root+path);await p.evaluate(()=>document.fonts.ready);
                   if(stage==='hero'){await p.locator('#skip').click();await p.locator('#intro').waitFor({state:'hidden'})}
                   await p.waitForTimeout(300);
                   buffers.push(await p.screenshot({animations:'disabled'}));await p.close();
                 }
-                const images=buffers.map(PNG.sync.read);
+                const images=buffers.map(buffer=>PNG.sync.read(buffer));
                 function difference(a,b){assert.equal(a.width,b.width);assert.equal(a.height,b.height);let pixels=0;for(let i=0;i<a.data.length;i+=4){if(a.data[i]!==b.data[i]||a.data[i+1]!==b.data[i+1]||a.data[i+2]!==b.data[i+2]||a.data[i+3]!==b.data[i+3])pixels++}return pixels/(a.width*a.height)}
-                fidelity.push({width,stage,referenceDifference:difference(images[0],images[1]),editorialDifference:difference(images[0],images[2])});
+                fidelity.push({width,stage,referenceDifference:difference(images[0],images[1]),editorialDifference:difference(images[0],images[2])});console.log('WIDTH_FIDELITY '+JSON.stringify(fidelity.at(-1)));fs.writeFileSync('audit-evidence/fidelity.json',JSON.stringify(fidelity,null,2));
               }
               await context.close();
             }
             console.log('FIDELITY '+JSON.stringify(fidelity));fs.writeFileSync('audit-evidence/fidelity.json',JSON.stringify(fidelity,null,2));await browser.close();fs.writeFileSync('audit-evidence/results.json',JSON.stringify(results,null,2));console.log('AUDIT_RESULTS '+JSON.stringify(results));if(results.some(r=>r.errors.length||r.checks.some(c=>!c.pass))||fidelity.some(r=>r.referenceDifference>0.001||r.stage==='intro'&&r.editorialDifference>0.001))process.exitCode=1;
-          })().catch(e=>{console.error(e);process.exitCode=1});
+          })().catch(e=>{console.error(e);process.exit(1)});
           EOF
           node audit-original.cjs
       - uses: actions/upload-artifact@v4
