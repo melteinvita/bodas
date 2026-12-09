@@ -29,3 +29,8 @@ Abrir V2 mediante servidor local con ?demo=french-romance&replay=1, capturar sob
 - Añadido tools/qa/french-v2-audit.cjs (9fb46e1b7d89abb6fb63e21b03305cb5683a5405): Playwright Chromium, 320/390/768/1440, perfiles iPhone/Android emulados, movimiento reducido, apertura, overflow, portada, enlaces, RSVP demo y recarga. Capturas y JSON.
 - Añadido .github/workflows/french-v2-audit.yml (b62e98987ee8497658df5c2d69a19507e00a8c2b): CI aislada, checkout exacto V2, permisos de lectura, sin despliegue. Workflow activo; ejecución https://github.com/melteinvita/bodas/actions/runs/48297287927 observada en progreso, sin conclusión. No hay resultados todavía; no puntuar. El entorno de chat no tiene acceso directo de red a GitHub ni Playwright local.
 - Siguiente paso: comprobar conclusión y artefacto de CI (report.json y capturas), ampliar pruebas que falten (idiomas, ausencia de recursos, baja velocidad, acompañantes, ausencias, foto/no foto, etc.), revisar visualmente y cerrar auditoría antes de implementar. Los perfiles emulados no equivalen a dispositivos físicos. No se ha modificado la invitación.
+
+## Incidencia CI — 2026-12-09
+- Run 48297287927, job 148279944970: falló en instalación de dependencias, antes de servir V2; sin capturas ni resultados de navegador. Log: Playwright 1.58.2 no admite Chromium en ubuntu26.04-x64.
+- Corregido únicamente el runner de CI: ubuntu-24.04 en commit b260fbbadc454d1dd50698fe974f31d9f2b60dcd. Sin cambios en V2 ni producción.
+- Siguiente paso: verificar la nueva ejecución, leer resultados reales, completar pruebas y auditoría visual. No confundir un fallo de infraestructura con un defecto de la invitación.
