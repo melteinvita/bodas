@@ -1,0 +1,8 @@
+/* Phase 9 contrast experiment. NOT linked to the guest invitation.
+ * A local change of text color only, with the approved typography and layout unchanged. */
+#page .moment-overline,
+#page .moment-date,
+#page .moment-note-sign,
+#page .moment-city,
+#page .moment-page-number,
+#page .moment-letter h1 em { color:#3f3024; }

@@ -1,0 +1,32 @@
+name: Black Tie phase 9 contrast experiment
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-contrast-audit.yml','tools/qa/black-tie-contrast.cjs','prototypes/black-tie/qa-contrast-candidate.css']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright pngjs
+          npx playwright install --with-deps chromium
+      - name: Sample actual rendered text backgrounds and geometry
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/contrast-http.log 2>&1 &
+          node tools/qa/black-tie-contrast.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-phase9-contrast
+          path: audit-evidence/
+          retention-days: 7

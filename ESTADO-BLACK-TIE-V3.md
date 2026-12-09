@@ -147,3 +147,6 @@ Run 48394264536: Chromium 48/48, Firefox 48/48, WebKit 48/48; total 144/144, cer
 
 ## Metodología universal — decisión 2026-12-09
 Anderson establece como estándar obligatorio para todas las invitaciones el proceso de finalización en 10 fases de Black Tie y un protocolo artístico previo con boceto visual obligatorio, tomando el Jardín como referencia de proceso. Consultar docs/MELTEINVITA-ESTANDAR-INVITACIONES.md. Aplicar sin alterar la identidad de cada diseño.
+
+## Fase 9 abierta — 2026-12-09
+Se aplica el estándar maestro recién aprobado. Resultados de fase 8 confirmados 144/144. Revisión de capturas a 390 px detecta contraste estimado insuficiente en tres textos de Moment (3,69/3,43/2,89:1). Candidato aislado de color, sin enlazar desde invitación; auditoría de contraste sobre fondo renderizado y geometría en cuatro anchuras. Pendiente resultado, aprobación visual, evaluación de rendimiento y puntuación. Ver docs/black-tie-phase9.md. Sin cambios en las entradas aprobadas ni producción.
