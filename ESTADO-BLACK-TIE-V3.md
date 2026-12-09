@@ -5,10 +5,10 @@ Base verificada: 3f856f2e2b7b160946b8ee842de266a72cdbe563 (feature/black-tie-v2)
 Blob original: e9f551fa5d83d7d7460060f5acabf21baa41e3b9. El commit de este documento registra la fase 2; consultar historial Git para su SHA.
  
 ## Estado
-- Fase 1: recuperación y comprobación documental/de código completadas; auditoría real en navegador, extracción de recursos y respaldo adicional independiente pendientes. No atribuir pruebas no ejecutadas.
+- Fase 1: recuperación y auditoría inicial completadas; respaldo independiente verificado, auditoría Chromium 40/40 a cuatro anchos, capturas revisadas. Ver docs/black-tie-v2.7.2-audit.md. Tres criterios no evaluados; extracción a archivos externos en V3.
 - Fase 2: dirección artística definida, pendiente de validación visual cuando existan prototipos. Se avanza por petición del responsable.
 - Fases 3–10: pendientes.
-- Único archivo nuevo en esta fase: ESTADO-BLACK-TIE-V3.md. No se altera el HTML aprobado, main ni producción.
+- Archivos añadidos/actualizados: ESTADO-BLACK-TIE-V3.md, docs/black-tie-v2.7.2-audit.md y .github/workflows/black-tie-original-audit.yml. No se altera el HTML aprobado, main ni producción.
  
 ## Concepto común
 Una noche reservada exclusivamente para vosotros. Gala privada de hotel histórico, alta costura, intimidad y exclusividad. Preservar el estuche original, banda, medallón, doble solapa, transición automática al interior, monograma, tipografía editorial, dress code, itinerario, Concierge, RSVP, correspondencia privada, Polaroids de invitados y cierre cinematográfico. No confundir con Édition Noire o After Midnight.
@@ -39,8 +39,15 @@ Mismo precio/categoría comercial, capacidades, calidad de animación, personali
 ## Evidencias y límites
 - Documento docs/black-tie-v2.md confirma aprobación estética 2026-12-07 y nota histórica subjetiva 9,5/10.
 - Fetch del HTML original confirmó blob indicado, 1.680.458 caracteres (1.680.797 bytes documentados), 14 referencias data URI detectadas en inspección compacta; no se volcaron cadenas Base64 al contexto. Secciones home, portraits, story, program, details, rsvp, memories y agradecimientos.
-- No se ha renderizado ni probado V3 en navegador; no hay puntuaciones nuevas, capturas ni pruebas funcionales.
+- V3 no se ha renderizado ni probado aún; V2.7.2 sí, en Chromium. 40/40 comprobaciones, 0 errores JS, cuatro resoluciones. Nota artística independiente 9,26/10 (8 criterios visuales); 9,5/10 histórica. No hay nota global completa.
 - No se necesitan nuevas fotos ni recursos decorativos en esta fase. Decisiones de composición son propuestas de dirección, no evidencia de resultado visual.
  
 ## Siguiente paso
-Completar auditoría original pendiente; extraer recursos a archivos independientes sin pérdida de calidad y verificar fidelidad. Fase 3: evolucionar The Editorial conservando el diseño original; probar apertura y recorrido, móvil y escritorio. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
+Fase 1 cerrada. Extraer recursos a archivos independientes sin pérdida de calidad y verificar fidelidad. Fase 3: evolucionar The Editorial conservando el diseño original; probar apertura y recorrido, móvil y escritorio. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
+
+## Cierre de auditoría original — 2026-12-09
+- Respaldo independiente idéntico: backup/black-tie-v2.7.2-2026-12-09, SHA 3f856f2e2b7b160946b8ee842de266a72cdbe563. SHA-256 comprobado en Actions.
+- Run válido 48332739645, job 148405360978, 40/40 checks a 320/390/768/1440 px, 0 errores JavaScript. Capturas revisadas; evidencia descargada desde artefacto 16298203422 (retención 7 días).
+- Informe y notas completas: docs/black-tie-v2.7.2-audit.md, commit 68f3342131eddf913f6779358b97cecf9012764b. Workflow corregido en 495b6f5c3f888aaae76c8b61150e60f2f9e454ad.
+- Prioridades V3: protagonismo temprano de novios 8,6; legibilidad 8,8; facilidad RSVP 8,8; personalización 3,0; CORE 4,0. Animaciones visuales, rendimiento real y accesibilidad completa sin nota. No confundir 40/40 checks con CORE completo ni certificación comercial.
+- Fase 2 dirección definida. Próxima fase 3. No modificar original ni producción. No fusionar.
