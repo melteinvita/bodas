@@ -1,0 +1,38 @@
+name: French Romance V2 baseline audit
+on:
+  push:
+    branches: [feature/french-romance-v3-adaptive]
+    paths: ['tools/qa/french-v2-audit.cjs', '.github/workflows/french-v2-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Serve immutable V2 baseline
+        run: |
+          git worktree add --detach /tmp/french-v2 55e2f2ebfdfef486216b1c95b899b67636d0ff63
+          cd /tmp/french-v2
+          python3 -m http.server 8147 --bind 127.0.0.1 > /tmp/french-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/invitacion.html >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Browser baseline
+        run: node tools/qa/french-v2-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: french-v2-baseline
+          path: qa-french-v2/
+          retention-days: 14
