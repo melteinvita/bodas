@@ -7,7 +7,8 @@ Blob original: e9f551fa5d83d7d7460060f5acabf21baa41e3b9. El commit de este docum
 ## Estado
 - Fase 1: recuperación y auditoría inicial completadas; respaldo independiente verificado, auditoría Chromium 40/40 a cuatro anchos, capturas revisadas. Ver docs/black-tie-v2.7.2-audit.md. Tres criterios no evaluados; extracción a archivos externos en V3.
 - Fase 2: dirección artística definida, pendiente de validación visual cuando existan prototipos. Se avanza por petición del responsable.
-- Fases 3–10: pendientes.
+- Fase 3: primera implementación The Editorial guardada; 14 recursos extraídos verificados byte a byte; validación final de navegador en curso, no cerrada.
+- Fases 4–10: pendientes.
 - Archivos añadidos/actualizados: ESTADO-BLACK-TIE-V3.md, docs/black-tie-v2.7.2-audit.md y .github/workflows/black-tie-original-audit.yml. No se altera el HTML aprobado, main ni producción.
  
 ## Concepto común
@@ -39,11 +40,11 @@ Mismo precio/categoría comercial, capacidades, calidad de animación, personali
 ## Evidencias y límites
 - Documento docs/black-tie-v2.md confirma aprobación estética 2026-12-07 y nota histórica subjetiva 9,5/10.
 - Fetch del HTML original confirmó blob indicado, 1.680.458 caracteres (1.680.797 bytes documentados), 14 referencias data URI detectadas en inspección compacta; no se volcaron cadenas Base64 al contexto. Secciones home, portraits, story, program, details, rsvp, memories y agradecimientos.
-- V3 no se ha renderizado ni probado aún; V2.7.2 sí, en Chromium. 40/40 comprobaciones, 0 errores JS, cuatro resoluciones. Nota artística independiente 9,26/10 (8 criterios visuales); 9,5/10 histórica. No hay nota global completa.
+- V2.7.2 auditada en Chromium; V3 Editorial implementada y con pruebas de navegador iniciadas, resultado final aún no registrado. 40/40 comprobaciones, 0 errores JS, cuatro resoluciones. Nota artística independiente 9,26/10 (8 criterios visuales); 9,5/10 histórica. No hay nota global completa.
 - No se necesitan nuevas fotos ni recursos decorativos en esta fase. Decisiones de composición son propuestas de dirección, no evidencia de resultado visual.
  
 ## Siguiente paso
-Fase 1 cerrada. Extraer recursos a archivos independientes sin pérdida de calidad y verificar fidelidad. Fase 3: evolucionar The Editorial conservando el diseño original; probar apertura y recorrido, móvil y escritorio. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
+Fase 1 cerrada. Fase 3: terminar validación de The Editorial, revisar capturas y resultados antes de cerrar. Luego fase 4: The Private Moment. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
 
 ## Cierre de auditoría original — 2026-12-09
 - Respaldo independiente idéntico: backup/black-tie-v2.7.2-2026-12-09, SHA 3f856f2e2b7b160946b8ee842de266a72cdbe563. SHA-256 comprobado en Actions.
@@ -51,3 +52,11 @@ Fase 1 cerrada. Extraer recursos a archivos independientes sin pérdida de calid
 - Informe y notas completas: docs/black-tie-v2.7.2-audit.md, commit 68f3342131eddf913f6779358b97cecf9012764b. Workflow corregido en 495b6f5c3f888aaae76c8b61150e60f2f9e454ad.
 - Prioridades V3: protagonismo temprano de novios 8,6; legibilidad 8,8; facilidad RSVP 8,8; personalización 3,0; CORE 4,0. Animaciones visuales, rendimiento real y accesibilidad completa sin nota. No confundir 40/40 checks con CORE completo ni certificación comercial.
 - Fase 2 dirección definida. Próxima fase 3. No modificar original ni producción. No fusionar.
+
+## Fase 3 — The Editorial
+- Implementación: b8d1109fbee60554b92096bf474c4cf6614c0d26; ajuste focal y pie de foto: 526c6fba2848165d18e6e89ca2d582cc157ed973.
+- Prototipos en prototypes/black-tie/: editorial.html, reference.html (referencia externalizada sin cambios visuales intencionados), original-1.css, original-1.js, editorial.css, editorial.js, editorial-config.js, assets/ (12 WebP y 2 WOFF2).
+- HTML pasa de 1.680.458 a 24.357 caracteres (−98,55%); sin Base64. No confundir con peso total de la descarga. El paso Check lossless extracted assets del run 48336829023 concluyó success (14/14 byte a byte); SHA-256 del original también verificado.
+- La foto del primer baile se traslada de Polaroid a portada, el segundo retrato conserva su capítulo, el hotel continúa como fondo. CTA RSVP desde la portada, tipografía secundaria ligeramente mayor, configuración de fotos adicionales, foco X/Y y tratamiento mono/color reversible. No existe todavía interfaz de edición ni persistencia real.
+- Pruebas: .github/workflows/black-tie-editorial-audit.yml; runs 48336829023 y 48337024862 (último CSS). Comparación visual original/reference/editorial en cuatro anchos, regresión funcional, fotos adicionales y ajustes. Resultados de navegador pendientes de confirmar al registrar este punto. No afirmar igualdad píxel a píxel ni asignar nota artística nueva sin evidencias.
+- Original y producción intactos. CORE sigue en modo demo local; armonización en fase 6. No fusionar, no desplegar. Fase 4 solo después de comprobar fase 3.
