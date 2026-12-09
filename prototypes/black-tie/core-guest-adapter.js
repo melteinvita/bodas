@@ -27,5 +27,24 @@ function syncAccessibleNames(){
 }
 syncAccessibleNames();
 $('#lang').addEventListener('change',syncAccessibleNames);
+// Localize static accessible names that are not handled by data-t.
+const accessibleCopy={
+ es:{intro:'Invitación',menu:'Menú',nav:'Navegación de la invitación',language:'Idioma',count:'Cuenta atrás',scene:'Cristalería y luz de velas',progress:'Pasos de confirmación de asistencia',photo:'Fotografía ampliada',close:'Cerrar fotografía',scroll:'Continuar'},
+ en:{intro:'Invitation',menu:'Menu',nav:'Invitation navigation',language:'Language',count:'Countdown',scene:'Glassware and candlelight',progress:'RSVP steps',photo:'Enlarged photograph',close:'Close photograph',scroll:'Continue'},
+ val:{intro:'Invitació',menu:'Menú',nav:'Navegació de la invitació',language:'Idioma',count:'Compte arrere',scene:'Cristalleria i llum de ciris',progress:'Passos de confirmació d’assistència',photo:'Fotografia ampliada',close:'Tancar fotografia',scroll:'Continuar'}
+};
+function syncGuestLabels(){
+ const t=accessibleCopy[lang()]||accessibleCopy.es;
+ for(const [selector,key] of [['#intro','intro'],['#menu','menu'],['#navlinks','nav'],['#lang','language'],['#count','count'],['.gala-scene','scene'],['.rsvp-progress','progress'],['#photo-dialog','photo'],['#close-photo','close'],['a.scroll[aria-label]','scroll']]){for(const element of document.querySelectorAll(selector))element.setAttribute('aria-label',t[key])}
+}
+const menu=$('#menu'),nav=$('#navlinks');
+menu.setAttribute('aria-controls','navlinks');
+function closeMenu(){nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.focus({preventScroll:true})}
+for(const target of [menu,nav])target.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){e.preventDefault();e.stopPropagation();closeMenu()}});
+nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.detail!==0)return;const section=document.getElementById(a.hash.slice(1));const heading=section?.querySelector('h1,h2')||section;if(heading){if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}});
+const focusStyle=el('style');focusStyle.textContent='#page .memory-list summary:focus-visible{outline:2px solid #e8cba6;outline-offset:4px} #page .mc-card :is(button,input,select,textarea):focus-visible{outline:2px solid #60472d;outline-offset:3px}';document.head.append(focusStyle);
+syncGuestLabels();
+$('#lang').addEventListener('change',syncGuestLabels);
+
 
 })();

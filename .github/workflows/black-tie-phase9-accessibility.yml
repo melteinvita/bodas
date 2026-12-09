@@ -2,7 +2,7 @@ name: Black Tie phase 9 accessibility states
 on:
   push:
     branches: [feature/black-tie-v3-adaptive]
-    paths: ['.github/workflows/black-tie-phase9-accessibility.yml','tools/qa/black-tie-phase9-accessibility.cjs']
+    paths: ['.github/workflows/black-tie-phase9-accessibility.yml','tools/qa/black-tie-phase9-accessibility.cjs','prototypes/black-tie/core-guest-adapter.js']
   workflow_dispatch:
 permissions:
   contents: read
