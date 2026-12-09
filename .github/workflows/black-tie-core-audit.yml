@@ -1,0 +1,46 @@
+name: Black Tie CORE phase 6
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-core-audit.yml','prototypes/core/**','prototypes/black-tie/*-core.html','prototypes/black-tie/core-*.js','prototypes/black-tie/core-*.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and original integrity
+        run: |
+          echo '6ac405967934886025caf146da71f3c34fa1c577793b3661a5766777226c04ca  black-tie-private-gala-v2.7.2.html' | sha256sum -c
+          for f in prototypes/core/*.js prototypes/black-tie/core-*.js; do node --check "$f"; done
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('prototypes/black-tie')
+          for a,b in [('editorial-case-v3.3.html','editorial-core.html'),('private-moment-case-v3.3.html','private-moment-core.html'),('private-promise.html','signature-core.html')]:
+              orig=(p/a).read_text()
+              new=(p/b).read_text()
+              assert new.split('</head>')[0].removesuffix('<link rel="stylesheet" href="../core/core.css"/>')==orig.split('</head>')[0]
+              assert new.split('</head>')[1].split('<script src="core-bootstrap.js">')[0]==orig.split('</head>')[1].split('</body>')[0]
+          print('Approved markup retained; only common CSS/script includes appended')
+          PY
+      - name: Install browser
+        run: |
+          npm install --no-save playwright pngjs
+          npx playwright install --with-deps chromium
+      - name: CORE browser audit
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/core-http.log 2>&1 &
+          node tools/qa/black-tie-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-core-phase6
+          path: audit-evidence/
+          retention-days: 7
