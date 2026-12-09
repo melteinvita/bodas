@@ -8,7 +8,7 @@ Fecha: 2026-12-09. Alcance: prototipo local. No despliegue, no fusión, no cambi
 | Fase | Estado | Evidencia / pendiente |
 |---|---|---|
 | 1 Recuperación | SUPERADA Y VERIFICADA | Línea base, árbol, rutas, CI y artefacto localizados; inspección visual reservada para fase 2. |
-| 2 Dirección artística | REALIZADA, PENDIENTE DE VERIFICACIÓN | Recuperar capturas, comparar identidad y fijar contrato adaptativo. |
+| 2 Dirección artística | INCOMPLETA | Capturas evaluadas; desequilibrio de portadas; contrato propuesto y refinamiento pendiente de autorización. |
 | 3 The Story | INCOMPLETA | Validación de fotos y tratamientos reversibles. |
 | 4 The Moment | INCOMPLETA | Validación de fotos escasas y pequeñas. |
 | 5 The Essence | INCOMPLETA | Equivalencia emocional sin fotos personales. |
@@ -32,4 +32,17 @@ Total 60715 bytes, reducción 99,30 % frente a V5 histórico (8626999 bytes). No
 ## Decisiones y límites
 Conservar estética original, papelería, postal, sobre, novios protagonistas. Tres composiciones de igual valor; fotos no obligatorias; originales y encuadres reversibles; elección manual. CORE común, 18 meses y mensajes al inicio; aniversario de cápsula solo hipótesis demo. Sin puntuaciones nuevas, sin excepciones autorizadas. No se ha modificado código de invitación. Sin acceso a pruebas físicas nuevas ni inspección visual en este bloque. No certificar backend, seguridad, sincronización ni producción.
 ## Siguiente acción exacta
-Fase 2: recuperar las capturas del CI antes de que expiren, revisar las tres portadas y recorrido móvil, comparar motivos y equivalencia emocional, redactar contrato de identidad y comprobar si existe desequilibrio real. No alterar arte sin autorización. Mantener salidas textuales acotadas, nunca Base64 ni blobs masivos. 
+Presentar refinamientos visuales de The Moment y The Essence conservando el sobre y la identidad; validar sin controles de QA visibles, con capturas equivalentes y aprobación artística de Anderson. No modificar código artístico antes de aprobación.
+
+## Fase 2 — Evaluación visual V5.2 (2026-12-09)
+Recuperado ZIP original de CI, [artefacto 16278492557](https://github.com/melteinvita/bodas/actions/runs/48293678910/artifacts/16278492557): 27 PNG, tres composiciones, 320/390/1440 px, sobre/portada/RSVP. Inspección comparativa de portadas y RSVP móvil; sobre compartido observado. Capturas estáticas de CI, no una prueba nueva ni recorrido completo. Scroll de captura puede diferir entre composiciones.
+| Composición | Nota provisional de portada | Observación |
+|---|---:|---|
+| The Story | 9,3 | Foto a sangre, nombres sans monumentales y narrativa visual potente; probar fotos ordinarias. |
+| The Moment | 8,7 | Foto impresa inclinada, papel marfil y nombres vino; excesiva separación vertical entre foto y nombres. |
+| The Essence | 8,0 | Monograma circular vino, nombres serif, papel marfil; escala y separación debilitan jerarquía, sin retratos ficticios. |
+Notas subjetivas de portada, no puntuaciones globales ni certificación fase 9. Barra negra de QA y selector de composiciones visibles en capturas de Moment/Essence, no en la captura equivalente de Story; no confundir con estética final ni asegurar que Story carece de controles. Repetir capturas en modo invitado comparable. Selector visible ES/EN, falta verificar valenciano. RSVP a 390 dos columnas y a 320 una, confirmación local visible en las tres; no acredita facilidad de localizar el formulario ni todas las funciones CORE. Animación y recorrido emocional completo no evaluables con capturas estáticas.
+### Contrato artístico propuesto
+Identidad cotidiana, íntima, editorial y cercana. Mantener papel, lacre, sombras, paleta vino/marfil, narrativa compartida, postal, sobre, novios protagonistas. Story: fotografía a sangre cuando proceda y recuerdos adicionales; Moment: recuerdo impreso con encuadre y escala adaptativos para fotos escasas/de baja resolución; Essence: nombres, monograma y papelería como relato propio, sin retratos ficticios ni huecos vacíos. Igual valor y CORE, elección manual y recomendación, originales conservados y tratamientos reversibles. No copiar otra identidad ni añadir ornamentos arbitrarios.
+### Propuesta pendiente
+Story: conservar estética. Moment: reforzar continuidad foto/nombres sin ampliar imágenes pequeñas. Essence: jerarquía más protagonista de nombres y monograma, reducir vacío y repetición de fecha; explorar composición tipográfica/papelería propia. No cambiar sobre. Presentar bocetos o pruebas comparables antes de adoptar. Separar controles de prueba del recorrido invitado. Fase 2 INCOMPLETA: no cumple aún igualdad artística ni objetivo mínimo 9 en portadas. No se modificó código ni estética.
