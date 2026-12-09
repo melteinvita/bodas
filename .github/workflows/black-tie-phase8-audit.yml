@@ -1,0 +1,38 @@
+name: Black Tie phase 8 integral multi-engine audit
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-phase8-audit.yml','tools/qa/black-tie-phase8.cjs','prototypes/black-tie/*-core.html','prototypes/black-tie/core-*.js','prototypes/core/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify integral guest experience
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/phase8-http.log 2>&1 &
+          node tools/qa/black-tie-phase8.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-phase8-${{ matrix.engine }}
+          path: audit-evidence/
+          retention-days: 7
