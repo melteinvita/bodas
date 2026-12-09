@@ -1,0 +1,39 @@
+/* Black Tie V3.1 — artisan case candidate. Scope: intro only.
+   Material and finishing changes; preserve geometry, animation and shared engine. */
+#intro{
+  --case-paper:url('assets/v3.1/black-tie-paper.webp');
+  --case-ribbon:url('assets/v3.1/black-tie-ribbon.webp');
+  --case-medallion:url('assets/v3.1/black-tie-medallion.webp');
+  --case-ivory:url('assets/v3.1/black-tie-ivory.webp');
+}
+#intro .case-base{
+  background:linear-gradient(145deg,#29251e33,#08070680),var(--case-paper) center/cover;
+  border-color:#6c5a48;
+  box-shadow:inset 0 0 0 3px #1a1713,inset 0 0 15px #000b,3px 4px 0 #100e0b;
+}
+#intro .case-panel{
+  background:linear-gradient(125deg,#d9ccb91b 0%,#d1c5ae08 32%,#0002 70%,#0005 100%),var(--case-paper) center/182px auto;
+  box-shadow:inset 0 1px 0 #e7d6b844,inset 0 -2px 3px #000b,inset 2px 0 3px #0004;
+}
+#intro .panel-right{
+  background:linear-gradient(125deg,#d4c7b012,#0001 50%,#0006),var(--case-paper) center/182px auto;
+}
+#intro .case-panel svg{color:#b49c79;opacity:.19;filter:none;}
+#intro .panel-border{border:1px solid #aa967a73;box-shadow:inset 0 0 0 2px #100e0c65;}
+#intro .satin-band{
+  background:linear-gradient(90deg,#0009 0%,#c6baa322 9%,#fff0 22%,#0000 77%,#fff1 91%,#000a),var(--case-ribbon) center/auto 140px repeat;
+  box-shadow:1px 2px 5px #000b,-1px 0 3px #0008;
+}
+#intro .satin-band:before{background:none;opacity:1;border-left:1px solid #b0a18a38;border-right:1px solid #100e0ba0;}
+#intro .gala-medal{
+  background:var(--case-medallion) center/contain no-repeat;
+  border:0;box-shadow:none;
+  filter:drop-shadow(1px 3px 4px #000b);
+}
+#intro .medal-inner{border:0;background:transparent;box-shadow:none;}
+#intro .gala-medal .monogram{color:#5d4834;text-shadow:0 1px 0 #f7e9cdb0,0 -1px 0 #30241655;}
+#intro .medal-stars{color:#6b523d;}
+#intro .case-card{
+  background:linear-gradient(125deg,#f3e5c72e,#b9986d22),var(--case-ivory) center/cover;
+  border-color:#cbb59a;
+}

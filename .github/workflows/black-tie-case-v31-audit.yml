@@ -1,0 +1,95 @@
+name: Black Tie Artisan case V3.1
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-case-v31-audit.yml', 'prototypes/black-tie/case-v3.1.css', 'prototypes/black-tie/*-case-v3.1.html', 'prototypes/black-tie/assets/v3.1/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original and new material bytes
+        run: |
+          echo '6ac405967934886025caf146da71f3c34fa1c577793b3661a5766777226c04ca  black-tie-private-gala-v2.7.2.html' | sha256sum -c
+          echo '7e493516e8bee039dc599506e7a0d0c8430a8136d306e3883ec2c3e9e459d3b8  prototypes/black-tie/assets/v3.1/black-tie-ivory.webp' | sha256sum -c
+          echo '0796a8809b254e9e11193b28e3e1156160a5ae394bdb636285f024c9be84d0e8  prototypes/black-tie/assets/v3.1/black-tie-medallion.webp' | sha256sum -c
+          echo 'c71a03829aa42754c45cb54e02ae5cfe849454db20b73b160543722e648d8e45  prototypes/black-tie/assets/v3.1/black-tie-paper.webp' | sha256sum -c
+          echo '7e44ebb9d5574d5414f7b6201655e177a67502175d2f9a1e367a79f3508004b7  prototypes/black-tie/assets/v3.1/black-tie-ribbon.webp' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('prototypes/black-tie')
+          for n in ('editorial','private-moment','signature'):
+              before=(p/(n+'.html')).read_text()
+              after=(p/(n+'-case-v3.1.html')).read_text()
+              assert after==before.replace('</head>','<link rel="stylesheet" href="case-v3.1.css"/></head>'), n
+          print('All three original documents preserved; candidate HTML differs only by one CSS link')
+          PY
+      - name: Install browser
+        run: |
+          npm install --no-save playwright pngjs
+          npx playwright install --with-deps chromium
+      - name: Browser audit
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/blacktie-http.log 2>&1 &
+          cat > audit-case.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          const {PNG}=require('pngjs');
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const root='http://127.0.0.1:8123/prototypes/black-tie/';
+          const names=['editorial','private-moment','signature'];
+          const sizes=[320,390,768,1440];
+          const results=[];
+          function diff(a,b){const x=PNG.sync.read(a),y=PNG.sync.read(b);assert.equal(x.width,y.width);assert.equal(x.height,y.height);let d=0;for(let i=0;i<x.data.length;i+=4){if(x.data[i]!==y.data[i]||x.data[i+1]!==y.data[i+1]||x.data[i+2]!==y.data[i+2]||x.data[i+3]!==y.data[i+3])d++}return d/(x.width*x.height)}
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const width of sizes){
+                for(const name of names){
+                  const context=await browser.newContext({viewport:{width,height:width<768?844:900},reducedMotion:'reduce'});
+                  const a=await context.newPage(),b=await context.newPage(),errors=[];
+                  b.on('pageerror',e=>errors.push(String(e)));
+                  b.on('response',r=>{if(r.status()>=400&&r.url().includes('/assets/v3.1/'))errors.push(r.status()+' '+r.url())});
+                  for(const [p,file] of [[a,name+'.html'],[b,name+'-case-v3.1.html']]){p.setDefaultTimeout(6000);await p.goto(root+file);await p.evaluate(()=>document.fonts.ready)}
+                  const checks=[];
+                  const test=async(n,f)=>{try{await f();checks.push({name:n,pass:true})}catch(e){checks.push({name:n,pass:false,error:String(e)})}};
+                  await test('original locked; candidate locked',async()=>{for(const p of [a,b])assert.equal(await p.locator('#page').evaluate(x=>x.inert),true)});
+                  await test('four artisan textures decode',async()=>{for(const file of ['black-tie-paper','black-tie-ribbon','black-tie-medallion','black-tie-ivory'])assert.ok(await b.evaluate(async url=>{const i=new Image();i.src=url;await i.decode();return i.naturalWidth>0},root+'assets/v3.1/'+file+'.webp'))});
+                  await test('same geometry and monogram',async()=>{for(const selector of ['.gala-case','.case-panel','.satin-band','.gala-medal']){const f=async p=>await p.locator(selector).first().evaluate(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(x=>Math.round(x*100)/100)});assert.deepEqual(await f(a),await f(b),selector)}assert.equal(await a.locator('.gala-medal .monogram').textContent(),await b.locator('.gala-medal .monogram').textContent())});
+                  const orig=await a.screenshot({animations:'disabled'}),next=await b.screenshot({animations:'disabled'});
+                  fs.writeFileSync('audit-evidence/'+name+'-'+width+'-original.png',orig);fs.writeFileSync('audit-evidence/'+name+'-'+width+'-artisan.png',next);
+                  const introDifference=diff(orig,next);
+                  await test('material appearance differs',async()=>assert.ok(introDifference>0.01));
+                  await test('reduced motion case opens automatically',async()=>{await b.locator('#case-open').click();await b.locator('#intro').waitFor({state:'hidden'});assert.equal(await b.locator('#page').evaluate(x=>x.inert),false)});
+                  await a.locator('#skip').click();await a.locator('#intro').waitFor({state:'hidden'});
+                  for(const p of [a,b])await p.evaluate(()=>document.fonts.ready);
+                  const heroDifference=diff(await a.screenshot({animations:'disabled'}),await b.screenshot({animations:'disabled'}));
+                  await test('interior first screen pixel identical',async()=>assert.equal(heroDifference,0));
+                  await test('RSVP and language retained',async()=>{assert.equal(await b.locator('#rsvp-form').count(),1);await b.locator('#lang').selectOption('en');assert.equal(await b.locator('html').getAttribute('lang'),'en');await b.locator('#lang').selectOption('es')});
+                  await test('no horizontal overflow',async()=>assert.ok(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)));
+                  await test('replay and skip',async()=>{await b.locator('#replay').click();await b.locator('#intro').waitFor({state:'visible'});await b.locator('#skip').click();await b.locator('#intro').waitFor({state:'hidden'})});
+                  if(width===390||width===1440){
+                    await test('full opening animation and automatic transition',async()=>{await b.emulateMedia({reducedMotion:'no-preference'});await b.locator('#replay').click();await b.locator('#intro').waitFor({state:'visible'});const reduced=b.locator('#reduce');if(await reduced.isChecked())await reduced.uncheck();await b.locator('#open').click();await b.waitForTimeout(600);assert.ok(await b.locator('#intro').evaluate(e=>e.classList.contains('opening')));if(name==='signature')await b.screenshot({path:'audit-evidence/'+width+'-opening.png'});await b.locator('#intro').waitFor({state:'hidden',timeout:6000});assert.equal(await b.locator('#page').evaluate(e=>e.inert),false)});
+                  }
+                  results.push({name,width,introDifference,heroDifference,checks,errors});console.log('CASE_RESULT '+JSON.stringify(results.at(-1)));fs.writeFileSync('audit-evidence/results.json',JSON.stringify(results,null,2));await context.close();
+                }
+              }
+              console.log('CASE_TOTAL '+JSON.stringify({cases:results.length,checks:results.reduce((n,r)=>n+r.checks.length,0),passed:results.reduce((n,r)=>n+r.checks.filter(c=>c.pass).length,0),errors:results.flatMap(r=>r.errors),maxHeroDifference:Math.max(...results.map(r=>r.heroDifference))}));
+              if(results.some(r=>r.errors.length||r.checks.some(c=>!c.pass)))process.exitCode=1;
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node audit-case.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-artisan-case-audit
+          path: audit-evidence/
+          retention-days: 7
