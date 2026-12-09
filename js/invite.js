@@ -781,8 +781,8 @@
       var list = window.Store.loadRsvp(storeSlug);
       list.unshift(Object.assign({ id: Date.now(), demo: true }, payload));
       window.Store.saveRsvp(storeSlug, list);
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'RSVP_ADDED', payload: payload }, '*');
+      if (isPreview && window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'RSVP_ADDED', payload: payload }, location.origin);
       }
       window.setTimeout(finishSuccess, 350);
       return;
@@ -904,8 +904,8 @@
   });
 
   window.addEventListener('message', function (ev) {
-    if (!ev.data) return;
-    if (ev.data.type === 'UPDATE_INVITE') {
+    if (!isPreview || window.parent===window || ev.source!==window.parent || ev.origin!==location.origin || !ev.data) return;
+    if (ev.data.type === 'UPDATE_INVITE' && ev.data.payload && typeof ev.data.payload==='object' && !Array.isArray(ev.data.payload)) {
       renderInvitation(ev.data.payload, { replayEnvelope: !!ev.data.replayEnvelope });
       removePreload();
     } else if (ev.data.type === 'REPLAY_ENVELOPE') {

@@ -3,7 +3,13 @@
  * Local storage is NOT secure sealing or shared backend. */
 (function(){
 'use strict';
-const KEY='melteinvita:core-demo:french-romance:v1';
+const policy=window.MelCorePolicy;
+const params=new URLSearchParams(location.search);
+const scope=policy.demoScope(params.get('coreWedding'));
+const KEY='melteinvita:core-demo:'+scope+':v2';
+const guest=d=>d.groups?.find(x=>x.id===params.get('grupo'))?.id||window.Store.clientId('core-demo-'+scope);
+const valid=d=>params.has('grupo')?!!d.groups?.some(x=>x.id===params.get('grupo')):d.guestMode!=='named';
+const mine=(list,d)=>list.filter(x=>x.owner===guest(d));
 const defaults=()=>({stage:'auto',songs:[],letters:[],must:'',banned:''});
 const allowed=['auto','before','day','after','anniversary','expired'];
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -15,7 +21,7 @@ en:{tag:'A memory for us',music:'Our wedding soundtrack',intro:'What song should
 };
 const read=()=>{try{return Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return defaults()}};
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch{return false}}
-const phase=d=>allowed.includes(d.stage)&&d.stage!=='auto'?d.stage:Date.now()>=Date.parse('2028-12-12T12:30:00+01:00')?'expired':Date.now()>=Date.parse('2028-06-12T12:30:00+02:00')?'anniversary':Date.now()>=Date.parse('2027-06-13T04:00:00+02:00')?'after':Date.now()>=Date.parse('2027-06-12T12:30:00+02:00')?'day':'before';
+const phase=d=>allowed.includes(d.stage)&&d.stage!=='auto'?d.stage:policy.phase(d.wedding||window.DEFAULT_WEDDING_DATA);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 function match(raw){const n=norm(raw);const matches=catalog.map(c=>[n===norm(c[0])||n===norm(c[0]+' '+c[1])?20:n.includes(norm(c[0]))?10:0,c]).sort((a,b)=>b[0]-a[0]);return matches[0][0]>=10&&matches[0][0]>matches[1][0]?matches[0][1]:null}
 function plan(d){
@@ -38,27 +44,28 @@ function btn(label,fn){const n=node('button',label,'mc-button');n.type='button';
 function status(){const n=node('p','','mc-status');n.setAttribute('role','status');return n}
 function renderGuest(lang){
  const root=document.getElementById('mel-core-demo');if(!root)return;
- const t=copy[lang]||copy.es,d=read(),now=phase(d);root.replaceChildren();root.hidden=now==='expired';
- const jump=document.getElementById('mc-song-jump');if(jump){jump.textContent=t.music;jump.hidden=now!=='before';}
+ const t=copy[lang]||copy.es,d=read(),now=phase(d);root.replaceChildren();root.hidden=now==='expired'||!valid(d);
+ const jump=document.getElementById('mc-song-jump');if(jump){jump.textContent=t.music;jump.hidden=now!=='before'||!valid(d);}
  root.append(node('p',t.tag,'mc-kicker'),node('h2',t.music),node('p',t.demo,'mc-demo-notice'));
+ if(!valid(d))return;
  if(now!=='before'){root.append(node('p',t.phase));return}
  const music=node('div',null,'mc-card'),song=input();song.id='mc-song';song.maxLength=160;
  const moment=node('select');moment.id='mc-moment';for(const [v,label] of [['any',t.any],['Cóctel',t.cocktail],['Cena',t.dinner],['Fiesta',t.party]])moment.add(new Option(label,v));
  const info=status();music.append(node('p',t.intro),field(t.song,song),field(t.moment,moment),btn(t.save,()=>{
-   const state=read();if(phase(state)!=='before'||!song.value.trim())return;
+   const state=read();if(phase(state)!=='before'||!valid(state)||!song.value.trim())return;
    const raw=song.value.trim(),matchKey=x=>{const c=match(x);return norm(c?c[0]+' '+c[1]:x)};
-   if(state.songs.some(x=>matchKey(x.raw)===matchKey(raw))){info.textContent=t.duplicate;return}
-   if(state.songs.length>=3){info.textContent=t.three;return}
-   state.songs.push({raw,moment:moment.value});if(!save(state)){info.textContent=t.failed;return}song.value='';info.textContent=t.saved;renderList();
+   if(mine(state.songs,state).some(x=>matchKey(x.raw)===matchKey(raw))){info.textContent=t.duplicate;return}
+   if(mine(state.songs,state).length>=3){info.textContent=t.three;return}
+   state.songs.push({id:crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),owner:guest(state),raw,moment:moment.value});if(!save(state)){info.textContent=t.failed;return}song.value='';info.textContent=t.saved;renderList();
  }),info);
- const list=node('ul',null,'mc-songs');function renderList(){list.replaceChildren();read().songs.forEach((s,i)=>{const li=node('li',s.raw+' · '+({any:t.any,'Cóctel':t.cocktail,'Cena':t.dinner,'Fiesta':t.party}[s.moment]||t.any));const remove=btn('×',()=>{const state=read();if(phase(state)!=='before')return;state.songs.splice(i,1);if(save(state))renderList();else info.textContent=t.failed});remove.setAttribute('aria-label',(lang==='en'?'Remove ':lang==='val'?'Eliminar ':'Eliminar ')+s.raw);li.append(remove);list.append(li)})}renderList();music.append(list);root.append(music);
+ const list=node('ul',null,'mc-songs');function renderList(){list.replaceChildren();mine(read().songs,read()).forEach((s)=>{const li=node('li',s.raw+' · '+({any:t.any,'Cóctel':t.cocktail,'Cena':t.dinner,'Fiesta':t.party}[s.moment]||t.any));const remove=btn('×',()=>{const state=read();if(phase(state)!=='before'||!valid(state))return;state.songs=state.songs.filter(x=>x.id!==s.id||x.owner!==guest(state));if(save(state))renderList();else info.textContent=t.failed});remove.setAttribute('aria-label',(lang==='en'?'Remove ':lang==='val'?'Eliminar ':'Eliminar ')+s.raw);li.append(remove);list.append(li)})}renderList();music.append(list);root.append(music);
  const letter=node('div',null,'mc-card');letter.append(node('h3',t.letter),node('p',t.letterInfo),node('p',t.optional,'mc-small'));
- const areas=[];for(const [type,label] of [['wedding',t.wedding],['anniversary',t.capsule]]){const a=node('textarea');a.id='mc-letter-'+type;a.maxLength=500;a.rows=3;a.value=d.letters.find(m=>m.type===type)?.body||'';areas.push([type,a]);letter.append(field(label,a))}
- const out=status();letter.append(btn(t.seal,()=>{const state=read();if(phase(state)!=='before')return;state.letters=areas.filter(([_,a])=>a.value.trim()).map(([type,a])=>({type,body:a.value.trim()}));out.textContent=save(state)?t.saved:t.failed}),out);root.append(letter);
+ const areas=[];for(const [type,label] of [['wedding',t.wedding],['anniversary',t.capsule]]){const a=node('textarea');a.id='mc-letter-'+type;a.maxLength=500;a.rows=3;a.value=mine(d.letters,d).find(m=>m.type===type)?.body||'';areas.push([type,a]);letter.append(field(label,a))}
+ const out=status();letter.append(btn(t.seal,()=>{const state=read();if(phase(state)!=='before'||!valid(state))return;const owner=guest(state);state.letters=state.letters.filter(x=>x.owner!==owner).concat(areas.filter(([_,a])=>a.value.trim()).map(([type,a])=>({owner,type,body:a.value.trim()})));out.textContent=save(state)?t.saved:t.failed}),out);root.append(letter);
 }
 function initGuest(event){if(new URLSearchParams(location.search).get('demo')!=='french-romance'||event.detail?.data?.template!=='french-romance')return;let root=document.getElementById('mel-core-demo');if(!root){root=node('section',null,'section mc-demo');root.id='mel-core-demo';document.getElementById('sec-rsvp').after(root)}const old=document.getElementById('rsvp-song');if(old){old.value='';old.disabled=true;const box=document.getElementById('rsvp-song-group');if(box)box.hidden=true;let jump=document.getElementById('mc-song-jump');if(!jump){jump=node('a','');jump.id='mc-song-jump';jump.href='#mel-core-demo';document.getElementById('sec-rsvp').append(jump)}}renderGuest(event.detail.lang||document.documentElement.lang||'es')}
 document.addEventListener('wedding:rendered',initGuest);
 document.addEventListener('idioma:cambiado',e=>renderGuest(e.detail.lang));
 window.addEventListener('storage',e=>{if(e.key===KEY)renderGuest(document.documentElement.lang||'es')});
-window.MelCoreDemo={read,save,phase,plan,allowed};
+window.MelCoreDemo={read,save,phase,plan,allowed,key:KEY,scope,guest,valid};
 })();

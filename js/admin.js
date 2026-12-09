@@ -263,7 +263,7 @@
         type: 'UPDATE_INVITE',
         payload: state,
         replayEnvelope: !!replayEnvelope
-      }, '*');
+      }, location.origin);
     }
     updateInviteLink();
   }
@@ -545,7 +545,7 @@
       syncAndPreview(true);
       var iframe = el('preview-iframe');
       if (iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: 'REPLAY_ENVELOPE' }, '*');
+        iframe.contentWindow.postMessage({ type: 'REPLAY_ENVELOPE' }, location.origin);
       }
       showToast('✉️ Sobre cerrado en la vista previa: toca el sello para abrirlo.');
     });
@@ -718,7 +718,7 @@
   }
 
   window.addEventListener('message', function (ev) {
-    if (!ev.data) return;
+    if (ev.origin!==location.origin || ev.source!==el('preview-iframe')?.contentWindow || !ev.data) return;
     if (ev.data.type === 'RSVP_ADDED') {
       rsvpList = window.Store.loadRsvp(slug);
       renderRsvpTable();
