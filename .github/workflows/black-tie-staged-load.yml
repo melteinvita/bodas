@@ -1,0 +1,32 @@
+name: Black Tie phase 7 staged loading experiment
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-staged-load.yml','tools/qa/black-tie-staged-load.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Compare baseline and staged candidate (test-only)
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/load-http.log 2>&1 &
+          node tools/qa/black-tie-staged-load.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-phase7-staged-load
+          path: audit-evidence/
+          retention-days: 7

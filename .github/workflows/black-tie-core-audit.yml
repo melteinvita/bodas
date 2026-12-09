@@ -31,6 +31,8 @@ jobs:
               new=(p/b).read_text()
               new=re.sub(r'<link rel="preload" as="image" href="assets/v3\.[14]/black-tie-(?:paper|ribbon|medallion)\.webp" fetchpriority="high">','',new)
               new=new.replace('<link rel="stylesheet" href="case-v3.4-optimized.css"/>','')
+              if b=='private-moment-core.html':
+                  new=new.replace('<link rel="stylesheet" href="moment-accessibility.css"/>','')
               new=new.replace('fetchpriority="auto"','fetchpriority="high"')
               assert new.split('</head>')[0].removesuffix('<link rel="stylesheet" href="../core/core.css"/>')==orig.split('</head>')[0]
               assert new.split('</head>')[1].split('<script src="core-bootstrap.js">')[0]==orig.split('</head>')[1].split('</body>')[0]

@@ -17,13 +17,15 @@ async function sample(page,selector){
 async function geometry(p){return p.evaluate(()=>Object.fromEntries(['#home','.moment-letter','.moment-letter h1','.moment-memory','.moment-cta','#portraits','.moment-page','#rsvp','#memories'].map(s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return [s,[b.x+scrollX,b.y+scrollY,b.width,b.height]]})))}
 (async()=>{const browser=await chromium.launch();try{for(const width of [320,390,768,1440]){const c=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'}),p=await c.newPage();p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(String(e)));try{
 await p.goto(root+'private-moment-core.html');await p.locator('#skip').click();await p.locator('#intro').waitFor({state:'hidden'});await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('#page img[src]')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))});
-const beforeGeometry=await geometry(p),before=[],after=[],control=[];
+const linked=await p.locator('link[href="moment-accessibility.css"]').count();assert.equal(linked,1,'contrast correction not linked');const afterGeometry=await geometry(p),before=[],after=[],control=[];
+for(const target of targets)after.push(await sample(p,target));
+await p.locator('link[href="moment-accessibility.css"]').evaluate(x=>x.disabled=true);
+const beforeGeometry=await geometry(p);
 for(const s of targets)before.push(await sample(p,s));
 for(const s of other)control.push(await sample(p,s));
 await p.evaluate(()=>window.scrollTo(0,0));if(width===390)await p.screenshot({path:'audit-evidence/moment-before.png'});
-await p.addStyleTag({path:'prototypes/black-tie/qa-contrast-candidate.css'});
-for(const s of targets)after.push(await sample(p,s));
-const afterGeometry=await geometry(p);assert.deepEqual(beforeGeometry,afterGeometry,'layout changed');
+await p.locator('link[href="moment-accessibility.css"]').evaluate(x=>x.disabled=false);
+assert.deepEqual(beforeGeometry,afterGeometry,'layout changed');
 await p.evaluate(()=>window.scrollTo(0,0));if(width===390)await p.screenshot({path:'audit-evidence/moment-candidate.png'});
 const row={width,before,after,control,geometryUnchanged:true,pass:after.every(x=>x.minimum>=4.5)};results.push(row);console.log('CONTRAST_CASE '+JSON.stringify({width,before:before.map(x=>[x.selector,Number(x.minimum.toFixed(2)),Number(x.median.toFixed(2))]),after:after.map(x=>[x.selector,Number(x.minimum.toFixed(2)),Number(x.median.toFixed(2))]),control:control.map(x=>[x.selector,Number(x.minimum.toFixed(2))]),geometryUnchanged:true,pass:row.pass}));
 }catch(e){errors.push(width+': '+String(e))}finally{fs.writeFileSync('audit-evidence/contrast.json',JSON.stringify({results,errors},null,2));await c.close()}}}finally{await browser.close()}console.log('CONTRAST_TOTAL '+JSON.stringify({cases:results.length,passed:results.filter(x=>x.pass).length,errors}));if(results.length!==4||results.some(x=>!x.pass)||errors.length)process.exitCode=1})().catch(e=>{console.error(e);process.exit(1)});
