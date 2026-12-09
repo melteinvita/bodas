@@ -174,3 +174,23 @@ body.theme-french-romance[data-fr-composition] #rsvp-form .consent-label{font-si
  body.theme-french-romance[data-fr-composition="promesses"] #fr-monogram .fr-initial-1{left:13px;top:8px}
  body.theme-french-romance[data-fr-composition="promesses"] #fr-monogram .fr-initial-2{right:10px;bottom:8px}
 }
+
+/* V3.05: clearer editorial pacing and first-screen confirmation. */
+body.theme-french-romance[data-fr-composition] #fr-letter-names{display:none}
+body.theme-french-romance[data-fr-composition="promesses"] #fr-letter-names{display:block;color:#794b43;font:italic 600 clamp(21px,4vw,27px)/1.2 var(--font-body);margin:0 auto 15px}
+body.theme-french-romance[data-fr-composition="promesses"] #fr-letter-sign{margin-bottom:3px}
+body.theme-french-romance[data-fr-composition] #fr-rsvp-link{min-height:44px}
+@media(max-width:600px){
+ body.theme-french-romance[data-fr-composition] #hero .hero-content{padding-top:32px;gap:8px}
+ body.theme-french-romance[data-fr-composition] #hero .hero-kicker{font-size:16px;line-height:1.26;max-width:25ch}
+ body.theme-french-romance[data-fr-composition] #hero .hero-script{margin:2px 0 4px;font-size:18px}
+ body.theme-french-romance[data-fr-composition] #hero .hero-names .hero-amp{margin:1px 0 3px}
+ body.theme-french-romance[data-fr-composition] #hero .hero-date-pill{padding:9px 16px;margin:6px 0}
+ body.theme-french-romance[data-fr-composition] #hero .hero-details{margin:8px 0 0}
+ body.theme-french-romance[data-fr-composition] #hero .hero-footnote{margin:4px 0;font-size:14px}
+ body.theme-french-romance[data-fr-composition] #fr-rsvp-link{margin-top:8px}
+ body.theme-french-romance[data-fr-composition="galerie"] #hero #hero-bg[data-orientation="portrait"]{width:min(100%,210px)}
+ body.theme-french-romance[data-fr-composition="promesses"] #hero .hero-content{padding:36px 25px 24px}
+ body.theme-french-romance[data-fr-composition="promesses"] #fr-vow{font-size:19px;line-height:1.36;margin-bottom:8px}
+ body.theme-french-romance[data-fr-composition="promesses"] #fr-letter-names{font-size:22px;margin-bottom:9px}
+}

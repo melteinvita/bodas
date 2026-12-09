@@ -54,6 +54,7 @@ function translate(){
  const cta=el('fr-rsvp-link');if(cta)cta.textContent=l.rsvp;
  const e=editorial[lang]||editorial.es;
  const letterSign=el('fr-letter-sign');if(letterSign)letterSign.textContent=e.sign;
+ const letterNames=el('fr-letter-names');if(letterNames)letterNames.textContent=[data.n1,data.n2].filter(Boolean).join(' & ');
  const title=el('sec-gallery')?.querySelector('h2');if(title)title.textContent=e.gallery;
  const caption=el('fr-location-caption');if(caption)caption.textContent=e.illustration;
  const folio=el('fr-folio');if(folio)folio.textContent=e[document.body.dataset.frComposition]||e.promesses;
@@ -93,7 +94,8 @@ function render(d,language){
  const stamp=create('span','fr-note-stamp',noteBox);stamp.setAttribute('aria-hidden','true');
  const vow=create('p','fr-vow',details);vow.textContent=d.message||'';
  const letterSign=create('p','fr-letter-sign',details);
- details.insertBefore(vow,el('hero-date-pill'));details.insertBefore(letterSign,el('hero-date-pill'));
+ const letterNames=create('p','fr-letter-names',details);
+ details.insertBefore(vow,el('hero-date-pill'));details.insertBefore(letterSign,el('hero-date-pill'));details.insertBefore(letterNames,el('hero-date-pill'));
  spread.insertBefore(bg,noteBox);
  bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!photos.length;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;
  if(photos.length){
