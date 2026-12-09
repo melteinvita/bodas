@@ -1,3 +1,6 @@
 # Fase 8 — auditoría integral Black Tie V3.4
 Tres composiciones aprobadas, mismo CORE de invitado y estuche V3.3 con texturas optimizadas V3.4.
 Pruebas de navegador Chromium, Firefox, WebKit (no equivalentes a Chrome/Safari/iOS físicos). Dos perfiles por motor y tres invitaciones: 18 casos previstos. Ocho grupos por caso (144 comprobaciones previstas), apertura ceremonial sin segundo clic, imágenes y overflow, idiomas, calendario real descargado, RSVP ausencia, actualización de asistencia, reproducción y reduced motion, foto ampliada o ausencia de retratos, estados temporales. Auditoría CORE de referencia 52/52 (incluye álbum, proyección, cartas, mesas y música en Chromium). Resultados pendientes. No certificar aún fase 8. Fallos detectados deberán corregirse y verificarse. Contraste manual pendiente, rendimiento de red lenta mejorable; no cambiar estética sin permiso. Panel universal y backend fuera del alcance local.
+
+## Resultados confirmados
+Run 48394264536: Chromium 48/48, Firefox 48/48, WebKit 48/48; total 144/144, cero errores registrados. Los móviles son emulados. La revisión de contraste de la fase 7 permanece abierta y cualquier corrección requiere nueva regresión. No declarar aprobación definitiva ni producción.

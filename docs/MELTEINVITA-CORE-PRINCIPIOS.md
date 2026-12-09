@@ -29,3 +29,6 @@ El CORE local no garantiza autenticación, confidencialidad, separación real en
 2. Construir la página comercial principal de MELTEINVITA.
 3. Construir el panel universal de novios y la integración segura del CORE, una sola vez para todas las invitaciones.
 Black Tie fase 6 cerrada en alcance local validado (48/48). No crear paneles específicos definitivos. Las ampliaciones de CORE se decidirán en el proyecto central.
+
+## Metodología universal — decisión 2026-12-09
+Anderson establece como estándar obligatorio para todas las invitaciones el proceso de finalización en 10 fases de Black Tie y un protocolo artístico previo con boceto visual obligatorio, tomando el Jardín como referencia de proceso. Consultar docs/MELTEINVITA-ESTANDAR-INVITACIONES.md. Aplicar sin alterar la identidad de cada diseño.
