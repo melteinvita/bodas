@@ -41,7 +41,17 @@ const menu=$('#menu'),nav=$('#navlinks');
 menu.setAttribute('aria-controls','navlinks');
 function closeMenu(){nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.focus({preventScroll:true})}
 for(const target of [menu,nav])target.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){e.preventDefault();e.stopPropagation();closeMenu()}});
-nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.detail!==0)return;const section=document.getElementById(a.hash.slice(1));const heading=section?.querySelector('h1,h2')||section;if(heading){if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}});
+// Intercept keyboard/assistive activation before the legacy menu handler and native fragment focus.
+nav.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||e.detail!==0)return;
+ const section=document.getElementById(a.hash.slice(1));if(!section||section.hidden)return;
+ const heading=section.querySelector('h1,h2')||section;
+ e.preventDefault();e.stopImmediatePropagation();
+ nav.hidden=true;menu.setAttribute('aria-expanded','false');
+ if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');
+ if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{}}
+ heading.focus({preventScroll:true});section.scrollIntoView({block:'start',behavior:'instant'});
+},true);
 const focusStyle=el('style');focusStyle.textContent='#page .memory-list summary:focus-visible{outline:2px solid #e8cba6;outline-offset:4px} #page .mc-card :is(button,input,select,textarea):focus-visible{outline:2px solid #60472d;outline-offset:3px}';document.head.append(focusStyle);
 syncGuestLabels();
 $('#lang').addEventListener('change',syncGuestLabels);
