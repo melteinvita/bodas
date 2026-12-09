@@ -41,17 +41,21 @@ const menu=$('#menu'),nav=$('#navlinks');
 menu.setAttribute('aria-controls','navlinks');
 function closeMenu(){nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.focus({preventScroll:true})}
 for(const target of [menu,nav])target.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){e.preventDefault();e.stopPropagation();closeMenu()}});
-// Intercept keyboard/assistive activation before the legacy menu handler and native fragment focus.
-nav.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]');if(!a||e.detail!==0)return;
+// Handle Enter explicitly; browsers differ in the detail of synthesized link clicks.
+function activateMenuSection(e,a){
  const section=document.getElementById(a.hash.slice(1));if(!section||section.hidden)return;
  const heading=section.querySelector('h1,h2')||section;
  e.preventDefault();e.stopImmediatePropagation();
- nav.hidden=true;menu.setAttribute('aria-expanded','false');
  if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');
  if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{}}
- heading.focus({preventScroll:true});section.scrollIntoView({block:'start',behavior:'instant'});
-},true);
+ // Move focus out of the menu before hiding it to avoid browser focus reset.
+ heading.focus({preventScroll:true});
+ nav.hidden=true;menu.setAttribute('aria-expanded','false');
+ section.scrollIntoView({block:'start',behavior:'instant'});
+ requestAnimationFrame(()=>{if(document.activeElement===document.body||document.activeElement===menu)heading.focus({preventScroll:true})});
+}
+nav.addEventListener('keydown',e=>{const a=e.target.closest('a[href^="#"]');if(a&&e.key==='Enter'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)activateMenuSection(e,a)},true);
+nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&e.detail===0)activateMenuSection(e,a)},true);
 const focusStyle=el('style');focusStyle.textContent='#page .memory-list summary:focus-visible{outline:2px solid #e8cba6;outline-offset:4px} #page .mc-card :is(button,input,select,textarea):focus-visible{outline:2px solid #60472d;outline-offset:3px}';document.head.append(focusStyle);
 syncGuestLabels();
 $('#lang').addEventListener('change',syncGuestLabels);
