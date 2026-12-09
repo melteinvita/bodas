@@ -28,3 +28,5 @@
 .moment .reply-photo .print-mark span,.essence .reply-photo .print-mark span{font-size:10px}
 @media (prefers-reduced-motion:reduce){.essence-emblem{opacity:1}}
 @media (max-width:360px){.essence-emblem{gap:7px}.essence-ornament{width:110px}.essence .hero-title h1{font-size:46px}.moment .hero-photo{max-height:39%}}
+
+.postal-initials{position:absolute;z-index:1;top:27.407%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;color:#e1c49b;font:italic clamp(24px,8.5vw,56px)/1 Georgia,serif;pointer-events:none}
