@@ -1,7 +1,8 @@
 # Test-only derivative assets. The tracked originals are never modified.
 from pathlib import Path
 from PIL import Image, ImageOps
-import shutil,json
+import shutil,json,hashlib
+from PIL import __version__ as pillow_version, features
 root=Path('prototypes/black-tie')
 dest=Path('prototypes/black-tie-perf-candidate')
 shutil.copytree(root,dest)
@@ -45,6 +46,15 @@ with Image.open(source) as im:
         report.append({'path':'assets/hero-hotel-moment-optimized.webp','originalDimensions':original,'candidateDimensions':im.size,'original':source.stat().st_size,'candidate':target.stat().st_size,'acceptedBySize':True,'scope':'Moment only'})
     else:
         target.unlink()
-Path('audit-evidence').mkdir(exist_ok=True)
+bundle=Path('audit-evidence/derivative-bundle')
+bundle.mkdir(parents=True,exist_ok=True)
+for record in report:
+    target=dest/record['path']
+    record['sha256']=hashlib.sha256(target.read_bytes()).hexdigest()
+    record['gitBlobSha1']=hashlib.sha1(b'blob '+str(target.stat().st_size).encode()+b'\0'+target.read_bytes()).hexdigest()
+    if record['acceptedBySize']:
+        shutil.copy2(target,bundle/target.name)
+manifest={'pillow':pillow_version,'webp':features.version('webp'),'assets':report}
+(bundle/'manifest.json').write_text(json.dumps(manifest,indent=2))
 Path('audit-evidence/derivatives.json').write_text(json.dumps(report,indent=2))
 print('PERF_ASSETS '+json.dumps(report))

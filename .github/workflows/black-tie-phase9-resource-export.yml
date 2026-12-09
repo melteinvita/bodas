@@ -1,0 +1,23 @@
+name: Black Tie phase 9 export candidate resources
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-phase9-resource-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate isolated copies and manifest
+        run: |
+          python3 -m pip install --break-system-packages Pillow
+          python3 tools/qa/black-tie-phase9-derivatives.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: black-tie-v35-derivatives
+          path: audit-evidence/derivative-bundle/
+          retention-days: 7

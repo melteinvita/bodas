@@ -200,3 +200,12 @@ Run 48401898925: 144/180, 48/60 por motor. Fallan exclusivamente 36 pruebas de f
 
 ## Fase 9 — tercera intervención de teclado
 Run 48402565408: Chromium 60/60 y WebKit 60/60, Firefox 48/60 (solo foco al elegir sección desde menú). Total 168/180. Regresiones CORE 48402565417, fase 7 48402565393, fase 8 48402565722 y accesibilidad dinámica 48402565635 completadas con success. Se corrige activación de Enter explícitamente (sin depender del click sintético), se mueve foco antes de ocultar menú y se protege ante pérdida a body/menú en siguiente frame. Se conserva click detail=0 para asistencia y navegación de puntero original. Prueba conserva foco exacto, hash y añade visibilidad/no solapamiento y diagnóstico de elemento activo en fallo. Pendiente nueva regresión; sin cambios de estética o producción.
+
+## Fase 9 — variante selectiva de recursos supera los límites visuales
+Run 48402106732 (job 148654340143): 12/12 comparaciones visuales dentro de límites, 18/18 mediciones, cero errores. Capturas artefacto 16335225405 revisadas (estuche común, hero Moment, capítulo de promesa Signature, 390 DPR2): sin deterioro apreciable en comparación directa a tamaño de revisión. Editorial y Signature hero exactos en las cuatro configuraciones; Moment diferencia media máxima 0,3753/255, estuche máximo 0,2811/255, capítulo Signature máximo 0,3907/255. Medianas estable → candidato:
+| Composición | Bytes | LCP candidato ms | CLS |
+|---|---:|---:|---:|
+| Editorial | 1272056 → 1220186 | 4904 → 4284 | 0,01269 → 0,01269 |
+| Moment | 1349518 → 1140044 | 6680 → 6004 | 0,00153 → 0,03495 |
+| Signature | 1249197 → 1197327 | 6360 → 6140 | 0,03239 → 0,03239 |
+Ahorros 51870/209474/51870 B; apertura ~2,9 s. CLS Moment aumenta pero queda bajo 0,1 en laboratorio. El objetivo de rendimiento >=9 sigue sin alcanzarse; LCP de laboratorio no es dato de campo y puede referirse a interior bajo estuche. No confundir mejora de candidato con versión actual. Se prepara exportación de los cinco derivados con manifiesto SHA256, blob Git y versiones Pillow/WebP; no estaban incluidos como binarios en el artefacto anterior. Copias regeneradas requieren verificar tamaños y nueva regresión al enlazarlas en una versión candidata, mantener originales intactos. Fase 9 abierta, teclado Firefox pendiente de regresión, sin producción.
