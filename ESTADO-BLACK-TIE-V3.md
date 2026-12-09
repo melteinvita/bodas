@@ -7,7 +7,7 @@ Blob original: e9f551fa5d83d7d7460060f5acabf21baa41e3b9. El commit de este docum
 ## Estado
 - Fase 1: recuperación y auditoría inicial completadas; respaldo independiente verificado, auditoría Chromium 40/40 a cuatro anchos, capturas revisadas. Ver docs/black-tie-v2.7.2-audit.md. Tres criterios no evaluados; extracción a archivos externos en V3.
 - Fase 2: dirección artística definida, pendiente de validación visual cuando existan prototipos. Se avanza por petición del responsable.
-- Fase 3: primera implementación The Editorial guardada; 14 recursos extraídos verificados byte a byte; validación final de navegador en curso, no cerrada.
+- Fase 3: cerrada como implementación y regresión inicial. The Editorial validada 48/48; recursos 14/14 byte a byte, sobre idéntico píxel a píxel a cuatro anchos, nota artística provisional 9,44/10. Ver docs/black-tie-v3-editorial-audit.md.
 - Fases 4–10: pendientes.
 - Archivos añadidos/actualizados: ESTADO-BLACK-TIE-V3.md, docs/black-tie-v2.7.2-audit.md y .github/workflows/black-tie-original-audit.yml. No se altera el HTML aprobado, main ni producción.
  
@@ -40,11 +40,11 @@ Mismo precio/categoría comercial, capacidades, calidad de animación, personali
 ## Evidencias y límites
 - Documento docs/black-tie-v2.md confirma aprobación estética 2026-12-07 y nota histórica subjetiva 9,5/10.
 - Fetch del HTML original confirmó blob indicado, 1.680.458 caracteres (1.680.797 bytes documentados), 14 referencias data URI detectadas en inspección compacta; no se volcaron cadenas Base64 al contexto. Secciones home, portraits, story, program, details, rsvp, memories y agradecimientos.
-- V2.7.2 auditada en Chromium; V3 Editorial implementada y con pruebas de navegador iniciadas, resultado final aún no registrado. 40/40 comprobaciones, 0 errores JS, cuatro resoluciones. Nota artística independiente 9,26/10 (8 criterios visuales); 9,5/10 histórica. No hay nota global completa.
+- V2.7.2 auditada en Chromium; V3 Editorial validada en Chromium (48/48, 0 errores JS), con nota artística provisional 9,44/10. 40/40 comprobaciones, 0 errores JS, cuatro resoluciones. Nota artística independiente 9,26/10 (8 criterios visuales); 9,5/10 histórica. No hay nota global completa.
 - No se necesitan nuevas fotos ni recursos decorativos en esta fase. Decisiones de composición son propuestas de dirección, no evidencia de resultado visual.
  
 ## Siguiente paso
-Fase 1 cerrada. Fase 3: terminar validación de The Editorial, revisar capturas y resultados antes de cerrar. Luego fase 4: The Private Moment. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
+Fases 1–3 cerradas en su alcance. Fase 4: The Private Moment, composición íntima independiente, recursos compartidos y mismo sobre. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
 
 ## Cierre de auditoría original — 2026-12-09
 - Respaldo independiente idéntico: backup/black-tie-v2.7.2-2026-12-09, SHA 3f856f2e2b7b160946b8ee842de266a72cdbe563. SHA-256 comprobado en Actions.
@@ -58,5 +58,12 @@ Fase 1 cerrada. Fase 3: terminar validación de The Editorial, revisar capturas 
 - Prototipos en prototypes/black-tie/: editorial.html, reference.html (referencia externalizada sin cambios visuales intencionados), original-1.css, original-1.js, editorial.css, editorial.js, editorial-config.js, assets/ (12 WebP y 2 WOFF2).
 - HTML pasa de 1.680.458 a 24.357 caracteres (−98,55%); sin Base64. No confundir con peso total de la descarga. El paso Check lossless extracted assets del run 48336829023 concluyó success (14/14 byte a byte); SHA-256 del original también verificado.
 - La foto del primer baile se traslada de Polaroid a portada, el segundo retrato conserva su capítulo, el hotel continúa como fondo. CTA RSVP desde la portada, tipografía secundaria ligeramente mayor, configuración de fotos adicionales, foco X/Y y tratamiento mono/color reversible. No existe todavía interfaz de edición ni persistencia real.
-- Pruebas: .github/workflows/black-tie-editorial-audit.yml; runs 48336829023 y 48337024862 (último CSS). Comparación visual original/reference/editorial en cuatro anchos, regresión funcional, fotos adicionales y ajustes. Resultados de navegador pendientes de confirmar al registrar este punto. No afirmar igualdad píxel a píxel ni asignar nota artística nueva sin evidencias.
-- Original y producción intactos. CORE sigue en modo demo local; armonización en fase 6. No fusionar, no desplegar. Fase 4 solo después de comprobar fase 3.
+- Pruebas: .github/workflows/black-tie-editorial-audit.yml; runs 48336829023 y 48337024862 (último CSS). Comparación visual original/reference/editorial en cuatro anchos, regresión funcional, fotos adicionales y ajustes. Resultados definitivos en run 48339203163, corregido el comparador PNG; 48/48 y fidelidad del sobre 0% diferencia. No afirmar igualdad píxel a píxel ni asignar nota artística nueva sin evidencias.
+- Original y producción intactos. CORE sigue en modo demo local; armonización en fase 6. No fusionar, no desplegar. Fase 4 autorizada como siguiente paso tras verificación de fase 3.
+
+## Cierre de fase 3 — 2026-12-09
+- Informe: docs/black-tie-v3-editorial-audit.md, commit 939fbb19dfe5c59643fe67308ae1d434ff16eaf1.
+- GitHub Actions 48339203163, job 148428624640: Browser audit success, 48/48 checks a 320/390/768/1440, 0 errores JS; artefacto 16302179891. Sobre Editorial idéntico píxel a píxel a V2 en estado inicial, referencia extraída idéntica en sobre y hero. Capturas revisadas.
+- HTML 24.578 bytes frente a 1.680.797 (−98,54%), 14 recursos íntegros. Nota artística provisional 9,44/10 frente a 9,26. Meta >=9,5 y mínimo 9 por criterio se revisarán en fases 7–9; no certificar CORE ni producción.
+- Bloqueos previos resueltos mediante corrección del comparador PNG (6d5e0a21fafe51fbaad678122d83bc5f836ac7c0). QA local bloqueado por política del entorno; evidencia válida de CI. Workflow adicional de empaquetado aislado, sin despliegue. Original y main intactos.
+- Próxima: fase 4, The Private Moment. No modificar Editorial sin regresión, ni sobre, ni producción. No fusionar.
