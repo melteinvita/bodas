@@ -19,3 +19,9 @@ Medición en UTF-8 con saltos LF y sin compresión HTTP. Los tres HTML pasan de 
 En Chrome automatizado se compararon el sobre y la página completa a 320, 390 y 1440 px. La apertura táctil llegó al fotograma 48 en las tres composiciones. Se verificaron la cuenta atrás, el RSVP, las peticiones musicales, el desbloqueo de mensajes, las vistas de mesas y álbum, la proyección, la descarga PNG de la postal, el aniversario y el cierre en V5 y V5.1.
 
 Los scripts de verificación se ejecutan desde `v5/` con Playwright, Chrome y el servidor local activo. La [auditoría CORE](auditoria-core.md) recoge también las limitaciones funcionales de la demo. Los datos se guardan en el navegador. La integración con el backend compartido y el valenciano sigue pendiente.
+
+## Cierre de la optimización
+
+Las 18 comparaciones de capturas de las tres composiciones (sobre e interior a tres anchos) coincidieron píxel a píxel en Chrome con renderizado por software. En las tres se verificaron también la asignación y el cambio de mesa tras recargar, y la publicación y retirada de fotos mediante moderación. Los seis recorridos táctiles emulados en Chrome con perfiles iPhone 13 y Pixel 7 pasaron las pruebas de apertura, giro, RSVP y recarga. El usuario confirmó apertura, giro y RSVP de The Essence en Android físico.
+
+Para repetir las comprobaciones adicionales, ejecutar `python verificar-movil.py` y `python verificar-mesas-album.py` desde esta carpeta con Playwright para Python y Google Chrome instalados. Cada prueba inicia su propio servidor local.
