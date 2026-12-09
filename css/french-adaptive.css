@@ -38,3 +38,85 @@ body.theme-french-romance[data-fr-composition] :is(a,button):focus-visible{outli
 }
 @media(max-width:360px){body.theme-french-romance[data-fr-composition] #hero{padding-inline:7%}body.theme-french-romance[data-fr-composition] #hero .hero-content{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){body.theme-french-romance[data-fr-composition] *{scroll-behavior:auto!important}}
+
+/* V3.02: distinct compositions, photo and names share the first mobile viewport.
+   All changes scoped to French Romance. Existing opening remains unchanged. */
+body.theme-french-romance[data-fr-composition] #hero{
+ padding:clamp(24px,4.4vw,65px) 5% 62px;gap:0;min-height:auto;align-content:center;
+}
+body.theme-french-romance[data-fr-composition] #hero .hero-content{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "details";
+ width:min(100%,560px);max-width:100%;padding:clamp(24px,4.5vw,52px);gap:14px;min-height:0;
+ background-color:#fff4e6;
+}
+body.theme-french-romance[data-fr-composition] #fr-head{grid-area:head;min-width:0;text-align:center}
+body.theme-french-romance[data-fr-composition] #fr-photo-spread{grid-area:photo;min-width:0;display:grid;place-items:center}
+body.theme-french-romance[data-fr-composition] #fr-details{grid-area:details;min-width:0;text-align:center}
+body.theme-french-romance[data-fr-composition] #hero .hero-kicker{font:500 clamp(16px,2.1vw,19px)/1.35 var(--font-body);color:#67443e;margin:0 auto 5px}
+body.theme-french-romance[data-fr-composition] #hero .hero-script{font:italic 500 20px/1.1 var(--font-body);margin:2px 0 7px}
+body.theme-french-romance[data-fr-composition] #hero .hero-names{--names-size:clamp(38px,9vw,66px);font-size:var(--names-size);line-height:.98;margin:0;text-wrap:balance;letter-spacing:-.04em}
+body.theme-french-romance[data-fr-composition] #hero .hero-names .hero-amp{font-size:.54em;line-height:1.04}
+body.theme-french-romance[data-fr-composition] #fr-folio{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#794b43;margin:0 auto 14px;max-width:28ch}
+body.theme-french-romance[data-fr-composition] #hero #hero-bg{position:relative;inset:auto;grid-area:auto;max-width:100%;min-width:0;height:auto;margin:0 auto;z-index:1;box-sizing:border-box;overflow:hidden}
+body.theme-french-romance[data-fr-composition] #hero #fr-hero-photo{aspect-ratio:5/4;max-height:300px;object-fit:contain}
+body.theme-french-romance[data-fr-composition] #hero .hero-date-pill{margin:8px 0;font:600 15px/1.35 var(--font-body);letter-spacing:.12em}
+body.theme-french-romance[data-fr-composition] #hero .hero-details{font:600 17px/1.4 var(--font-body);letter-spacing:0;color:#513b36}
+body.theme-french-romance[data-fr-composition] #hero .hero-footnote{font:500 15px/1.4 var(--font-body);margin:6px 0}
+body.theme-french-romance[data-fr-composition] #fr-letter-note,body.theme-french-romance[data-fr-composition] #fr-vow{display:none}
+body.theme-french-romance[data-fr-composition] #fr-rsvp-link{margin-top:11px;min-height:44px;background:#794b43;color:#fff9ef;border-color:#794b43;font:600 15px/1.25 system-ui,sans-serif}
+body.theme-french-romance[data-fr-composition] #fr-demo-label{font-size:10px;margin-top:8px}
+body.theme-french-romance[data-fr-composition] #hero .hero-content::before{right:-2%;top:-12px;width:15%;height:28%}
+body.theme-french-romance[data-fr-composition] #hero .hero-content::after{height:44px;width:12%;bottom:-10px}
+body.theme-french-romance[data-fr-composition="galerie"] #hero #hero-bg{width:min(100%,340px);padding:7px 7px 16px;transform:rotate(-1.3deg)}
+body.theme-french-romance[data-fr-composition="galerie"] #sec-story{margin-bottom:0}
+body.theme-french-romance[data-fr-composition="galerie"] #sec-gallery{padding-top:32px}
+body.theme-french-romance[data-fr-composition="galerie"] #sec-gallery .gallery-item{max-width:350px;transform:rotate(-1deg)}
+/* Souvenir: a small print mounted beside a handwritten note, not a smaller Galerie. */
+body.theme-french-romance[data-fr-composition="souvenir"] #hero .hero-content{width:min(100%,630px);gap:19px;padding-block:36px 40px;background:var(--letter) center/100% 100% no-repeat,#fff4e6}
+body.theme-french-romance[data-fr-composition="souvenir"] #fr-photo-spread{
+ grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:10px;width:100%;
+ padding:13px 10px;background:linear-gradient(115deg,#c59b8c20,#f6eadb70),url("../img/plantillas/french-romance/fr-vintage-letter.webp") center/cover no-repeat;
+ border:1px solid #b9907e55;box-shadow:0 4px 13px #65473c1a;
+}
+body.theme-french-romance[data-fr-composition="souvenir"] #hero #hero-bg{width:100%;max-width:220px;min-width:0;transform:rotate(-3deg);padding:5px 5px 12px}
+body.theme-french-romance[data-fr-composition="souvenir"] #hero #fr-hero-photo{aspect-ratio:4/5;max-height:230px}
+body.theme-french-romance[data-fr-composition="souvenir"] #fr-letter-note{display:block;min-width:0;text-align:center;position:relative;padding:8px 3px}
+body.theme-french-romance[data-fr-composition="souvenir"] #fr-note{font:italic 600 clamp(17px,3vw,25px)/1.18 var(--font-body);color:#68463e;overflow-wrap:anywhere;margin:0}
+body.theme-french-romance[data-fr-composition="souvenir"] #fr-note-stamp{display:block;width:25px;height:34px;margin:12px auto 0;background:url("../img/plantillas/french-romance/fr-pressed-flower.webp") center/contain no-repeat;transform:rotate(12deg)}
+/* Promesses: a complete personal letter, without a photographic placeholder. */
+body.theme-french-romance[data-fr-composition="promesses"] #hero .hero-content{grid-template-areas:"head" "details";width:min(100%,540px);padding:clamp(35px,6vw,65px) clamp(26px,6vw,70px);gap:20px}
+body.theme-french-romance[data-fr-composition="promesses"] #fr-photo-spread{display:none}
+body.theme-french-romance[data-fr-composition="promesses"] #fr-monogram{width:84px;height:84px;margin:18px auto 22px;outline-offset:4px;font-size:1.8rem;border-color:#9b6b5d}
+body.theme-french-romance[data-fr-composition="promesses"] #fr-vow{display:block;margin:0 auto 20px;max-width:29ch;font:italic 500 clamp(19px,3.8vw,25px)/1.45 var(--font-body);color:#513b36;white-space:pre-line}
+body.theme-french-romance[data-fr-composition="promesses"] #message{display:none}
+body.theme-french-romance[data-fr-composition="promesses"] #sec-story{background:var(--letter) center/94% 97% no-repeat,url("../img/plantillas/french-romance/fr-vintage-letter.webp") left bottom/45% 78% no-repeat}
+body.theme-french-romance[data-fr-composition] #fr-story-signature{display:grid;gap:2px;margin:28px auto 0;text-align:right;width:max-content;max-width:100%;color:#67443e}
+body.theme-french-romance[data-fr-composition] #fr-sign-label{font:500 16px/1.4 var(--font-body)}
+body.theme-french-romance[data-fr-composition] #fr-sign-names{font:italic 500 clamp(23px,5vw,35px)/1.3 var(--font-body);overflow-wrap:anywhere}
+body.theme-french-romance[data-fr-composition] .section-text{font-size:clamp(19px,3.7vw,22px);line-height:1.58;color:#513b36}
+body.theme-french-romance[data-fr-composition] .section .eyebrow{font-size:12px;line-height:1.45;letter-spacing:.11em}
+body.theme-french-romance[data-fr-composition] #rsvp-form label{font-size:17px;line-height:1.35;letter-spacing:0}
+body.theme-french-romance[data-fr-composition] #rsvp-form :is(input:not([type=checkbox]),select,textarea){font-size:18px;line-height:1.4}
+body.theme-french-romance[data-fr-composition] #rsvp-form .privacy-note{font-size:13px;line-height:1.5}
+body.theme-french-romance[data-fr-composition] .cookie-banner{max-width:390px;padding:10px 12px;line-height:1.38}
+body.theme-french-romance[data-fr-composition] .cookie-banner p{margin-bottom:6px}
+body.theme-french-romance[data-fr-composition] .cookie-actions button{min-height:44px;padding:5px 12px}
+@media(min-width:820px){
+ body.theme-french-romance[data-fr-composition="galerie"].has-hero-photo #hero{grid-template-columns:minmax(0,1fr);min-height:min(760px,100svh)}
+ body.theme-french-romance[data-fr-composition="galerie"] #hero .hero-content{width:min(100%,920px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"photo head" "photo details";gap:18px 34px;padding:52px}
+ body.theme-french-romance[data-fr-composition="galerie"] #fr-photo-spread{align-self:stretch}
+ body.theme-french-romance[data-fr-composition="galerie"] #hero #hero-bg{grid-area:auto;width:100%;max-width:390px}
+ body.theme-french-romance[data-fr-composition="galerie"] #hero #fr-hero-photo{aspect-ratio:4/5;max-height:440px}
+ body.theme-french-romance[data-fr-composition="souvenir"] #hero .hero-content{width:min(100%,690px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "photo details";gap:24px;padding:45px}
+ body.theme-french-romance[data-fr-composition="souvenir"] #fr-photo-spread{gap:9px}
+ body.theme-french-romance[data-fr-composition="souvenir"] #fr-note{font-size:23px}
+}
+@media(max-width:420px){
+ body.theme-french-romance[data-fr-composition] #hero{padding:21px 5% 48px}
+ body.theme-french-romance[data-fr-composition] #hero .hero-content{padding:24px 20px;gap:12px}
+ body.theme-french-romance[data-fr-composition] #fr-folio{margin-bottom:7px}
+ body.theme-french-romance[data-fr-composition="galerie"] #hero #fr-hero-photo{max-height:250px}
+ body.theme-french-romance[data-fr-composition="souvenir"] #fr-photo-spread{padding:9px 6px;gap:7px}
+ body.theme-french-romance[data-fr-composition="souvenir"] #fr-note{font-size:19px}
+ body.theme-french-romance[data-fr-composition="promesses"] #hero .hero-content{padding:34px 25px}
+}

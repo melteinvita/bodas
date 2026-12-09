@@ -11,6 +11,12 @@ const labels={
 };
 const params=new URLSearchParams(location.search);
 let data=null,lang='es';
+let originalLayout=null;
+const editorial={
+ es:{galerie:'Nuestra historia, en imágenes',souvenir:'Un pequeño recuerdo, una gran historia',promesses:'Una carta para quienes queremos',note:'Hay recuerdos que no caben en una fotografía.',sign:'Con todo nuestro cariño,',gallery:'Recuerdos de nuestra historia',illustration:'Ilustración decorativa · consulta abajo el lugar de celebración'},
+ val:{galerie:'La nostra història, en imatges',souvenir:'Un xicotet record, una gran història',promesses:'Una carta per a les persones que estimem',note:'Hi ha records que no caben en una fotografia.',sign:'Amb tot el nostre afecte,',gallery:'Records de la nostra història',illustration:'Il·lustració decorativa · consulta més avall el lloc de celebració'},
+ en:{galerie:'Our story, in photographs',souvenir:'A little keepsake, a lifelong story',promesses:'A letter to the people we love',note:'Some memories cannot fit in a photograph.',sign:'With all our love,',gallery:'Memories of our story',illustration:'Decorative illustration · see the venue below'}
+};
 const el=id=>document.getElementById(id);
 const safe=src=>window.safeUrl(src,{image:true});
 function prepare(d,isDemo){
@@ -26,8 +32,7 @@ function prepare(d,isDemo){
  // Missing photographs cannot create empty frames. Explicit no-photo is always respected.
  if(composition==='promesses'||!photos.length){composition='promesses';photos=[];}
  d.frenchCompositionResolved=composition;
- d.heroPhoto=photos[0]||'';
- d.galleryPhotos=photos.slice(1);
+ d.frenchViewPhotos=photos;
 }
 function options(d,src){
  const value=(d.frenchPhotoSettings&&d.frenchPhotoSettings[src])||{};
@@ -47,34 +52,65 @@ function translate(){
  if(!data)return;
  const l=labels[lang]||labels.es;
  const cta=el('fr-rsvp-link');if(cta)cta.textContent=l.rsvp;
- const title=el('sec-gallery')?.querySelector('h2');if(title)title.textContent=l.chapter;
- const caption=el('fr-location-caption');if(caption)caption.textContent=l.illustration;
+ const e=editorial[lang]||editorial.es;
+ const title=el('sec-gallery')?.querySelector('h2');if(title)title.textContent=e.gallery;
+ const caption=el('fr-location-caption');if(caption)caption.textContent=e.illustration;
+ const folio=el('fr-folio');if(folio)folio.textContent=e[document.body.dataset.frComposition]||e.promesses;
+ const note=el('fr-note');if(note)note.textContent=data.frenchDedication||e.note;
+ const sign=el('fr-sign-label');if(sign)sign.textContent=e.sign;
  const hero=el('fr-hero-photo');if(hero)hero.alt=l.photo;
  const demo=el('fr-demo-label');if(demo)demo.textContent=l.demo;
 }
+function resetLayout(){
+ if(!originalLayout)return;
+ const {hero,card,bg,children,gallery,galleryNext,galleryParent}=originalLayout;
+ children.forEach(n=>card.appendChild(n));hero.insertBefore(bg,card);
+ if(galleryNext&&galleryNext.parentNode===galleryParent)galleryParent.insertBefore(gallery,galleryNext);else galleryParent.appendChild(gallery);
+ ['fr-head','fr-details','fr-letter-note','fr-photo-spread','fr-story-signature'].forEach(id=>el(id)?.remove());
+ ['fr-rsvp-link','fr-monogram','fr-folio','fr-demo-label','fr-location-caption'].forEach(id=>el(id)?.remove());
+ bg.replaceChildren();bg.hidden=false;originalLayout=null;data=null;
+}
 function render(d,language){
- if(d.template!=='french-romance'){delete document.body.dataset.frComposition;return;}
+ if(d.template!=='french-romance'){delete document.body.dataset.frComposition;resetLayout();return;}
  data=d;lang=language;
  const body=document.body;body.dataset.frComposition=d.frenchCompositionResolved;
- const hero=el('hero'),card=hero.querySelector('.hero-content'),bg=el('hero-bg');
- const cta=create('a','fr-rsvp-link',card);cta.href='#sec-rsvp';cta.hidden=!(d.sections&&d.sections.rsvp);
- const mono=create('div','fr-monogram',card);mono.setAttribute('aria-hidden','true');
+ const hero=el('hero'),card=hero.querySelector('.hero-content'),bg=el('hero-bg'),gallery=el('sec-gallery');
+ const photos=d.frenchViewPhotos||[];
+ if(!originalLayout)originalLayout={hero,card,bg,children:[...card.children],gallery,galleryNext:gallery.nextSibling,galleryParent:gallery.parentNode};
+ const head=create('div','fr-head',card),details=create('div','fr-details',card),spread=create('div','fr-photo-spread',card);
+ const folio=create('p','fr-folio',head);head.prepend(folio);
+ const mono=create('div','fr-monogram',head);mono.setAttribute('aria-hidden','true');
  mono.textContent=[d.n1,d.n2].map(n=>String(n||'').trim().charAt(0).toUpperCase()).join(' · ');
- card.insertBefore(mono,card.querySelector('.hero-names'));
- bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!d.heroPhoto;
- if(d.heroPhoto){
-   const img=document.createElement('img');img.id='fr-hero-photo';img.src=d.heroPhoto;img.decoding='async';img.fetchPriority='high';
-   applyPhoto(img,d,d.heroPhoto);
-   img.addEventListener('error',()=>{bg.hidden=true;body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';},{once:true});
-   img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');else bg.classList.remove('fr-small-source');},{once:true});
-   bg.appendChild(img);
+ for(const n of [card.querySelector('.hero-kicker'),card.querySelector('.hero-script'),card.querySelector('.hero-names')])if(n)head.appendChild(n);
+ head.insertBefore(mono,head.querySelector('.hero-names'));
+ for(const n of [el('hero-date-pill'),card.querySelector('.hero-details'),card.querySelector('.hero-footnote')])if(n)details.appendChild(n);
+ const cta=create('a','fr-rsvp-link',details);cta.href='#sec-rsvp';cta.hidden=!(d.sections&&d.sections.rsvp);
+ const demo=create('small','fr-demo-label',details);demo.hidden=!d.frenchDemo||!photos.length;
+ const noteBox=create('div','fr-letter-note',spread);
+ const note=create('p','fr-note',noteBox);
+ const stamp=create('span','fr-note-stamp',noteBox);stamp.setAttribute('aria-hidden','true');
+ const dedication=el('message');
+ const vow=create('p','fr-vow',details);vow.textContent=d.message||'';
+ details.insertBefore(vow,el('hero-date-pill'));
+ spread.insertBefore(bg,noteBox);
+ bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!photos.length;bg.classList.remove('fr-small-source');
+ if(photos.length){
+   const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority='high';
+   applyPhoto(img,d,photos[0]);
+   img.addEventListener('error',()=>{bg.hidden=true;body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
+   img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');},{once:true});
+   img.src=photos[0];bg.appendChild(img);
  }
- const gallery=el('sec-gallery');
- gallery.hidden=!(d.sections&&d.sections.gallery)||!d.galleryPhotos.length;
- gallery.querySelectorAll('img').forEach((img,i)=>{applyPhoto(img,d,d.galleryPhotos[i]);img.addEventListener('error',()=>{img.parentElement.hidden=true;if(![...gallery.querySelectorAll('.gallery-item')].some(n=>!n.hidden))gallery.hidden=true;},{once:true});});
+ gallery.hidden=!(d.sections&&d.sections.gallery)||photos.length<2;
+ const galleryTitle=gallery.querySelector('h2');if(galleryTitle)galleryTitle.removeAttribute('data-i18n');
+ gallery.querySelectorAll('img').forEach((img,i)=>{applyPhoto(img,d,photos[i+1]);img.addEventListener('error',()=>{img.parentElement.hidden=true;if(![...gallery.querySelectorAll('.gallery-item')].some(n=>!n.hidden))gallery.hidden=true;},{once:true});});
+ const story=el('sec-story');
+ story.after(gallery);
+ const signature=create('div','fr-story-signature',story);
+ const sign=create('span','fr-sign-label',signature);
+ const names=create('strong','fr-sign-names',signature);names.textContent=[d.n1,d.n2].filter(Boolean).join(' & ');
  const location=el('sec-location');
  const cap=create('p','fr-location-caption',location);location.insertBefore(cap,location.firstChild);
- const demo=create('small','fr-demo-label',card);demo.hidden=!d.frenchDemo||!d.heroPhoto;
  translate();
 }
 document.addEventListener('idioma:cambiado',e=>{lang=e.detail.lang;translate();});

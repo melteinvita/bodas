@@ -384,7 +384,7 @@
     var heroOrnament = el('hero-ornament');
     if (heroOrnament) heroOrnament.innerHTML = ORNAMENTS_SVG[tpl] || ORNAMENTS_SVG.olivo;
 
-    var heroPhoto = safePhoto(d.heroPhoto);
+    var heroPhoto = safePhoto(d.template === 'french-romance' ? (d.frenchViewPhotos || [])[0] : d.heroPhoto);
     if (!heroPhoto && CSS_HERO_THEMES.indexOf(tpl) === -1) {
       heroPhoto = DEFAULT_HERO_BY_THEME[tpl] || DEFAULT_HERO_BY_THEME.olivo;
     }
@@ -503,7 +503,7 @@
     var grid = el('gallery-grid');
     if (!grid) return;
     grid.textContent = '';
-    var photos = (d.galleryPhotos && d.galleryPhotos.length) ? d.galleryPhotos : (d.template === 'french-romance' ? [] : DEFAULT_GALLERY);
+    var photos = d.template === 'french-romance' ? (d.frenchViewPhotos || []).slice(1) : ((d.galleryPhotos && d.galleryPhotos.length) ? d.galleryPhotos : DEFAULT_GALLERY);
     photos.forEach(function (photo, index) {
       var src = safePhoto(photo);
       if (!src) return;
@@ -819,7 +819,7 @@
     var ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', window.location.href);
 
-    var photo = safePhoto(d.heroPhoto) ||
+    var photo = safePhoto(d.template === 'french-romance' ? (d.frenchViewPhotos || [])[0] : d.heroPhoto) ||
       (CSS_HERO_THEMES.indexOf(d.template) === -1
         ? (DEFAULT_HERO_BY_THEME[d.template] || DEFAULT_HERO_BY_THEME.olivo)
         : 'img/og-default.jpg');
