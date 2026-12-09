@@ -9,7 +9,7 @@ Blob original: e9f551fa5d83d7d7460060f5acabf21baa41e3b9. El commit de este docum
 - Fase 2: dirección artística definida, pendiente de validación visual cuando existan prototipos. Se avanza por petición del responsable.
 - Fase 3: cerrada como implementación y regresión inicial. The Editorial validada 48/48; recursos 14/14 byte a byte, sobre idéntico píxel a píxel a cuatro anchos, nota artística provisional 9,44/10. Ver docs/black-tie-v3-editorial-audit.md.
 - Fase 4: cerrada como implementación y regresión inicial. The Private Moment, 56/56 pruebas, sobre original idéntico en cuatro anchos, nota artística provisional 9,45/10. Ver docs/black-tie-v3-private-moment-audit.md.
-- Fase 5: The Signature implementada; auditoría Chromium en ejecución, pendiente de revisar resultados y capturas.
+- Fase 5: cerrada como implementación y regresión inicial. The Signature: 56/56 pruebas, sobre original idéntico en cuatro anchos, nota artística provisional 9,48/10. Ver docs/black-tie-v3-signature-audit.md.
 - Fases 6–10: pendientes.
 - Archivos añadidos/actualizados: ESTADO-BLACK-TIE-V3.md, docs/black-tie-v2.7.2-audit.md y .github/workflows/black-tie-original-audit.yml. No se altera el HTML aprobado, main ni producción.
  
@@ -46,7 +46,7 @@ Mismo precio/categoría comercial, capacidades, calidad de animación, personali
 - No se necesitan nuevas fotos ni recursos decorativos en esta fase. Decisiones de composición son propuestas de dirección, no evidencia de resultado visual.
  
 ## Siguiente paso
-Fases 1–4 cerradas en su alcance. Fase 5: validar The Signature antes de comenzar fase 6. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
+Fases 1–5 cerradas en su alcance. Fase 6: armonización MELTEINVITA CORE, panel universal y motor compartido. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
 
 ## Cierre de auditoría original — 2026-12-09
 - Respaldo independiente idéntico: backup/black-tie-v2.7.2-2026-12-09, SHA 3f856f2e2b7b160946b8ee842de266a72cdbe563. SHA-256 comprobado en Actions.
@@ -78,4 +78,10 @@ Fases 1–4 cerradas en su alcance. Fase 5: validar The Signature antes de comen
 
 ## Fase 5 — implementación
 - The Signature en prototypes/black-tie/signature.html y signature.css, signature-config.js, signature.js, commit 83d42929877709bbc82dfa09aec77951bf720fe8. HTML 23.661 caracteres, sin referencias a los retratos de pareja ni Base64. Monograma, nombres, fecha y promesas personalizables por idioma; conserva previsualización local de fotos de invitados. No se modificaron las dos composiciones previas ni el original. Configuración de demostración, no panel universal.
-- Auditoría .github/workflows/black-tie-signature-audit.yml, commit 84aea5732303d06c6d3a570b508d40021a78d9cb, run 48346319759. Integridad original y 14 recursos verificada. Pruebas de navegador y revisión artística pendientes al registrar este punto. No asignar nota ni declarar cierre sin resultados.
+- Auditoría .github/workflows/black-tie-signature-audit.yml, commit 84aea5732303d06c6d3a570b508d40021a78d9cb, run 48346319759. Integridad original y 14 recursos verificada. Pruebas de navegador y revisión artística completadas en run 48346319759: 56/56, 0 errores JS registrados en páginas principales; ver informe de cierre.
+
+## Cierre de fase 5 — 2026-12-09
+- Informe docs/black-tie-v3-signature-audit.md, commit 80b9345f10a0455ba4da8999d69997f3c4687139. Run 48346319759, job 148454280725: Browser audit success, 56/56 checks a 320/390/768/1440, 0 errores JS registrados; artefacto 16305888244. Sobre cerrado 0% diferencia de píxeles respecto a V2.7.2; 14/14 recursos íntegros. No peticiones a retratos de pareja, fotos de invitados siguen disponibles como previsualización local. Promesas personalizables y texto escapado comprobados.
+- Capturas reales revisadas. Nota artística provisional 9,48/10. Las tres composiciones tienen valoración comparable: Editorial 9,44; Private Moment 9,45; Signature 9,48. Meta final >=9,5 pendiente. Afinar microetiquetas, ritmo y legibilidad; no certificar CORE ni producción.
+- Paquete de las tres: run 48346657014, artefacto 16304723659. No se modificaron las otras composiciones, original ni producción.
+- Siguiente: fase 6, armonizar CORE y panel universal, separando estado demo y funcionalidad real. Respetar contrato común, ciclo 18 meses y desbloqueo de mensajes al inicio; no desplegar ni fusionar. Accesibilidad/rendimiento/dispositivos físicos y auditoría integral fases 7–9.
