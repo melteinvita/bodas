@@ -7,3 +7,24 @@
 .toast-still{opacity:1!important}.toast-copy{opacity:1!important}.moment .hero-head,.essence .hero-head{color:#472a24}
 
 #sec-gifts{background:#eee4d2;color:#583b32;min-height:48svh}#sec-gifts:before{inset:23% 7% auto;height:1px;background:#b39d82}#sec-gifts h2{color:#712f30}#brindis{background:#442b30;color:#fff4df;isolation:isolate}#brindis:before,#brindis:after{background:none}#brindis video{display:none}.brindis-art{position:absolute;top:14%;right:5%;width:48%;max-height:34%;color:#e6c6a0}.reply-photo{background:repeating-linear-gradient(0deg,#e9dbc2 0 22px,#c9bba1 23px,#e9dbc2 24px)}.reply-photo .print-mark{background:#fff8e9;color:#583b32;padding:12px}.core-count{font:italic 20px Georgia;color:#712f30;margin-top:12px}
+
+/* V5.2: adaptive stationery, without changing the Story or envelope. */
+.moment .hero-stage,.essence .hero-stage{background:#eee3cf url('../img/textura-papel.svg') center/340px auto}
+.moment .hero-photo{inset:10% 12% auto auto;max-width:67%;max-height:43%;border:clamp(6px,2vw,10px) solid #fff9ed;border-bottom-width:clamp(18px,5vw,25px);box-shadow:0 2px 3px #362b2520,3px 8px 18px #362b2533;transform:rotate(3deg)}
+.essence .hero-stage:before{content:none}
+.essence-emblem{position:absolute;inset:12% 0 auto;z-index:1;display:grid;justify-items:center;gap:12px;color:#712f30;opacity:calc(1 - var(--p,0));pointer-events:none}
+.essence-ornament{width:clamp(105px,36vw,192px);max-height:32svh;aspect-ratio:1;display:grid;place-items:center;}
+.essence-ornament svg{width:100%;height:100%;overflow:visible}
+.essence-ornament .seal-initial{font-size:61px;letter-spacing:0}
+.essence-edition{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.22em;border-block:1px solid #9a817277;padding:8px 16px}
+.essence .hero-title h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(49px,13.2vw,88px);line-height:.98;letter-spacing:-.07em;text-transform:none}
+.essence .hero-title{bottom:8%}
+.moment #brindis,.essence #brindis{height:60svh;min-height:390px;max-height:620px}
+.moment .brindis-art,.essence .brindis-art{top:12%;right:9%;width:30%;max-height:27%}
+.moment #brindis .toast-copy,.essence #brindis .toast-copy{max-width:85%;text-shadow:none}
+.moment .reply-photo,.essence .reply-photo{aspect-ratio:5/4;background:linear-gradient(140deg,#d9c6a5,#f2e7d0);border:1px solid #b39d8266}
+.moment .reply-photo .print-mark,.essence .reply-photo .print-mark{top:19%;left:18%;right:12%;bottom:16%;display:flex;flex-direction:column;justify-content:center;transform:rotate(-5deg);background:#faf1df;mix-blend-mode:normal;box-shadow:3px 6px 12px #362b2529;border:1px solid #c3ad90;padding:14px}
+.moment .reply-photo .print-mark small,.essence .reply-photo .print-mark small{font-size:11px}
+.moment .reply-photo .print-mark span,.essence .reply-photo .print-mark span{font-size:10px}
+@media (prefers-reduced-motion:reduce){.essence-emblem{opacity:1}}
+@media (max-width:360px){.essence-emblem{gap:7px}.essence-ornament{width:110px}.essence .hero-title h1{font-size:46px}.moment .hero-photo{max-height:39%}}
