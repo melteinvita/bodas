@@ -1,4 +1,4 @@
-name: Black Tie adaptive QA source package
+name: Black Tie three compositions QA package
 on:
   push:
     branches: [feature/black-tie-v3-adaptive]
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/upload-artifact@v4
         with:
-          name: black-tie-adaptive-source
+          name: black-tie-three-compositions
           path: |
             black-tie-private-gala-v2.7.2.html
             prototypes/black-tie/
