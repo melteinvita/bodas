@@ -1,0 +1,32 @@
+/* Foto Cotidiana — approved cover refinement. Only Moment and Essence load this file. */
+.moment .hero,.essence .hero{height:auto;background:#eee3cf}
+.moment .hero-stage,.essence .hero-stage{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:auto;min-height:max(560px,calc(100svh - 100px));box-sizing:border-box;
+  padding:clamp(24px,5svh,48px) 7% clamp(28px,5svh,48px);
+  gap:clamp(15px,3svh,27px);overflow:hidden;
+}
+.moment .hero-shade,.essence .hero-shade{z-index:-1;background:linear-gradient(145deg,#fff9ec40,transparent 58%,#ae98791a)}
+.moment .hero-head,.essence .hero-head{position:relative;inset:auto;opacity:1;display:block;text-align:center;letter-spacing:.24em;font-size:10px;font-weight:600;color:#712f30}
+.moment .hero-title,.essence .hero-title{position:relative;inset:auto;width:100%;transform:none;opacity:1;text-align:center;color:#712f30}
+.moment .hero-title h1,.essence .hero-title h1{margin:0;line-height:.96;overflow-wrap:anywhere;letter-spacing:-.07em}
+.moment .cover-name,.essence .cover-name,.essence .cover-amp{display:block}
+.moment .hero-title h1{font-size:clamp(48px,15.2vw,86px);font-weight:950}
+.moment .moment-print{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;
+  width:fit-content;max-width:79%;margin:2px auto 6px;padding:clamp(6px,2vw,10px) clamp(6px,2vw,10px) 13px;
+  background:#fff9ed;transform:rotate(3deg);box-shadow:0 2px 3px #362b2520,3px 8px 18px #362b2533;
+}
+.moment .moment-print .hero-photo{position:static;inset:auto;display:block;width:auto;height:auto;max-width:100%;max-height:clamp(130px,35svh,290px);
+  object-fit:contain;transform:none;border:0;box-shadow:none;
+}
+.moment .moment-print figcaption{font:italic 13px/1.3 Georgia,serif;text-align:center;color:#712f30;padding:0 4px;max-width:100%;overflow-wrap:anywhere}
+.essence .essence-emblem{position:relative;inset:auto;opacity:1;display:grid;place-items:center;gap:0;pointer-events:none}
+.essence .essence-ornament{width:clamp(100px,30vw,150px);height:auto;max-height:none;aspect-ratio:1}
+.essence .hero-title h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(52px,15vw,91px);text-transform:none;letter-spacing:-.065em}
+.essence .cover-amp{font-size:.56em;font-style:italic;line-height:1.04;letter-spacing:0;margin:3px 0}
+.moment .cover-date,.essence .cover-date{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.16em;margin:19px auto 0;border-top:1px solid #9a817277;width:fit-content;padding:12px 12px 0}
+.essence .cover-vow{font:italic clamp(18px,5vw,25px)/1.3 Georgia,serif;margin:13px auto 0;max-width:22ch;color:#583b32}
+.moment .hero-title .hero-hint,.essence .hero-title .hero-hint{margin:20px auto 0;font:12px/1.5 var(--sans);letter-spacing:.02em;color:#583b32;max-width:30ch}
+.moment .hero-title h1:focus-visible,.essence .hero-title h1:focus-visible{outline:2px solid #712f30;outline-offset:5px}
+@media (max-width:360px){.moment .hero-title h1{font-size:clamp(44px,15vw,54px)}.essence .hero-title h1{font-size:clamp(48px,15vw,55px)}.moment .hero-stage,.essence .hero-stage{gap:16px;padding-inline:6%}}
+@media (prefers-reduced-motion:reduce){.moment .hero-title,.essence .hero-title,.essence .essence-emblem{transform:none;opacity:1}}
