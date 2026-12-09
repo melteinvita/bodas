@@ -38,7 +38,7 @@ jobs:
             for(const width of [320,390,768,1440]){
               const context=await browser.newContext({viewport:{width,height:width<768?844:900},acceptDownloads:true});
               const page=await context.newPage();
-              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(String(e)));
               const checks=[];
               const test=async(name,fn)=>{try{await fn();checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:String(e).slice(0,250)})}};
               const start=Date.now();await page.goto(url);await page.evaluate(()=>document.fonts.ready);
@@ -48,14 +48,14 @@ jobs:
               await test('case opens automatically',async()=>{await page.locator('#case-open').click();await page.locator('#intro').waitFor({state:'hidden',timeout:6000});assert.equal(await page.locator('#page').evaluate(x=>x.inert),false)});
               await page.screenshot({path:'audit-evidence/'+width+'-hero.png'});
               await test('no horizontal overflow',async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)));
-              await test('all images loaded',async()=>assert.deepEqual(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.getAttribute('src')&& !i.hidden && (!i.complete || i.naturalWidth===0)).map(i=>i.alt)),[]));
+              await test('visible images loaded after scroll',async()=>{for(const image of await page.locator('img:visible').all()){if(!await image.getAttribute('src'))continue;await image.scrollIntoViewIfNeeded();await image.evaluate(i=>i.decode());assert.ok(await image.evaluate(i=>i.naturalWidth>0))}});
               await test('photo opens and closes',async()=>{await page.locator('[data-photo]').first().click();assert.equal(await page.locator('#photo-dialog').evaluate(x=>x.open),true);await page.locator('#close-photo').click();assert.equal(await page.locator('#photo-dialog').evaluate(x=>x.open),false)});
               await test('language English and Valencian',async()=>{await page.locator('#lang').selectOption('en');assert.equal(await page.locator('html').getAttribute('lang'),'en');await page.locator('#lang').selectOption('val');assert.equal(await page.locator('html').getAttribute('lang'),'ca');await page.locator('#lang').selectOption('es')});
               await test('calendar download',async()=>{const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#calendar').click()]);assert.match(download.suggestedFilename(),/\.ics$/)});
               await test('RSVP with companion and song',async()=>{await page.locator('#guest').fill('Invitado Auditoría');await page.locator('#next-step').click();await page.locator('#companions').selectOption('1');await page.locator('#c1name').fill('Acompañante');await page.locator('#c1meal').selectOption('veggie');await page.locator('#c1allergy').fill('Nueces');await page.locator('#next-step').click();await page.locator('#song').fill('Canción de prueba');await page.locator('[name=consent]').check();await page.locator('#rsvp-form button[type=submit]').click();const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('black-tie-demo-rsvp')));assert.equal(saved.name,'Invitado Auditoría');assert.equal(saved.c1name,'Acompañante');assert.equal(saved.song,'Canción de prueba')});
-              await test('secret local save',async()=>{await page.locator('#secret-text').fill('Mensaje de prueba');await page.locator('#secret-form button').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('black-tie-demo-message')).message),'Mensaje de prueba')});
+              await test('secret local save',async()=>{await page.locator('details').filter({has:page.locator('#secret-form')}).locator('summary').click();await page.locator('#secret-text').fill('Mensaje de prueba');await page.locator('#secret-form button').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('black-tie-demo-message')).message),'Mensaje de prueba')});
               await test('replay and reduced motion',async()=>{await page.locator('#replay').click();await page.locator('#reduce').check();await page.locator('#open').click();await page.locator('#intro').waitFor({state:'hidden'});assert.equal(await page.locator('#page').evaluate(x=>x.inert),false)});
-              await page.screenshot({path:'audit-evidence/'+width+'-full.png',fullPage:true,animations:'disabled'});
+              await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=Math.max(300,innerHeight*.8)){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}window.scrollTo(0,0)});await page.screenshot({path:'audit-evidence/'+width+'-full.png',fullPage:true,animations:'disabled'});
               results.push({width,loadMs,errors,checks});await context.close();
             }
             await browser.close();fs.writeFileSync('audit-evidence/results.json',JSON.stringify(results,null,2));console.log('AUDIT_RESULTS '+JSON.stringify(results));if(results.some(r=>r.errors.length||r.checks.some(c=>!c.pass)))process.exitCode=1;
