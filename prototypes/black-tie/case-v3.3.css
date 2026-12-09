@@ -1,0 +1,154 @@
+/* Black Tie V3.2 — hand-finished artisan case. Scope: intro only.
+   Material and finishing changes; preserve geometry, animation and shared engine. */
+#intro{
+  --case-paper:url('assets/v3.1/black-tie-paper.webp');
+  --case-ribbon:url('assets/v3.1/black-tie-ribbon.webp');
+  --case-medallion:url('assets/v3.1/black-tie-medallion.webp');
+  --case-ivory:url('assets/v3.1/black-tie-ivory.webp');
+}
+#intro .case-base{
+  background:linear-gradient(145deg,#29251e33,#08070680),var(--case-paper) center/cover;
+  border-color:#6c5a48;
+  box-shadow:inset 0 0 0 3px #1a1713,inset 0 0 15px #000b,3px 4px 0 #100e0b;
+}
+#intro .case-panel{
+  background:linear-gradient(125deg,#d9ccb91b 0%,#d1c5ae08 32%,#0002 70%,#0005 100%),var(--case-paper) center/182px auto;
+  box-shadow:inset 0 1px 0 #e7d6b844,inset 0 -2px 3px #000b,inset 2px 0 3px #0004;
+}
+#intro .panel-right{
+  background:linear-gradient(125deg,#d4c7b012,#0001 50%,#0006),var(--case-paper) center/182px auto;
+}
+#intro .case-panel svg{color:#b49c79;opacity:.19;filter:none;}
+#intro .panel-border{border:1px solid #aa967a73;box-shadow:inset 0 0 0 2px #100e0c65;}
+#intro .satin-band{
+  background:linear-gradient(90deg,#0009 0%,#c6baa322 9%,#fff0 22%,#0000 77%,#fff1 91%,#000a),var(--case-ribbon) center/auto 140px repeat;
+  box-shadow:1px 2px 5px #000b,-1px 0 3px #0008;
+}
+#intro .satin-band:before{background:none;opacity:1;border-left:1px solid #b0a18a38;border-right:1px solid #100e0ba0;}
+#intro .gala-medal{
+  background:var(--case-medallion) center/contain no-repeat;
+  border:0;box-shadow:none;
+  filter:drop-shadow(1px 3px 4px #000b);
+}
+#intro .medal-inner{border:0;background:transparent;box-shadow:none;}
+#intro .gala-medal .monogram{color:#5d4834;text-shadow:0 1px 0 #f7e9cdb0,0 -1px 0 #30241655;}
+#intro .medal-stars{color:#6b523d;}
+#intro .case-card{
+  background:linear-gradient(125deg,#f3e5c72e,#b9986d22),var(--case-ivory) center/cover;
+  border-color:#cbb59a;
+}
+
+/* Hand-finished edition: a quiet blind impression, real material depth and
+   recessed lettering. All selectors stay inside #intro; no timing changes. */
+#intro .gala-case{
+  box-shadow:0 27px 43px -5px #000b,6px 8px 0 -3px #100e0b,9px 10px 0 -5px #54473870,12px 15px 0 -9px #080706;
+}
+#intro .case-base{
+  background:linear-gradient(148deg,#4b3b2b1f,#0a08067a),var(--case-paper) center/190px auto;
+  box-shadow:inset 0 0 0 2px #1e1914,inset 0 0 0 4px #9a806333,inset 0 0 0 7px #100d0b,inset 0 0 18px 9px #000b,2px 3px 0 #16110d;
+}
+#intro .case-panel{
+  background:linear-gradient(132deg,#e1caa31b 0%,#bdb09d08 24%,#0001 65%,#0007 100%),var(--case-paper) center/175px auto;
+  box-shadow:inset 0 1px 0 #d9c6a755,inset 1px 0 0 #d0ba9b2b,inset -2px -2px 3px #0008,inset 0 -5px 8px -6px #000b;
+}
+#intro .panel-right{
+  background:linear-gradient(125deg,#d9c8ac0d,#0001 38%,#0006 96%),var(--case-paper) center/175px auto;
+  box-shadow:inset 0 1px 0 #d9c6a735,inset -1px 0 0 #c0a78933,inset 2px 0 3px #0008,inset 0 -3px 5px #0008;
+}
+#intro .case-panel svg{opacity:.055;color:#baa789;filter:none;}
+#intro .panel-border{
+  border-color:#a58e6d3d;
+  box-shadow:inset 0 0 0 1px #080706b5,0 1px 0 #aa967a18;
+}
+#intro .panel-border:before,#intro .panel-border:after{
+  content:'';position:absolute;left:5px;width:min(34%,43px);aspect-ratio:1;
+  background:url('assets/v3.1/black-tie-blind-corner.svg') center/contain no-repeat;
+  pointer-events:none;opacity:.88;
+}
+#intro .panel-border:before{top:5px;}
+#intro .panel-border:after{bottom:5px;transform:scaleY(-1);}
+#intro .panel-right .panel-border:before,#intro .panel-right .panel-border:after{left:auto;right:5px;}
+#intro .panel-right .panel-border:before{transform:scaleX(-1);}
+#intro .panel-right .panel-border:after{transform:scale(-1);}
+#intro .satin-band{
+  background:linear-gradient(90deg,#000a,#bca58b17 9%,#fff0 25%,#0001 78%,#bca58b10 93%,#000a),var(--case-ribbon) center/auto 115px repeat;
+  box-shadow:1px 3px 6px #000b,-1px 0 3px #0008;
+}
+#intro .gala-medal{filter:brightness(.85) saturate(.80) drop-shadow(1px 3px 4px #000b);}
+#intro .gala-medal .monogram{
+  color:#493523;text-shadow:0 1px 0 #f4e3bfbb,0 -1px 0 #332416,1px 0 0 #5c412c66;
+}
+#intro .medal-stars{color:#5a432f;text-shadow:0 1px 0 #f4e3bf55;}
+#intro .case-card{
+  background:linear-gradient(135deg,#f3e5c72a,#a7895d16),var(--case-ivory) center/cover;
+  box-shadow:0 1px 0 1px #b19d80,0 3px 0 #6c573f,0 0 0 4px #1e1711,0 8px 15px 4px #0009;
+}
+#intro .case-card:after{border-color:#8b705088;box-shadow:0 1px 0 #fff6;}
+#intro .case-card .monogram{color:#4d3924;text-shadow:0 1px 0 #fff9;}
+
+/* V3.3 — the private presentation. A single physical-looking reflection,
+   followed by the ceremonial presentation of the card. No ambient loops. */
+#intro .case-base{
+  background:linear-gradient(145deg,#d2b58b12,#0008),var(--case-ribbon) center/auto 220px;
+  border-color:#806b50;
+  box-shadow:inset 0 0 0 2px #241c15,inset 0 0 0 4px #b19a7566,inset 0 0 0 7px #17120e,inset 0 0 0 9px #65533b70,inset 0 0 20px 10px #0009,2px 3px 0 #120e0a;
+}
+#intro .case-base:before{
+  content:'';position:absolute;inset:5%;border:1px solid #ae97734d;
+  box-shadow:0 0 0 3px #100d0b,inset 0 0 9px #0009;pointer-events:none;
+}
+#intro .case-card{
+  inset:7% 7%;isolation:isolate;
+  background:linear-gradient(140deg,#f6ead633,#bca17d15),var(--case-ivory) center/cover;
+  box-shadow:0 1px 0 1px #b7a181,0 3px 0 #6c573f,0 5px 0 #32261a,0 0 0 4px #19130e,0 7px 12px 4px #000a;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .65s ease;
+}
+#intro .case-card:before{
+  content:'';position:absolute;inset:16px;border:1px solid #967a5429;pointer-events:none;z-index:-1;
+}
+#intro .case-card .card-edition,#intro .case-card .card-caption{color:#655038;}
+#intro .case-card .monogram{
+  color:#685033;text-shadow:0 1px 0 #fff8,0 -1px 0 #30241760;
+}
+#intro .case-card .card-rule{
+  background:#92734c;width:26px;
+  box-shadow:0 1px 0 #fff7;
+}
+#intro .gala-medal{overflow:hidden;isolation:isolate;}
+#intro .gala-medal:after{
+  content:'';position:absolute;inset:8%;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,#fff4d810 43%,#fff4d88a 50%,#fff4d810 57%,transparent 70%);
+  background-size:240% 100%;background-position:100% center;opacity:0;
+}
+#intro .gala-medal .monogram{
+  color:#493421;text-shadow:0 1px 0 #f7e6bdc0,0 -1px 0 #271a10,1px 0 0 #69482b55;
+}
+#intro.opening{animation:case33-exit .55s 2.15s both;}
+#intro.opening .gala-case{transform:rotate(0);transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+#intro.opening .gala-medal{animation:case33-brooch .8s cubic-bezier(.3,.1,.2,1) both;}
+#intro.opening .gala-medal:after{animation:case33-reflection .4s ease-out both;}
+#intro.opening .satin-band{transition:transform .7s .28s cubic-bezier(.4,.1,.2,1),opacity .5s .4s;transform:translateY(-120%);opacity:0;}
+#intro.opening .case-panel{transition:transform .95s .53s cubic-bezier(.3,.06,.16,1);}
+#intro.opening .panel-left{transform:rotateY(-156deg);}
+#intro.opening .panel-right{transform:rotateY(156deg);}
+#intro.opening .case-card{
+  transform:translateY(-10%) scale(1.05);
+  transition:transform .72s 1.20s cubic-bezier(.18,.7,.24,1),box-shadow .72s 1.20s ease;
+  box-shadow:0 1px 0 1px #b7a181,0 3px 0 #6c573f,0 5px 0 #32261a,0 13px 22px 4px #0008;
+}
+@keyframes case33-reflection{
+  0%{opacity:0;background-position:100% center}
+  25%{opacity:.55}
+  75%{opacity:.42}
+  100%{opacity:0;background-position:0% center}
+}
+@keyframes case33-brooch{
+  0%,35%{transform:translate(-50%,-50%);opacity:1}
+  62%{transform:translate(-50%,-53%) rotate(9deg) scale(1.035);opacity:1}
+  100%{transform:translate(-50%,-66%) rotate(22deg) scale(1.06);opacity:0}
+}
+@keyframes case33-exit{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  #intro.opening,#intro.opening .gala-medal,#intro.opening .gala-medal:after{animation:none!important}
+  #intro.opening .case-card,#intro.opening .case-panel,#intro.opening .satin-band,#intro.opening .gala-case{transition:none!important}
+}
