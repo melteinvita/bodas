@@ -53,6 +53,7 @@ function translate(){
  const l=labels[lang]||labels.es;
  const cta=el('fr-rsvp-link');if(cta)cta.textContent=l.rsvp;
  const e=editorial[lang]||editorial.es;
+ const letterSign=el('fr-letter-sign');if(letterSign)letterSign.textContent=e.sign;
  const title=el('sec-gallery')?.querySelector('h2');if(title)title.textContent=e.gallery;
  const caption=el('fr-location-caption');if(caption)caption.textContent=e.illustration;
  const folio=el('fr-folio');if(folio)folio.textContent=e[document.body.dataset.frComposition]||e.promesses;
@@ -65,10 +66,11 @@ function resetLayout(){
  if(!originalLayout)return;
  const {hero,card,bg,children,gallery,galleryNext,galleryParent}=originalLayout;
  children.forEach(n=>card.appendChild(n));hero.insertBefore(bg,card);
+ const title=gallery.querySelector('h2');if(title){title.setAttribute('data-i18n','gallery');if(window.Idiomas)title.textContent=window.Idiomas.t('gallery')||'Galería';}
  if(galleryNext&&galleryNext.parentNode===galleryParent)galleryParent.insertBefore(gallery,galleryNext);else galleryParent.appendChild(gallery);
  ['fr-head','fr-details','fr-letter-note','fr-photo-spread','fr-story-signature'].forEach(id=>el(id)?.remove());
  ['fr-rsvp-link','fr-monogram','fr-folio','fr-demo-label','fr-location-caption'].forEach(id=>el(id)?.remove());
- bg.replaceChildren();bg.hidden=false;originalLayout=null;data=null;
+ bg.replaceChildren();bg.hidden=false;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;originalLayout=null;data=null;
 }
 function render(d,language){
  if(d.template!=='french-romance'){delete document.body.dataset.frComposition;resetLayout();return;}
@@ -80,7 +82,7 @@ function render(d,language){
  const head=create('div','fr-head',card),details=create('div','fr-details',card),spread=create('div','fr-photo-spread',card);
  const folio=create('p','fr-folio',head);head.prepend(folio);
  const mono=create('div','fr-monogram',head);mono.setAttribute('aria-hidden','true');
- mono.textContent=[d.n1,d.n2].map(n=>String(n||'').trim().charAt(0).toUpperCase()).join(' · ');
+ mono.replaceChildren();const initials=[d.n1,d.n2].map(n=>String(n||'').trim().charAt(0).toUpperCase());for(let i=0;i<2;i++){const span=document.createElement('span');span.textContent=initials[i];span.className='fr-initial-'+(i+1);mono.append(span);}
  for(const n of [card.querySelector('.hero-kicker'),card.querySelector('.hero-script'),card.querySelector('.hero-names')])if(n)head.appendChild(n);
  head.insertBefore(mono,head.querySelector('.hero-names'));
  for(const n of [el('hero-date-pill'),card.querySelector('.hero-details'),card.querySelector('.hero-footnote')])if(n)details.appendChild(n);
@@ -89,16 +91,16 @@ function render(d,language){
  const noteBox=create('div','fr-letter-note',spread);
  const note=create('p','fr-note',noteBox);
  const stamp=create('span','fr-note-stamp',noteBox);stamp.setAttribute('aria-hidden','true');
- const dedication=el('message');
  const vow=create('p','fr-vow',details);vow.textContent=d.message||'';
- details.insertBefore(vow,el('hero-date-pill'));
+ const letterSign=create('p','fr-letter-sign',details);
+ details.insertBefore(vow,el('hero-date-pill'));details.insertBefore(letterSign,el('hero-date-pill'));
  spread.insertBefore(bg,noteBox);
- bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!photos.length;bg.classList.remove('fr-small-source');
+ bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!photos.length;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;
  if(photos.length){
    const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority='high';
    applyPhoto(img,d,photos[0]);
    img.addEventListener('error',()=>{bg.hidden=true;body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
-   img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');},{once:true});
+   img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');bg.dataset.orientation=img.naturalWidth/img.naturalHeight>1.15?'landscape':img.naturalWidth/img.naturalHeight<.88?'portrait':'square';},{once:true});
    img.src=photos[0];bg.appendChild(img);
  }
  gallery.hidden=!(d.sections&&d.sections.gallery)||photos.length<2;
