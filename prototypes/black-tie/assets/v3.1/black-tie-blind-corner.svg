@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+<defs><g id="tool" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 47V3H47M8 36V8H36M13 25V13H25"/><path d="M10 10Q18 22 33 33M13 13Q25 12 30 18Q23 19 20 23M13 13Q12 25 18 30Q19 23 23 20"/><path d="M31 31l4 4-4 4-4-4z"/></g></defs>
+<use href="#tool" transform="translate(.65 .85)" stroke="#bca58b" stroke-width=".75" opacity=".29"/><use href="#tool" stroke="#080706" stroke-width="1" opacity=".82"/>
+</svg>
