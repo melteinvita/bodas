@@ -342,6 +342,7 @@
   function renderInvitation(dataObj, options) {
     options = options || {};
     var d = normalizeData(dataObj || currentData || initialData());
+    if (window.FrenchAdaptive && d.template === 'french-romance') window.FrenchAdaptive.prepare(d, isDemo);
     currentData = d;
 
     var tpl = (window.WEDDING_TEMPLATES && window.WEDDING_TEMPLATES[d.template]) ? d.template : 'sobre';
@@ -420,6 +421,7 @@
 
     renderItinerary(d);
     renderGallery(d);
+    if (window.FrenchAdaptive) window.FrenchAdaptive.render(d, currentLang);
     setupRsvp(d);
     updateMeta(d);
     updateShareButton(d);
@@ -501,7 +503,7 @@
     var grid = el('gallery-grid');
     if (!grid) return;
     grid.textContent = '';
-    var photos = (d.galleryPhotos && d.galleryPhotos.length) ? d.galleryPhotos : DEFAULT_GALLERY;
+    var photos = (d.galleryPhotos && d.galleryPhotos.length) ? d.galleryPhotos : (d.template === 'french-romance' ? [] : DEFAULT_GALLERY);
     photos.forEach(function (photo, index) {
       var src = safePhoto(photo);
       if (!src) return;
