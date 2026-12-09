@@ -6,9 +6,9 @@ Fecha: 2026-12-09.
 - V2: feature/french-romance-v2, commit 55e2f2ebfdfef486216b1c95b899b67636d0ff63.
 - backup/french-romance-v2-2026-12-09 creado y verificado en el mismo SHA.
 - feature/french-romance-v3-adaptive creado desde el mismo SHA y verificado antes de este documento.
-- Sin cambios en producción, V2, backend ni recursos. Último commit base: SHA anterior; el commit de este documento se obtiene con git log -1.
+- Sin cambios en producción, V2, backend ni recursos. Último commit base: SHA anterior; commit anterior del registro: 27d733fe3c2638ea60a84f1407e90f91a7d647b1; el actual se obtiene con git log -1.
 ## Inventario
-invitacion.html 15.244 bytes; js/invite.js 60.487; css/french-lettres.css 8.946. Diez WebP originales externos en img/plantillas/french-romance/ (1.404.104 bytes; verificar suma con git ls-tree -rl); cuatro JPG demo externos. No se detectó Base64 data URI en estos tres archivos ni en js/novios.js, js/plantillas.js, supabase/schema.sql. No equivale a medir descarga inicial.
+invitacion.html 15.244 bytes; js/invite.js 60.487; css/french-lettres.css 8.946. Diez WebP originales externos en img/plantillas/french-romance/ (1.404.110 bytes, suma del inventario GitHub); cuatro JPG demo externos. No se detectó Base64 data URI en estos tres archivos ni en js/novios.js, js/plantillas.js, supabase/schema.sql. No equivale a medir descarga inicial.
 ## Evidencias de código
 - Sobre: js/invite.js 183–240: estado local por modo, temporización de 1550 ms y rama reduced-motion. CSS específico contiene carta, lacre, solapa, lazo y flores. No comprobado en navegador.
 - Portada: css/french-lettres.css 52–91: carta, lazo, flores, sello, foto en esquina de 72–188 px. Evaluar protagonismo visual sin alterar la identidad.
