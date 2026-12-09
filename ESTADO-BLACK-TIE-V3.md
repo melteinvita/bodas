@@ -109,3 +109,6 @@ Fases 1–5 cerradas en su alcance. Fase 6: armonización MELTEINVITA CORE, pane
 ## Aprobación estética de las tres composiciones — 2026-12-09
 - Anderson, después de abrir las tres demos, confirma «Si me convencen». Congelar estética de The Editorial, The Private Moment y The Signature — A Private Promise, con sobre ceremonial V3.3 común. Sobre aceptado como base actual; no seguir iterando sin petición. Versiones de revisión fijadas: 9de1bc1a867663574db9d2baf7f4cd1c2821514f (Editorial y Private Moment), 8376d83153961c5edef9996f23dc992be784a1a4 (Private Promise).
 - Auditoría Private Promise run 48372099647: integridad original, 14 recursos y still life, markup/motor del sobre superados. Browser audit abortó por selector de captura incorrecto (.promise-chapter-heading), no se completó el conjunto de pruebas. Corregir sólo selector en workflow y repetir; ninguna modificación de HTML/CSS/JS de las invitaciones. No certificar aún fase 5 técnica, no fusionar ni desplegar. Siguiente fase 6: armonización CORE tras cierre técnico.
+
+## Fase 6A — 2026-12-09
+The Signature run 48372959082: 64/64 pruebas, cero errores JS y estuche idéntico. Estética congelada. Nuevas entradas CORE locales y panel común, adaptación de French Romance. Pendiente QA integral y edición de fotos desde panel; no producción. Ver docs/black-tie-core-phase6.md.

@@ -1,0 +1,6 @@
+/* Black Tie demo config. No production data. */
+(()=>{'use strict';window.MelCoreConfig={template:'black-tie',name:'Black Tie — The Private Gala',scope:'black-tie',date:'2027-06-12',time:'18:00',endTime:'03:00',n1:'Alicia',n2:'Martín',entries:{editorial:'editorial-core.html',moment:'private-moment-core.html',signature:'signature-core.html'},projection:'core-projection.html',panel:'core-panel.html'};
+window.DEFAULT_WEDDING_DATA={...MelCoreConfig};
+window.WeddingDates={madridDate(date,time){const [y,m,d]=date.split('-').map(Number),[h,mi]=time.split(':').map(Number),target=Date.UTC(y,m-1,d,h,mi);let guess=target;for(let i=0;i<3;i++){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});const x=Object.fromEntries(f.formatToParts(new Date(guess)).map(z=>[z.type,z.value]));guess=target-(Date.UTC(+x.year,+x.month-1,+x.day,+x.hour,+x.minute,+x.second)-guess)}return new Date(guess)}};
+const fallback=crypto.randomUUID?.()||'demo-'+Date.now();window.Store={clientId(slug){try{const key='mel-core-browser:'+slug;let id=localStorage.getItem(key);if(!id){id=fallback;localStorage.setItem(key,id)}return id}catch{return fallback}}};
+})();
