@@ -16,7 +16,7 @@ const fs=require('node:fs/promises');
  await page.goto('http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1');
  await page.waitForSelector('body[data-fr-composition="'+variant+'"]');
  await page.evaluate(()=>document.fonts.ready);
- if(width===390){await page.locator('.fr-cookie-compact').waitFor({state:'visible'});await check('storage-notice',async()=>{const r=await page.locator('.fr-cookie-compact').boundingBox();assert(r.height<160);assert(await page.locator('.fr-cookie-compact a').isVisible());assert(await page.locator('.fr-cookie-compact .primary').isVisible());return {height:r.height}});await page.screenshot({path:out+'/'+variant+'-sobre.jpg',type:'jpeg',quality:75});}
+ if(width===390){await page.locator('.fr-cookie-compact').waitFor({state:'visible'});await check('envelope-sender',async()=>{const n=await page.locator('#fr-envelope-sender').innerText();assert.equal(n,'Alejandro & Martina');assert(await page.locator('#fr-envelope-sender').isVisible());});await check('storage-notice',async()=>{const r=await page.locator('.fr-cookie-compact').boundingBox();assert(r.height<160);assert(await page.locator('.fr-cookie-compact a').isVisible());assert(await page.locator('.fr-cookie-compact .primary').isVisible());return {height:r.height}});await page.screenshot({path:out+'/'+variant+'-sobre.jpg',type:'jpeg',quality:75});}
  await check('opening',async()=>{await page.locator('#wax-seal').click();await page.waitForFunction(()=>document.querySelector('#envelope-overlay').classList.contains('hidden')&&!document.querySelector('#invite-shell').inert&&!document.body.classList.contains('envelope-locked'));});
  await check('overflow',async()=>{const v=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert(v[1]<=v[0]+1,JSON.stringify(v));return v;});
  await check('photo-composition',async()=>{const count=await page.locator('#fr-hero-photo,#gallery-grid img').count();assert.equal(count,variant==='galerie'?2:variant==='souvenir'?1:0);if(count){await page.locator('#fr-hero-photo').waitFor({state:'visible'});await page.waitForFunction(()=>document.querySelector('#fr-hero-photo').naturalWidth>0);const b=await page.locator('#fr-hero-photo').boundingBox();assert(b.width>95);if(width<=390){assert(b.y<650,'photo starts below first mobile viewport: '+b.y);assert(b.y+b.height<=844,'photo bottom below mobile viewport: '+(b.y+b.height));}return {count,heroWidth:b.width,heroTop:b.y,heroBottom:b.y+b.height}}else{assert(await page.locator('#fr-monogram').isVisible());assert(await page.locator('#fr-vow').isVisible());assert(!(await page.locator('#sec-gallery').isVisible()));return {count,monogram:true,letter:true}}});
@@ -57,6 +57,20 @@ const fs=require('node:fs/promises');
    await panel.locator('#mc-stage').selectOption('expired');await page.locator('#mc-expired-screen').waitFor({state:'visible'});assert(!(await page.locator('#invite-shell').isVisible()));
    await panel.locator('#mc-stage').selectOption('before');await page.locator('#invite-shell').waitFor({state:'visible'});
    await panel.close();return 'RSVP in panel, assigned seat, compressed photo, moderation, projection, postcard and expiry';
+ });
+ if(variant==='galerie')await check('adaptive-editor',async()=>{
+   const p=await ctx.newPage();await p.goto('http://127.0.0.1:8147/admin.html?boda=qa-french-editor#tab-fotos');
+   await p.waitForFunction(()=>typeof window.setWeddingState==='function');
+   await p.evaluate(()=>{window.setWeddingState({template:'french-romance',heroPhoto:'img/plantillas/french-romance/demo-portrait-01.jpg',galleryPhotos:['img/plantillas/french-romance/demo-portrait-02.webp'],frenchComposition:'galerie'});});
+   await p.locator('[data-tab="tab-fotos"]').click();await p.locator('#fr-composition-select').waitFor({state:'visible'});
+   await p.locator('#fr-composition-select').selectOption('promesses');
+   const frame=p.frameLocator('#preview-iframe');await frame.locator('body[data-fr-composition="promesses"]').waitFor();assert.equal(await frame.locator('#fr-hero-photo').count(),0);
+   const before=await p.evaluate(()=>window.getWeddingState());assert(before.heroPhoto.endsWith('demo-portrait-01.jpg'));assert.equal(before.galleryPhotos.length,1);
+   await p.locator('#fr-composition-select').selectOption('souvenir');await frame.locator('body[data-fr-composition="souvenir"]').waitFor();
+   await p.locator('#fr-photo-hero-fit').selectOption('cover');await p.locator('#fr-photo-hero-treatment').selectOption('mono');
+   await p.waitForFunction(()=>window.getWeddingState().frenchPhotoSlots?.hero?.treatment==='mono');await frame.locator('#fr-hero-photo[data-treatment="mono"]').waitFor({state:'attached'});
+   await p.locator('#fr-photo-hero-treatment').selectOption('original');await frame.locator('#fr-hero-photo[data-treatment="original"]').waitFor({state:'attached'});
+   await p.close();return 'existing admin: composition switch, preserved originals, reversible fit and treatment in live preview';
  });
  if(variant==='galerie')await check('named-group-capacity',async()=>{
    const panel=await ctx.newPage();await panel.goto('http://127.0.0.1:8147/core-demo-panel.html');

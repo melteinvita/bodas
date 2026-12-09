@@ -217,6 +217,21 @@
           <h2 class="pane-title">Fotografías y detalles prácticos</h2>
           <p class="pane-subtitle">Las fotos se comprimen y, si has iniciado sesión, se suben a Supabase Storage. Nunca se guardan en base64 dentro del JSON publicado.</p>
 
+          <section id="fr-editor" hidden aria-labelledby="fr-editor-title">
+            <h3 id="fr-editor-title" class="subhead">French Romance · Composición adaptativa</h3>
+            <div class="field">
+              <label for="fr-composition-select">Composición</label>
+              <select id="fr-composition-select"><option value="">Automática</option><option value="galerie">La Galerie · fotografías</option><option value="souvenir">Le Souvenir · pocos recuerdos</option><option value="promesses">Les Promesses · sin fotografías</option></select>
+              <small id="fr-recommendation" class="field-help" role="status"></small>
+              <small class="field-help">La selección sin fotografías no borra ninguna imagen. Puedes cambiar de composición cuando quieras.</small>
+            </div>
+            <div class="field">
+              <label for="fr-dedication">Dedicatoria de Le Souvenir (opcional)</label>
+              <textarea id="fr-dedication" maxlength="240" rows="2"></textarea>
+            </div>
+            <div id="fr-photo-controls"></div>
+            <hr class="rule">
+          </section>
           <div class="field">
             <label for="heroPhotoInput">Subir fotografía de portada</label>
             <input type="file" id="heroPhotoInput" accept="image/jpeg,image/png,image/webp">

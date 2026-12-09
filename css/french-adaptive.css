@@ -218,3 +218,8 @@ body.theme-french-romance[data-fr-composition] #story-text{max-width:34ch;white-
 body.theme-french-romance[data-fr-composition] #mc-song-jump{display:inline-flex;min-height:44px;align-items:center;color:#67443e;text-decoration:underline;font:600 16px/1.35 var(--font-body)}
 body.theme-french-romance[data-fr-composition] #mel-core-demo{scroll-margin-top:24px}
 body.theme-french-romance[data-fr-composition] #rsvp-song-group:has(#rsvp-song:disabled){display:none!important}
+
+/* V3.07: personalized sender, preserving the original envelope mechanism and assets. */
+body.theme-french-romance[data-fr-composition] #fr-envelope-sender{font:500 clamp(25px,6.6vw,42px)/1.15 var(--font-heading);color:#67443e;text-align:center;max-width:90%;overflow-wrap:anywhere;margin:0 0 8px;letter-spacing:-.02em}
+body.theme-french-romance[data-fr-composition] #envelope-overlay .env-top-hint{margin-top:0;font-size:12px;line-height:1.55;letter-spacing:.11em}
+@media(max-height:650px){body.theme-french-romance[data-fr-composition] #fr-envelope-sender{font-size:22px;margin-bottom:3px}body.theme-french-romance[data-fr-composition] #envelope-stage{width:min(70vw,390px,45vh)}}

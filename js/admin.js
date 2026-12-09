@@ -79,6 +79,7 @@
         state.envelopeStyle = tpl.defaultSealColor || state.envelopeStyle;
         if (el('envelopeStyle')) el('envelopeStyle').value = state.envelopeStyle;
         renderTemplateCards();
+        renderFrenchEditor();
         syncAndPreview(false);
         showToast('Plantilla cambiada a: ' + tpl.name);
       });
@@ -219,6 +220,7 @@
     renderTemplateCards();
     renderEventsEditor();
     renderPhotoPreviews();
+    renderFrenchEditor();
     updatePreviewSrc();
     updateInviteLink();
   }
@@ -238,6 +240,10 @@
     secKeys.forEach(function (sk) {
       if (el('sec_' + sk)) state.sections[sk] = el('sec_' + sk).checked;
     });
+    if(state.template==='french-romance'){
+      state.frenchComposition=el('fr-composition-select')?.value||'';
+      state.frenchDedication=el('fr-dedication')?.value||'';
+    }
     return state;
   }
 
@@ -316,6 +322,48 @@
         gallery.appendChild(img);
       });
     }
+    renderFrenchEditor();
+  }
+
+  ['fr-composition-select','fr-dedication'].forEach(function(id){var control=el(id);if(control){control.addEventListener('change',function(){syncAndPreview(false)});control.addEventListener('input',scheduleSync)}});
+
+  function renderFrenchEditor(){
+    var root=el('fr-editor');
+    if(!root)return;
+    var active=state.template==='french-romance';
+    root.hidden=!active;root.style.display=active?'':'none';
+    var clear=el('btn-clear-hero');
+    if(clear)clear.textContent=active?'Quitar foto de portada':'Usar foto por defecto de la plantilla';
+    if(!active)return;
+    var composition=el('fr-composition-select'),dedication=el('fr-dedication'),list=el('fr-photo-controls');
+    composition.value=['galerie','souvenir','promesses'].includes(state.frenchComposition)?state.frenchComposition:'';
+    dedication.value=state.frenchDedication||'';
+    var entries=[['hero','Portada',state.heroPhoto],...(state.galleryPhotos||[]).map(function(src,i){return ['gallery-'+i,'Recuerdo '+(i+1),src];})].filter(function(e){return !!safePhoto(e[2]);});
+    state.frenchPhotoSlots=Object.assign({},state.frenchPhotoSlots||{});
+    var recommendation=el('fr-recommendation'),small=0,loaded=0;
+    function recommend(){
+      var n=entries.length;
+      var r=n===0?'Les Promesses':n>=2&&small===0?'La Galerie':'Le Souvenir';
+      recommendation.textContent='Recomendación: '+r+' · '+n+' fotografía(s). Puedes elegir cualquiera.';
+    }
+    recommend();list.replaceChildren();
+    function field(parent,label,control){var wrap=document.createElement('label');wrap.className='field-help';wrap.textContent=label;wrap.style.display='grid';wrap.style.gap='4px';wrap.append(control);parent.append(wrap);}
+    entries.forEach(function(entry){
+      var slot=entry[0],label=entry[1],src=safePhoto(entry[2]),saved=state.frenchPhotoSlots[slot]||(state.frenchPhotoSettings||{})[src]||{};
+      var group=document.createElement('div');group.className='field';group.style.marginBlock='14px';
+      var title=document.createElement('strong');title.textContent=label;group.append(title);
+      var image=document.createElement('img');image.alt=label+' · vista de encuadre';image.style.cssText='display:block;width:100%;max-width:190px;height:150px;background:#efe5d8;border-radius:4px;margin:6px 0;';
+      image.addEventListener('load',function(){if(image.naturalWidth<500||image.naturalHeight<500)small++;loaded++;recommend();},{once:true});image.src=src;group.append(image);
+      var fit=document.createElement('select');fit.add(new Option('Foto completa','contain'));fit.add(new Option('Rellenar marco','cover'));fit.value=saved.fit==='cover'?'cover':'contain';
+      var treatment=document.createElement('select');for(var o of [['Original','original'],['Cálido','warm'],['Blanco y negro','mono']])treatment.add(new Option(o[0],o[1]));treatment.value=['original','warm','mono'].includes(saved.treatment)?saved.treatment:'original';
+      function range(name,value){var x=document.createElement('input');x.type='range';x.min='0';x.max='100';x.value=Number.isFinite(Number(value))?Number(value):50;x.id='fr-photo-'+slot+'-'+name;return x;}
+      var x=range('x',saved.x),y=range('y',saved.y);fit.id='fr-photo-'+slot+'-fit';treatment.id='fr-photo-'+slot+'-treatment';
+      field(group,'Encuadre',fit);field(group,'Posición horizontal',x);field(group,'Posición vertical',y);field(group,'Tratamiento reversible',treatment);
+      function update(commit){image.style.objectFit=fit.value;image.style.objectPosition=x.value+'% '+y.value+'%';image.style.filter=treatment.value==='mono'?'grayscale(1)':treatment.value==='warm'?'sepia(.13) saturate(.86)':'none';if(commit){state.frenchPhotoSlots[slot]={fit:fit.value,x:Number(x.value),y:Number(y.value),treatment:treatment.value};syncAndPreview(false);}}
+      [fit,treatment,x,y].forEach(function(c){c.addEventListener('input',function(){update(true)});c.addEventListener('change',function(){update(true)})});
+      var reset=document.createElement('button');reset.type='button';reset.className='btn btn-secondary';reset.textContent='Restaurar encuadre y tratamiento';reset.addEventListener('click',function(){fit.value='contain';x.value=50;y.value=50;treatment.value='original';update(true)});group.append(reset);
+      update(false);list.append(group);
+    });
   }
 
   function compressImage(file, maxWidth, callback) {
@@ -378,6 +426,7 @@
         if (err) { showToast('⚠️ ' + err.message); return; }
         savePhotoLocally(dataUrl, 'portada').then(function (url) {
           state.heroPhoto = url;
+          if(state.frenchPhotoSlots)delete state.frenchPhotoSlots.hero;
           renderPhotoPreviews();
           syncAndPreview(false);
           if (!/^data:/.test(url)) showToast('✓ Foto de portada optimizada y subida.');
@@ -390,10 +439,11 @@
   if (el('btn-clear-hero')) {
     el('btn-clear-hero').addEventListener('click', function () {
       state.heroPhoto = '';
+      if(state.frenchPhotoSlots)delete state.frenchPhotoSlots.hero;
       if (el('heroPhotoInput')) el('heroPhotoInput').value = '';
       renderPhotoPreviews();
       syncAndPreview(false);
-      showToast('Usando la fotografía original de la plantilla.');
+      showToast(state.template==='french-romance'?'Foto retirada; la composición se adapta.':'Usando la fotografía original de la plantilla.');
     });
   }
 
@@ -428,6 +478,7 @@
     el('btn-clear-gallery').addEventListener('click', function () {
       if (!confirm('¿Vaciar la galería de fotos?')) return;
       state.galleryPhotos = [];
+      if(state.frenchPhotoSlots)Object.keys(state.frenchPhotoSlots).filter(function(k){return k.indexOf('gallery-')===0}).forEach(function(k){delete state.frenchPhotoSlots[k]});
       if (el('galleryInput')) el('galleryInput').value = '';
       renderPhotoPreviews();
       syncAndPreview(false);

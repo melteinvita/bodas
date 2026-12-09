@@ -26,31 +26,35 @@ const demoNarrative={
 const el=id=>document.getElementById(id);
 const safe=src=>window.safeUrl(src,{image:true});
 function prepare(d,isDemo){
- const source=[d.heroPhoto,...(Array.isArray(d.galleryPhotos)?d.galleryPhotos:[])].map(safe).filter(Boolean);
- let photos=[...new Set(source)];
+ const source=[['hero',d.heroPhoto],...(Array.isArray(d.galleryPhotos)?d.galleryPhotos:[]).map((src,i)=>['gallery-'+i,src])];
+ const seen=new Set(),entries=[];
+ for(const [slot,raw] of source){const src=safe(raw);if(src&&!seen.has(src)){seen.add(src);entries.push({slot,src});}}
+ let photos=entries.map(e=>e.src),slots=entries.map(e=>e.slot);
  const selected=isDemo?params.get('composition'):d.frenchComposition;
  if(isDemo){
    const variant=allowed.includes(selected)?selected:'galerie';
    photos=variant==='promesses'?[]:variant==='souvenir'?demoPhotos.slice(0,1):demoPhotos.slice();
+   slots=photos.map((_,i)=>i===0?'hero':'gallery-'+(i-1));
    d.frenchDemo=true;
  }else d.frenchDemo=false;
  let composition=allowed.includes(selected)?selected:(photos.length>=2?'galerie':photos.length?'souvenir':'promesses');
  // Missing photographs cannot create empty frames. Explicit no-photo is always respected.
- if(composition==='promesses'||!photos.length){composition='promesses';photos=[];}
+ if(composition==='promesses'||!photos.length){composition='promesses';photos=[];slots=[];}
  d.frenchCompositionResolved=composition;
  d.frenchViewPhotos=photos;
+ d.frenchViewSlots=slots;
  if(isDemo&&window.MelCoreEvent)window.MelCoreEvent.configureWedding(d);
 }
-function options(d,src){
- const value=(d.frenchPhotoSettings&&d.frenchPhotoSettings[src])||{};
+function options(d,src,slot){
+ const value=(d.frenchPhotoSlots&&d.frenchPhotoSlots[slot])||(d.frenchPhotoSettings&&d.frenchPhotoSettings[src])||{};
  const clamp=n=>Math.min(100,Math.max(0,Number.isFinite(Number(n))?Number(n):50));
  return {x:clamp(value.x),y:clamp(value.y),fit:value.fit==='cover'?'cover':'contain',treatment:['original','warm','mono'].includes(value.treatment)?value.treatment:'original'};
 }
 function create(tag,id,parent){
  let n=el(id);if(!n){n=document.createElement(tag);n.id=id;parent.appendChild(n);}return n;
 }
-function applyPhoto(img,d,src){
- const o=options(d,src);
+function applyPhoto(img,d,src,slot){
+ const o=options(d,src,slot);
  img.style.objectPosition=o.x+'% '+o.y+'%';
  img.style.objectFit=o.fit;
  img.dataset.treatment=o.treatment;
@@ -58,6 +62,7 @@ function applyPhoto(img,d,src){
 function translate(){
  if(!data)return;
  const l=labels[lang]||labels.es;
+ const sender=el('fr-envelope-sender');if(sender)sender.textContent=[data.n1,data.n2].filter(Boolean).join(' & ');
  const cta=el('fr-rsvp-link');if(cta)cta.textContent=l.rsvp;
  const e=editorial[lang]||editorial.es;
  const letterSign=el('fr-letter-sign');if(letterSign)letterSign.textContent=e.sign;
@@ -83,7 +88,7 @@ function resetLayout(){
  const title=gallery.querySelector('h2');if(title){title.setAttribute('data-i18n','gallery');if(window.Idiomas)title.textContent=window.Idiomas.t('gallery')||'Galería';}
  if(galleryNext&&galleryNext.parentNode===galleryParent)galleryParent.insertBefore(gallery,galleryNext);else galleryParent.appendChild(gallery);
  ['fr-head','fr-details','fr-letter-note','fr-photo-spread','fr-story-signature'].forEach(id=>el(id)?.remove());
- ['fr-rsvp-link','fr-monogram','fr-folio','fr-demo-label','fr-location-caption'].forEach(id=>el(id)?.remove());
+ ['fr-rsvp-link','fr-monogram','fr-folio','fr-demo-label','fr-location-caption','fr-envelope-sender'].forEach(id=>el(id)?.remove());
  bg.replaceChildren();bg.hidden=false;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;originalLayout=null;data=null;
 }
 function render(d,language){
@@ -91,6 +96,7 @@ function render(d,language){
  data=d;lang=language;
  const body=document.body;body.dataset.frComposition=d.frenchCompositionResolved;
  const hero=el('hero'),card=hero.querySelector('.hero-content'),bg=el('hero-bg'),gallery=el('sec-gallery');
+ const overlay=el('envelope-overlay');const sender=create('p','fr-envelope-sender',overlay);overlay.insertBefore(sender,overlay.querySelector('.env-top-hint'));
  const photos=d.frenchViewPhotos||[];
  if(!originalLayout)originalLayout={hero,card,bg,children:[...card.children],gallery,galleryNext:gallery.nextSibling,galleryParent:gallery.parentNode};
  const head=create('div','fr-head',card),details=create('div','fr-details',card),spread=create('div','fr-photo-spread',card);
@@ -113,14 +119,14 @@ function render(d,language){
  bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!photos.length;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;
  if(photos.length){
    const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority='high';
-   applyPhoto(img,d,photos[0]);
+   applyPhoto(img,d,photos[0],d.frenchViewSlots?.[0]);
    img.addEventListener('error',()=>{bg.hidden=true;body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
    img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');bg.dataset.orientation=img.naturalWidth/img.naturalHeight>1.15?'landscape':img.naturalWidth/img.naturalHeight<.88?'portrait':'square';},{once:true});
    img.src=photos[0];bg.appendChild(img);
  }
  gallery.hidden=!(d.sections&&d.sections.gallery)||photos.length<2;
  const galleryTitle=gallery.querySelector('h2');if(galleryTitle)galleryTitle.removeAttribute('data-i18n');
- gallery.querySelectorAll('img').forEach((img,i)=>{applyPhoto(img,d,photos[i+1]);img.addEventListener('error',()=>{img.parentElement.hidden=true;if(![...gallery.querySelectorAll('.gallery-item')].some(n=>!n.hidden))gallery.hidden=true;},{once:true});});
+ gallery.querySelectorAll('img').forEach((img,i)=>{applyPhoto(img,d,photos[i+1],d.frenchViewSlots?.[i+1]);img.addEventListener('error',()=>{img.parentElement.hidden=true;if(![...gallery.querySelectorAll('.gallery-item')].some(n=>!n.hidden))gallery.hidden=true;},{once:true});});
  const story=el('sec-story');
  story.after(gallery);
  const signature=create('div','fr-story-signature',story);
