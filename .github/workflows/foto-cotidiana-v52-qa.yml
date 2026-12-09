@@ -1,0 +1,27 @@
+name: Foto Cotidiana V5.2 QA
+on:
+  push:
+    branches:
+      - feature/foto-cotidiana-v5.2-refinamiento
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python prototypes/foto-cotidiana/v5/verificar-v52.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto-cotidiana-v52-capturas
+          path: prototypes/foto-cotidiana/qa-v52/
+          if-no-files-found: ignore
+          retention-days: 7
