@@ -112,3 +112,8 @@ Fases 1–5 cerradas en su alcance. Fase 6: armonización MELTEINVITA CORE, pane
 
 ## Fase 6A — 2026-12-09
 The Signature run 48372959082: 64/64 pruebas, cero errores JS y estuche idéntico. Estética congelada. Nuevas entradas CORE locales y panel común, adaptación de French Romance. Pendiente QA integral y edición de fotos desde panel; no producción. Ver docs/black-tie-core-phase6.md.
+
+## Decisión CORE universal y apertura fase 7 — 2026-12-09
+- Anderson confirma como regla permanente «Un solo panel. Un solo CORE. Todas las invitaciones». Panel de novios único y físicamente igual desde la página principal, editor universal; bancos de pruebas por plantilla no son paneles comerciales. Documento docs/MELTEINVITA-CORE-PRINCIPIOS.md. Nuevas ideas CORE quedan como propuestas, no aprobadas.
+- Fase 6: run 48374510684 47/48 y cero errores JS; las 24 comparaciones visuales de sobre/portada pasan. Único fallo: lectura de fotografía IndexedDB, se corrige espera del test sin cambiar la invitación. Repetir y verificar. Editor fotográfico definitivo pendiente del panel principal, backend pendiente; no cerrar como producción.
+- Fase 7 abierta con auditoría de rendimiento y accesibilidad: tools/qa/black-tie-phase7.cjs y workflow correspondiente. 12 combinaciones, axe, teclado, foco, overflow y 3 perfiles móvil con red/CPU limitada. Pendiente resultados y correcciones; estética congelada, no merge ni producción.

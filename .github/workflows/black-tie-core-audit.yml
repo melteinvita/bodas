@@ -2,7 +2,7 @@ name: Black Tie CORE phase 6
 on:
   push:
     branches: [feature/black-tie-v3-adaptive]
-    paths: ['.github/workflows/black-tie-core-audit.yml','prototypes/core/**','prototypes/black-tie/*-core.html','prototypes/black-tie/core-*.js','prototypes/black-tie/core-*.html']
+    paths: ['.github/workflows/black-tie-core-audit.yml','tools/qa/black-tie-core.cjs','prototypes/core/**','prototypes/black-tie/*-core.html','prototypes/black-tie/core-*.js','prototypes/black-tie/core-*.html']
   workflow_dispatch:
 permissions:
   contents: read

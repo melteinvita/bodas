@@ -1,0 +1,36 @@
+name: Black Tie phase 7 performance and accessibility
+on:
+  push:
+    branches: [feature/black-tie-v3-adaptive]
+    paths: ['.github/workflows/black-tie-phase7-audit.yml','tools/qa/black-tie-phase7.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original
+        run: |
+          echo '6ac405967934886025caf146da71f3c34fa1c577793b3661a5766777226c04ca  black-tie-private-gala-v2.7.2.html' | sha256sum -c
+          node --check tools/qa/black-tie-phase7.cjs
+      - name: Install browser and accessibility tools
+        run: |
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Measure lab baseline
+        run: |
+          mkdir -p audit-evidence
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/phase7-http.log 2>&1 &
+          node tools/qa/black-tie-phase7.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-tie-phase7-baseline
+          path: audit-evidence/
+          retention-days: 7
