@@ -63,3 +63,12 @@ Runs 48400520949 (nombres/animación) y 48400521065 (derivados de recursos) toda
 
 ## Fase 9 — intervención accesible, 2026-12-09
 Run 48400520949: 48/48 llegada visual. Run 48401110600: 72/72 escaneos dinámicos limpios, cero infracciones/errores; no certificación total. Revisión de código confirma etiquetas aria-label estáticas en español para menú, diálogo, cuenta atrás y otros controles, además de ausencia de retorno de foco por Escape en menú. Se corrigen en adaptador CORE exclusivo Black Tie: etiquetas localizadas ES/EN/VAL, aria-controls, Escape cierra y devuelve foco, activación por teclado de enlace lleva foco a sección, indicador explícito de foco para summary y formularios claros. Cabecera absoluta (no fija); verificar foco visible en pasos RSVP, no afirmar defecto de solapamiento sin medida. Sin cambiar arte en estado normal. Nueva regresión teclado multiengine, 60 checks por motor, 180 previstos; reactivar 72 escaneos con cambios. No atribuir puntuación >=9 hasta confirmar. Experimento de imágenes run 48400521065 en curso al observar. Sin producción/merge.
+
+## Rendimiento — resultados y selección de recursos
+Run 48400521065, job 148648632236: 18/18 mediciones, 12 comparaciones visuales, 4/12 dentro de los límites (solo Moment). No se adopta el paquete global.
+| Composición | Transferencia estable → candidato | LCP candidato, mediana |
+|---|---:|---:|
+| Editorial | 1269675 → 985785 B | 4936 → 4244 ms |
+| Moment | 1347137 → 1030817 B | 6636 → 5460 ms |
+| Signature | 1246816 → 962926 B | 6364 → 3876 ms |
+Candidato reduce transferencia 22,4%/23,5%/22,8%, LCP de laboratorio 14,0%/17,7%/39,1%; apertura ~2,9 s sin cambios relevantes. Pero Editorial y Signature superan límites de diferencia en hero, así que no sustituir imágenes. Las cifras no son mejoras de la versión publicada ni equivalen a CWV. Segunda variante test-only: conservar dimensiones de papel/marfil, compresión moderada; mantener arquitectura original en Editorial y Signature, optimizar hotel solo en Moment mediante variable CSS localizada en copia de prueba; mantener papel original y cinta según experimento anterior (papel original de fondo assets/paper.webp se recodifica solo en la copia). Repetir mismos límites, mismas 12 comparaciones y 18 muestras; no cambiar arte ni umbral. Regresión de nuevas mejoras de accesibilidad en commit 58a53a903c1ae5593ca62c3586875537fc1ace5d pendiente. Fase 9 abierta, no aumentar notas hasta medir.
