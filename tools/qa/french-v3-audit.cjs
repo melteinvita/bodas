@@ -26,8 +26,16 @@ const fs=require('node:fs/promises');
  await page.locator('.cookie-actions .primary').click().catch(()=>{});
  await page.screenshot({path:out+'/'+variant+'-'+width+'-hero.jpg',type:'jpeg',quality:80});
  if(width===390){for(const id of ['sec-story','sec-gallery','sec-location','sec-rsvp']){const el=page.locator('#'+id);if(await el.isVisible()){await el.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/'+variant+'-'+id+'.jpg',type:'jpeg',quality:75});}}
+ await check('languages',async()=>{for(const [lang,expected] of [['en','Confirm attendance'],['val','Confirmar assistència'],['es','Confirmar asistencia']]){await page.locator('#lang-switcher button[data-lang="'+lang+'"]').click();await page.waitForFunction(([l,t])=>document.documentElement.lang===l&&document.querySelector('#fr-rsvp-link').textContent===t,[lang,expected]);}return 'ES, VAL, EN — new editorial CTA';});
+ await check('preserve-photo-data',async()=>{return await page.evaluate(()=>{const data={template:'french-romance',heroPhoto:'img/plantillas/french-romance/demo-portrait-01.jpg',galleryPhotos:['img/plantillas/french-romance/demo-portrait-02.webp'],frenchComposition:'promesses'};const before=JSON.stringify([data.heroPhoto,data.galleryPhotos]);window.FrenchAdaptive.prepare(data,false);if(data.frenchViewPhotos.length!==0||JSON.stringify([data.heroPhoto,data.galleryPhotos])!==before)throw Error('original photos lost');data.frenchComposition='souvenir';window.FrenchAdaptive.prepare(data,false);if(data.frenchViewPhotos.length!==2)throw Error('restoration failed');return 'no-photo selection reversible; multiple photos in Souvenir';});});
+ await check('resource-metrics',async()=>{return await page.evaluate(()=>({resources:performance.getEntriesByType('resource').length,transferBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+(r.transferSize||0),0),domContentLoadedMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}));});
  await check('rsvp-demo',async()=>{await page.evaluate(()=>window.addEventListener('rsvp:sent',e=>window.__qaRsvp=e.detail,{once:true}));await page.locator('#rsvp-name').fill('Invitada QA');await page.locator('#rsvp-menu').selectOption('Vegano');await page.locator('#rsvp-song').fill('September');await page.locator('#rsvp-consent').check();await page.locator('#rsvp-submit').click();await page.waitForFunction(()=>!!window.__qaRsvp);assert.equal(await page.evaluate(()=>window.__qaRsvp.song),'September');});
  }
+ }
+ if(width===390&&variant==='galerie'){
+ await check('missing-hero-fallback',async()=>{await page.route('**/demo-portrait-01.jpg',r=>r.abort());await page.reload();await page.waitForSelector('body[data-fr-composition="promesses"]');assert(await page.locator('#fr-monogram').count());assert(!(await page.locator('#fr-hero-photo').isVisible()));return 'fallback without photo; intentional blocked resource';});
+ // Exclude only the explicitly blocked test URL from unexpected errors.
+ item.resources=item.resources.filter(r=>!String(r[1]).endsWith('/demo-portrait-01.jpg'));
  }
  }catch(e){item.errors.push(e.message)}finally{await ctx.close()}
  }}
