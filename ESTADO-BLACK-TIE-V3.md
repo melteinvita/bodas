@@ -8,7 +8,8 @@ Blob original: e9f551fa5d83d7d7460060f5acabf21baa41e3b9. El commit de este docum
 - Fase 1: recuperación y auditoría inicial completadas; respaldo independiente verificado, auditoría Chromium 40/40 a cuatro anchos, capturas revisadas. Ver docs/black-tie-v2.7.2-audit.md. Tres criterios no evaluados; extracción a archivos externos en V3.
 - Fase 2: dirección artística definida, pendiente de validación visual cuando existan prototipos. Se avanza por petición del responsable.
 - Fase 3: cerrada como implementación y regresión inicial. The Editorial validada 48/48; recursos 14/14 byte a byte, sobre idéntico píxel a píxel a cuatro anchos, nota artística provisional 9,44/10. Ver docs/black-tie-v3-editorial-audit.md.
-- Fases 4–10: pendientes.
+- Fase 4: cerrada como implementación y regresión inicial. The Private Moment, 56/56 pruebas, sobre original idéntico en cuatro anchos, nota artística provisional 9,45/10. Ver docs/black-tie-v3-private-moment-audit.md.
+- Fases 5–10: pendientes.
 - Archivos añadidos/actualizados: ESTADO-BLACK-TIE-V3.md, docs/black-tie-v2.7.2-audit.md y .github/workflows/black-tie-original-audit.yml. No se altera el HTML aprobado, main ni producción.
  
 ## Concepto común
@@ -44,7 +45,7 @@ Mismo precio/categoría comercial, capacidades, calidad de animación, personali
 - No se necesitan nuevas fotos ni recursos decorativos en esta fase. Decisiones de composición son propuestas de dirección, no evidencia de resultado visual.
  
 ## Siguiente paso
-Fases 1–3 cerradas en su alcance. Fase 4: The Private Moment, composición íntima independiente, recursos compartidos y mismo sobre. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
+Fases 1–4 cerradas en su alcance. Fase 5: The Signature, experiencia tipográfica de lujo sin fotos de pareja, mismo sobre y recursos compartidos. Reutilizar arquitectura de French Romance V3.09 y Foto Cotidiana V5.2 tras inspección. No fusionar, no desplegar. Actualizar este documento al cierre de cada fase.
 
 ## Cierre de auditoría original — 2026-12-09
 - Respaldo independiente idéntico: backup/black-tie-v2.7.2-2026-12-09, SHA 3f856f2e2b7b160946b8ee842de266a72cdbe563. SHA-256 comprobado en Actions.
@@ -67,3 +68,9 @@ Fases 1–3 cerradas en su alcance. Fase 4: The Private Moment, composición ín
 - HTML 24.578 bytes frente a 1.680.797 (−98,54%), 14 recursos íntegros. Nota artística provisional 9,44/10 frente a 9,26. Meta >=9,5 y mínimo 9 por criterio se revisarán en fases 7–9; no certificar CORE ni producción.
 - Bloqueos previos resueltos mediante corrección del comparador PNG (6d5e0a21fafe51fbaad678122d83bc5f836ac7c0). QA local bloqueado por política del entorno; evidencia válida de CI. Workflow adicional de empaquetado aislado, sin despliegue. Original y main intactos.
 - Próxima: fase 4, The Private Moment. No modificar Editorial sin regresión, ni sobre, ni producción. No fusionar.
+
+## Cierre de fase 4 — 2026-12-09
+- The Private Moment: prototypes/black-tie/private-moment.html, CSS/JS/config propios y recursos originales compartidos; commit b309597e75e35ac13ea3bb929310d93359ba4a53. No se modificaron The Editorial ni original. 24.158 bytes de HTML.
+- Informe docs/black-tie-v3-private-moment-audit.md, commit 972b68b29adc85f30ad1fe74d1bf8ff2fa8e4d18. Run 48343717950 completed/success, 56/56 comprobaciones, 0 errores JS en páginas principales; artefacto 16304352624. Sobre cerrado 0% diferencia de píxeles respecto a V2.7.2 a 320/390/768/1440, 14/14 recursos idénticos. Foto sintética pequeña 72×48, encuadre, adicionales y ausencia de marco comprobados. Capturas hero y recorrido móvil revisadas.
+- Nota artística provisional 9,45/10; refinamiento final pendiente para 9,5. CTA de portada requiere desplazamiento en móvil; microtextos y ritmo mejorables. La demo conserva RSVP/música/carta local. Panel universal y CORE compartido completo fase 6; accesibilidad/rendimiento/dispositivos físicos y auditoría integral fases 7–9. No declarar producción.
+- Siguiente: fase 5, The Signature; sin retratos ficticios, mismos motivos de gala y sobre. No modificar main, ni desplegar ni fusionar.
