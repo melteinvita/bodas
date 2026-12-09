@@ -1,16 +1,21 @@
-# Foto Cotidiana · Adaptive Edition
-Respaldo autorizado por Anderson el 8 de diciembre de 2026. Partir de esta carpeta y de su hermana v4.1. La instantánea conserva la revisión con sombras de hojas únicamente en el lugar de celebración.
+# Foto Cotidiana V5.1
 
-## Recuperar y ver
-Clonar melteinvita/bodas en la rama feature/foto-cotidiana-adaptive-v5. Desde esta carpeta ejecutar `python -m http.server 8782 --bind 127.0.0.1` y abrir [el comparador local](http://127.0.0.1:8782/previsualizaciones.html). También se puede abrir el HTML directamente en un navegador de escritorio. Los enlaces de archivos en GitHub muestran el código.
+Desde la raíz del repositorio, ejecutar `python -m http.server 8782 --bind 127.0.0.1 --directory prototypes/foto-cotidiana`. Abrir por HTTP local para que Chrome permita exportar la postal desde canvas.
 
-- [The Story](../v4.1/index.html) conserva íntegra la V4.1 y los recursos embebidos.
-- [The Moment](moment.html) utiliza una foto personal de demostración en formato de copia impresa.
-- [The Essence](essence.html) usa correspondencia y tipografía sin fotografías personales.
-- [Auditoría y limitaciones](auditoria-core.md), [pruebas de The Moment](core-moment.json) y [pruebas de The Essence](core-essence.json).
-- [Regalos](essence-regalos.png) y [brindis](essence-brindis.png) muestran la corrección final. Las capturas completas de Story corresponden al original.
-- generar.py y composicion.py generan las variantes desde V4.1. Ejecutar desde esta carpeta. Los HTML incluidos ya están generados.
-- Los dos WebP externos incluyen el papel del lugar y la fotografía de demostración. Las invitaciones también contienen recursos embebidos. SHA256SUMS.txt registra los archivos de esta carpeta.
+- [The Story](http://127.0.0.1:8782/v4.1/index.html)
+- [The Moment](http://127.0.0.1:8782/v5/moment.html)
+- [The Essence](http://127.0.0.1:8782/v5/essence.html)
 
-## Para continuar en otra conversación
-Recuperar esta rama y leer este README y la auditoría. Los datos son ficticios y se guardan en el navegador. Sigue pendiente integrar CORE multiusuario, permisos y valenciano y validar en teléfonos físicos. La cuenta atrás existe en las tres composiciones. El respaldo no implica despliegue. Mantener el original y solicitar autorización antes de publicar cambios posteriores.
+Las entradas HTML conservan sus rutas. Las tres composiciones comparten `../css/`, `../js/` y `../img/`. Los fotogramas del sobre están en `../img/sobre/` y mantienen el orden original. La rama `feature/foto-cotidiana-adaptive-v5` conserva la instantánea, los generadores y sus sumas históricas en el commit `654c32efafb9fd0a14d94b22150e0f1a178293d7`.
+
+| HTML | V5 (bytes) | V5.1 (bytes) |
+| --- | ---: | ---: |
+| The Story | 3.710.903 | 19.973 |
+| The Moment | 2.458.060 | 20.080 |
+| The Essence | 2.458.036 | 20.015 |
+
+Medición en UTF-8 con saltos LF y sin compresión HTTP. Los tres HTML pasan de 8.626.999 a 60.068 bytes (−99,30 %). Con los recursos de ejecución contados una vez por archivo, el total pasa de 8.826.477 a 2.854.084 bytes (−67,66 %). Se excluyen capturas y documentos de prueba. La línea más larga en los HTML pasa de 1.950.471 a 3.154 caracteres.
+
+En Chrome automatizado se compararon el sobre y la página completa a 320, 390 y 1440 px. La apertura táctil llegó al fotograma 48 en las tres composiciones. Se verificaron la cuenta atrás, el RSVP, las peticiones musicales, el desbloqueo de mensajes, las vistas de mesas y álbum, la proyección, la descarga PNG de la postal, el aniversario y el cierre en V5 y V5.1.
+
+Los scripts de verificación se ejecutan desde `v5/` con Playwright, Chrome y el servidor local activo. La [auditoría CORE](auditoria-core.md) recoge también las limitaciones funcionales de la demo. Los datos se guardan en el navegador. La integración con el backend compartido y el valenciano sigue pendiente.

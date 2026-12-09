@@ -1,4 +1,4 @@
-import json,sys
+import json,os,sys
 from pathlib import Path
 sys.path.insert(0,str(Path('qa-deps').resolve()))
 from playwright.sync_api import sync_playwright
@@ -8,7 +8,7 @@ with sync_playwright() as pw:
   p=b.new_page(viewport={'width':390,'height':844},accept_downloads=True)
   errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   p.add_init_script('Object.defineProperty(navigator, "canShare", {value:()=>false})')
-  p.goto(Path(mode+'.html').resolve().as_uri())
+  p.goto(os.environ.get('FOTO_QA_URL','http://127.0.0.1:8782/')+'v5/'+mode+'.html')
   p.locator('#open').click();p.wait_for_function("!document.querySelector('#mail').open")
   print(mode,p.locator('#fecha').inner_text()[-125:],flush=True)
   p.locator('#sec-gifts').scroll_into_view_if_needed();p.locator('#sec-gifts').screenshot(path=mode+'-regalos.png')
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   p.locator('[data-tab=music]').click()
   out['cancion_guardada']=p.locator('#mc-panel-content').inner_text()
   p.locator('#mc-panel-close').click()
-  p.locator('#mc-day input[type=file]').set_input_files('foto-demostracion.webp')
+  p.locator('#mc-day input[type=file]').set_input_files('../img/foto-demostracion.webp')
   p.locator('#mc-day input[type=checkbox]').check()
   p.get_by_role('button',name='Guardar Polaroid').click()
   p.wait_for_function("document.querySelector('#mc-day').innerText.includes('1 /')")

@@ -1,0 +1,1 @@
+(()=>{const a=document.querySelector('#firstName')?.textContent.trim().replace(/^&\s*/,'')||'Clara',b=document.querySelector('#secondName')?.textContent.trim().replace(/^&\s*/,'')||'Martín';document.querySelectorAll('.seal-a').forEach(e=>e.textContent=Array.from(a)[0]);document.querySelectorAll('.seal-b').forEach(e=>e.textContent=Array.from(b)[0]);})();

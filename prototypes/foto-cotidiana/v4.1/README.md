@@ -1,10 +1,10 @@
 # Foto Cotidiana V4.1 — MELTEINVITA CORE (prototipo)
 
-Instantánea de la invitación aprobada con peticiones musicales visibles y selector ES/EN. Abrir `index.html` en un navegador o servir esta carpeta en local. Usar únicamente datos ficticios.
+The Story conserva la composición aprobada con peticiones musicales visibles y selector ES/EN. Para abrir la versión optimizada, sigue las [instrucciones de V5.1](../v5/README.md). Usar únicamente datos ficticios.
 
 ## Estado
 
-- HTML autónomo con recursos incluidos, animación del sobre, RSVP, mesas, música, dedicatorias, álbum Polaroid, proyección y ciclo de vida de demostración.
+- HTML con recursos separados, animación del sobre, RSVP, mesas, música, dedicatorias, álbum Polaroid, proyección y ciclo de vida de demostración.
 - Datos locales del navegador; no hay autenticación ni persistencia compartida real. El sellado de mensajes, la moderación y la caducidad son simulaciones, no garantías de seguridad.
 - Catálogo musical limitado a ejemplos; integración con un catálogo autorizado pendiente.
 - Selector ES/EN en este prototipo; conservar el valenciano (VAL) y los idiomas ya disponibles en la aplicación actual al integrar.

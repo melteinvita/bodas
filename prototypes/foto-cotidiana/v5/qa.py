@@ -1,8 +1,8 @@
-import json,sys
+import json,os,sys
 from pathlib import Path
 sys.path.insert(0,str(Path('qa-deps').resolve()))
 from playwright.sync_api import sync_playwright
-url=Path('../v4.1/index.html').resolve().as_uri()
+url=os.environ.get('FOTO_QA_URL','http://127.0.0.1:8782/')+'v4.1/index.html'
 report={}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe')
