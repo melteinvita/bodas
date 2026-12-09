@@ -1,0 +1,35 @@
+# Foto Cotidiana — Auditoría profesional
+Fecha: 2026-12-09. Alcance: prototipo local. No despliegue, no fusión, no cambios de estética.
+## Línea base y referencias
+- V5.2: `backup/foto-cotidiana-v5.2-2026-12-09` y `feature/foto-cotidiana-v5.2-refinamiento` apuntan a `3d13e7daa7618ec2df441903b5ecfc9950d89a77`. Listado de 28 ramas consultado; no apareció otra rama Foto Cotidiana posterior. Respaldos V4.1, V5, V5.1 conservados.
+- Rama independiente: `audit/foto-cotidiana-cierre-profesional`, creada desde el SHA anterior.
+- Normativa: [estándar](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/docs/MELTEINVITA-ESTANDAR-INVITACIONES.md), [CORE](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/docs/MELTEINVITA-CORE-PRINCIPIOS.md), [matriz maestra consultada](https://github.com/melteinvita/bodas/blob/699d9db7783eabf21c5dd74f43b81e2b82928868/docs/MELTEINVITA-AUDITORIA-COLECCION.md). Black Tie referencia metodológica, no estética.
+## Fases
+| Fase | Estado | Evidencia / pendiente |
+|---|---|---|
+| 1 Recuperación | SUPERADA Y VERIFICADA | Línea base, árbol, rutas, CI y artefacto localizados; inspección visual reservada para fase 2. |
+| 2 Dirección artística | REALIZADA, PENDIENTE DE VERIFICACIÓN | Recuperar capturas, comparar identidad y fijar contrato adaptativo. |
+| 3 The Story | INCOMPLETA | Validación de fotos y tratamientos reversibles. |
+| 4 The Moment | INCOMPLETA | Validación de fotos escasas y pequeñas. |
+| 5 The Essence | INCOMPLETA | Equivalencia emocional sin fotos personales. |
+| 6 CORE | INCOMPLETA | Matriz por composición, idioma y datos compartidos; pruebas locales. |
+| 7 Optimización y accesibilidad | INCOMPLETA | Separación de recursos verificada; faltan métricas, carga lenta, accesibilidad. |
+| 8 Pruebas | INCOMPLETA | CI V5.2 Chromium exitoso, cobertura incompleta. |
+| 9 Puntuación | INCOMPLETA | Sin calificación nueva, requiere evidencia visual y técnica. |
+| 10 Cierre | INCOMPLETA | Aprobación, documentación y respaldo final pendientes. |
+## Inventario verificado
+Raíz `prototypes/foto-cotidiana/`.
+| Composición | Entrada | bytes | blob |
+|---|---|---:|---|
+| The Story | v4.1/index.html | 19973 | 57c74d43f90decac09ac8e07443f91cd98a423f2 |
+| The Moment | v5/moment.html | 20080 | 63f985441d9da835db4fb67c5b662eacb912c555 |
+| The Essence | v5/essence.html | 20662 | 47f6b80ae01be8e89cbed6d669cfa41cca2a0eec |
+Total 60715 bytes, reducción 99,30 % frente a V5 histórico (8626999 bytes). No equivale al peso descargado. Ninguna entrada contiene data URI detectada. 2 CSS, 8 JS, 54 WebP (48 fotogramas 01–48 presentes), 7 JPG, 7 PNG, 2 SVG, 1 MP4, 7 scripts Python, 5 JSON, 4 MD, 4 HTML y un ZIP histórico. 51 referencias locales estáticas src/href/poster/url() verificadas en los tres HTML y dos CSS, 0 ausentes. No cubre todas las rutas dinámicas ni valida píxeles. Sobre.js declara 48 fotogramas consecutivos y precarga. No se repite extracción V5.1.
+## Evidencias recuperadas
+- [CI V5.2](https://github.com/melteinvita/bodas/actions/runs/48293678910), mismo SHA base, estado completed/success; [job](https://github.com/melteinvita/bodas/actions/runs/48293678910/job/148267414154) y [artefacto de capturas](https://github.com/melteinvita/bodas/actions/runs/48293678910/artifacts/16278492557) localizado, 7056207 bytes, no expirado al consultar, retención 7 días. No se descargó ni inspeccionó visualmente en fase 1.
+- Workflow `.github/workflows/foto-cotidiana-v52-qa.yml` y script `v5/verificar-v52.py`: Chromium, tres composiciones x 320/390/1440 px, 9 combinaciones; captura sobre/portada/RSVP, ausencia de overflow, foto de portada, descarga PNG, comprobaciones de editor a 390 px, fecha y errores JS. Ejecución previa recuperada, no nueva ejecución. Firefox, WebKit, 768 y cobertura lingüística integral pendientes.
+- [README V5.1](https://github.com/melteinvita/bodas/blob/3d13e7daa7618ec2df441903b5ecfc9950d89a77/prototypes/foto-cotidiana/v5/README.md), [auditoría CORE histórica](https://github.com/melteinvita/bodas/blob/3d13e7daa7618ec2df441903b5ecfc9950d89a77/prototypes/foto-cotidiana/v5/auditoria-core.md), JSON pruebas y CORE, scripts de QA, móviles, mesas/álbum. Los tres JSON pruebas comparten blob 93229ea9ebb6d348708855f2856f1064d9ca57e3; core-moment y core-essence comparten blob 00e503a5e8a8d9ebb61281304ed122deeb3c9711. No contar copias como ejecuciones independientes sin evidencia. Historial registra frame 48, foco H1, pruebas ES/EN y Android físico The Essence; no extrapolar al SHA V5.2 ni a otras composiciones.
+## Decisiones y límites
+Conservar estética original, papelería, postal, sobre, novios protagonistas. Tres composiciones de igual valor; fotos no obligatorias; originales y encuadres reversibles; elección manual. CORE común, 18 meses y mensajes al inicio; aniversario de cápsula solo hipótesis demo. Sin puntuaciones nuevas, sin excepciones autorizadas. No se ha modificado código de invitación. Sin acceso a pruebas físicas nuevas ni inspección visual en este bloque. No certificar backend, seguridad, sincronización ni producción.
+## Siguiente acción exacta
+Fase 2: recuperar las capturas del CI antes de que expiren, revisar las tres portadas y recorrido móvil, comparar motivos y equivalencia emocional, redactar contrato de identidad y comprobar si existe desequilibrio real. No alterar arte sin autorización. Mantener salidas textuales acotadas, nunca Base64 ni blobs masivos. 
