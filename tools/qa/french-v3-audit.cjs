@@ -38,6 +38,32 @@ const fs=require('node:fs/promises');
    await panel.locator('#mc-stage').selectOption('anniversary');await panel.waitForFunction(()=>document.querySelector('#mc-letters').textContent.includes('Cápsula QA'));await panel.locator('#mc-stage').selectOption('before');await panel.close();return 'music saved; wedding and anniversary unlock simulated independently';
  });
  await check('rsvp-demo',async()=>{await page.evaluate(()=>window.addEventListener('rsvp:sent',e=>window.__qaRsvp=e.detail,{once:true}));await page.locator('#rsvp-name').fill('Invitada QA');await page.locator('#rsvp-menu').selectOption('Vegano');await page.locator('#rsvp-song').fill('September');await page.locator('#rsvp-consent').check();await page.locator('#rsvp-submit').click();await page.waitForFunction(()=>!!window.__qaRsvp);assert.equal(await page.evaluate(()=>window.__qaRsvp.song),'September');});
+ await check('core-demo-day-and-after',async()=>{
+   const panel=await ctx.newPage();await panel.goto('http://127.0.0.1:8147/core-demo-panel.html');
+   await panel.locator('#mc-guests-panel').waitFor();assert((await panel.locator('#mc-guests-panel').innerText()).includes('Invitada QA'));
+   await panel.locator('#mc-table-name').fill('Mesa QA');await panel.locator('#mc-table-cap').fill('2');await panel.getByRole('button',{name:'Añadir mesa'}).click();
+   await panel.locator('#mc-assignments select').first().selectOption({label:'Mesa QA (0/2)'});
+   await panel.locator('#mc-stage').selectOption('day');await page.locator('#mc-day').waitFor({state:'visible'});
+   await page.waitForFunction(()=>document.querySelector('#mc-day').textContent.includes('Mesa QA'));
+   const fixture=await page.screenshot({type:'png'});await page.locator('#mc-photo-file').setInputFiles({name:'qa.png',mimeType:'image/png',buffer:fixture});
+   await page.locator('#mc-photo-consent').check();await page.getByRole('button',{name:'Guardar Polaroid'}).click();
+   await panel.locator('#mc-photo-list').getByRole('button',{name:'Aprobar',exact:true}).waitFor();assert.equal(await page.locator('#mc-approved-album figure').count(),0);
+   await panel.locator('#mc-photo-list').getByRole('button',{name:'Aprobar',exact:true}).click();
+   await page.locator('#mc-approved-album figure').waitFor();
+   const proj=await ctx.newPage();await proj.goto('http://127.0.0.1:8147/core-demo-projection.html');await proj.locator('#mc-projection figure').waitFor();await proj.close();
+   await panel.locator('#mc-stage').selectOption('after');await page.getByRole('button',{name:'Descargar nuestra postal'}).waitFor();
+   const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Descargar nuestra postal'}).click();const dl=await downloadPromise;assert.equal(dl.suggestedFilename(),'lettres-d-amour-postal.png');
+   await panel.locator('#mc-stage').selectOption('expired');await page.locator('#mc-expired-screen').waitFor({state:'visible'});assert(!(await page.locator('#invite-shell').isVisible()));
+   await panel.locator('#mc-stage').selectOption('before');await page.locator('#invite-shell').waitFor({state:'visible'});
+   await panel.close();return 'RSVP in panel, assigned seat, compressed photo, moderation, projection, postcard and expiry';
+ });
+ if(variant==='galerie')await check('named-group-capacity',async()=>{
+   const panel=await ctx.newPage();await panel.goto('http://127.0.0.1:8147/core-demo-panel.html');
+   await panel.locator('#mc-group-name').fill('Familia QA');await panel.locator('#mc-group-limit').fill('2');await panel.getByRole('button',{name:'Crear enlace'}).click();
+   const href=await panel.locator('#mc-group-list a').first().getAttribute('href');
+   const named=await ctx.newPage();await named.goto(href+'&replay=1');await named.locator('body[data-fr-composition="galerie"]').waitFor();assert.equal(await named.locator('#rsvp-guests option').count(),2);await named.close();await panel.close();return 'personalized link restricted to two places';
+ });
+
  }
  }
  if(width===390&&variant==='galerie'){
