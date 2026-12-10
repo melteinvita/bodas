@@ -40,6 +40,7 @@ try:
                 story=page.locator(".story-print img")
                 page.wait_for_function("()=>[...document.querySelectorAll('img.hero-photo,.story-print img,[data-photo]')].every(i=>i.complete&&i.naturalWidth>0)")
                 originals=page.locator("img.hero-photo,.story-print img,[data-photo]").evaluate_all("a=>a.map(i=>({src:i.src,fit:i.style.objectFit,pos:i.style.objectPosition,filter:i.style.filter}))")
+                expect(page.locator(".hero-title h1")).not_to_have_class(re.compile("story-long-names"))
                 panel=open_settings(page)
                 uploads=panel.locator('input[type="file"]')
                 expect(uploads).to_have_count(3)
@@ -88,8 +89,10 @@ try:
                 # Synthetic name stress: record actual clipping without disguising failures.
                 title=page.locator(".hero-title h1")
                 title.evaluate("e=>{e.replaceChildren(document.createTextNode('Alejandra María de los Ángeles &'),document.createElement('br'),document.createTextNode('Sebastián Alejandro'))}")
+                expect(title).to_have_class(re.compile("story-long-names"))
                 geometry=title.evaluate("""e=>{let h=e.closest('.hero-stage').getBoundingClientRect();let r=e.getBoundingClientRect();return {width:e.scrollWidth,clientWidth:e.clientWidth,withinStage:r.top>=h.top-1&&r.bottom<=h.bottom+1,horizontal:e.scrollWidth<=e.clientWidth+1}}""")
                 if width in (320,390):page.locator(".hero-stage").screenshot(path=str(OUT/f"{engine}-{width}-long-names.png"))
+                assert geometry["horizontal"] and geometry["withinStage"],(engine,width,"name geometry",geometry)
                 assert not errors,(engine,width,errors)
                 results.append({"engine":engine,"width":width,"photoPreview":"PASS","nameGeometry":geometry})
                 print(engine,width,"PHOTO PASS; name geometry",geometry,flush=True)

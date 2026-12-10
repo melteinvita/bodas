@@ -1,0 +1,3 @@
+/* Story only: preserve the approved default; adapt only unusually long names. */
+.hero-title h1.story-long-names{font-size:clamp(29px,9vw,54px);line-height:.97;letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
+.hero-title h1.story-long-names.story-very-long-names{font-size:clamp(23px,7vw,43px);line-height:1.04}
