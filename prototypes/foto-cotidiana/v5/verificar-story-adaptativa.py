@@ -94,6 +94,21 @@ try:
                 expect(panel.locator('[data-photo-guidance="cover"]')).to_contain_text("Puedes usar fotos de móvil.")
                 restored=page.locator("img.hero-photo,.story-print img,[data-photo]").evaluate_all("a=>a.map(i=>({src:i.src,fit:i.style.objectFit,pos:i.style.objectPosition,filter:i.style.filter}))")
                 assert restored==originals,(engine,width,"restore")
+                # A fresh landscape upload uses full-photo framing by default.
+                uploads=panel.locator('input[type="file"]')
+                landscape=fixture(page,810,540,99)
+                uploads.nth(0).set_input_files(landscape)
+                page.wait_for_function("()=>{let i=document.querySelector('img.hero-photo');return i.src.startsWith('blob:')&&i.complete&&i.naturalWidth===810&&i.naturalHeight===540}")
+                expect(labelled(panel,"Ajuste del marco",0)).to_have_value("contain")
+                assert state(hero)["fit"]=="contain"
+                page.locator("#mc-panel-close").click()
+                page.evaluate("window.scrollTo(0,0)")
+                if width in (320,390):page.locator(".hero-stage").screenshot(path=str(OUT/f"{engine}-{width}-landscape-contained.png"))
+                panel=open_settings(page)
+                labelled(panel,"Ajuste del marco",0).select_option("cover")
+                assert state(hero)["fit"]=="cover"
+                panel.get_by_role("button",name="Restaurar fotografías de demostración").click()
+                assert page.locator("img.hero-photo,.story-print img,[data-photo]").evaluate_all("a=>a.map(i=>({src:i.src,fit:i.style.objectFit,pos:i.style.objectPosition,filter:i.style.filter}))")==originals
                 page.locator("#mc-panel-close").click()
                 # Synthetic name stress: record actual clipping without disguising failures.
                 title=page.locator(".hero-title h1")
