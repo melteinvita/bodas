@@ -1,3 +1,25 @@
 /* Story only: preserve the approved default; adapt only unusually long names. */
 .hero-title h1.story-long-names{font-size:clamp(29px,9vw,54px);line-height:.97;letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
 .hero-title h1.story-long-names.story-very-long-names{font-size:clamp(23px,7vw,43px);line-height:1.04}
+
+/* Full-photo option only: keep the complete image in the editorial flow,
+   rather than letterboxing it inside a full-height background. */
+.hero.story-full-photo{height:auto}
+.hero.story-full-photo .hero-stage{
+  position:relative;top:auto;height:auto;min-height:min(540px,100svh);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(18px,3svh,28px);padding:30px 6% 40px;box-sizing:border-box;
+  background:linear-gradient(180deg,#574334,#382a23);
+}
+.hero.story-full-photo .hero-head{
+  position:relative;inset:auto;width:100%;opacity:1;
+}
+.hero.story-full-photo .hero-photo{
+  position:relative;inset:auto;width:auto;height:auto;max-width:100%;
+  max-height:46svh;object-fit:contain;transform:none;display:block;
+  flex-shrink:0;
+}
+.hero.story-full-photo .hero-shade,.hero.story-full-photo .reveal-note{display:none}
+.hero.story-full-photo .hero-title{
+  position:relative;inset:auto;width:100%;opacity:1;transform:none;
+}

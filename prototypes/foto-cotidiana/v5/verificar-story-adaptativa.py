@@ -101,13 +101,18 @@ try:
                 page.wait_for_function("()=>{let i=document.querySelector('img.hero-photo');return i.src.startsWith('blob:')&&i.complete&&i.naturalWidth===810&&i.naturalHeight===540}")
                 expect(labelled(panel,"Ajuste del marco",0)).to_have_value("contain")
                 assert state(hero)["fit"]=="contain"
+                expect(page.locator(".hero")).to_have_class(re.compile("story-full-photo"))
                 page.locator("#mc-panel-close").click()
+                layout=page.locator(".hero-stage").evaluate("""e=>{let p=e.querySelector(".hero-photo").getBoundingClientRect(),t=e.querySelector(".hero-title").getBoundingClientRect(),h=e.querySelector(".hero-head").getBoundingClientRect();return {gap:t.top-p.bottom,ordered:h.bottom<=p.top&&p.bottom<=t.top,ratio:p.width/p.height}}""")
+                assert layout["ordered"] and 0<=layout["gap"]<=36 and abs(layout["ratio"]-1.5)<.05,(engine,width,layout)
                 page.evaluate("window.scrollTo(0,0)")
                 if width in (320,390):page.locator(".hero-stage").screenshot(path=str(OUT/f"{engine}-{width}-landscape-contained.png"))
                 panel=open_settings(page)
                 labelled(panel,"Ajuste del marco",0).select_option("cover")
                 assert state(hero)["fit"]=="cover"
+                expect(page.locator(".hero")).not_to_have_class(re.compile("story-full-photo"))
                 panel.get_by_role("button",name="Restaurar fotografías de demostración").click()
+                expect(page.locator(".hero")).not_to_have_class(re.compile("story-full-photo"))
                 assert page.locator("img.hero-photo,.story-print img,[data-photo]").evaluate_all("a=>a.map(i=>({src:i.src,fit:i.style.objectFit,pos:i.style.objectPosition,filter:i.style.filter}))")==originals
                 page.locator("#mc-panel-close").click()
                 # Synthetic name stress: record actual clipping without disguising failures.

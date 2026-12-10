@@ -35,7 +35,7 @@ function previewReset(){
   for(const [im,state] of previewOriginals){im.src=state.src;im.style.objectPosition=state.position;im.style.objectFit=state.fit;if(state.filter!==undefined)im.style.filter=state.filter;}
   previewOriginals.clear();document.querySelector('#foto-extra-preview')?.remove();
   for(const urls of previewUrls.values())for(const url of urls)URL.revokeObjectURL(url);
-  previewUrls.clear();previewPositions.clear();previewDimensions.clear();
+  previewUrls.clear();previewPositions.clear();previewDimensions.clear();if(previewMode==='story')document.querySelector('.hero')?.classList.remove('story-full-photo');
 }
 function renderPhotoPreview(root){
   root.append(el('h3','Composición y fotos de portada'));
@@ -65,7 +65,7 @@ function renderPhotoPreview(root){
       guidance.textContent=!d?'Puedes usar fotos de móvil. Revisa el encuadre antes de elegir.':Math.min(d.w,d.h)<400?'Foto de resolución reducida. Considera The Moment para evitar ampliar demasiado la imagen; puedes seguir con The Story.':slot==='cover'&&d.w>d.h?'Foto horizontal. Foto completa conserva el encuadre; puedes elegir Rellenar el marco si lo prefieres.':'Revisa el encuadre y la nitidez. No necesitas una sesión profesional.';
     }
     advise();
-    function frame(){previewPositions.set(slot,{...previewPositions.get(slot),fit:fit.value,x:x.value,y:y.value});for(const im of previewTargets(slot)){remember(im);im.style.objectFit=fit.value;im.style.objectPosition=x.value+'% '+y.value+'%';}}
+    function frame(){previewPositions.set(slot,{...previewPositions.get(slot),fit:fit.value,x:x.value,y:y.value});for(const im of previewTargets(slot)){remember(im);im.style.objectFit=fit.value;im.style.objectPosition=x.value+'% '+y.value+'%';}if(previewMode==='story'&&slot==='cover')document.querySelector('.hero')?.classList.toggle('story-full-photo',fit.value==='contain');}
     fit.onchange=frame;x.oninput=frame;y.oninput=frame;
     upload.onchange=async()=>{const f=upload.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>25000000){note.textContent='Selecciona JPG, PNG o WebP de hasta 25 MB.';return;}const url=URL.createObjectURL(f);const probe=new Image();probe.src=url;try{await probe.decode();}catch{URL.revokeObjectURL(url);note.textContent='No se pudo leer la imagen.';return;}for(const im of previewTargets(slot)){remember(im);im.src=url;}for(const old of previewUrls.get(slot)||[])URL.revokeObjectURL(old);previewUrls.set(slot,[url]);if(guidance){previewDimensions.set(slot,{w:probe.naturalWidth,h:probe.naturalHeight});if(slot==='cover'&&probe.naturalWidth>probe.naturalHeight&&!previewPositions.get(slot)?.fit){fit.value='contain';x.value=50;y.value=50;}advise();}frame();applyTreatment();note.textContent='Imagen de prueba aplicada. Puedes ajustar el encuadre.';};
     root.append(field(label,upload),field('Ajuste del marco',fit),field('Encuadre horizontal',x),field('Encuadre vertical',y));if(treatment)root.append(field('Tratamiento visual',treatment));if(guidance)root.append(guidance);root.append(note);
