@@ -12,7 +12,7 @@ permissions:
 jobs:
   browser-qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +22,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium firefox webkit
       - run: python prototypes/foto-cotidiana/v5/verificar-v52.py
       - run: python prototypes/foto-cotidiana/v5/verificar-portadas-refinadas.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-story-adaptativa.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,5 +30,6 @@ jobs:
           path: |
             prototypes/foto-cotidiana/qa-v52/
             prototypes/foto-cotidiana/qa-cover/
+            prototypes/foto-cotidiana/qa-story/
           retention-days: 7
           if-no-files-found: warn

@@ -32,7 +32,7 @@ const previewMode=document.body.classList.contains('essence')?'essence':document
 const previewUrls=new Map(), previewOriginals=new Map(), previewPositions=new Map();
 const previewTargets=slot=>slot==='cover'?[...document.querySelectorAll('img.hero-photo,[data-photo]')]:[...document.querySelectorAll('.story-print img')];
 function previewReset(){
-  for(const [im,state] of previewOriginals){im.src=state.src;im.style.objectPosition=state.position;im.style.objectFit=state.fit;}
+  for(const [im,state] of previewOriginals){im.src=state.src;im.style.objectPosition=state.position;im.style.objectFit=state.fit;if(state.filter!==undefined)im.style.filter=state.filter;}
   previewOriginals.clear();document.querySelector('#foto-extra-preview')?.remove();
   for(const urls of previewUrls.values())for(const url of urls)URL.revokeObjectURL(url);
   previewUrls.clear();previewPositions.clear();
@@ -41,15 +41,24 @@ function renderPhotoPreview(root){
   root.append(el('h3','Composición y fotos de portada'));
   root.append(text(previewMode==='essence'?'The Essence · sin fotos de los novios. El monograma y la carta son los protagonistas.':'Vista previa local: usa imágenes de prueba. Los archivos no se suben ni se conservan al recargar.'));
   if(previewMode==='essence')return;
+  // Story-only, reversible preview; no source image is rewritten.
+  const remember=(im)=>{if(!previewOriginals.has(im))previewOriginals.set(im,{src:im.src,position:im.style.objectPosition,fit:im.style.objectFit,filter:im.style.filter});};
   const makeSlot=(slot,label)=>{
     const upload=input('','','file');upload.accept='image/jpeg,image/png,image/webp';
     const note=text(''),fit=select([['cover','Rellenar el marco'],['contain','Foto completa']],previewPositions.get(slot)?.fit||(previewMode==='moment'?'contain':'cover'));
     const x=input('','','range'),y=input('','','range');for(const r of [x,y]){r.min=0;r.max=100;r.step=1;}
-    x.value=previewPositions.get(slot)?.x??50;y.value=previewPositions.get(slot)?.y??50;
-    function frame(){previewPositions.set(slot,{fit:fit.value,x:x.value,y:y.value});for(const im of previewTargets(slot)){if(!previewOriginals.has(im))previewOriginals.set(im,{src:im.src,position:im.style.objectPosition,fit:im.style.objectFit});im.style.objectFit=fit.value;im.style.objectPosition=x.value+'% '+y.value+'%';}}
+    x.value=previewPositions.get(slot)?.x??50;y.value=previewPositions.get(slot)?.y??(previewMode==='story'?40:50);
+    const treatment=previewMode==='story'?select([['original','Original'],['mono','Blanco y negro'],['warm','Calidez suave']],previewPositions.get(slot)?.treatment||'original'):null;
+    function applyTreatment(){
+      if(!treatment)return;
+      previewPositions.set(slot,{...previewPositions.get(slot),treatment:treatment.value});
+      for(const im of previewTargets(slot)){remember(im);im.style.filter=treatment.value==='mono'?'grayscale(1)':treatment.value==='warm'?'sepia(.18) saturate(.9)':previewOriginals.get(im).filter;}
+    }
+    if(treatment)treatment.onchange=applyTreatment;
+    function frame(){previewPositions.set(slot,{...previewPositions.get(slot),fit:fit.value,x:x.value,y:y.value});for(const im of previewTargets(slot)){remember(im);im.style.objectFit=fit.value;im.style.objectPosition=x.value+'% '+y.value+'%';}}
     fit.onchange=frame;x.oninput=frame;y.oninput=frame;
-    upload.onchange=async()=>{const f=upload.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>25000000){note.textContent='Selecciona JPG, PNG o WebP de hasta 25 MB.';return;}const url=URL.createObjectURL(f);const probe=new Image();probe.src=url;try{await probe.decode();}catch{URL.revokeObjectURL(url);note.textContent='No se pudo leer la imagen.';return;}for(const im of previewTargets(slot)){if(!previewOriginals.has(im))previewOriginals.set(im,{src:im.src,position:im.style.objectPosition,fit:im.style.objectFit});im.src=url;}for(const old of previewUrls.get(slot)||[])URL.revokeObjectURL(old);previewUrls.set(slot,[url]);frame();note.textContent='Imagen de prueba aplicada. Puedes ajustar el encuadre.';};
-    root.append(field(label,upload),field('Ajuste del marco',fit),field('Encuadre horizontal',x),field('Encuadre vertical',y),note);
+    upload.onchange=async()=>{const f=upload.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>25000000){note.textContent='Selecciona JPG, PNG o WebP de hasta 25 MB.';return;}const url=URL.createObjectURL(f);const probe=new Image();probe.src=url;try{await probe.decode();}catch{URL.revokeObjectURL(url);note.textContent='No se pudo leer la imagen.';return;}for(const im of previewTargets(slot)){remember(im);im.src=url;}for(const old of previewUrls.get(slot)||[])URL.revokeObjectURL(old);previewUrls.set(slot,[url]);frame();applyTreatment();note.textContent='Imagen de prueba aplicada. Puedes ajustar el encuadre.';};
+    root.append(field(label,upload),field('Ajuste del marco',fit),field('Encuadre horizontal',x),field('Encuadre vertical',y));if(treatment)root.append(field('Tratamiento visual',treatment));root.append(note);
   };
   makeSlot('cover','Cambiar foto principal');
   if(previewMode==='story')makeSlot('story','Cambiar foto de la historia');
