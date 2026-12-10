@@ -29,13 +29,13 @@ function musicPlan(){let found=new Map(),pending=[],genres={};let banned=data.ba
 
 /* Local preview adapter: no uploads or persistence; future universal editor hook. */
 const previewMode=document.body.classList.contains('essence')?'essence':document.body.classList.contains('moment')?'moment':'story';
-const previewUrls=new Map(), previewOriginals=new Map(), previewPositions=new Map();
+const previewUrls=new Map(), previewOriginals=new Map(), previewPositions=new Map(), previewDimensions=new Map();
 const previewTargets=slot=>slot==='cover'?[...document.querySelectorAll('img.hero-photo,[data-photo]')]:[...document.querySelectorAll('.story-print img')];
 function previewReset(){
   for(const [im,state] of previewOriginals){im.src=state.src;im.style.objectPosition=state.position;im.style.objectFit=state.fit;if(state.filter!==undefined)im.style.filter=state.filter;}
   previewOriginals.clear();document.querySelector('#foto-extra-preview')?.remove();
   for(const urls of previewUrls.values())for(const url of urls)URL.revokeObjectURL(url);
-  previewUrls.clear();previewPositions.clear();
+  previewUrls.clear();previewPositions.clear();previewDimensions.clear();
 }
 function renderPhotoPreview(root){
   root.append(el('h3','Composición y fotos de portada'));
@@ -55,10 +55,20 @@ function renderPhotoPreview(root){
       for(const im of previewTargets(slot)){remember(im);im.style.filter=treatment.value==='mono'?'grayscale(1)':treatment.value==='warm'?'sepia(.18) saturate(.9)':previewOriginals.get(im).filter;}
     }
     if(treatment)treatment.onchange=applyTreatment;
+    // Nonbinding dimension-based advice, not a judgment of photographic quality.
+    const guidance=previewMode==='story'?el('p',null,'mc-note'):null;
+    function advise(){
+      if(!guidance)return;
+      const d=previewDimensions.get(slot);
+      guidance.dataset.photoGuidance=slot;
+      guidance.setAttribute('role','status');
+      guidance.textContent=!d?'Puedes usar fotos de móvil. Revisa el encuadre antes de elegir.':Math.min(d.w,d.h)<400?'Foto de resolución reducida. Considera The Moment para evitar ampliar demasiado la imagen; puedes seguir con The Story.':slot==='cover'&&d.w>d.h?'Foto horizontal. Prueba Foto completa o ajusta el encuadre para mantener a los novios visibles.':'Revisa el encuadre y la nitidez. No necesitas una sesión profesional.';
+    }
+    advise();
     function frame(){previewPositions.set(slot,{...previewPositions.get(slot),fit:fit.value,x:x.value,y:y.value});for(const im of previewTargets(slot)){remember(im);im.style.objectFit=fit.value;im.style.objectPosition=x.value+'% '+y.value+'%';}}
     fit.onchange=frame;x.oninput=frame;y.oninput=frame;
-    upload.onchange=async()=>{const f=upload.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>25000000){note.textContent='Selecciona JPG, PNG o WebP de hasta 25 MB.';return;}const url=URL.createObjectURL(f);const probe=new Image();probe.src=url;try{await probe.decode();}catch{URL.revokeObjectURL(url);note.textContent='No se pudo leer la imagen.';return;}for(const im of previewTargets(slot)){remember(im);im.src=url;}for(const old of previewUrls.get(slot)||[])URL.revokeObjectURL(old);previewUrls.set(slot,[url]);frame();applyTreatment();note.textContent='Imagen de prueba aplicada. Puedes ajustar el encuadre.';};
-    root.append(field(label,upload),field('Ajuste del marco',fit),field('Encuadre horizontal',x),field('Encuadre vertical',y));if(treatment)root.append(field('Tratamiento visual',treatment));root.append(note);
+    upload.onchange=async()=>{const f=upload.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>25000000){note.textContent='Selecciona JPG, PNG o WebP de hasta 25 MB.';return;}const url=URL.createObjectURL(f);const probe=new Image();probe.src=url;try{await probe.decode();}catch{URL.revokeObjectURL(url);note.textContent='No se pudo leer la imagen.';return;}for(const im of previewTargets(slot)){remember(im);im.src=url;}for(const old of previewUrls.get(slot)||[])URL.revokeObjectURL(old);previewUrls.set(slot,[url]);if(guidance){previewDimensions.set(slot,{w:probe.naturalWidth,h:probe.naturalHeight});advise();}frame();applyTreatment();note.textContent='Imagen de prueba aplicada. Puedes ajustar el encuadre.';};
+    root.append(field(label,upload),field('Ajuste del marco',fit),field('Encuadre horizontal',x),field('Encuadre vertical',y));if(treatment)root.append(field('Tratamiento visual',treatment));if(guidance)root.append(guidance);root.append(note);
   };
   makeSlot('cover','Cambiar foto principal');
   if(previewMode==='story')makeSlot('story','Cambiar foto de la historia');

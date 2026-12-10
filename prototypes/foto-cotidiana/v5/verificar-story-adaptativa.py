@@ -50,6 +50,13 @@ try:
                         previous=img.get_attribute("src")
                         uploads.nth(slot).set_input_files(payload)
                         page.wait_for_function("""([s,w,h,old])=>{let i=document.querySelector(s);return i.getAttribute('src')!==old&&i.src.startsWith('blob:')&&i.complete&&i.naturalWidth===w&&i.naturalHeight===h}""",arg=[selector,w,h,previous])
+                        guidance=panel.locator('[data-photo-guidance="'+("cover" if slot==0 else "story")+'"]')
+                        if min(w,h)<400:
+                            expect(guidance).to_contain_text("Considera The Moment")
+                        elif slot==0 and w>h:
+                            expect(guidance).to_contain_text("Foto horizontal.")
+                        else:
+                            expect(guidance).to_contain_text("Revisa el encuadre")
                         labelled(panel,"Ajuste del marco",slot).select_option("contain")
                         labelled(panel,"Encuadre horizontal",slot,"input").evaluate("e=>{e.value=27;e.dispatchEvent(new Event('input',{bubbles:true}))}")
                         labelled(panel,"Encuadre vertical",slot,"input").evaluate("e=>{e.value=63;e.dispatchEvent(new Event('input',{bubbles:true}))}")
@@ -74,6 +81,7 @@ try:
                     uploads=panel.locator('input[type="file"]')
                     assert labelled(panel,"Ajuste del marco",0).input_value()=="cover"
                     assert labelled(panel,"Encuadre horizontal",0,"input").input_value()=="27"
+                    if min(w,h)<400: expect(panel.locator('[data-photo-guidance="cover"]')).to_contain_text("Considera The Moment")
                 extras=[fixture(page,w,h,i) for i,(w,h) in enumerate(((540,810),(810,540),(480,480),(96,144),(320,240),(240,320)))]
                 uploads.nth(2).set_input_files(extras)
                 expect(page.locator("#foto-extra-preview img")).to_have_count(6)
@@ -83,6 +91,7 @@ try:
                 panel=open_settings(page)
                 panel.get_by_role("button",name="Restaurar fotografías de demostración").click()
                 expect(page.locator("#foto-extra-preview")).to_have_count(0)
+                expect(panel.locator('[data-photo-guidance="cover"]')).to_contain_text("Puedes usar fotos de móvil.")
                 restored=page.locator("img.hero-photo,.story-print img,[data-photo]").evaluate_all("a=>a.map(i=>({src:i.src,fit:i.style.objectFit,pos:i.style.objectPosition,filter:i.style.filter}))")
                 assert restored==originals,(engine,width,"restore")
                 page.locator("#mc-panel-close").click()
