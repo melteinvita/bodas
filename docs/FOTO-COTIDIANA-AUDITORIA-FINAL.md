@@ -8,7 +8,7 @@ Fecha: 2026-12-09. Alcance: prototipo local. No despliegue, no fusión, no cambi
 | Fase | Estado | Evidencia / pendiente |
 |---|---|---|
 | 1 Recuperación | SUPERADA Y VERIFICADA | Línea base, árbol, rutas, CI y artefacto localizados; inspección visual reservada para fase 2. |
-| 2 Dirección artística | INCOMPLETA | Capturas evaluadas; desequilibrio de portadas; contrato propuesto y refinamiento pendiente de autorización. |
+| 2 Dirección artística | SUPERADA Y VERIFICADA | Dirección aprobada, portadas habituales Story 9,3 / Moment 9,1 / Essence 9,0. CI 24/24; casos extremos pendientes en fases individuales. |
 | 3 The Story | INCOMPLETA | Validación de fotos y tratamientos reversibles. |
 | 4 The Moment | INCOMPLETA | Validación de fotos escasas y pequeñas. |
 | 5 The Essence | INCOMPLETA | Equivalencia emocional sin fotos personales. |
@@ -32,7 +32,7 @@ Total 60715 bytes, reducción 99,30 % frente a V5 histórico (8626999 bytes). No
 ## Decisiones y límites
 Conservar estética original, papelería, postal, sobre, novios protagonistas. Tres composiciones de igual valor; fotos no obligatorias; originales y encuadres reversibles; elección manual. CORE común, 18 meses y mensajes al inicio; aniversario de cápsula solo hipótesis demo. Sin puntuaciones nuevas, sin excepciones autorizadas. No se ha modificado código de invitación. Sin acceso a pruebas físicas nuevas ni inspección visual en este bloque. No certificar backend, seguridad, sincronización ni producción.
 ## Siguiente acción exacta
-Comprobar el nuevo QA del commit e17e5b9d18ee4b1172cb1a46feacee68b1683faf; recuperar capturas, reevaluar las portadas y nombres largos. No cerrar fase 2 hasta mínimo 9 en cada portada.
+Fase 3: auditar The Story en su versión actual, sin rediseñar portada aprobada. Verificar adaptación de fotografías verticales/horizontales/cuadradas y de móvil, resolución, fotos adicionales, encuadres reversibles, originales, nombres largos y narrativa. Registrar pruebas y limitaciones; no cerrar si falta evidencia.
 
 ## Fase 2 — Evaluación visual V5.2 (2026-12-09)
 Recuperado ZIP original de CI, [artefacto 16278492557](https://github.com/melteinvita/bodas/actions/runs/48293678910/artifacts/16278492557): 27 PNG, tres composiciones, 320/390/1440 px, sobre/portada/RSVP. Inspección comparativa de portadas y RSVP móvil; sobre compartido observado. Capturas estáticas de CI, no una prueba nueva ni recorrido completo. Scroll de captura puede diferir entre composiciones.
@@ -69,3 +69,6 @@ Media 9,07, no oculta Essence inferior a 9. Puntuaciones subjetivas de portada �
 
 ## 2026-12-10 — Pulido final de portadas
 Aplicado directamente en GitHub el parche CSS autorizado, commit de producto e17e5b9d18ee4b1172cb1a46feacee68b1683faf. Único archivo de producto modificado: prototypes/foto-cotidiana/css/cover-refinement.css. Moment: ajuste de escala y balance de texto. Essence: mayor escala tipográfica, monograma contenido, ritmo y márgenes compactos, regla específica hasta 360 px, legibilidad de pista conservada a 12 px. No tocar Story, sobre, recursos, CORE ni producción. Rama main y respaldo V5.2 comprobados sin cambio. QA: ejecución 48580618021, estado in_progress. No se han evaluado capturas de esta iteración, notas anteriores 9,3 / 9,1 / 8,8. Fase 2 INCOMPLETA, 1/10.
+
+## 2026-12-10 — Reevaluación de portadas y cierre de dirección artística
+CI [48580618021](https://github.com/melteinvita/bodas/actions/runs/48580618021), commit de producto e17e5b9d18ee4b1172cb1a46feacee68b1683faf, conclusión success. [Artefacto 16421467337](https://github.com/melteinvita/bodas/actions/runs/48580618021/artifacts/16421467337) descargado. 58 entradas: 27 capturas regresión, 30 capturas de portada/estrés, 1 JSON. results.json: 24/24 PASS, 8 por motor Chromium/Firefox/WebKit. Revisadas comparativas de portadas a 390 px, variantes Chromium 320/768/1440, y nombres largos en tres motores. Portadas habituales: Story 9,3 (intacta), Moment 9,1 (conserva fotografía impresa y jerarquía), Essence 9,0 (nombres más protagonistas, monograma contenido, relación tipográfica más equilibrada). Media 9,13, objetivo aspiracional 9,5 aún no alcanzado. Valoración subjetiva de dirección/portadas, no certificación integral de 19 aspectos. Capturas hero aislado vs viewport Story, no comparación exacta de píxeles. En nombres largos Moment sigue densa aunque altura se reduce de 940 a 900 px; Essence 771–841 px y nombres pueden ocupar varias líneas; no se cortan según prueba y capturas. Test sintético no acredita editor universal ni iniciales personalizadas. Resolver en fases 3–5; valenciano, dispositivos físicos, recorrido y CORE siguen pendientes. Dirección artística aprobada por Anderson anteriormente, criterio mínimo de portada habitual cumplido; fase 2 SUPERADA Y VERIFICADA en alcance de contrato artístico, 2/10. Conservar diseño habitual; no modificar código en este bloque. Fase 3 siguiente.
