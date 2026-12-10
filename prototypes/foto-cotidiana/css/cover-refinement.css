@@ -30,3 +30,49 @@
 .moment .hero-title h1:focus-visible,.essence .hero-title h1:focus-visible{outline:2px solid #712f30;outline-offset:5px}
 @media (max-width:360px){.moment .hero-title h1{font-size:clamp(44px,15vw,54px)}.essence .hero-title h1{font-size:clamp(48px,15vw,55px)}.moment .hero-stage,.essence .hero-stage{gap:16px;padding-inline:6%}}
 @media (prefers-reduced-motion:reduce){.moment .hero-title,.essence .hero-title,.essence .essence-emblem{transform:none;opacity:1}}
+
+/* Final cover polish — scoped to the two adaptive compositions. */
+.moment .hero-title h1{
+  font-size:clamp(44px,14vw,86px);
+  line-height:.92;
+  text-wrap:balance;
+}
+.moment .cover-name{ text-wrap:balance; }
+
+.essence .hero-stage{
+  justify-content:center;
+  padding:clamp(18px,4svh,34px) 7% clamp(22px,4svh,36px);
+  gap:clamp(10px,2.2svh,18px);
+  min-height:max(540px,calc(100svh - 100px));
+}
+.essence .hero-head{margin-bottom:2px}
+.essence .essence-emblem{gap:2px;margin-top:2px}
+.essence .essence-ornament{width:clamp(92px,28vw,132px)}
+.essence .hero-title{margin-top:2px}
+.essence .hero-title h1{
+  font-size:clamp(58px,19vw,108px);
+  line-height:.94;
+  letter-spacing:-.07em;
+}
+.essence .cover-amp{margin:0;font-size:.52em;line-height:.98}
+.essence .cover-date{
+  margin:14px auto 0;
+  padding:10px 12px 0;
+  letter-spacing:.18em;
+}
+.essence .cover-vow{
+  margin:10px auto 0;
+  font-size:clamp(19px,5.2vw,27px);
+  line-height:1.2;
+  max-width:18ch;
+}
+.essence .hero-title .hero-hint{
+  margin:16px auto 0;
+  max-width:24ch;
+  font-size:12px;
+  line-height:1.45;
+}
+@media (max-width:360px){
+  .essence .hero-stage{padding-inline:6%}
+  .essence .hero-title h1{font-size:clamp(56px,19vw,68px)}
+}
