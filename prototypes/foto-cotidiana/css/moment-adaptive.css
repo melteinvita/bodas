@@ -13,3 +13,40 @@
 .moment .foto-extra-preview{max-width:280px;gap:22px;justify-items:center}
 .moment .foto-extra-preview figure{width:fit-content;max-width:100%;padding:10px 10px 18px;display:grid;place-items:center}
 .moment .foto-extra-preview img{width:auto;height:auto;max-width:100%;max-height:260px}
+
+/* Pocket keepsake: never upscale the photo, make the paper fit the memory. */
+.moment .moment-print.moment-pocket-print{
+  width:fit-content;min-width:132px;max-width:79%;min-height:0;
+  padding:15px 16px 14px;gap:9px;outline-offset:-5px;
+  transform:rotate(2deg);
+  box-shadow:0 1px 2px #362b2520,2px 6px 12px #362b2529;
+}
+.moment .moment-pocket-print .hero-photo{
+  outline:1px solid #a68b6f66;outline-offset:3px;
+  max-height:140px;
+}
+.moment .moment-pocket-print figcaption{
+  width:auto;max-width:18ch;padding:8px 0 0;
+  font-size:12px;line-height:1.35;
+}
+/* Two or three keepsakes read as a small editorial album, not a long feed. */
+.moment .foto-extra-preview{
+  width:100%;max-width:320px;gap:16px;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;justify-items:center;
+}
+.moment .foto-extra-preview:has(>figure:nth-child(2)){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:16px;row-gap:20px;
+}
+.moment .foto-extra-preview:has(>figure:nth-child(2))>figure{
+  min-width:0;max-width:100%;margin:0;
+  padding:7px 7px 14px;transform:rotate(-2deg);
+}
+.moment .foto-extra-preview:has(>figure:nth-child(2))>figure:nth-child(even){
+  transform:rotate(2deg);
+}
+.moment .foto-extra-preview>figure:nth-child(3){
+  grid-column:1/-1;max-width:min(100%,180px);
+  transform:rotate(-1deg);
+}

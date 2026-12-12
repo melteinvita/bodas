@@ -56,6 +56,10 @@ try:
                         expect(hero.locator(".moment-print")).to_have_class(re.compile("moment-miniature"))
                     else:
                         expect(hero.locator(".moment-print")).not_to_have_class(re.compile("moment-miniature"))
+                    if min(w,h)<80:
+                        expect(hero.locator(".moment-print")).to_have_class(re.compile("moment-pocket-print"))
+                    else:
+                        expect(hero.locator(".moment-print")).not_to_have_class(re.compile("moment-pocket-print"))
                     page.locator("#mc-panel-close").click()
                     g=img.evaluate("""i=>{let b=i.getBoundingClientRect();return {width:i.clientWidth,height:i.clientHeight,ratio:i.clientWidth/i.clientHeight,visible:b.width>0&&b.height>0}}""")
                     assert g["visible"] and g["width"]<=w+1 and g["height"]<=h+1,(engine,width,w,h,g)
@@ -63,6 +67,10 @@ try:
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                     if width in (320,390):
                         hero.screenshot(path=str(OUT/f"{engine}-{width}-{w}x{h}-{fmt}.png"))
+                    if min(w,h)<80:
+                        pocket=hero.locator(".moment-print").evaluate("e=>({w:e.offsetWidth,h:e.offsetHeight})")
+                        assert pocket["w"]<=185 and pocket["h"]<=180,(engine,width,pocket)
+                        g["pocket"]=pocket
                     observations.append({"w":w,"h":h,"format":fmt,"rendered":g})
                 panel=open_settings(page)
                 uploads=panel.locator('input[type="file"]')
@@ -70,19 +78,27 @@ try:
                 for option,filter_value in (("mono","grayscale(1)"),("warm","sepia(0.18) saturate(0.9)"),("original",original["filter"])):
                     treatment.select_option(option)
                     assert state(img)["filter"]==filter_value,(engine,width,option,state(img))
-                uploads.last.set_input_files([fixture(144,96,"PNG"),fixture(96,144,"JPEG"),fixture(500,500,"WEBP")])
-                expect(page.locator("#foto-extra-preview img")).to_have_count(3)
-                page.wait_for_function("()=>[...document.querySelectorAll('#foto-extra-preview img')].every(i=>i.complete&&i.naturalWidth>0)")
-                extra=page.locator("#foto-extra-preview img")
-                extra_geometry=extra.evaluate_all("a=>a.map(i=>({w:i.clientWidth,h:i.clientHeight,nw:i.naturalWidth,nh:i.naturalHeight}))")
-                assert all(0<g["w"]<=g["nw"]+1 and 0<g["h"]<=g["nh"]+1 for g in extra_geometry),(engine,width,extra_geometry)
-                page.locator("#mc-panel-close").click()
-                if width==390: page.locator("#foto-extra-preview").screenshot(path=str(OUT/f"{engine}-extra.png"))
-                panel=open_settings(page)
+                payloads=[fixture(144,96,"PNG"),fixture(96,144,"JPEG"),fixture(500,500,"WEBP")]
+                gallery_geometry=[]
+                for count in (1,2,3):
+                    uploads.last.set_input_files(payloads[:count])
+                    expect(page.locator("#foto-extra-preview img")).to_have_count(count)
+                    page.wait_for_function("()=>[...document.querySelectorAll('#foto-extra-preview img')].every(i=>i.complete&&i.naturalWidth>0)")
+                    page.locator("#mc-panel-close").click()
+                    gallery=page.locator("#foto-extra-preview")
+                    extra_geometry=gallery.locator("img").evaluate_all("a=>a.map(i=>({w:i.clientWidth,h:i.clientHeight,nw:i.naturalWidth,nh:i.naturalHeight}))")
+                    assert all(0<g["w"]<=g["nw"]+1 and 0<g["h"]<=g["nh"]+1 for g in extra_geometry),(engine,width,extra_geometry)
+                    layout=gallery.evaluate("""e=>{let b=e.getBoundingClientRect(),r=[...e.children].map(x=>x.getBoundingClientRect());return {contained:r.every(x=>x.left>=b.left-4&&x.right<=b.right+4),pair: r.length<2||r[0].right<=r[1].left+1,third:r.length<3||r[2].top>=Math.max(r[0].bottom,r[1].bottom)-1}}""")
+                    assert all(layout.values()),(engine,width,count,layout)
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                    if width in (320,390):gallery.screenshot(path=str(OUT/f"{engine}-{width}-extra-{count}.png"))
+                    gallery_geometry.append({"count":count,"images":extra_geometry,"layout":layout})
+                    panel=open_settings(page)
+                    uploads=panel.locator('input[type="file"]')
                 panel.get_by_role("button",name="Restaurar fotografías de demostración").click()
                 expect(page.locator("#foto-extra-preview")).to_have_count(0)
                 assert state(img)==original,(engine,width,"restore")
-                expect(hero.locator(".moment-print")).not_to_have_class(re.compile("moment-miniature"))
+                expect(hero.locator(".moment-print")).not_to_have_class(re.compile("moment-miniature|moment-pocket-print"))
                 page.locator("#mc-panel-close").click()
                 title=hero.locator("h1")
                 title.locator(".cover-name").first.evaluate("e=>e.textContent='Alejandra María de los Ángeles &'")
@@ -92,7 +108,7 @@ try:
                 assert name_geometry["horizontal"] and name_geometry["height"]<=(200 if width<=390 else 260),(engine,width,name_geometry)
                 if width in (320,390): hero.screenshot(path=str(OUT/f"{engine}-{width}-long-names.png"))
                 assert not errors,(engine,width,errors)
-                results.append({"engine":engine,"width":width,"status":"PASS","uploads":observations,"extra":extra_geometry,"names":name_geometry})
+                results.append({"engine":engine,"width":width,"status":"PASS","uploads":observations,"extra":extra_geometry,"gallery":gallery_geometry,"names":name_geometry})
                 print(engine,width,"PASS",flush=True)
                 page.close()
             browser.close()
