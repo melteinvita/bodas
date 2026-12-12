@@ -166,6 +166,15 @@ def suite(p,engine,mode):
     stage(p,"before");reply(p)
     p.locator("#rsvp-attending").select_option("No")
     expect(p.locator("#rsvp-companions-group")).not_to_be_visible()
+    # Reload resets the required consent checkbox by design.
+    # First prove an unconsented change cannot overwrite the saved RSVP.
+    before_decline=state(p)
+    p.locator("#rsvp-consent").uncheck()
+    assert p.locator("#rsvp-consent").evaluate("e=>e.validity.valueMissing")
+    p.locator("#rsvp-submit").click()
+    assert state(p)==before_decline,(engine,mode,"RSVP changed without consent")
+    p.locator("#rsvp-consent").check()
+    assert p.locator("#rsvp-form").evaluate("f=>f.checkValidity()"),(engine,mode,"RSVP invalid after consent")
     p.locator("#rsvp-submit").click()
     expect(p.locator("#reply-status")).to_contain_text("0 plaza")
     assert not state(p)["seats"]
