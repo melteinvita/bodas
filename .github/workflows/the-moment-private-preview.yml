@@ -1,0 +1,125 @@
+name: The Moment — interactive offline preview
+on:
+  push:
+    branches:
+      - preview/the-moment-local-2026-12-12
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build offline preview from original files
+        run: |
+          python - <<'PY'
+          import base64, mimetypes, re, json, shutil
+          from pathlib import Path
+          root=Path('prototypes/foto-cotidiana')
+          src=root/'v5/moment.html'
+          out=Path('preview-output')
+          out.mkdir()
+          def uri(path):
+              return 'data:'+(mimetypes.guess_type(str(path))[0] or 'application/octet-stream')+';base64,'+base64.b64encode(path.read_bytes()).decode()
+          html=src.read_text()
+          def css(m):
+              path=(src.parent/m.group(1)).resolve()
+              c=path.read_text()
+              def url(u):
+                  name=u.group(1).strip().strip('"').strip("'")
+                  if name.startswith(('../','./')):
+                      return 'url("'+uri((path.parent/name).resolve())+'")'
+                  return u.group(0)
+              return '<style>'+re.sub(r'url\(([^)]+)\)',url,c)+'</style>'
+          html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,html)
+          def js(m):
+              path=(src.parent/m.group(1)).resolve()
+              c=path.read_text()
+              if path.name=='sobre.js':
+                  old="Array.from({length:48}, (_, i) => '../img/sobre/'+String(i+1).padStart(2,'0')+'.webp')"
+                  assert old in c
+                  c=c.replace(old,json.dumps([uri(root/'img/sobre'/f'{i:02}.webp') for i in range(1,49)]),1)
+              return '<script>'+c.replace('</script','<\\/script')+'</script>'
+          html=re.sub(r'<script src="([^"]+)"></script>',js,html)
+          html=re.sub(r'src="(\.\./img/[^"]+)"',lambda m:'src="'+uri((src.parent/m.group(1)).resolve())+'"',html)
+          html=re.sub(r'<nav class="compositions".*?</nav>','<nav class="compositions" aria-label="Composición">The Moment · Muestra privada</nav>',html,count=1)
+          demo_css='<style>#preview-switcher{background:#292722;color:#fff9ed;padding:12px 10px;text-align:center;font:13px/1.5 Arial}#preview-switcher button{color:#fff9ed;background:#59433b;border:1px solid #aa9785;padding:8px 10px;margin:3px;border-radius:4px}#preview-switcher p{margin:0 0 5px}#preview-status{display:block;font-size:12px}</style>'
+          bar='<aside id="preview-switcher"><p>Muestra interactiva de revisión · datos ficticios</p><button data-preview="original">Portada habitual</button><button data-preview="tiny">Foto diminuta</button><button data-preview="names">Nombres largos</button><button data-preview="album">Tres recuerdos</button><span id="preview-status" role="status">Abre el sobre y elige una muestra.</span></aside>'
+          html=html.replace('</head>',demo_css+'</head>',1).replace('<main id="invitation">',bar+'<main id="invitation">',1)
+          demo_js="""
+          <script>
+          (() => {
+            const bar=document.getElementById('preview-switcher'),status=document.getElementById('preview-status');
+            const hero=document.querySelector('.hero-photo'), names=[...document.querySelectorAll('.hero-title .cover-name')], originalNames=names.map(n=>n.textContent);
+            const base=hero.src;
+            const wait=ms=>new Promise(r=>setTimeout(r,ms));
+            const inputFiles=(input,files)=>{const d=new DataTransfer();files.forEach(f=>d.items.add(f));input.files=d.files;input.dispatchEvent(new Event('change',{bubbles:true}));};
+            async function file(w,h){
+              const image=new Image();image.src=base;await image.decode();
+              const c=document.createElement('canvas');c.width=w;c.height=h;
+              const s=Math.max(w/image.width,h/image.height),cw=image.width*s,ch=image.height*s;
+              c.getContext('2d').drawImage(image,(w-cw)/2,(h-ch)/2,cw,ch);
+              const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+              return new File([blob],'muestra-'+w+'x'+h+'.png',{type:'image/png'});
+            }
+            async function until(fn){for(let i=0;i<100;i++){if(fn())return;await wait(50);}throw Error('No se pudo aplicar la muestra');}
+            function settings(){document.querySelector('#mc-open-panel').click();document.querySelector('[data-tab="settings"]').click();return document.querySelector('#mc-panel-content');}
+            function restore(panel){[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Restaurar fotografías')).click();names.forEach((n,i)=>n.textContent=originalNames[i]);}
+            bar.addEventListener('click',async e=>{
+              const mode=e.target.dataset.preview;if(!mode)return;
+              const buttons=[...bar.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
+              try{
+                const stage=document.querySelector('#mc-stage');stage.value='before';stage.dispatchEvent(new Event('change',{bubbles:true}));
+                const panel=settings();restore(panel);
+                if(mode==='tiny'){
+                  const input=panel.querySelector('input[type=file]');inputFiles(input,[await file(64,64)]);
+                  await until(()=>hero.complete&&hero.naturalWidth===64&&hero.closest('figure').classList.contains('moment-pocket-print'));
+                }else if(mode==='names'){
+                  names[0].textContent='Alejandra María de los Ángeles &';names[1].textContent='Sebastián Alejandro';
+                }else if(mode==='album'){
+                  const inputs=panel.querySelectorAll('input[type=file]');inputFiles(inputs[inputs.length-1],await Promise.all([file(144,96),file(96,144),file(500,500)]));
+                  await until(()=>document.querySelectorAll('#foto-extra-preview img').length===3);
+                }
+                document.querySelector('#mc-panel-close').click();
+                const target=mode==='album'?document.querySelector('#foto-extra-preview'):document.querySelector('.hero');
+                target.scrollIntoView({behavior:'smooth',block:'start'});status.textContent='Muestra aplicada. Puedes volver arriba para elegir otra.';
+              }catch(err){status.textContent='Error en la muestra: '+err.message;document.querySelector('#mc-panel-close')?.click();}
+              finally{buttons.forEach(b=>b.disabled=false);}
+            });
+          })();
+          </script>
+          """
+          html=html.replace('</body>',demo_js+'</body>',1)
+          assert '../img/sobre/' not in html
+          assert not re.search(r'<script src="\.\./',html)
+          (out/'The-Moment.html').write_text(html)
+          (out/'LEEME.txt').write_text('Muestra privada, basada en el commit 741930144f46deb1c74da4e7feaec77625bdbd87. Extrae el ZIP y abre The-Moment.html en Chrome, Firefox o Edge. No necesita servidor para los recursos locales. Usa datos ficticios; no es la plataforma publicada. Los botones de muestra utilizan el editor local real y fotos derivadas de la demo. Los nombres largos son un caso de prueba. Los enlaces externos necesitan internet. No se modificó producción.')
+          print('HTML bytes:',(out/'The-Moment.html').stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-moment-preview
+          path: preview-output/
+          retention-days: 7
+      - name: Test interactive preview
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              page=browser.new_page(viewport={"width":390,"height":844},has_touch=True)
+              page.goto((Path('preview-output')/'The-Moment.html').resolve().as_uri())
+              page.locator('#open').click()
+              expect(page.locator('#mail')).not_to_be_visible(timeout=10000)
+              for mode in ('tiny','names','album','original'):
+                  page.locator('[data-preview="'+mode+'"]').click()
+                  expect(page.locator('#preview-status')).to_have_text('Muestra aplicada. Puedes volver arriba para elegir otra.',timeout=10000)
+                  if mode=='tiny': expect(page.locator('.moment-pocket-print')).to_have_count(1)
+                  if mode=='names': expect(page.locator('.hero-title h1')).to_contain_text('Alejandra')
+                  if mode=='album': expect(page.locator('#foto-extra-preview img')).to_have_count(3)
+                  if mode=='original': expect(page.locator('#foto-extra-preview')).to_have_count(0)
+              browser.close()
+          PY
