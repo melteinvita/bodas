@@ -10,7 +10,7 @@ Fecha: 2026-12-09. Alcance: prototipo local. No despliegue, no fusión, no cambi
 | 1 Recuperación | SUPERADA Y VERIFICADA | Línea base, árbol, rutas, CI y artefacto localizados; inspección visual reservada para fase 2. |
 | 2 Dirección artística | SUPERADA Y VERIFICADA | Dirección aprobada, portadas habituales Story 9,3 / Moment 9,1 / Essence 9,0. CI 24/24; casos extremos pendientes en fases individuales. |
 | 3 The Story | SUPERADA Y VERIFICADA | Vista previa local, tratamientos reversibles, restauración, nombres largos y encuadre completo validados; CI 48590789315. |
-| 4 The Moment | INCOMPLETA | Validación de fotos escasas y pequeñas. |
+| 4 The Moment | SUPERADA Y VERIFICADA | 36 cargas, 18 configuraciones de álbum, tratamientos reversibles, restauración y portada compacta; CI 48998709197; siete aspectos artísticos ≥9. |
 | 5 The Essence | INCOMPLETA | Equivalencia emocional sin fotos personales. |
 | 6 CORE | INCOMPLETA | Matriz por composición, idioma y datos compartidos; pruebas locales. |
 | 7 Optimización y accesibilidad | INCOMPLETA | Separación de recursos verificada; faltan métricas, carga lenta, accesibilidad. |
@@ -32,7 +32,7 @@ Total 60715 bytes, reducción 99,30 % frente a V5 histórico (8626999 bytes). No
 ## Decisiones y límites
 Conservar estética original, papelería, postal, sobre, novios protagonistas. Tres composiciones de igual valor; fotos no obligatorias; originales y encuadres reversibles; elección manual. CORE común, 18 meses y mensajes al inicio; aniversario de cápsula solo hipótesis demo. Sin puntuaciones nuevas, sin excepciones autorizadas. No se ha modificado código de invitación. Sin acceso a pruebas físicas nuevas ni inspección visual en este bloque. No certificar backend, seguridad, sincronización ni producción.
 ## Siguiente acción exacta
-Fase 4: comprobar QA del commit 579833529fe0e1e752d4cfc4227daca2f17634f9, inspeccionar capturas del recuerdo de bolsillo compacto, confirmar nota mínima 9/10, preparar demo actualizada y cerrar solo con evidencia suficiente.
+Fase 5 — The Essence: evaluar la equivalencia emocional sin fotografías, nombres largos y monograma, revisar capturas y pruebas de editor local; preservar diseño habitual, sobre y CORE. Actualizar demo privada de Moment.
 
 ## Fase 2 — Evaluación visual V5.2 (2026-12-09)
 Recuperado ZIP original de CI, [artefacto 16278492557](https://github.com/melteinvita/bodas/actions/runs/48293678910/artifacts/16278492557): 27 PNG, tres composiciones, 320/390/1440 px, sobre/portada/RSVP. Inspección comparativa de portadas y RSVP móvil; sobre compartido observado. Capturas estáticas de CI, no una prueba nueva ni recorrido completo. Scroll de captura puede diferir entre composiciones.
@@ -112,3 +112,6 @@ QA 48993630878 failure en Chromium 320, tres recuerdos: contained=false, pair=tr
 
 ## 2026-12-12 — Fase 4: reevaluación y portada compacta
 QA 48995795809 success, artefacto 16625439566 abierto y results.json inspeccionado: 6/6 PASS, 36 cargas, 18 configuraciones de álbum (1/2/3 recuerdos en seis escenarios), todas las comprobaciones contained/pair/third true. Foto de 64×64 mantiene 64×64 en todos; marco 140×143 Chromium y 168×127 Firefox/WebKit. Capturas de 320/390 y tres motores: álbum editorial 9,2/10, recuerdo diminuto 8,8/10 (espacio vacío todavía excesivo), restantes notas 9,2/9,1/9,1/9,0/9,0 conservadas. Commit 579833529fe0e1e752d4cfc4227daca2f17634f9: portada más corta solo con .moment-pocket-print, altura mínima 65svh limitada 440–580px, separación y márgenes adaptados. QA mantiene todos los asserts anteriores y comprueba altura y espacios superior/inferior en móvil. QA [48998709197](https://github.com/melteinvita/bodas/actions/runs/48998709197) in_progress. Pendiente inspección visual; no subir nota sin evidencia. Sin tocar diseño habitual, sobre, otras composiciones, CORE ni producción. Fase 4 abierta, 3/10; colección 15/70.
+
+## 2026-12-12 — Cierre fase 4: The Moment
+QA [48998709197](https://github.com/melteinvita/bodas/actions/runs/48998709197) success, commit 579833529fe0e1e752d4cfc4227daca2f17634f9. Artefacto 16627213137 descargado, results.json leído: 6/6 PASS, 36 cargas, 18 configuraciones de álbum. Capturas reales Chromium, Firefox y WebKit a 390px comparadas con QA anterior. La foto 64×64 conserva 64×64 en todos; portada de 745 a 550 píxeles en captura Chromium; altura CSS 548,6, margen superior 67–76 y posterior 73–82 en móvil. Valoración subjetiva: vertical 9,2, horizontal 9,1, cuadrada 9,1, baja resolución 9,0, diminuta 9,1, nombres largos 9,0, álbum 9,2; media redondeada 9,1. Siete aspectos alcanzan el mínimo 9, objetivo premium 9,5 aún no alcanzado. Cierre circunscrito a adaptación artística y editor local, con imágenes derivadas de la demo, no clientes reales ni dispositivos físicos; persistencia, editor universal, traducción integral y funciones CORE se verificarán posteriormente. No es aprobación definitiva del producto. Fases 1–4 verificadas, 4/10. No se toca producción.
