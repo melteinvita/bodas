@@ -1,0 +1,22 @@
+/* Essence only. Preserve the approved standard cover; adjust exceptional names. */
+.essence .hero-title h1.essence-long-names{
+  font-size:clamp(30px,9vw,56px);line-height:1.04;letter-spacing:-.045em;
+  text-wrap:balance;overflow-wrap:anywhere;
+}
+.essence .hero-title h1.essence-very-long-names{
+  font-size:clamp(24px,7vw,44px);line-height:1.08;letter-spacing:-.035em;
+}
+.essence .hero-title h1.essence-long-names .cover-amp{margin:5px 0}
+.essence.essence-long-identity .keepsake-type strong{
+  font-size:clamp(18px,5.3vw,38px);line-height:1.02;letter-spacing:-.035em;
+  overflow-wrap:anywhere;text-wrap:balance;
+}
+.essence.essence-very-long-identity .keepsake-type strong{
+  font-size:clamp(15px,4.2vw,29px);line-height:1.05;
+}
+.essence.essence-long-identity :is(.folio span,.toast-index span,.signature,.story-letter small,.story-letter cite){
+  min-width:0;overflow-wrap:anywhere;
+}
+.essence.essence-long-identity .folio span:first-child,.essence.essence-long-identity .toast-index span:last-child{flex-shrink:0}
+.essence.essence-long-identity .folio span:last-child{text-align:right}
+.essence.essence-long-identity .mc-panel-head>div{min-width:0;overflow-wrap:anywhere}

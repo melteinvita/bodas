@@ -24,6 +24,7 @@ jobs:
       - run: python prototypes/foto-cotidiana/v5/verificar-portadas-refinadas.py
       - run: python prototypes/foto-cotidiana/v5/verificar-story-adaptativa.py
       - run: python prototypes/foto-cotidiana/v5/verificar-moment-adaptativa.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-essence-adaptativa.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,5 +34,6 @@ jobs:
             prototypes/foto-cotidiana/qa-cover/
             prototypes/foto-cotidiana/qa-story/
             prototypes/foto-cotidiana/qa-moment/
+            prototypes/foto-cotidiana/qa-essence/
           retention-days: 7
           if-no-files-found: warn
