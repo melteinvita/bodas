@@ -1,0 +1,101 @@
+name: The Essence — interactive offline preview
+on:
+  push:
+    branches:
+      - preview/the-essence-phase5-2026-12-12
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build offline preview from original files
+        run: |
+          python - <<'PY'
+          import base64, mimetypes, re, json, shutil
+          from pathlib import Path
+          root=Path('prototypes/foto-cotidiana')
+          src=root/'v5/essence.html'
+          out=Path('preview-output')
+          out.mkdir()
+          def uri(path):
+              return 'data:'+(mimetypes.guess_type(str(path))[0] or 'application/octet-stream')+';base64,'+base64.b64encode(path.read_bytes()).decode()
+          html=src.read_text()
+          def css(m):
+              path=(src.parent/m.group(1)).resolve()
+              c=path.read_text()
+              def url(u):
+                  name=u.group(1).strip().strip('"').strip("'")
+                  if name.startswith(('../','./')):
+                      return 'url("'+uri((path.parent/name).resolve())+'")'
+                  return u.group(0)
+              return '<style>'+re.sub(r'url\(([^)]+)\)',url,c)+'</style>'
+          html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,html)
+          def js(m):
+              path=(src.parent/m.group(1)).resolve()
+              c=path.read_text()
+              if path.name=='sobre.js':
+                  old="Array.from({length:48}, (_, i) => '../img/sobre/'+String(i+1).padStart(2,'0')+'.webp')"
+                  assert old in c
+                  c=c.replace(old,json.dumps([uri(root/'img/sobre'/f'{i:02}.webp') for i in range(1,49)]),1)
+              return '<script>'+c.replace('</script','<\\/script')+'</script>'
+          html=re.sub(r'<script src="([^"]+)"></script>',js,html)
+          html=re.sub(r'src="(\.\./img/[^"]+)"',lambda m:'src="'+uri((src.parent/m.group(1)).resolve())+'"',html)
+          from urllib.parse import urlencode
+          from html import escape
+          cases=[('Habitual','Clara','Martín'),('Nombres largos','Alejandra María de los Ángeles','Sebastián Alejandro'),('Nombres muy largos','María Fernanda de los Ángeles','Maximiliano Alejandro de la Cruz y del Valle'),('Iniciales anchas','Wanda','William'),('Iniciales acentuadas','Ángela','Óscar')]
+          links=[]
+          for i,(label,a,b) in enumerate(cases):
+              query=urlencode({'nombre1':a,'nombre2':b,'lang':'es'})
+              links.append(f'<a data-preview="{i}" href="The-Essence.html?{escape(query)}">{label}</a>')
+          bar='<nav class="compositions" aria-label="Muestras privadas"><strong>The Essence · Muestra privada</strong><span>Elige una identidad de prueba y abre su sobre.</span>'+''.join(links)+'</nav>'
+          html=re.sub(r'<nav class="compositions".*?</nav>',lambda m:bar,html,count=1)
+          html=html.replace('</head>','<style>.compositions{flex-wrap:wrap;gap:8px}.compositions strong,.compositions span{flex-basis:100%;text-align:center}.compositions a{white-space:normal}</style></head>',1)
+          assert '../img/sobre/' not in html
+          assert not re.search(r'<script src="\.\./',html)
+          (out/'The-Essence.html').write_text(html)
+          (out/'LEEME.txt').write_text('Muestra privada provisional de fase 5, commit f8c67bbc50bc91e1857d18e603ec4e1845cab63f. Extrae el ZIP y abre The-Essence.html. Cada enlace de muestra vuelve a abrir el sobre con otra identidad ficticia. La postal se puede descargar desde la invitación. No es un despliegue. Los recursos locales están incorporados; enlaces externos requieren internet.')
+          print('HTML bytes:',(out/'The-Essence.html').stat().st_size)
+          PY
+      - name: Test offline candidate
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from playwright.sync_api import sync_playwright,expect
+          from PIL import Image
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width in (320,390):
+                  page=browser.new_page(viewport={"width":width,"height":844},has_touch=True,accept_downloads=True)
+                  page.add_init_script('Object.defineProperty(navigator,"canShare",{value:()=>false})')
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.goto((Path('preview-output')/'The-Essence.html').resolve().as_uri())
+                  for idx,a,b in [(0,'Clara','Martín'),(1,'Alejandra María de los Ángeles','Sebastián Alejandro'),(2,'María Fernanda de los Ángeles','Maximiliano Alejandro de la Cruz y del Valle'),(3,'Wanda','William'),(4,'Ángela','Óscar')]:
+                      if idx:
+                          page.locator('[data-preview="'+str(idx)+'"]').click()
+                      page.locator('#open').click()
+                      expect(page.locator('#mail')).not_to_be_visible(timeout=10000)
+                      expect(page.locator('.hero-title .cover-name').first).to_have_text(a)
+                      expect(page.locator('.hero-title .cover-name').last).to_have_text(b)
+                      page.locator('#mc-stage').select_option('before')
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,idx)
+                      with page.expect_download() as dl:
+                          page.locator('#save-keepsake').click()
+                      with Image.open(dl.value.path()) as image:
+                          assert image.size==(1080,1350)
+                      assert not errors,(width,idx,errors)
+                      print(width,idx,'PASS',flush=True)
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: the-essence-preview-candidate
+          path: preview-output/
+          retention-days: 7
