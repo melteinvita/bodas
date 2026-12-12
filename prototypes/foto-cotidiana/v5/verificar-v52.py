@@ -48,8 +48,11 @@ try:
                 with page.expect_download() as download:
                     page.locator("#save-keepsake").click()
                 assert download.value.suggested_filename.endswith(".png")
-                if mode!="story":
+                if mode=="moment":
                     expect(page.locator(".postal-initials")).to_have_text("C / M")
+                elif mode=="essence":
+                    labels=page.locator(".keepsake-art img").evaluate("""async i=>{await i.decode();const doc=new DOMParser().parseFromString(await (await fetch(i.src)).text(), "image/svg+xml");if(doc.querySelector("parsererror"))throw Error("Invalid postal SVG");return [...doc.querySelectorAll("text")].map(e=>e.textContent)}""")
+                    assert all(s in labels for s in ("C","M","Clara","Martín","&")),(mode,width,labels)
                 if width==390:
                     page.locator('#invitation [data-mel-lang="en"]').first.click()
                     expect(page.locator("html")).to_have_attribute("lang","en")

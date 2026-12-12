@@ -5,7 +5,8 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlencode
 import threading, json, re
 from playwright.sync_api import sync_playwright, expect
-from PIL import Image
+from PIL import Image, ImageChops
+import base64, io
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa-essence"
 OUT.mkdir(exist_ok=True)
@@ -29,6 +30,7 @@ try:
             browser=getattr(pw,engine).launch()
             for width in widths:
                 page=browser.new_page(viewport={"width":width,"height":844},has_touch=width<=390)
+                page.add_init_script('Object.defineProperty(navigator,"canShare",{value:()=>false})')
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 for mode,a,b in cases:
@@ -57,6 +59,7 @@ try:
                     assert g["contained"] and g["horizontal"] and g["ordered"],(engine,width,mode,g)
                     if mode in ("long","very-long") and width<=390: assert g["height"]<=260,(engine,width,mode,g)
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                    page.locator(".keepsake-art img").evaluate("i=>i.decode()")
                     if width<=390:
                         hero.screenshot(path=str(OUT/f"{engine}-{width}-{mode}-cover.png"))
                         if mode in ("default","long","very-long"):
@@ -66,14 +69,21 @@ try:
                     image.evaluate("i=>i.decode()")
                     postal=page.locator(".keepsake-type strong").evaluate("e=>({horizontal:e.scrollWidth<=e.clientWidth+1,height:e.getBoundingClientRect().height})")
                     assert image.evaluate("i=>i.naturalWidth===1080&&i.naturalHeight===1350&&i.src.startsWith(\'blob:\')"),(engine,width,mode,"editorial image")
+                    labels=image.evaluate("""async i=>{const doc=new DOMParser().parseFromString(await (await fetch(i.src)).text(),"image/svg+xml");if(doc.querySelector("parsererror"))throw Error("Invalid postal SVG");return [...doc.querySelectorAll("text")].map(t=>t.textContent)}""")
+                    assert labels[1:3]==[a[0],b[0]],(engine,width,mode,labels)
+                    amp=labels.index("&")
+                    assert " ".join(labels[3:amp])==a and " ".join(labels[amp+1:-2])==b,(engine,width,mode,labels)
                     if width==390 and mode in ("default","long","very-long"):
+                        preview=image.evaluate("""i=>{const c=document.createElement("canvas");c.width=1080;c.height=1350;c.getContext("2d").drawImage(i,0,0,1080,1350);return c.toDataURL("image/png").split(",")[1]}""")
                         with page.expect_download(timeout=10000) as dl:
                             page.locator("#save-keepsake").click()
                         target=OUT/f"{engine}-{width}-{mode}-export.png"
                         dl.value.save_as(target)
                         with Image.open(target) as exported:
                             assert exported.size==(1080,1350) and exported.format=="PNG",(engine,mode,exported.size)
-                        postal["export"]="1080x1350 PNG"
+                            with Image.open(io.BytesIO(base64.b64decode(preview))) as displayed:
+                                assert ImageChops.difference(exported.convert("RGB"),displayed.convert("RGB")).getbbox() is None,(engine,mode,"preview/export mismatch")
+                        postal["export"]="1080x1350 PNG; identical pixels to preview"
                     assert postal["horizontal"],(engine,width,mode,postal)
                     if mode=="long":
                         page.locator('#invitation [data-mel-lang="en"]').first.click()
