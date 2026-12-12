@@ -18,11 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright
+      - run: pip install playwright pillow
       - run: python -m playwright install --with-deps chromium firefox webkit
       - run: python prototypes/foto-cotidiana/v5/verificar-v52.py
       - run: python prototypes/foto-cotidiana/v5/verificar-portadas-refinadas.py
       - run: python prototypes/foto-cotidiana/v5/verificar-story-adaptativa.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-moment-adaptativa.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -31,5 +32,6 @@ jobs:
             prototypes/foto-cotidiana/qa-v52/
             prototypes/foto-cotidiana/qa-cover/
             prototypes/foto-cotidiana/qa-story/
+            prototypes/foto-cotidiana/qa-moment/
           retention-days: 7
           if-no-files-found: warn
