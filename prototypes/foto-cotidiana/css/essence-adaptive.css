@@ -1,10 +1,10 @@
 /* Essence only. Preserve the approved standard cover; adjust exceptional names. */
 .essence .hero-title h1.essence-long-names{
-  font-size:clamp(30px,9vw,56px);line-height:1.04;letter-spacing:-.045em;
+  font-size:clamp(33px,10.2vw,60px);line-height:1.04;letter-spacing:-.045em;
   text-wrap:balance;overflow-wrap:anywhere;
 }
 .essence .hero-title h1.essence-very-long-names{
-  font-size:clamp(24px,7vw,44px);line-height:1.08;letter-spacing:-.035em;
+  font-size:clamp(27px,8.4vw,48px);line-height:1.08;letter-spacing:-.035em;
 }
 .essence .hero-title h1.essence-long-names .cover-amp{margin:5px 0}
 .essence.essence-long-identity .keepsake-type strong{
@@ -20,3 +20,16 @@
 .essence.essence-long-identity .folio span:first-child,.essence.essence-long-identity .toast-index span:last-child{flex-shrink:0}
 .essence.essence-long-identity .folio span:last-child{text-align:right}
 .essence.essence-long-identity .mc-panel-head>div{min-width:0;overflow-wrap:anywhere}
+
+/* Refined long-name cover: less empty space, stronger hierarchy. */
+@media(max-width:600px){
+  .essence.essence-long-identity .hero-stage{
+    min-height:clamp(510px,70svh,680px);
+    padding-block:24px 30px;
+    gap:clamp(12px,2.1svh,18px);
+  }
+}
+.essence .essence-ornament .seal-initial{font-size:38px;letter-spacing:-.03em}
+.essence .keepsake-art:after{display:none}
+.essence .keepsake-art img{object-fit:contain;object-position:center}
+.essence .keepsake-type{opacity:0;pointer-events:none}

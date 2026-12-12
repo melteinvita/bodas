@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlencode
 import threading, json, re
 from playwright.sync_api import sync_playwright, expect
+from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa-essence"
 OUT.mkdir(exist_ok=True)
@@ -61,7 +62,18 @@ try:
                         if mode in ("default","long","very-long"):
                             page.locator("#sec-story").screenshot(path=str(OUT/f"{engine}-{width}-{mode}-letter.png"))
                             page.locator(".keepsake-art").screenshot(path=str(OUT/f"{engine}-{width}-{mode}-postal.png"))
+                    image=page.locator(".keepsake-art img")
+                    image.evaluate("i=>i.decode()")
                     postal=page.locator(".keepsake-type strong").evaluate("e=>({horizontal:e.scrollWidth<=e.clientWidth+1,height:e.getBoundingClientRect().height})")
+                    assert image.evaluate("i=>i.naturalWidth===1080&&i.naturalHeight===1350&&i.src.startsWith(\'blob:\')"),(engine,width,mode,"editorial image")
+                    if width==390 and mode in ("default","long","very-long"):
+                        with page.expect_download(timeout=10000) as dl:
+                            page.locator("#save-keepsake").click()
+                        target=OUT/f"{engine}-{width}-{mode}-export.png"
+                        dl.value.save_as(target)
+                        with Image.open(target) as exported:
+                            assert exported.size==(1080,1350) and exported.format=="PNG",(engine,mode,exported.size)
+                        postal["export"]="1080x1350 PNG"
                     assert postal["horizontal"],(engine,width,mode,postal)
                     if mode=="long":
                         page.locator('#invitation [data-mel-lang="en"]').first.click()
