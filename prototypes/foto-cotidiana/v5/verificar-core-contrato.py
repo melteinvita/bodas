@@ -111,10 +111,20 @@ def suite(p,engine,mode):
     close(p);record(engine,mode,"mensajes sellados, desbloqueo y consentimiento")
     day=p.locator("#mc-day")
     expect(day.get_by_role("button",name="Guardar Polaroid")).to_be_enabled(timeout=15000)
+    p.evaluate("""()=>{window.__qaPhotoEvents=[];for(const type of ['click','change','input'])document.addEventListener(type,e=>{if(e.target.closest('#mc-day'))window.__qaPhotoEvents.push({type,tag:e.target.tagName,text:e.target.textContent?.slice(0,60),fileCount:e.target.files?.length,checked:e.target.checked,trusted:e.isTrusted})},true)}""")
     day.locator("input[type=file]").set_input_files(ROOT/"img/foto-demostracion.webp")
     day.locator("input[type=checkbox]").check()
+    selected=day.locator("input[type=file]").evaluate("e=>Array.from(e.files).map(f=>({name:f.name,size:f.size,type:f.type}))")
+    assert len(selected)==1 and selected[0]["size"]>0,(engine,mode,"file input",selected)
     day.get_by_role("button",name="Guardar Polaroid").click()
-    expect(day).to_contain_text("1 /",timeout=15000)
+    try:
+        expect(day).to_contain_text("1 /",timeout=15000)
+    except AssertionError:
+        diagnostic=p.evaluate("""()=>{const d=document.querySelector('#mc-day'),b=[...d.querySelectorAll('button')].find(x=>x.textContent==='Guardar Polaroid'),r=b.getBoundingClientRect();return {state:d.dataset.photoUploadState,events:window.__qaPhotoEvents,form:d.innerText,selected:d.querySelector('input[type=file]').files.length,disabled:b.disabled,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,250)}}""")
+        print("PHOTO DIAGNOSTIC",engine,mode,json.dumps(diagnostic,ensure_ascii=False),flush=True)
+        (OUT/f"{engine}-{mode}-photo-failure.json").write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2))
+        p.screenshot(path=str(OUT/f"{engine}-{mode}-photo-failure.png"))
+        raise
     expect(day.locator(".mc-gallery img")).to_have_count(0)
     q=panel(p,"photos")
     q.get_by_label("Aprobar",exact=True).check()
@@ -164,7 +174,7 @@ def suite(p,engine,mode):
     record(engine,mode,"RSVP negativo, limpieza de mesas y grupo nominal")
 try:
     with sync_playwright() as pw:
-        for engine,width,modes in (("chromium",390,tuple(ROUTES)),("firefox",390,("moment",)),("webkit",390,("essence",))):
+        for engine,width,modes in (("webkit",390,("essence",)),("chromium",390,tuple(ROUTES)),("firefox",390,("moment",))):
             browser=getattr(pw,engine).launch()
             for mode in modes:
                 context=browser.new_context(viewport={"width":width,"height":844},accept_downloads=True)
