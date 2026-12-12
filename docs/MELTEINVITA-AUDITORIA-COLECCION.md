@@ -25,14 +25,14 @@ V = SUPERADA Y VERIFICADA; R = REALIZADA, PENDIENTE DE VERIFICACIÓN; I = INCOMP
 Los estados conservadores de fase completa no niegan las pruebas parciales realizadas. I incluye requisitos de fase todavía pendientes y ausencia de evidencia de cierre; no implica que todos sus pasos estén sin hacer. V reconoce evidencias recuperadas del proceso previo y contraste de referencias actuales, no repetición de todas las pruebas.
 | Identidad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Foto Cotidiana | V | V | V | I | I | I | I | I | I | I |
+| Foto Cotidiana | V | V | V | V | I | I | I | I | I | I |
 | French Romance | V | V | R | R | R | I | I | I | I | I |
 | Black Tie | V | V | V | V | V | V | E | V | E | V |
 | Édition Noire | I | R | I | I | R | I | I | I | I | I |
 | After Midnight | I | R | R | R | R | I | I | I | I | I |
 | Mediterranean Organic | R | R | R | R | R | I | I | I | I | I |
 | Blooming Garden | R | R | R | R | R | I | I | I | I | I |
-Total: 13 V, 2 E, 19 R, 36 I. 15/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. El respaldo autorizado de French V3.09 no implica cierre de las diez fases; conservarlo. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
+Total: 14 V, 2 E, 19 R, 35 I. 16/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. El respaldo autorizado de French V3.09 no implica cierre de las diez fases; conservarlo. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
 
 ## Evidencias y pendientes por identidad
 ### Black Tie
@@ -57,6 +57,9 @@ Total: 13 V, 2 E, 19 R, 36 I. 15/70 cerradas o verificadas; una única excepció
 
 
 **2026-12-12 — fase 3 verificada (The Story, alcance artístico y vista previa local):** CI 48590789315 success; 6/6 photoPreview y geometría de nombres, cuatro capturas de encuadre completo inspeccionadas. Portada habitual 9,3, nombres largos 9,0, encuadre completo 9,1. Fotos de prueba derivadas de demo, integración persistente y traducción pendientes en CORE/QA. [Informe individual](https://github.com/melteinvita/bodas/blob/d7d98dd10356c08670fae068c32acdbcb55564d0/docs/FOTO-COTIDIANA-AUDITORIA-FINAL.md). Siguiente fase 4.
+
+
+**2026-12-12 — fase 4 verificada (The Moment, arte y vista previa local):** CI 48998709197 success; 36 cargas, 18 configuraciones de álbum, seis escenarios. Siete aspectos artísticos ≥9, media 9,1. Fotografía diminuta 9,1, álbum 9,2. Pendientes editor persistente, dispositivos reales y CORE integral. [Informe individual](https://github.com/melteinvita/bodas/blob/ef82235221cfa0e9d272f94956ca35b62ed7f003/docs/FOTO-COTIDIANA-AUDITORIA-FINAL.md). Siguiente fase 5.
 
 ### Édition Noire — prioridad activa
 [NOTAS V0.9](https://github.com/melteinvita/bodas/blob/8c3f65b515998c7c542008043a70cfc09f98531e/edition-noire/NOTAS.md). Cuatro HTML autónomos, uno editor; tres invitados localizados y leídos mediante extracción compacta sin volcar datos URI. Tamaños Git: 805.877, 805.873, 805.876 bytes; cada uno contiene 9 data URI Base64, 703.622 caracteres codificados por HTML. Señales estáticas de ES/EN/valenciano, movimiento reducido, RSVP, Polaroid, cápsula, calendario, foco, menú/alergias; no se detecta texto localStorage, IndexedDB ni playlist. Estas señales no prueban funcionalidades ni su ausencia definitiva. Blobs photographic 9547a26a519a359181038e48fd63fa24e8f659f3, intimate 099089e4f6d9ecb15fba20fd08671bd7ccf0fd84, typographic d8a9762a997c1281f20a3ee5e96477ea1f7e5d10. NOTAS registra 12 combinaciones Chromium a 360/390/768/1440, RSVP negativo/edición, modo sin foto personal y editor con 1px; no cubre auditoría exhaustiva de idiomas, RSVP afirmativo, animación ni accesibilidad. La nota de aprobación artística en repo está pendiente: reconciliar con decisión posterior del responsable antes de cambiar nada. Sin nota nueva.
