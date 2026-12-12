@@ -70,7 +70,11 @@ try:
                     if min(w,h)<80:
                         pocket=hero.locator(".moment-print").evaluate("e=>({w:e.offsetWidth,h:e.offsetHeight})")
                         assert pocket["w"]<=185 and pocket["h"]<=180,(engine,width,pocket)
+                        stage=hero.evaluate("""e=>{let b=e.getBoundingClientRect(),h=e.querySelector('.hero-head').getBoundingClientRect(),t=e.querySelector('.hero-title').getBoundingClientRect();return {height:b.height,top:h.top-b.top,bottom:b.bottom-t.bottom}}""")
+                        if width<=390:
+                            assert stage["height"]<=580 and 0<=stage["top"]<=120 and 0<=stage["bottom"]<=120,(engine,width,stage)
                         g["pocket"]=pocket
+                        g["pocketStage"]=stage
                     observations.append({"w":w,"h":h,"format":fmt,"rendered":g})
                 panel=open_settings(page)
                 uploads=panel.locator('input[type="file"]')

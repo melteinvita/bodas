@@ -52,3 +52,14 @@
   transform:rotate(-1deg);
 }
 .moment .foto-extra-preview:has(>figure:nth-child(2)) img{min-width:0;max-width:100%;width:auto;height:auto;flex-shrink:0}
+
+/* Pocket print only: use a shorter editorial opening, rather than a full-screen
+   photographic hero. The normal Moment cover remains unchanged. */
+.moment .hero-stage:has(.moment-pocket-print){
+  min-height:clamp(440px,65svh,580px);
+  padding-block:32px 38px;
+  gap:clamp(16px,2.4svh,22px);
+}
+.moment .hero-stage:has(.moment-pocket-print) .hero-title .hero-hint{
+  margin-top:16px;
+}
