@@ -1,0 +1,15 @@
+/* The Moment only — natural-size photographic keepsakes and long names. */
+.moment .hero-title h1.moment-long-names{font-size:clamp(29px,9vw,54px);line-height:1.04;letter-spacing:-.05em}
+.moment .hero-title h1.moment-very-long-names{font-size:clamp(23px,7vw,43px);line-height:1.08}
+.moment .moment-print.moment-miniature{
+  width:min(204px,79%);max-width:79%;min-height:180px;
+  justify-content:center;gap:14px;padding:24px 16px 21px;
+  outline:1px solid #a68b6f66;outline-offset:-6px;
+  background:#fff9ed url('../img/textura-papel.svg') center/340px auto;
+  transform:rotate(2deg);
+}
+.moment .moment-miniature .hero-photo{flex-shrink:0;max-height:160px}
+.moment .moment-miniature figcaption{border-top:1px solid #a68b6f88;padding-top:10px;width:100%}
+.moment .foto-extra-preview{max-width:280px;gap:22px;justify-items:center}
+.moment .foto-extra-preview figure{width:fit-content;max-width:100%;padding:10px 10px 18px;display:grid;place-items:center}
+.moment .foto-extra-preview img{width:auto;height:auto;max-width:100%;max-height:260px}

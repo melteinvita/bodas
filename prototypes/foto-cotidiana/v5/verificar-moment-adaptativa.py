@@ -2,7 +2,7 @@
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-import threading, json, io
+import threading, json, io, re
 from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -52,6 +52,10 @@ try:
                     page.wait_for_function("""([w,h,old])=>{let i=document.querySelector('img.hero-photo');return i.getAttribute('src')!==old&&i.src.startsWith('blob:')&&i.complete&&i.naturalWidth===w&&i.naturalHeight===h}""",arg=[w,h,previous])
                     fit=panel.locator("label.mc-field").filter(has_text="Ajuste del marco").locator("select").first
                     expect(fit).to_have_value("contain")
+                    if min(w,h)<160:
+                        expect(hero.locator(".moment-print")).to_have_class(re.compile("moment-miniature"))
+                    else:
+                        expect(hero.locator(".moment-print")).not_to_have_class(re.compile("moment-miniature"))
                     page.locator("#mc-panel-close").click()
                     g=img.evaluate("""i=>{let b=i.getBoundingClientRect();return {width:i.clientWidth,height:i.clientHeight,ratio:i.clientWidth/i.clientHeight,visible:b.width>0&&b.height>0}}""")
                     assert g["visible"] and g["width"]<=w+1 and g["height"]<=h+1,(engine,width,w,h,g)
@@ -62,23 +66,30 @@ try:
                     observations.append({"w":w,"h":h,"format":fmt,"rendered":g})
                 panel=open_settings(page)
                 uploads=panel.locator('input[type="file"]')
-                uploads.last.set_input_files(fixture(144,96,"PNG"))
-                expect(page.locator("#foto-extra-preview img")).to_have_count(1)
-                page.wait_for_function("()=>{let i=document.querySelector('#foto-extra-preview img');return i&&i.complete&&i.naturalWidth>0}")
+                treatment=panel.locator("label.mc-field").filter(has_text="Tratamiento visual").locator("select").first
+                for option,filter_value in (("mono","grayscale(1)"),("warm","sepia(0.18) saturate(0.9)"),("original",original["filter"])):
+                    treatment.select_option(option)
+                    assert state(img)["filter"]==filter_value,(engine,width,option,state(img))
+                uploads.last.set_input_files([fixture(144,96,"PNG"),fixture(96,144,"JPEG"),fixture(500,500,"WEBP")])
+                expect(page.locator("#foto-extra-preview img")).to_have_count(3)
+                page.wait_for_function("()=>[...document.querySelectorAll('#foto-extra-preview img')].every(i=>i.complete&&i.naturalWidth>0)")
                 extra=page.locator("#foto-extra-preview img")
-                extra_geometry=extra.evaluate("i=>({w:i.clientWidth,h:i.clientHeight,nw:i.naturalWidth,nh:i.naturalHeight})")
+                extra_geometry=extra.evaluate_all("a=>a.map(i=>({w:i.clientWidth,h:i.clientHeight,nw:i.naturalWidth,nh:i.naturalHeight}))")
+                assert all(0<g["w"]<=g["nw"]+1 and 0<g["h"]<=g["nh"]+1 for g in extra_geometry),(engine,width,extra_geometry)
                 page.locator("#mc-panel-close").click()
                 if width==390: page.locator("#foto-extra-preview").screenshot(path=str(OUT/f"{engine}-extra.png"))
                 panel=open_settings(page)
                 panel.get_by_role("button",name="Restaurar fotografías de demostración").click()
                 expect(page.locator("#foto-extra-preview")).to_have_count(0)
                 assert state(img)==original,(engine,width,"restore")
+                expect(hero.locator(".moment-print")).not_to_have_class(re.compile("moment-miniature"))
                 page.locator("#mc-panel-close").click()
                 title=hero.locator("h1")
                 title.locator(".cover-name").first.evaluate("e=>e.textContent='Alejandra María de los Ángeles &'")
                 title.locator(".cover-name").last.evaluate("e=>e.textContent='Sebastián Alejandro'")
                 name_geometry=title.evaluate("""e=>({horizontal:e.scrollWidth<=e.clientWidth+1,height:e.getBoundingClientRect().height,stageHeight:e.closest('.hero-stage').getBoundingClientRect().height})""")
-                assert name_geometry["horizontal"],(engine,width,name_geometry)
+                expect(title).to_have_class(re.compile("moment-long-names"))
+                assert name_geometry["horizontal"] and name_geometry["height"]<=(200 if width<=390 else 260),(engine,width,name_geometry)
                 if width in (320,390): hero.screenshot(path=str(OUT/f"{engine}-{width}-long-names.png"))
                 assert not errors,(engine,width,errors)
                 results.append({"engine":engine,"width":width,"status":"PASS","uploads":observations,"extra":extra_geometry,"names":name_geometry})
