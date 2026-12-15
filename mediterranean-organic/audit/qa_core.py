@@ -23,6 +23,7 @@ with sync_playwright() as pw:
    p.locator('.message-piece summary').click();p.locator('#from').fill('Invitado ficticio');p.locator('#message').fill('Carta ficticia');p.locator('#capsule').fill('Cápsula ficticia');p.locator('#msgForm button').click();check(engine+' both letters',p.evaluate('MelCoreDemo.read().letters.length===2'))
    for name in ['Mediterranean_Organic_V1.06','The_Keepsake_V1.06','The_Promise_V1.06']:
     enter(p,name);check(engine+' shared state '+name,p.locator('#guestName').input_value()=='Invitado ficticio')
+    p.set_viewport_size({'width':390,'height':844});p.locator('#lang').select_option('es');p.evaluate('document.fonts.ready');p.evaluate('window.scrollTo(0,0)');p.screenshot(path=str(out.parent/(engine+'-'+name+'.png')))
     for width in [320,390,768,1440]:
      p.set_viewport_size({'width':width,'height':844})
      for lang in ['es','en','va']:
@@ -56,6 +57,14 @@ with sync_playwright() as pw:
    editor.get_by_text('Tratamiento reversible',exact=True).locator('..').locator('select').last.select_option('mono')
    frame.locator('.keepsake-photo[style*="grayscale"]').wait_for();check(engine+' reversible treatment',frame.locator('.keepsake-photo[style*="grayscale"]').count()==1)
    editor.close()
+   groups=ctx.new_page();groups.goto(url+'/panel.html?coreWedding=olive-group-test');groups.locator('#mc-stage').select_option('before');groups.locator('#mc-group-name').fill('Grupo de prueba');groups.locator('#mc-group-limit').fill('2');groups.get_by_role('button',name='Crear enlace').click();groups.locator('#mc-guest-mode').select_option('named');groups.get_by_role('button',name='Guardar configuración de invitados').click()
+   group_url=groups.locator('#mc-group-list a').first.get_attribute('href')
+   g=ctx.new_page();g.goto(group_url);g.locator('#open').click();g.locator('#enter').click();check(engine+' group cap',g.locator('#companions option').nth(2).is_disabled())
+   g.locator('input[name=attendance][value=no]').check();g.locator('#guestName').fill('Invitación ficticia');g.locator('#coreConsent').check();g.locator('#rsvpForm button').click();check(engine+' negative RSVP',g.evaluate("Object.values(MelCoreEvent.read().responses)[0]?.attending==='No'"))
+   g.goto(url+'/Mediterranean_Organic_V1.06.html?coreWedding=olive-group-test');g.locator('#open').click();g.locator('#enter').click();check(engine+' invalid link guard',not g.locator('#rsvp').is_visible());groups.close();g.close()
+   if engine=='chromium':
+    normal=b.new_context(viewport={'width':390,'height':844},reduced_motion='no-preference')
+    k=normal.new_page();k.goto(url+'/Mediterranean_Organic_V1.06.html?coreWedding=olive-animation-test');k.locator('#open').focus();k.keyboard.press('Enter');k.locator('#enter').wait_for(state='visible');check(engine+' normal animation two-step',not k.locator('#invitation').is_visible());k.locator('#enter').focus();k.keyboard.press('Enter');check(engine+' keyboard entry',k.locator('#invitation').is_visible());k.locator('#reopen').click();check(engine+' reopen',k.locator('#open').is_visible() and not k.locator('#invitation').is_visible());normal.close()
    ctx.close();b.close()
   except Exception as e:
    errors.append(engine+': '+str(e)[:800])
