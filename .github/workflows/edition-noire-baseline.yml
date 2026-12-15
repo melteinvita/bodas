@@ -4,6 +4,9 @@ on:
     branches: [audit/edition-noire-cierre-profesional]
     paths: ['edition-noire/**', 'tools/qa/edition-noire-baseline.cjs', 'tools/qa/edition-noire-regression.cjs', 'tools/qa/edition-noire-personalization.cjs', 'tools/qa/edition-noire-core.cjs', '.github/workflows/edition-noire-baseline.yml']
   workflow_dispatch:
+concurrency:
+  group: edition-noire-audit-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -28,19 +31,23 @@ jobs:
           python3 -m http.server 8147 --bind 127.0.0.1 >/tmp/edition-noire.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/edition-noire/photographic.html >/dev/null && exit 0; sleep 1; done
           exit 1
-      - run: node --check tools/qa/edition-noire-baseline.cjs && node tools/qa/edition-noire-baseline.cjs
-        env:
-          QA_ENGINE: ${{ matrix.engine }}
-      - run: node --check tools/qa/edition-noire-regression.cjs && node tools/qa/edition-noire-regression.cjs
-        if: always()
+      - run: node --check edition-noire/edition-noire.js && node --check tools/qa/edition-noire-core.cjs && node tools/qa/edition-noire-core.cjs
+        timeout-minutes: 4
         env:
           QA_ENGINE: ${{ matrix.engine }}
       - run: node --check tools/qa/edition-noire-personalization.cjs && node tools/qa/edition-noire-personalization.cjs
         if: always()
+        timeout-minutes: 4
         env:
           QA_ENGINE: ${{ matrix.engine }}
-      - run: node --check tools/qa/edition-noire-core.cjs && node tools/qa/edition-noire-core.cjs
+      - run: node --check tools/qa/edition-noire-baseline.cjs && node tools/qa/edition-noire-baseline.cjs
         if: always()
+        timeout-minutes: 5
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+      - run: node --check tools/qa/edition-noire-regression.cjs && node tools/qa/edition-noire-regression.cjs
+        if: always()
+        timeout-minutes: 5
         env:
           QA_ENGINE: ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4

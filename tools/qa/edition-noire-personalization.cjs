@@ -9,9 +9,9 @@ const a={src:photo(920,940,1),width:920,height:940},b={src:photo(950,920,2),widt
 const config={mode:'auto',slots:{'couple.cover':a,'couple.story':b},additional:[c]};const apply=conf=>p.evaluate(q=>window.MelteinvitaPhotoAdapter.apply(q),conf);
 verify('multiple',await apply(config)==='photographic');verify('extra',await p.locator('#noire-extra-photos img').count()===1);
 verify('one',await apply({mode:'auto',slots:{'couple.cover':c}})==='intimate');verify('tinyFallback',await apply({mode:'auto',slots:{'couple.cover':tiny}})==='typographic');
-verify('typographic',await apply({...config,mode:'typographic'})==='typographic');verify('noPersonal',await p.locator('[data-photo="cover"]').isHidden()&&await p.locator('[data-photo="portrait"]').isHidden()&&await p.locator('#noire-extra-photos').isHidden());verify('originalsKept',await p.evaluate(()=>window.MelteinvitaPhotoAdapter.state().originals)===3);verify('decor',await p.locator('[data-photo="dress"]').isVisible());
-verify('manual',await apply({...config,mode:'intimate'})==='intimate');
-verify('restored',await apply(config)==='photographic');
+verify('typographic',await apply({mode:'typographic'})==='typographic');verify('noPersonal',await p.locator('[data-photo="cover"]').isHidden()&&await p.locator('[data-photo="portrait"]').isHidden()&&await p.locator('#noire-extra-photos').isHidden());verify('originalsKept',await p.evaluate(()=>window.MelteinvitaPhotoAdapter.state().originals)===3);verify('decor',await p.locator('[data-photo="dress"]').isVisible());
+verify('manual',await apply({mode:'intimate'})==='intimate');
+verify('restored',await apply({mode:'photographic'})==='photographic');
 verify('names',await p.evaluate(()=>window.MelteinvitaWeddingAdapter.apply({first:'María de los Ángeles Fernández de Córdoba',second:'Alejandro Maximiliano Rodríguez de la Vega',start:'2028-10-12T17:30:00+02:00'})));
 await p.evaluate(()=>document.fonts.ready);verify('nameContent',(await p.locator('#cover-title [data-first]').textContent()).includes('Fernández'));verify('date',await p.locator('.big-date').textContent()==='12.10.2028');verify('overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:path.join(out,'long-names-'+name+'.png')});
 }catch(e){checks.execution=false;errors.push(String(e).slice(0,500));}verify('jsErrors',!errors.length);results.push({name,checks,errors});await p.close();}
