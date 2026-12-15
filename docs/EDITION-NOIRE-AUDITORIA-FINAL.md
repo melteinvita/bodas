@@ -1,5 +1,5 @@
-# Édition Noire — auditoría profesional (en curso)
-Fecha: 15/12/2026. Alcance: prototipo; no aprobado ni certificado.
+# Édition Noire — auditoría profesional (candidato final)
+Fecha: 15/12/2026. Alcance: prototipo; técnicamente verificado, pendiente exclusivamente de aprobación de Anderson. No certificado comercialmente. Las entradas cronológicas inferiores conservan los estados históricos; prevalece el cierre al final.
 - Versión real V0.9. Respaldo y rama feature verificados: ambos apuntan a `8c3f65b515998c7c542008043a70cfc09f98531e`.
 - Rama independiente: `audit/edition-noire-cierre-profesional`. No modificar respaldo, feature, main ni producción.
 - Árbol no truncado; blobs de los tres HTML coinciden con referencias históricas. Editor blob cc32c18a50b7a767ffbdc3720cc2dfea49ecb635.
@@ -20,14 +20,14 @@ Editorial de alta costura, nombres/fecha protagonistas, dos columnas de historia
 |---|---|
 | 1 Recuperación | SUPERADA Y VERIFICADA: respaldo íntegro, recursos hash, capturas originales, pruebas iniciales |
 | 2 Dirección artística | SUPERADA Y VERIFICADA en contrato artístico recuperado; equivalencia final debe reevaluarse en fase 9 |
-| 3 Photographic | INCOMPLETA |
-| 4 Intimate | INCOMPLETA |
-| 5 Typographic | REALIZADA, PENDIENTE DE VERIFICACIÓN |
-| 6 CORE | INCOMPLETA |
-| 7 Optimización/accesibilidad | INCOMPLETA |
-| 8 Pruebas | INCOMPLETA |
-| 9 Puntuación | INCOMPLETA; 0/57 notas acreditadas |
-| 10 Cierre | INCOMPLETA; aprobación final pendiente |
+| 3 Photographic | SUPERADA Y VERIFICADA |
+| 4 Intimate | SUPERADA Y VERIFICADA |
+| 5 Typographic | SUPERADA Y VERIFICADA |
+| 6 CORE | SUPERADA Y VERIFICADA |
+| 7 Optimización/accesibilidad | SUPERADA Y VERIFICADA |
+| 8 Pruebas | SUPERADA Y VERIFICADA |
+| 9 Puntuación | SUPERADA Y VERIFICADA |
+| 10 Cierre | REALIZADA, PENDIENTE DE VERIFICACIÓN de aprobación explícita |
 ## QA
 Se incorpora una matriz básica reproducible de 108 perfiles (36 por motor), inventario SHA256 de binarios, capturas de referencia y resultados JSON. No se contabiliza ninguna prueba como ejecutada hasta verificar los jobs. Emulación no equivale a dispositivos físicos. El entorno local no resuelve github.com; se usa GitHub Actions para comprobar el producto por HTTP.
 ## Siguiente acción exacta
@@ -96,3 +96,6 @@ Limitaciones: no se dispone de prueba física de iPhone, lector de pantalla ni e
 - 49608456785: 189/189 pruebas de personalización (63 por motor), incluido editor y geometría de nombres largos. 49608456801: 108/108 pruebas extras. 49608456807: 18 escaneos sin violaciones reportadas, 9/9 foco y ancho, seis perfiles de rendimiento, LCP inicial 100–104/1552–1676 ms normal/lento, CLS máximo 0,002970. Artefactos 16913410786 (fuente ZIP) y 16913190528 (capturas y métricas).
 - 49608456878: los tres motores pasan CORE 60/60, personalización 189/189, matriz 108/108 perfiles y 1296/1296 aserciones. El job WebKit completo quedó rojo únicamente en comparación histórica de editor inicial 390 px (original vs extracción 5210b4c, no candidato actual), 5.141 píxeles distintos en captura previa a decodificación; resto de comparaciones 47/48 y 8/8 binarios. La extracción ya tuvo 48/48 en ejecuciones anteriores. Se corrige sincronización del editor automático, sin rebajar umbrales, commit de solo pruebas `0d74bf95a16f5ec1b643baca1f0c3928bf8f8f01`; repetir 49609114195. No confundir regresión histórica con candidato actual.
 - Estado actualizado: fases 1–7 y 9 SUPERADA Y VERIFICADA en alcance prototipo; fase 8 REALIZADA, PENDIENTE DE VERIFICACIÓN del último control histórico de captura; fase 10 REALIZADA, PENDIENTE DE VERIFICACIÓN/aprobación final. Sin despliegue. Backend central, datos reales, lectores físicos y métricas en hosting fuera del alcance.
+
+## Acta de entrega — estado vigente
+15/12/2026. Regresión histórica estabilizada: [49609114195](https://github.com/melteinvita/bodas/actions/runs/49609114195) success en los tres motores, 48/48 comparaciones exactas, 8/8 binarios por motor. No se modificó el código de producto al estabilizar la prueba del editor automático. El producto del SHA c63c98e0702c5b7ce8bfda1efc7bce8c74da2867 y los commits documentales/QA posteriores tiene árbol exacto `c7356895b96756780b54b1cfb868a24f7579ba73`. Fases 1–9 SUPERADA Y VERIFICADA en alcance prototipo. Fase 10 preparada, únicamente pendiente de aprobación explícita del usuario y registro del respaldo aprobado. Respaldo independiente candidato `backup/edition-noire-candidato-final-2026-12-15`; conservar baseline V0.9 intacto. No desplegar ni fusionar. ZIP de código de producto en artefacto 16913410786, capturas reales en 16913190528 y nombres largos WebKit en 16914010429. Para previsualizar sin proveedor externo, descargar ZIP, extraer todos los archivos y ejecutar `python -m http.server 8147` en esa carpeta; abrir http://localhost:8147/photographic.html, intimate.html, typographic.html, editor.html o core-lab.html. La ejecución HTTP ha sido probada en CI; alojamiento externo no verificado. Datos ficticios, no usar datos personales reales. Sin excepciones autorizadas. Meta de mínimo 9 superada 57/57, objetivo 9,5 no alcanzado. Solicitar aprobación única y no crear etiqueta de aprobado antes de recibirla.
