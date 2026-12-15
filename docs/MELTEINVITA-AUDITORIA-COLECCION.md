@@ -28,11 +28,11 @@ Los estados conservadores de fase completa no niegan las pruebas parciales reali
 | Foto Cotidiana | V | V | V | V | V | V | V | V | V | V |
 | French Romance | V | V | V | V | V | V | V | V | V | V |
 | Black Tie | V | V | V | V | V | V | E | V | E | V |
-| Édition Noire | V | V | I | I | R | I | I | I | I | I |
+| Édition Noire | V | V | V | V | V | V | V | V | V | R |
 | After Midnight | I | R | R | R | R | I | I | I | I | I |
 | Mediterranean Organic | R | R | R | R | R | I | I | I | I | I |
 | Blooming Garden | R | R | R | R | R | I | I | I | I | I |
-Total vigente (15/12/2026): 30 V, 2 E, 15 R, 23 I. 32/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. French Romance cerrada en alcance de prototipo según informe individual y respaldo final verificados; conservar también V3.09. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
+Total vigente (15/12/2026): 37 V, 2 E, 15 R, 16 I. 39/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. French Romance cerrada en alcance de prototipo según informe individual y respaldo final verificados; conservar también V3.09. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
 
 ## Evidencias y pendientes por identidad
 ### Black Tie
@@ -98,3 +98,5 @@ No se han ejecutado nuevos navegadores ni capturas, descargado artefactos de CI 
 **2026-12-15 — reconciliación documental de French Romance:** el respaldo definitivo apunta a `c7e2cf9f0b237fedf62fbfe6c6df769a1a760976`; [informe final](https://github.com/melteinvita/bodas/blob/c7e2cf9f0b237fedf62fbfe6c6df769a1a760976/docs/FRENCH-ROMANCE-AUDITORIA-FINAL.md) registra aprobación de Anderson, 10/10 fases en alcance de prototipo, 57/57 notas ≥9 y 399/399 comprobaciones. Se corrige solo la matriz y referencia documental; ningún código o respaldo se modifica. Progreso vigente: 30/70. Édition Noire: auditoría iniciada en `audit/edition-noire-cierre-profesional`; sin fases adicionales cerradas hasta evidencia de ejecución.
 
 **2026-12-15 — Édition Noire, recuperación y contrato artístico:** respaldo original y blobs verificados, aprobación artística histórica recuperada, capturas originales inspeccionadas; baseline 108/108 perfiles y 1296/1296 aserciones, run [49591850068](https://github.com/melteinvita/bodas/actions/runs/49591850068). Fases 1 y 2 cerradas; personalización, CORE y optimización en candidato aún no certificado. [Informe individual](https://github.com/melteinvita/bodas/blob/audit/edition-noire-cierre-profesional/docs/EDITION-NOIRE-AUDITORIA-FINAL.md). Progreso 32/70. No se modifican otras identidades ni producción.
+
+**2026-12-15 — Édition Noire, candidato de cierre:** 9/10 fases verificadas en prototipo, fase 10 preparada y pendiente exclusivamente de aprobación explícita. 57/57 valoraciones ≥9, medias 9,32/9,31/9,33. Producto c63c98e0702c5b7ce8bfda1efc7bce8c74da2867, árbol c7356895b96756780b54b1cfb868a24f7579ba73. QA actual 108/108 perfiles, 1296/1296 aserciones, 60/60 CORE, 189/189 personalización, 108/108 extras, 18 escaneos axe sin violaciones reportadas; regresión histórica exacta 48/48 en run 49609114195. [Informe final de candidato](https://github.com/melteinvita/bodas/blob/8adc7610d072ec3939637a89554b22cb5a9e6c0a/docs/EDITION-NOIRE-AUDITORIA-FINAL.md), [respaldo independiente verificado](https://github.com/melteinvita/bodas/tree/backup/edition-noire-candidato-final-2026-12-15), SHA 8adc7610d072ec3939637a89554b22cb5a9e6c0a. Original intacto, no despliegue. Progreso documental 39/70; no se declara aprobación ni certificación comercial.
