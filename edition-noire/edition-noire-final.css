@@ -102,3 +102,9 @@ html[data-edition][data-long-names=true] #cover-title [data-first],html[data-edi
 html[data-edition][data-long-names=true] #cover-title .noire-name-word{display:inline-block;max-width:100%;width:auto;vertical-align:baseline;line-height:inherit;white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:0!important}
 html[data-edition][data-long-names=true] #cover-title .noire-name-word-long{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:360px){html[data-edition][data-long-names=true] #cover-title{font-size:clamp(23px,7.4vw,27px);letter-spacing:-.025em;margin-top:0;line-height:1.42}}
+
+/* WebKit automatic text inflation can expand individual serif words beyond the
+   reported computed font size. Keep the chosen responsive typography, while
+   preserving pinch zoom and browser accessibility zoom. */
+html[data-long-names=true],html[data-long-names=true] #cover-title,html[data-long-names=true] #cover-title *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html[data-long-names=true] #cover-title [data-first],html[data-long-names=true] #cover-title [data-second],html[data-long-names=true] #cover-title .noire-name-word{font-size:inherit;font-family:inherit;line-height:inherit}
