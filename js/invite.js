@@ -552,6 +552,8 @@
     ];
   }
 
+  function frenchCoreDemo() { return params.get('demo') === 'french-romance' && currentData?.template === 'french-romance' && !!window.MelCoreEvent; }
+
   function renderCompanions() {
     var container = el('rsvp-companions');
     var attending = el('rsvp-attending');
@@ -562,7 +564,8 @@
     container.querySelectorAll('.companion-row').forEach(function (row) {
       current[row.getAttribute('data-index')] = {
         name: row.querySelector('input') ? row.querySelector('input').value : '',
-        menu: row.querySelector('select') ? row.querySelector('select').value : 'Estándar'
+        menu: row.querySelector('select') ? row.querySelector('select').value : 'Estándar',
+        allergies: row.querySelector('[data-fr-allergies]')?.value || ''
       };
     });
 
@@ -595,6 +598,16 @@
 
       row.appendChild(name);
       row.appendChild(menu);
+      if (frenchCoreDemo()) {
+        var allergy = document.createElement('input');
+        allergy.type = 'text'; allergy.maxLength = 300; allergy.dataset.frAllergies = '1';
+        var label = ({es:'Alergias del acompañante',val:'Al·lèrgies de l’acompanyant',en:'Companion allergies'})[currentLang] || 'Alergias del acompañante';
+        allergy.placeholder = label + ' ' + (i + 1);
+        allergy.setAttribute('aria-label', allergy.placeholder);
+        allergy.value = current[i]?.allergies || '';
+        allergy.style.gridColumn = '1 / -1';
+        row.appendChild(allergy);
+      }
       container.appendChild(row);
     }
 
@@ -608,7 +621,7 @@
     var yes = attending.value === 'Sí';
     ['rsvp-menu-group', 'rsvp-bus-group', 'rsvp-allergies-group', 'rsvp-song-group', 'rsvp-guests-group'].forEach(function (id) {
       var node = el(id);
-      if (node) node.hidden = !yes;
+      if (node) node.hidden = !yes || (id === 'rsvp-song-group' && frenchCoreDemo());
     });
     var companions = el('rsvp-companions-group');
     if (companions) companions.hidden = !yes;
@@ -699,7 +712,7 @@
       var select = row.querySelector('select');
       var name = input ? input.value.trim() : '';
       var menu = select ? select.value : 'Estándar';
-      if (name) list.push({ name: name, menu: menu });
+      if (name) list.push(Object.assign({ name: name, menu: menu }, frenchCoreDemo() ? { allergies: row.querySelector('[data-fr-allergies]')?.value.trim() || '' } : {}));
     });
     return list;
   }
@@ -757,6 +770,10 @@
       createdAt: new Date().toISOString()
     };
 
+    if (frenchCoreDemo() && attending === 'Sí' && payload.companions.length !== guests - 1) {
+      showRsvpError(({es:'Indica el nombre de cada acompañante.',val:'Indica el nom de cada acompanyant.',en:'Enter the name of each companion.'})[currentLang]);
+      return;
+    }
     var errorBox = el('rsvp-error');
     if (errorBox) { errorBox.hidden = true; errorBox.style.display = 'none'; }
     isSubmitting = true;
@@ -778,6 +795,11 @@
 
     // En demo o vista previa no enviamos datos reales.
     if (isDemo || isPreview || !isRemote) {
+      if (frenchCoreDemo()) {
+        if (!window.MelCoreEvent.saveResponse(payload)) { finishError(new Error('Local RSVP save rejected')); return; }
+        window.setTimeout(finishSuccess, 350);
+        return;
+      }
       var list = window.Store.loadRsvp(storeSlug);
       list.unshift(Object.assign({ id: Date.now(), demo: true }, payload));
       window.Store.saveRsvp(storeSlug, list);
