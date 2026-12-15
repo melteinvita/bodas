@@ -76,3 +76,24 @@ jobs:
         with:
           name: olive-core-${{ matrix.browser }}
           path: /tmp/olive-results
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: npm install --no-save --ignore-scripts axe-core@4.10.3
+      - run: |
+          cd mediterranean-organic
+          mkdir -p /tmp/olive-results
+          python -m http.server 8767 -d candidate-core > /tmp/olive-quality.log 2>&1 &
+          sleep 2
+          python audit/qa_quality.py http://127.0.0.1:8767 ../node_modules/axe-core/axe.min.js /tmp/olive-results/quality.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: olive-quality
+          path: /tmp/olive-results
