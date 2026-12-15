@@ -22,7 +22,7 @@ jobs:
           python3 -m http.server 8147 --bind 127.0.0.1 >/tmp/french.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/invitacion.html >/dev/null && exit 0; sleep 1; done
           exit 1
-      - run: node tools/qa/french-quality.cjs
+      - run: node tools/qa/build-french-shared.cjs --check && node tools/qa/french-quality.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

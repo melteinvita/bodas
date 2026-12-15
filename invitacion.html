@@ -26,9 +26,20 @@
       }
     }
   </script>
+  <script>
+    // Static, local URLs only. Parser-inserted links retain the original
+    // stylesheet ordering and script-blocking behaviour on every engine.
+    const frQuery=new URLSearchParams(location.search);
+    const frShared=frQuery.get('demo')==='french-romance' && frQuery.get('fr-full-css')!=='1';
+    for(const href of (frShared?['css/french-shared.generated.css']:["css/invitacion.css","css/plantillas-v2.css","css/plantillas-v3.css"])){
+      document.write('<link rel="stylesheet" href="'+href+'">');
+    }
+  </script>
+  <noscript>
   <link rel="stylesheet" href="css/invitacion.css">
   <link rel="stylesheet" href="css/plantillas-v2.css">
   <link rel="stylesheet" href="css/plantillas-v3.css">
+  </noscript>
   <link rel="stylesheet" href="css/french-lettres.css">
   <link rel="stylesheet" href="css/french-adaptive.css">
   <link rel="stylesheet" href="css/core-demo.css">
