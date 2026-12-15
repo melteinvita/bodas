@@ -1,0 +1,21 @@
+name: French Romance isolated QA snapshot
+on:
+  push:
+    branches: [audit/french-romance-cierre-profesional]
+    paths: ['.github/workflows/french-local-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export only prototype files for isolated local browser QA
+        run: |
+          git archive --format=zip --output=/tmp/french-local.zip HEAD invitacion.html admin.html core-demo-panel.html core-demo-projection.html aviso-legal.html privacidad.html cookies.html css js fonts audio img/favicon.svg img/og-default.jpg img/plantillas/french-romance tools/qa
+          echo "Prototype snapshot from $(git rev-parse HEAD); no production configuration or database export."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: french-local-qa-snapshot
+          path: /tmp/french-local.zip
+          retention-days: 3
