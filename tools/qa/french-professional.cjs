@@ -9,7 +9,7 @@ const fs=require('node:fs/promises');
  try{
  for(const variant of ['galerie','souvenir','promesses']){
  for(const width of [320,390,768,1440]){
- const ctx=await browser.newContext({viewport:{width,height:width<768?844:900},hasTouch:width<768});
+ const ctx=await browser.newContext({viewport:{width,height:width<768?844:900},hasTouch:width<768,deviceScaleFactor:width<768?2:1});
  const page=await ctx.newPage();const item={engine,variant,width,checks:{},errors:[],resources:[]};report.push(item);
  page.on('pageerror',e=>item.errors.push(e.message));page.on('response',r=>{if(r.status()>=400)item.resources.push([r.status(),r.url()])});page.on('requestfailed',r=>item.resources.push([r.failure()?.errorText,r.url()]));
  const check=async(k,fn)=>{try{item.checks[k]={pass:true,detail:await fn()}}catch(e){item.checks[k]={pass:false,error:e.message}}};
@@ -24,6 +24,28 @@ const fs=require('node:fs/promises');
  await check('photo-composition',async()=>{const count=await page.locator('#fr-hero-photo,#gallery-grid img').count();assert.equal(count,variant==='galerie'?2:variant==='souvenir'?1:0);if(count){await page.locator('#fr-hero-photo').waitFor({state:'visible'});await page.waitForFunction(()=>document.querySelector('#fr-hero-photo').naturalWidth>0);const b=await page.locator('#fr-hero-photo').boundingBox();assert(b.width>95);if(width<=390){assert(b.y<650,'photo starts below first mobile viewport: '+b.y);assert(b.y+b.height<=844,'photo bottom below mobile viewport: '+(b.y+b.height));}return {count,heroWidth:b.width,heroTop:b.y,heroBottom:b.y+b.height}}else{assert(await page.locator('#fr-monogram').isVisible());assert(await page.locator('#fr-vow').isVisible());assert(!(await page.locator('#sec-gallery').isVisible()));return {count,monogram:true,letter:true}}});
  await check('editorial-layout',async()=>{assert(await page.locator('#fr-story-bridge').isVisible());if(variant==='galerie'){assert.equal(await page.locator('#sec-story #sec-gallery').count(),1);assert.equal(await page.locator('#gallery-grid .fr-memory-caption').innerText(),'Alejandro & Martina');}assert(await page.locator('#fr-folio').isVisible());assert(await page.locator('#fr-story-signature').isVisible());assert.equal(await page.locator('#fr-letter-note').isVisible(),variant==='souvenir');assert.equal(await page.locator('#fr-vow').isVisible(),variant==='promesses');});
  await check('readability',async()=>{const sizes=await page.evaluate(()=>Object.fromEntries(['.timeline-time','.timeline-place','#rsvp-form .consent-label span'].map(s=>[s,parseFloat(getComputedStyle(document.querySelector(s)).fontSize)])));assert(sizes['.timeline-time']>=15);assert(sizes['.timeline-place']>=17);assert(sizes['#rsvp-form .consent-label span']>=16);return sizes;});
+ await check('custom-photos-and-long-names',async()=>{
+ const p=await ctx.newPage();
+ try{
+ await p.goto('http://127.0.0.1:8147/invitacion.html?preview=1&boda=qa-custom&lang=es');
+ await p.waitForFunction(()=>!!window.InviteApp);
+ const fixtures=await p.evaluate(()=>{const out=[];for(const [w,h,color] of [[640,960,'#725b3c'],[960,640,'#6d8b73'],[700,700,'#d7bca0'],[80,60,'#70586e']]){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,w,h);out.push(c.toDataURL('image/png'))}return out});
+ for(const [idx,photo] of fixtures.entries()){
+ const names=['María de los Ángeles Fernández de la Cruz','José Alejandro Maximiliano de los Santos'];
+ const expected=variant==='promesses'?0:variant==='galerie'?3:1;
+ await p.evaluate(({variant,photo,fixtures,names})=>{const base=window.InviteApp.getData();window.InviteApp.render({...base,template:'french-romance',n1:names[0],n2:names[1],frenchComposition:variant,heroPhoto:photo,galleryPhotos:variant==='galerie'?[...fixtures.filter(x=>x!==photo).slice(0,2)]:[],frenchDedication:'Un recuerdo muy especial para nuestra familia.',message:'Una carta personalizada. '.repeat(15),frenchPhotoSlots:{hero:{fit:'contain',x:25,y:75,treatment:'mono'}}},{replayEnvelope:false})},{variant,photo,fixtures,names});
+ if(await p.locator('#envelope-overlay').isVisible()){await p.locator('#env-skip').click();await p.waitForFunction(()=>!document.querySelector('#invite-shell').inert)}
+ await p.evaluate(()=>document.fonts.ready);
+ assert.equal(await p.locator('#n1').innerText(),names[0]);assert.equal(await p.locator('#n2').innerText(),names[1]);
+ assert.equal(await p.locator('#fr-hero-photo,#gallery-grid img').count(),expected);
+ if(expected){await p.waitForFunction(()=>document.querySelector('#fr-hero-photo')?.naturalWidth>0);assert.equal(await p.locator('#fr-hero-photo').getAttribute('data-treatment'),'mono');if(idx===3)assert(await p.locator('#hero-bg').evaluate(n=>n.classList.contains('fr-small-source')));}
+ else{assert.equal(await p.locator('#fr-monogram span').first().innerText(),'M');assert((await p.locator('#fr-letter-names').innerText()).includes(names[1]));}
+ const sizes=await p.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,names:[...document.querySelectorAll('.hero-names span')].map(n=>({width:n.clientWidth,scroll:n.scrollWidth}))}));assert(sizes.scroll<=sizes.viewport+1,JSON.stringify(sizes));
+ if(idx===3&&width===390)await p.screenshot({path:out+'/'+variant+'-custom-small-long.jpg',type:'jpeg',quality:75});
+ }
+ return '4 synthetic photo orientations/resolutions; long names, custom letter, reversible treatment; no horizontal overflow';
+ }finally{await p.close()}
+ });
  await check('rsvp-link',async()=>{assert(await page.locator('#fr-rsvp-link').isVisible());assert.equal(await page.locator('#fr-rsvp-link').getAttribute('href'),'#sec-rsvp');});
  if(width===390||width===1440){
  await page.locator('.cookie-actions .primary').click().catch(()=>{});
@@ -34,7 +56,7 @@ const fs=require('node:fs/promises');
  await check('core-policy',async()=>{const p=await page.evaluate(()=>{const w={date:'2027-01-31',time:'12:30',endTime:'01:00'},m=window.MelCorePolicy,s=m.schedule(w);return {months:m.addMonths(w.date,1),phases:[m.phase(w,s.start-1),m.phase(w,s.start),m.phase(w,s.end),m.phase(w,s.anniversary),m.phase(w,s.expires)],letter:m.canRead('wedding','day'),capsule:m.canRead('anniversary','day'),expiresAfter:s.expires>s.anniversary};});assert.equal(p.months,'2027-02-28');assert.deepEqual(p.phases,['before','day','after','anniversary','expired']);assert(p.letter&&!p.capsule&&p.expiresAfter);return p;});
  await check('resource-metrics',async()=>{return await page.evaluate(()=>({resources:performance.getEntriesByType('resource').length,transferBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+(r.transferSize||0),0),domContentLoadedMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}));});
  await check('core-demo-music-letters',async()=>{
-   await page.locator('#mc-song').fill('September');await page.locator('#mel-core-demo button').filter({hasText:'Guardar petición'}).click();await page.waitForFunction(()=>window.MelCoreDemo.read().songs.length===1);
+   await page.locator('#mc-song').fill('September');await page.locator('#mel-core-demo button').filter({hasText:'Guardar petición'}).click();await page.waitForFunction(()=>window.MelCoreDemo.read().songs.length===1);await page.locator('#mc-song').fill('September Earth, Wind & Fire');await page.locator('#mel-core-demo button').filter({hasText:'Guardar petición'}).click();assert.equal(await page.evaluate(()=>window.MelCoreDemo.read().songs.length),1);
    await page.locator('#mc-letter-wedding').fill('Carta QA');await page.locator('#mc-letter-anniversary').fill('Cápsula QA');await page.getByRole('button',{name:'Sellar mis palabras'}).click();await page.waitForFunction(()=>window.MelCoreDemo.read().letters.length===2);
    const panel=await ctx.newPage();await panel.goto('http://127.0.0.1:8147/core-demo-panel.html');
    await panel.locator('#mc-letters').waitFor();assert(!(await panel.locator('#mc-letters').innerText()).includes('Carta QA'));assert((await panel.locator('main').innerText()).includes('September'));
@@ -42,6 +64,23 @@ const fs=require('node:fs/promises');
    await panel.locator('#mc-stage').selectOption('anniversary');await panel.waitForFunction(()=>document.querySelector('#mc-letters').textContent.includes('Cápsula QA'));await panel.locator('#mc-stage').selectOption('before');await panel.close();return 'music saved; wedding and anniversary unlock simulated independently';
  });
  await check('rsvp-demo',async()=>{await page.evaluate(()=>window.addEventListener('rsvp:sent',e=>window.__qaRsvp=e.detail,{once:true}));await page.locator('#rsvp-name').fill('Invitada QA');await page.locator('#rsvp-menu').selectOption('Vegano');assert(await page.locator('#rsvp-song').isDisabled());assert(!(await page.locator('#rsvp-song-group').isVisible()));await page.locator('#rsvp-consent').check();await page.locator('#rsvp-submit').click();await page.waitForFunction(()=>!!window.__qaRsvp);assert.equal(await page.evaluate(()=>window.__qaRsvp.song)||'','');assert.equal(await page.evaluate(()=>window.MelCoreDemo.read().songs.length),1);});
+ await check('rsvp-edit-companions',async()=>{
+   await page.locator('#mc-rsvp-edit').click();await page.locator('#rsvp-attending').selectOption('No');assert(!(await page.locator('#rsvp-guests').isVisible()));
+   await page.locator('#rsvp-submit').click();await page.locator('#mc-rsvp-edit').waitFor();
+   let data=await page.evaluate(()=>{const d=MelCoreDemo.read();return d.responses[MelCoreDemo.guest(d)]});assert.equal(data.attending,'No');assert.equal(data.companions.length,0);
+   await page.locator('#mc-rsvp-edit').click();await page.locator('#rsvp-attending').selectOption('Sí');assert(!(await page.locator('#rsvp-song-group').isVisible()));
+   await page.locator('#rsvp-guests').selectOption('2');
+   await page.locator('#rsvp-submit').click();await page.locator('#rsvp-error').waitFor({state:'visible'});
+   await page.locator('#rsvp-companions .companion-row input').first().fill('Acompañante QA');
+   await page.locator('#rsvp-companions select').selectOption('Sin gluten');await page.locator('[data-fr-allergies]').fill('Alergia QA');
+   await page.locator('#lang-switcher button[data-lang="en"]').click();assert.equal(await page.locator('[data-fr-allergies]').inputValue(),'Alergia QA');
+   await page.locator('#lang-switcher button[data-lang="es"]').click();
+   await page.locator('#rsvp-submit').click();await page.locator('#mc-rsvp-edit').waitFor();
+   data=await page.evaluate(()=>{const d=MelCoreDemo.read();return d.responses[MelCoreDemo.guest(d)]});assert.equal(data.companions[0].allergies,'Alergia QA');assert.equal(data.companions[0].menu,'Sin gluten');assert.equal(data.guests,2);
+   const p=await ctx.newPage();await p.goto('http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1');
+   await p.locator('#wax-seal').click();await p.locator('#mc-rsvp-edit').click();assert.equal(await p.locator('[data-fr-allergies]').inputValue(),'Alergia QA');await p.close();
+   return 'negative RSVP, reversible edit, individual allergies, reload persistence, unique music field';
+ });
  await check('core-demo-day-and-after',async()=>{
    const panel=await ctx.newPage();await panel.goto('http://127.0.0.1:8147/core-demo-panel.html');
    await panel.locator('#mc-guests-panel').waitFor();assert((await panel.locator('#mc-guests-panel').innerText()).includes('Invitada QA'));
