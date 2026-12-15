@@ -21,8 +21,8 @@ fs.writeFileSync(path.join(out,'inventory.json'),JSON.stringify(inventory,null,2
    const r=await p.goto('http://127.0.0.1:8147/edition-noire/'+edition+'.html',{waitUntil:'load'});verify('http',r?.ok());
    await p.locator('#open').waitFor({state:'visible'});verify('envelope',await p.locator('#intro').isVisible());
    if(width===390&&lang==='es')await p.screenshot({path:path.join(out,edition+'-closed.png')});
-   await p.locator('#open').click();await p.locator('#intro').waitFor({state:'hidden',timeout:6000});verify('opening',await p.locator('#main').isVisible());
-   verify('focus',await p.evaluate(()=>document.activeElement?.id==='main'));
+   await p.locator('#open').click();await p.locator('#intro').waitFor({state:'hidden',timeout:6000});await p.locator('#main').waitFor({state:'visible',timeout:3000});verify('opening',await p.locator('#main').isVisible());
+   await p.waitForFunction(()=>document.activeElement?.id==='main',null,{timeout:1500});verify('focus',await p.evaluate(()=>document.activeElement?.id==='main'));
    if(lang!=='es')await p.locator('[data-lang="'+lang+'"]').click();
    verify('language',await p.locator('html').getAttribute('lang')===lang);
    verify('edition',await p.locator('html').getAttribute('data-edition')===edition);
