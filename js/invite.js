@@ -154,7 +154,9 @@
     if (!overlay) return;
     overlay.classList.remove('hidden');
     if (document.body.classList.contains('theme-french-romance')) el('invite-shell').inert = true;
-    if (stage) stage.classList.remove('opening');
+    if (stage) stage.classList.remove('opening','fr-reveal-ready');
+    overlay.removeAttribute('aria-busy');
+    if(el('fr-opening-status'))el('fr-opening-status').hidden=true;
     document.body.classList.add('envelope-locked');
   }
 
@@ -188,7 +190,13 @@
         try { localStorage.setItem(memoryKey, '1'); } catch (e) {}
       }
     }
+    var sequence=(stage._melOpeningSequence||0)+1;
+    stage._melOpeningSequence=sequence;
+    var finished=false, request=0;
     function finishOpening() {
+      if(finished||stage._melOpeningSequence!==sequence)return;
+      finished=true;overlay.removeAttribute('aria-busy');
+      if(el('fr-opening-status'))el('fr-opening-status').hidden=true;
       hideEnvelope();
       if (french) {
         var heading = el('hero').querySelector('h1');
@@ -221,22 +229,45 @@
       stage.classList.remove('opening');
     }
 
+    // Never reveal an empty portrait frame. On a slow connection the letter
+    // remains visible until the hero photo is ready, without changing the
+    // normal one-touch duration or adding a second mandatory action.
+    function frenchReveal(skipMotion) {
+      if(finished||stage._melOpeningSequence!==sequence)return;
+      var token=++request;
+      var img=el('fr-hero-photo');
+      var waiting=img&&img.isConnected&&!el('hero-bg').hidden&&!(img.complete&&img.naturalWidth>0);
+      if(waiting){
+        overlay.setAttribute('aria-busy','true');
+        var status=el('fr-opening-status');
+        if(!status){status=document.createElement('p');status.id='fr-opening-status';status.setAttribute('role','status');overlay.appendChild(status);}
+        status.textContent=({es:'Preparando nuestra carta…',en:'Preparing our letter…',val:'Preparant la nostra carta…'})[currentLang]||'Preparando nuestra carta…';
+        status.hidden=false;
+      }
+      var ready=window.FrenchAdaptive?.waitForHero?.(6500)||Promise.resolve();
+      ready.then(function(){
+        if(finished||stage._melOpeningSequence!==sequence||token!==request)return;
+        overlay.removeAttribute('aria-busy');if(el('fr-opening-status'))el('fr-opening-status').hidden=true;
+        if(skipMotion){finishOpening();return;}
+        stage.classList.add('fr-reveal-ready');
+        window.setTimeout(finishOpening,matchMedia('(prefers-reduced-motion: reduce)').matches?80:340);
+      });
+    }
     var openEnvelope = function () {
       if (stage.classList.contains('opening')) return;
       stage.classList.add('opening');
       remember();
       if (!french) document.body.classList.remove('envelope-locked');
       if (d.musicEnabled) startMusic();
-      window.setTimeout(function () {
-        if (french) finishOpening();
-        else overlay.classList.add('hidden');
-      }, french ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 1550) : 1150);
+      if(french){
+        window.setTimeout(function(){frenchReveal(false);},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1210);
+      }else window.setTimeout(function(){overlay.classList.add('hidden');},1150);
     };
 
     seal.onclick = openEnvelope;
     skip.onclick = function () {
       remember();
-      finishOpening();
+      if(french)frenchReveal(true);else finishOpening();
       if (d.musicEnabled) startMusic();
     };
 

@@ -143,7 +143,7 @@ function render(d,language){
  if(photos.length){
    const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority=d.frenchDemo&&document.documentElement.classList.contains('fr-envelope-loading')?'low':'high';
    applyPhoto(img,d,photos[0],d.frenchViewSlots?.[0]);
-   img.addEventListener('error',()=>{if(!img.isConnected)return;bg.hidden=true;gallery.hidden=true;gallery.querySelector('#gallery-grid')?.replaceChildren();body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
+   img.addEventListener('error',()=>fallbackHero(img),{once:true});
    img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');bg.dataset.orientation=img.naturalWidth/img.naturalHeight>1.15?'landscape':img.naturalWidth/img.naturalHeight<.88?'portrait':'square';},{once:true});
    img.src=photos[0];bg.appendChild(img);
    // Keep the portrait downloading while the envelope is visible; increase
@@ -177,5 +177,24 @@ function render(d,language){
  translate();
 }
 document.addEventListener('idioma:cambiado',e=>{lang=e.detail.lang;translate();});
-window.FrenchAdaptive={prepare,render};
+function fallbackHero(img){
+ if(!img?.isConnected)return;
+ const bg=el('hero-bg'),gallery=el('sec-gallery');
+ bg.hidden=true;gallery.hidden=true;gallery.querySelector('#gallery-grid')?.replaceChildren();
+ document.body.classList.remove('has-hero-photo');document.body.dataset.frComposition='promesses';translate();
+}
+function waitForHero(maxWait=6500){
+ const img=el('fr-hero-photo'),bg=el('hero-bg');
+ if(!img||!img.isConnected||bg.hidden||(img.complete&&img.naturalWidth>0))return Promise.resolve('ready');
+ return new Promise(resolve=>{
+   let settled=false,timer;
+   const done=state=>{if(settled)return;settled=true;clearTimeout(timer);img.removeEventListener('load',loaded);img.removeEventListener('error',failed);resolve(state);};
+   const loaded=()=>done('ready');
+   const failed=()=>{fallbackHero(img);done('fallback');};
+   img.addEventListener('load',loaded,{once:true});img.addEventListener('error',failed,{once:true});
+   timer=setTimeout(()=>{fallbackHero(img);done('timeout-fallback');},maxWait);
+   if(img.complete&&img.getAttribute('src')){if(img.naturalWidth>0)loaded();else failed();}
+ });
+}
+window.FrenchAdaptive={prepare,render,waitForHero};
 })();

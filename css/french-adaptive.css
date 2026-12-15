@@ -285,3 +285,10 @@ body.theme-french-romance[data-fr-composition] #rsvp-form input::placeholder{col
 /* The closed flap conceals the letter. Avoid competing with the envelope image
    until it is decoded; any user activation restores the letter immediately. */
 html.fr-envelope-loading body.theme-french-romance.envelope-locked:has(#envelope-stage:not(.opening)) #envelope-overlay .envelope-letter{background-image:none}
+
+/* Only shown during an exceptional slow-photo wait; no normal-layout change. */
+body.theme-french-romance #fr-opening-status:not([hidden]){
+ position:absolute;bottom:max(28px,env(safe-area-inset-bottom));inset-inline:20px;
+ text-align:center;color:#67443e;font:600 16px/1.35 var(--font-body);
+ pointer-events:none;
+}

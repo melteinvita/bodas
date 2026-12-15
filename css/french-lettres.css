@@ -47,7 +47,7 @@ body.theme-french-romance #wax-seal {
   top: 62%; border: 0; box-shadow: none; animation: none;
 }
 body.theme-french-romance #wax-seal > * { opacity: 0; }
-body.theme-french-romance #envelope-overlay:has(.opening) { animation: fr-reveal .34s 1.21s ease both; }
+body.theme-french-romance #envelope-overlay:has(.opening.fr-reveal-ready) { animation: fr-reveal .34s ease both; }
 @keyframes fr-reveal { from { opacity: 1; } to { opacity: 0; } }
 body.theme-french-romance #hero {
   isolation: isolate; display: grid; place-items: center;
