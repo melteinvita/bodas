@@ -1,0 +1,387 @@
+{
+  "Editor_The_Olive_Estate_V1.06.html": {
+    "bytes": 6347132,
+    "sha256": "198a90936fbed4e1bd1fff8cd40f501d7cd2495de85596b9dc54c4c1809fb15e",
+    "git_blob": "2f29f63e2376cd41e34cc5898da6d7e374a51c93"
+  },
+  "Mediterranean_Organic_V1.06.html": {
+    "bytes": 4234254,
+    "sha256": "e717547ecf11a5d237f9de0a62496ffffc8735c52f30e49618f061fbf719ea58",
+    "git_blob": "bdd8274b9a668b3dca7cfc150bcab3dcd79e7e58"
+  },
+  "The_Keepsake_V1.06.html": {
+    "bytes": 4234257,
+    "sha256": "d75e3aa7fe57c74844c8d7102e0196f129f657447fb86729f0a5a242fc88b8a7",
+    "git_blob": "1e6e527136c2488064f1373584e55285a618ce70"
+  },
+  "The_Promise_V1.06.html": {
+    "bytes": 4234256,
+    "sha256": "13866bf7cd2f8855c7aa4e98db3d82a38888a93418a6250d03a204594a49e8e3",
+    "git_blob": "d1f822e175d91c70906931890bcea4ad2e00d526"
+  },
+  "originals/Gemini_Generated_Image_14ftwn14ftwn14ft.webp": {
+    "bytes": 208548,
+    "sha256": "25209c702ff4bfb36c1526bddae8cfd1d9fe4721f3fb8cc03aa8f93426fa7283",
+    "git_blob": "82b26adcb98f7e89c1fafc58961c8fb93f0819c8",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_3x40jv3x40jv3x40.webp": {
+    "bytes": 183452,
+    "sha256": "f6d5eb2ab288b26e70cbe90e5f90aa086cc0c207001284fff3be354562a78901",
+    "git_blob": "370cd231e1fecdf2962aaec6e4cb80a5f78a5e52",
+    "dimensions": [
+      2048,
+      1365
+    ]
+  },
+  "originals/Gemini_Generated_Image_4xxtbo4xxtbo4xxt.webp": {
+    "bytes": 211638,
+    "sha256": "f0d71f853473d5f734158682115470c7e25acb52d785a73dabb3713fc16be81c",
+    "git_blob": "4636aa7bed929f89f39d09b77cdf975139cc5fdf",
+    "dimensions": [
+      1649,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_4zmuf04zmuf04zmu.webp": {
+    "bytes": 258056,
+    "sha256": "9146647a8cb02cd03972a173633aac08210a165929c4efb2b3319530faaea685",
+    "git_blob": "345af2b6f6dc0774a8eb2bf59ec68afe319bd793",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_5u9ja55u9ja55u9j.webp": {
+    "bytes": 531574,
+    "sha256": "979920e0e0015ba08df0abe07569b1d26019e910ca41fcacf8f2e0bfa55df187",
+    "git_blob": "47066f22863258555336bc87f81c3432e1fe477e",
+    "dimensions": [
+      1649,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_73s4vr73s4vr73s4.webp": {
+    "bytes": 481872,
+    "sha256": "197172f69ee70ea74d15568c186c748b46866440160ef3951744295d79ef0a99",
+    "git_blob": "1d03b0c4a85313502e959ede0063a8769dfd6a6c",
+    "dimensions": [
+      1143,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_9dytbw9dytbw9dyt.webp": {
+    "bytes": 141004,
+    "sha256": "621fdb94737d6f86e82922439c8065f46041e2463d6e07503e98c1b16319c9ad",
+    "git_blob": "bfdb5d7e54e11182163bd16f8603df1b2c8e37da",
+    "dimensions": [
+      1637,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_d1r0aed1r0aed1r0.webp": {
+    "bytes": 169092,
+    "sha256": "a1328730928fabc9739c8e03a9da59ea99fde9aaa5e1a97c4a6ca342b5c7a69e",
+    "git_blob": "dd221ef6930d1b68a10efc9c505406e1c94bde4f",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_j4195kj4195kj419.webp": {
+    "bytes": 43702,
+    "sha256": "caa6afae0be097016152f06c94023b8675f48b9b002810b8650b7d0ceb902473",
+    "git_blob": "2c6477cbc8696038ee317e82cac96534d17f46cc",
+    "dimensions": [
+      1143,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_j9ra0rj9ra0rj9ra.webp": {
+    "bytes": 236168,
+    "sha256": "3eb89a0f9b9bac2d9bcb14740f361869a2d10a2ed4ccfaa363747c7ebb0470f5",
+    "git_blob": "a8cf1822e4d7aa0985c05b7bbfcc3cd66224812a",
+    "dimensions": [
+      1536,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_kvnarjkvnarjkvna.webp": {
+    "bytes": 675762,
+    "sha256": "936a4f4511cf759e35fc9c87550f973963de315193ab6f1ec6059c4da07f32d3",
+    "git_blob": "9de5d8929d85cf04f12d846ef0023a3683c038a0",
+    "dimensions": [
+      1637,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_l7qopml7qopml7qo.webp": {
+    "bytes": 227062,
+    "sha256": "90265714d19eeb14a4ebb16b11888b828c4e00b9454ed425ae1b58d95bf29d71",
+    "git_blob": "9a670c7b21cb70c57e5390ccbb1a2fc84e1cd729",
+    "dimensions": [
+      2048,
+      1365
+    ]
+  },
+  "originals/Gemini_Generated_Image_lecxd4lecxd4lecx.webp": {
+    "bytes": 440026,
+    "sha256": "2561f5a26fb0e1d04fec16020148f2c27969c1311de9e5ac0c25fef0650fedd7",
+    "git_blob": "d8574e63b4dda0de63efae35e239f5abb8b3c7e4",
+    "dimensions": [
+      2048,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_n1f65an1f65an1f6.webp": {
+    "bytes": 279508,
+    "sha256": "9c94e170fc1d1ec64e259e55c12c043db04e32997a9faa40aca592b5d90eb9a8",
+    "git_blob": "08109bcc7bf442052bb89da6df5d02042b8c50c0",
+    "dimensions": [
+      2048,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_npwi5vnpwi5vnpwi.webp": {
+    "bytes": 249394,
+    "sha256": "f8e4ef5886ca03fde1861fb09d0538296b41004ac2b7e4ff1494949da456a4ad",
+    "git_blob": "e831ca9e8eb2d63d54c6b88dd7eadbf13f069b0c",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_q9cw0dq9cw0dq9cw.webp": {
+    "bytes": 389242,
+    "sha256": "40eb87a6700bfca28283886d980e877dcac8070212f6b19ed55375768b710c98",
+    "git_blob": "9c8e9bd600c5a7a407c373de10b4624cde891f58",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_qjg0wfqjg0wfqjg0.webp": {
+    "bytes": 596390,
+    "sha256": "90e842133dec78f894748863ef76e7ecd102ef586db82babb398bdd0ef9d1f6c",
+    "git_blob": "f665a9baa89d16ef38a2038519d82227d77fc83f",
+    "dimensions": [
+      1637,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_rsrmnkrsrmnkrsrm.webp": {
+    "bytes": 1103462,
+    "sha256": "6a00b1832ccf63fabfa1ab141c4d148c940262fd6afbacb83d2e5718ca650967",
+    "git_blob": "7a35c494183154a23bd3e138983d79e72a9ee5be",
+    "dimensions": [
+      1637,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_sehp26sehp26sehp.webp": {
+    "bytes": 122320,
+    "sha256": "f30fe188587e79b48e4f8b5dcaf95c3e96fc45c9f6edc8241eb5e6f7418a0437",
+    "git_blob": "c36cf3608163611c612de1fc442e1b28c0ea5b90",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_xhvvioxhvvioxhvv.webp": {
+    "bytes": 897728,
+    "sha256": "2280b354f1be9f065a15e00d8eff756169ab8ec52cd80f12e9ede2a700844331",
+    "git_blob": "23fc46ccb33a3a0c45de410c3a3d4b7b58a64eb4",
+    "dimensions": [
+      2048,
+      1373
+    ]
+  },
+  "originals/Gemini_Generated_Image_xyl6gcxyl6gcxyl6.webp": {
+    "bytes": 1190060,
+    "sha256": "6ee387a73ac643080f81c6cd3ed2876131c5775ad730d3c714e296b6a5264f63",
+    "git_blob": "6c40e46c8daa6cea5a55070291cb3dc634de9d0b",
+    "dimensions": [
+      1637,
+      2048
+    ]
+  },
+  "originals/Gemini_Generated_Image_yimgmsyimgmsyimg.webp": {
+    "bytes": 239488,
+    "sha256": "fa3bfee77032d3061b133056407d33fa53860b19314e586f643d48df9ec81ad2",
+    "git_blob": "7b91673f02f8f79d918165c4a14a3b83ce8bf88c",
+    "dimensions": [
+      2048,
+      2048
+    ]
+  },
+  "prepared/banquet.webp": {
+    "bytes": 231110,
+    "sha256": "d9aab97ba148521189b280b06d7fd8f5a472c526caf3c385863471974c7efed8",
+    "git_blob": "d1ba0cb58383f7485b49ee8dddb7c3143ac4870b",
+    "dimensions": [
+      899,
+      1125
+    ]
+  },
+  "prepared/estate.webp": {
+    "bytes": 251392,
+    "sha256": "7e76329e1f844ecd11271d2013ef752b854b05f4c92e15c8c67ccf221ae3dabb",
+    "git_blob": "8ace806944401919ef60c80b9a155ad6f16c8165",
+    "dimensions": [
+      899,
+      1125
+    ]
+  },
+  "prepared/pressed.webp": {
+    "bytes": 61984,
+    "sha256": "f9ba43b41ea0f13746ea7906ef39358dfb445c8853b50ed0dc79ffdc0becde1e",
+    "git_blob": "c34c856b4dc661d0f7a4b7d91421f74ac4a62f21",
+    "dimensions": [
+      769,
+      1000
+    ]
+  },
+  "prepared/ribbon.webp": {
+    "bytes": 33662,
+    "sha256": "fc9b64b634e6c92e7d03a5f7ed931f50a4e1bded32a2b019489e75c08d2ccdd9",
+    "git_blob": "caa7fcca983701d617eb70fd005652091ad2fa48",
+    "dimensions": [
+      800,
+      474
+    ]
+  },
+  "prepared/tree.webp": {
+    "bytes": 382114,
+    "sha256": "423e426b3692dd4f9104ef0651c29da0a06e421a2432ef2f781e85b3d9cfdca2",
+    "git_blob": "00a14bd92634f16c9640afa83f9ff27cd0c83d56",
+    "dimensions": [
+      799,
+      1000
+    ]
+  },
+  "prepared/vellum.webp": {
+    "bytes": 70754,
+    "sha256": "4fe41a430965199982e2ca116e3c1eb32f61eff7e89e96603ffb242af1aabf25",
+    "git_blob": "4b98204790ac3e070385a9ec053a2b480f5779cb",
+    "dimensions": [
+      701,
+      1000
+    ]
+  },
+  "screenshots/The_Olive_Estate_V1.06_audit.jpg": {
+    "bytes": 364511,
+    "sha256": "4f6bfa434adabc80074dc30e628c2fd2ec3ad00a1606d2c30952aed94d067e7e",
+    "git_blob": "6d5f90d119ae8db3d530564ee974707e3208df43",
+    "dimensions": [
+      633,
+      2699
+    ]
+  },
+  "screenshots/keepsake-390.jpg": {
+    "bytes": 52873,
+    "sha256": "d011487fd05467909426844caafa6eeaee22b765a91ab36ced403b231dda5076",
+    "git_blob": "49abe33d5df758b030e13bd0d05d1b5e83faffbb",
+    "dimensions": [
+      390,
+      844
+    ]
+  },
+  "screenshots/keepsake-desktop.jpg": {
+    "bytes": 108148,
+    "sha256": "b9379ba0ff33854ca05e0dd133ad16c879458f32161b6653e930224571565405",
+    "git_blob": "9a854ae442dd714caa0b106646c6f34864243a3d",
+    "dimensions": [
+      1440,
+      900
+    ]
+  },
+  "screenshots/promise-390.jpg": {
+    "bytes": 49756,
+    "sha256": "79bbb0f93528a27c9968bf528fcb95d6da99f31da044e5cb4cfec6b80ba186bf",
+    "git_blob": "1522e65b36af2cf8b651d7e388c21d4fcf79ee2c",
+    "dimensions": [
+      390,
+      844
+    ]
+  },
+  "screenshots/promise-desktop.jpg": {
+    "bytes": 92598,
+    "sha256": "c1c88a3875a950af2034e9320609250cd606be74d610dee602a7f9310f72d09c",
+    "git_blob": "67fd83c8db8306719ee3930207c1463c1464a541",
+    "dimensions": [
+      1440,
+      900
+    ]
+  },
+  "screenshots/roots-390.jpg": {
+    "bytes": 67717,
+    "sha256": "9c4b792590b28b26910f6723cbf8b7224aef0b654ef8131433f878aafbad0e0e",
+    "git_blob": "4fb4432aed68ec4f8be02dfa77405d9e9bce86d8",
+    "dimensions": [
+      390,
+      844
+    ]
+  },
+  "screenshots/roots-desktop.jpg": {
+    "bytes": 125697,
+    "sha256": "04cfa0def7ef6dfc8cb74d90b84c899392bb111e7b4f4a7d3b97be5757592bd5",
+    "git_blob": "e2a6b01b7e92683c07f33cea400b7a83f2648cd5",
+    "dimensions": [
+      1440,
+      900
+    ]
+  },
+  "source/README.txt": {
+    "bytes": 794,
+    "sha256": "fbbe5c9c75a87d2b25003b6e67355f495a8234fe944a4554f8e9e05039e9efd1",
+    "git_blob": "7ad86fa72d174f6c1ef951c64946168f3245216d"
+  },
+  "source/assemble.py": {
+    "bytes": 1352,
+    "sha256": "4d56251233fd17fcc4f28ceaad6d912cbf8cc3d9ae24291e2b67db5b7d218d57",
+    "git_blob": "d6c70283cedd1fbf7998fa24d50bb601b13a4587"
+  },
+  "source/assets.json": {
+    "bytes": 2984771,
+    "sha256": "d3c53345097793ae79098521ed757415ae409fcb318b5c736bf547d0886a5bc4",
+    "git_blob": "374b51d8292af0db2dd86246f8dfbf876cc7060c"
+  },
+  "source/audit-results.json": {
+    "bytes": 13340,
+    "sha256": "da31be1dc6745112a0ba13493b0b4a34de5e81bbe4ff78482396d5c757ef72af",
+    "git_blob": "806466e7028aed6e95fcec27407a839001e23e4e"
+  },
+  "source/baseparts.json": {
+    "bytes": 1169063,
+    "sha256": "32b99cb1b09f02175af07b3f29d33d0d24a24a02ff6902e07b9820ee430c555b",
+    "git_blob": "9088177e20187eb7104feb259606036e0a251601"
+  },
+  "source/check.py": {
+    "bytes": 4752,
+    "sha256": "df5f97cbebc516057543528c93ffdfefc5ac98196f93d22f5906110d329821d8",
+    "git_blob": "a80e4cf1cfa9b4fcf5766566e6932d1b681a7912"
+  },
+  "source/editor.html": {
+    "bytes": 6678,
+    "sha256": "6cd389f88e78fbf1223c0f0693578c8c41c24f381355e9c9b3716c8357536616",
+    "git_blob": "45d23a5bc089ea767094c2a6e736fbffda1851c8"
+  },
+  "source/interior.css": {
+    "bytes": 44968,
+    "sha256": "2fd36195c661b9f930b497f08516da38cbe9284a0e753660199d4cbbf4a0d4b5",
+    "git_blob": "0ea3d8613fb236f67bfbbf02d02981391c8936a3"
+  },
+  "source/interior.html": {
+    "bytes": 7999,
+    "sha256": "dec0fdd407d0252b25408b5909792e90ad41006a20c8c0650125618ca94d41ae",
+    "git_blob": "a05e98cec9af63dd9ff2dcee57c59222f78206c9"
+  },
+  "source/interior.js": {
+    "bytes": 27320,
+    "sha256": "4f395a0ee46e77c4825820a8e49490b92a1b235a70d757b6fe484f176f8e86a0",
+    "git_blob": "9d42e7ba63704067884a96d37b214f9bf3c4c451"
+  }
+}

@@ -1,0 +1,44 @@
+name: Mediterranean Organic — baseline and candidate QA
+on:
+  push:
+    branches: ['audit/mediterranean-organic-cierre-profesional']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify unchanged original and rebuild candidate
+        run: |
+          cd mediterranean-organic
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          for name, info in json.loads(Path('audit/inventory.json').read_text()).items():
+              b=Path(name).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==info['sha256'],name
+          print('49 original files verified')
+          PY
+          python audit/build_candidate.py . /tmp/olive-rebuild
+          diff -qr candidate /tmp/olive-rebuild
+      - name: Browser QA baseline and candidate
+        run: |
+          cd mediterranean-organic
+          mkdir -p /tmp/olive-results
+          python -m http.server 8765 > /tmp/olive-original.log 2>&1 &
+          python -m http.server 8766 -d candidate > /tmp/olive-candidate.log 2>&1 &
+          sleep 2
+          python audit/qa.py . 8765 /tmp/olive-results/baseline.json
+          python audit/qa.py candidate 8766 /tmp/olive-results/candidate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: olive-baseline-candidate
+          path: /tmp/olive-results

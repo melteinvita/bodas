@@ -1,0 +1,41 @@
+# Mediterranean Organic — The Olive Estate | Estado de cierre
+Fecha: 2026-12-15. **Candidato técnico, no certificación final ni producción.**
+
+## Línea base y trazabilidad
+- Original aprobado estéticamente el 2026-12-08: commit 5abe7ecac8bec217d4068415b91ef2ce66e993f5.
+- Rama original sin cambios; respaldo independiente backup/mediterranean-organic-v1.06-original-2026-12-15.
+- Rama de trabajo audit/mediterranean-organic-cierre-profesional.
+- Dos ZIP recuperados: 14.038.437 y 13.880.320 bytes; SHA256 3268ba4d30e6edd1dfff9c59725a0c3aaef0a022675c599098f129387dc4b45c y 08233ab984011acae8af7f8e6a6a62db9497849b00030d284e27220e08138d77. Integridad ZIP correcta.
+- 49/49 archivos locales coinciden con blob SHA del árbol Git original. Los cuatro HTML se regeneran byte a byte con assemble.py.
+- Estándar y CORE oficiales (5ee95b0), auditoría de colección vigente consultada; referencias After Midnight y Édition Noire localizadas; módulos After Midnight recuperados para posterior integración.
+- Evidencia histórica: 45 combinaciones de tamaño/idioma/composición, 3 nombres largos, 3 formularios con almacenamiento bloqueado; no son pruebas nuevas.
+- Candidato aislado en candidate/; originales, originales gráficos, preparados y fuentes de ensamblado intactos.
+
+## Contrato artístico
+Ver comparativa aprobada screenshots/The_Olive_Estate_V1.06_audit.jpg y seis capturas. Papel marfil, verde oliva profundo, motivos de olivo, lino y texturas, contraste entre zona editorial y verde, serif Cormorant prevista y sans Jost, composición cálida, sobre artesanal en dos acciones. Roots: retrato grande y segunda foto en relato; Keepsake: retrato de tamaño dependiente de resolución, marco, lazo y material prensado; Promise: monograma editorial, árbol y pieza prensada, sin retratos. Mismos hitos informativos y sección de participación. No hay jerarquía comercial. No recurrir a abundancia floral. Imágenes originales conservadas; marco y punto focal configurables en editor; pendiente validar tratamiento y conservación de originales de usuario. No rediseñar ni sustituir imágenes.
+
+## Cambios técnicos experimentales
+- Build reproducible: candidate/ contiene 36 recursos únicos extraídos byte a byte, CSS/JS comunes y HTML separados. Los HTML pasan de ~4,23 MB a ~10,5 KB cada uno; editor de ~6,35 MB a ~6,9 KB. Manifest de imágenes con hash y dimensiones. Sin recodificación de imagen. El HTML original y los JSON gigantes no se cargan en contexto.
+- Editor usa iframe de la demo externa en vez de HTML Base64 anidado. Se permite origen de imágenes demo local conocido. Guardado de canción/mensaje no borra campos en error; memoria no muta ante fallo de escritura; guardas de fase.
+- No se ha certificado que la fidelidad visual sea idéntica en ejecución. Fuente remota aún no validada. No se debe cambiar el arte aprobado.
+- Entorno local tiene Playwright, pero /usr/bin/chromium apunta a /usr/lib/chromium/chromium inexistente. QA remota necesaria. No afirmar pruebas de navegador nuevas hasta que se ejecuten.
+
+## Matriz
+| Fase | Estado | Evidencia / pendiente |
+|---|---|---|
+| 1 Recuperación | VERIFICACIÓN DE INTEGRIDAD COMPLETA; funcional pendiente | 49/49, 4/4 reproducibles, rama protegida; faltan nuevas pruebas de navegador iniciales. |
+| 2 Dirección artística | CONTRATO DOCUMENTADO; verificación parcial | Comparativa histórica observada; pendiente contrastar candidato renderizado. |
+| 3 Roots | REALIZADA, pendiente QA | Dos fotos y adicionales en código; probar casos. |
+| 4 Keepsake | REALIZADA, pendiente QA | Marco adaptativo y fotos adicionales; probar baja resolución. |
+| 5 Promise | REALIZADA, pendiente QA | Monograma y árbol; probar ausencia de retratos. |
+| 6 CORE | INCOMPLETA | Formularios locales existentes; faltan invitado/grupos, mesas, persistencia completa, cápsula y panel universal de laboratorio reutilizado; no backend. |
+| 7 Optimización/accesibilidad | EN CURSO | Externalización sin pérdida; comprobar fidelidad, fuentes, navegación, contraste y métricas. |
+| 8 QA integral | PENDIENTE | Ejecutar Chromium/Firefox/WebKit en CI; no dispositivos físicos. |
+| 9 Puntuación | PENDIENTE | No asignar >9 sin evidencia. |
+| 10 Cierre | PENDIENTE | Requiere candidato validado y aprobación de Anderson. |
+
+## Política CORE conservada
+18 meses, mensajes desbloqueados al comienzo; cápsula primer aniversario solo hipótesis demo. No adoptar propuestas sin autorización. Demo local no sustituye autenticación, confidencialidad, sincronización ni servidor.
+
+## Recuperación
+Continuar en la rama audit/mediterranean-organic-cierre-profesional, arte V1.06 congelado. Ver ESTADO-AUDITORIA.md, inventario original y candidate/asset-manifest.json. No abrir HTML/JSON gigantes; originales verificados contra 5abe7ec. Terminar validación de candidato en CI, adaptar módulos comunes de After Midnight para CORE, ejecutar pruebas y comparar capturas; luego notas y revisión visual de Anderson. No fusionar ni desplegar.
