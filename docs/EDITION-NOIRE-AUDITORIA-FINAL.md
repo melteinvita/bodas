@@ -1,5 +1,5 @@
-# Édition Noire — auditoría profesional (candidato final)
-Fecha: 15/12/2026. Alcance: prototipo; técnicamente verificado, pendiente exclusivamente de aprobación de Anderson. No certificado comercialmente. Las entradas cronológicas inferiores conservan los estados históricos; prevalece el cierre al final.
+# Édition Noire — auditoría profesional (cierre aprobado)
+Fecha: 15/12/2026. Alcance: prototipo; técnicamente verificado y aprobado por Anderson. No certificado comercialmente. Las entradas cronológicas inferiores conservan los estados históricos; prevalece el cierre al final.
 - Versión real V0.9. Respaldo y rama feature verificados: ambos apuntan a `8c3f65b515998c7c542008043a70cfc09f98531e`.
 - Rama independiente: `audit/edition-noire-cierre-profesional`. No modificar respaldo, feature, main ni producción.
 - Árbol no truncado; blobs de los tres HTML coinciden con referencias históricas. Editor blob cc32c18a50b7a767ffbdc3720cc2dfea49ecb635.
@@ -27,7 +27,7 @@ Editorial de alta costura, nombres/fecha protagonistas, dos columnas de historia
 | 7 Optimización/accesibilidad | SUPERADA Y VERIFICADA |
 | 8 Pruebas | SUPERADA Y VERIFICADA |
 | 9 Puntuación | SUPERADA Y VERIFICADA |
-| 10 Cierre | REALIZADA, PENDIENTE DE VERIFICACIÓN de aprobación explícita |
+| 10 Cierre | SUPERADA Y VERIFICADA: aprobación explícita y respaldo definitivo |
 ## QA
 Se incorpora una matriz básica reproducible de 108 perfiles (36 por motor), inventario SHA256 de binarios, capturas de referencia y resultados JSON. No se contabiliza ninguna prueba como ejecutada hasta verificar los jobs. Emulación no equivale a dispositivos físicos. El entorno local no resuelve github.com; se usa GitHub Actions para comprobar el producto por HTTP.
 ## Siguiente acción exacta
@@ -99,3 +99,6 @@ Limitaciones: no se dispone de prueba física de iPhone, lector de pantalla ni e
 
 ## Acta de entrega — estado vigente
 15/12/2026. Regresión histórica estabilizada: [49609114195](https://github.com/melteinvita/bodas/actions/runs/49609114195) success en los tres motores, 48/48 comparaciones exactas, 8/8 binarios por motor. No se modificó el código de producto al estabilizar la prueba del editor automático. El producto del SHA c63c98e0702c5b7ce8bfda1efc7bce8c74da2867 y los commits documentales/QA posteriores tiene árbol exacto `c7356895b96756780b54b1cfb868a24f7579ba73`. Fases 1–9 SUPERADA Y VERIFICADA en alcance prototipo. Fase 10 preparada, únicamente pendiente de aprobación explícita del usuario y registro del respaldo aprobado. Respaldo independiente candidato `backup/edition-noire-candidato-final-2026-12-15`; conservar baseline V0.9 intacto. No desplegar ni fusionar. ZIP de código de producto en artefacto 16913410786, capturas reales en 16913190528 y nombres largos WebKit en 16914010429. Para previsualizar sin proveedor externo, descargar ZIP, extraer todos los archivos y ejecutar `python -m http.server 8147` en esa carpeta; abrir http://localhost:8147/photographic.html, intimate.html, typographic.html, editor.html o core-lab.html. La ejecución HTTP ha sido probada en CI; alojamiento externo no verificado. Datos ficticios, no usar datos personales reales. Sin excepciones autorizadas. Meta de mínimo 9 superada 57/57, objetivo 9,5 no alcanzado. Solicitar aprobación única y no crear etiqueta de aprobado antes de recibirla.
+
+## Acta de aprobación definitiva — estado vigente
+15/12/2026. Anderson visualizó las tres demos del producto c63c98e y expresó explícitamente: «Me encantan! Respalda con github y terminamos». Se aprueban Photographic, Intimate y Typographic como tres composiciones equivalentes, con la estética congelada. Fases 1–10 SUPERADAS Y VERIFICADAS en el alcance de prototipo. 57/57 valoraciones ≥9; medias 9,32/9,31/9,33; objetivo 9,5 no alcanzado. Respaldo definitivo independiente: `backup/edition-noire-final-aprobada-2026-12-15`, creado desde el candidato 8adc7610d072ec3939637a89554b22cb5a9e6c0a. El código de producto aprobado es c63c98e0702c5b7ce8bfda1efc7bce8c74da2867, árbol `c7356895b96756780b54b1cfb868a24f7579ba73`; este cierre solo añade documentación, sin alterar producto. Respaldo original V0.9 y respaldo candidato conservados. No se autoriza despliegue o fusión, ni se afirma certificación comercial, conformidad WCAG completa, pruebas en dispositivos físicos o backend central. CORE validado en laboratorio local, con datos ficticios. El árbol exacto del producto y la referencia definitiva se verificarán tras el commit documental.
