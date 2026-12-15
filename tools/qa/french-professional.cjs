@@ -77,8 +77,7 @@ const fs=require('node:fs/promises');
    await page.locator('#lang-switcher button[data-lang="es"]').click();
    await page.locator('#rsvp-submit').click();await page.locator('#mc-rsvp-edit').waitFor();
    data=await page.evaluate(()=>{const d=MelCoreDemo.read();return d.responses[MelCoreDemo.guest(d)]});assert.equal(data.companions[0].allergies,'Alergia QA');assert.equal(data.companions[0].menu,'Sin gluten');assert.equal(data.guests,2);
-   const p=await ctx.newPage();await p.goto('http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1');
-   await p.locator('#wax-seal').click();await p.locator('#mc-rsvp-edit').click();assert.equal(await p.locator('[data-fr-allergies]').inputValue(),'Alergia QA');await p.close();
+   await page.reload();await page.locator('#wax-seal').click();await page.locator('#mc-rsvp-edit').click();assert.equal(await page.locator('[data-fr-allergies]').inputValue(),'Alergia QA');await page.locator('#rsvp-submit').click();await page.locator('#mc-rsvp-edit').waitFor();
    return 'negative RSVP, reversible edit, individual allergies, reload persistence, unique music field';
  });
  await check('core-demo-day-and-after',async()=>{
