@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow playwright
-      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python -m playwright install --with-deps chromium
       - name: Verify unchanged original and rebuild candidate
         run: |
           cd mediterranean-organic
@@ -40,14 +40,39 @@ jobs:
           sleep 2
           python audit/qa.py . 8765 /tmp/olive-results/baseline.json
           python audit/qa.py candidate 8766 /tmp/olive-results/candidate.json
-      - name: CORE laboratory across three browsers
+          python audit/compare_visual.py /tmp/olive-results
+      - name: CORE laboratory Chromium
         run: |
           cd mediterranean-organic
           python -m http.server 8767 -d candidate-core > /tmp/olive-core.log 2>&1 &
           sleep 2
-          python audit/qa_core.py http://127.0.0.1:8767 /tmp/olive-results/core.json
+          python audit/qa_core.py http://127.0.0.1:8767 /tmp/olive-results/core.json chromium
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: olive-baseline-candidate
+          path: /tmp/olive-results
+  additional-engines:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow playwright
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          cd mediterranean-organic
+          mkdir -p /tmp/olive-results
+          python -m http.server 8767 -d candidate-core > /tmp/olive-core.log 2>&1 &
+          sleep 2
+          python audit/qa_core.py http://127.0.0.1:8767 /tmp/olive-results/core.json ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: olive-core-${{ matrix.browser }}
           path: /tmp/olive-results

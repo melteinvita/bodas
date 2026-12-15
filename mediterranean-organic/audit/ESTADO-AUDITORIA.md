@@ -39,3 +39,9 @@ Ver comparativa aprobada screenshots/The_Olive_Estate_V1.06_audit.jpg y seis cap
 
 ## Recuperación
 Continuar en la rama audit/mediterranean-organic-cierre-profesional, arte V1.06 congelado. Ver ESTADO-AUDITORIA.md, inventario original y candidate/asset-manifest.json. No abrir HTML/JSON gigantes; originales verificados contra 5abe7ec. Terminar validación de candidato en CI, adaptar módulos comunes de After Midnight para CORE, ejecutar pruebas y comparar capturas; luego notas y revisión visual de Anderson. No fusionar ni desplegar.
+
+## Hito 2: candidato optimizado verificado
+Commit 89126125ca9e5515bce42df327e7a9b769b44975: GitHub Actions 49649693347, éxito; original 54/54 y candidato 54/54, sin errores JS (Chromium, cinco anchos, tres idiomas, apertura reducida y persistencia de canción tras recarga). La primera fase queda recuperada y comprobada en ese alcance. No equivale al QA total ni a la aceptación visual del candidato. El candidato lossless se mantiene intacto en candidate/.
+
+## Hito 3: CORE experimental independiente
+Commit 89b39e7028ad656a87730024a40d04523a876f73: candidate-core/ con adaptadores del CORE común de After Midnight; registro de RSVP, grupos y plazas, mesas, cartas, cápsula, música, álbum moderado, proyección separada, agradecimiento y laboratorio. Se conserva la estructura original y no se modifica main. La variante del editor permite tratamientos CSS (sin transformar original) y descarga del original cargado durante la sesión. Las fuentes locales están bajo SIL OFL, con versiones 4.001 Cormorant Garamond y 3.710 Jost; disponibles pesos 400/700, no equivalen exactamente a las variantes solicitadas 500/600. Los CSS se cargan al entrar como antes; debe verificarse la fidelidad y el impacto de estas variantes, no se declara aprobación artística. CORE y fuentes siguen pendientes de QA y visual.
