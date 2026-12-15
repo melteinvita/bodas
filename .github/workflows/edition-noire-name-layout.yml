@@ -2,7 +2,7 @@ name: Edition Noire final name-layout evidence
 on:
   push:
     branches: [audit/edition-noire-cierre-profesional]
-    paths: ['.github/workflows/edition-noire-name-layout.yml']
+    paths: ['edition-noire/**', '.github/workflows/edition-noire-name-layout.yml']
 permissions:
   contents: read
 jobs:
