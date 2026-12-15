@@ -108,3 +108,27 @@ html[data-edition][data-long-names=true] #cover-title .noire-name-word-long{whit
    preserving pinch zoom and browser accessibility zoom. */
 html[data-long-names=true],html[data-long-names=true] #cover-title,html[data-long-names=true] #cover-title *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html[data-long-names=true] #cover-title [data-first],html[data-long-names=true] #cover-title [data-second],html[data-long-names=true] #cover-title .noire-name-word{font-size:inherit;font-family:inherit;line-height:inherit}
+
+/* Explicit long-name typesetting: each word occupies its own measured flex item.
+   This avoids WebKit's inline text inflation and preserves the two-name hierarchy. */
+html[data-long-names=true] #cover-title{
+ --noire-long-title-size:clamp(28px,6.2vw,85px);
+ display:flex;flex-direction:column;align-items:stretch;gap:.12em;
+ width:100%;max-width:100%;margin-inline:0;padding:.24em .12em .36em;
+ font-size:var(--noire-long-title-size)!important;line-height:1.22;
+ -webkit-text-size-adjust:none;text-size-adjust:none;
+}
+html[data-long-names=true] #cover-title>span{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .23em;
+ font-size:var(--noire-long-title-size)!important;line-height:1.22;
+ min-width:0;width:100%;padding:0!important;
+}
+html[data-long-names=true] #cover-title [data-second]{display:contents}
+html[data-long-names=true] #cover-title .noire-name-word{
+ flex:0 1 auto;display:block;font-size:var(--noire-long-title-size)!important;
+ font-style:inherit;line-height:1.22!important;letter-spacing:-.025em;
+ -webkit-text-size-adjust:none;text-size-adjust:none;
+ max-width:100%;min-width:0;padding:0!important;
+}
+html[data-long-names=true] #cover-title .noire-name-word-long{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:360px){html[data-long-names=true] #cover-title{--noire-long-title-size:24px;margin-top:0}}
