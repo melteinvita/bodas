@@ -40,6 +40,34 @@ const errors=[];p.on('pageerror',e=>errors.push(e.message))
 const go=(path='portrait',query='')=>p.goto(base+path+'.html?skip=1&coreWedding=night-test'+query)
 const click=x=>p.locator(x).first().click(),fill=(x,v)=>p.fill(x,v),view=x=>p.isVisible(x),state=()=>p.evaluate(()=>MelCoreEvent.read())
 const check=(name,fn)=>test(engine+'-'+name,fn)
+if(engine==='chromium'){
+const vis=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
+vis.setDefaultTimeout(6000)
+await vis.addInitScript(()=>{window.perf={cls:0};for(const type of ['layout-shift','largest-contentful-paint','paint'])new PerformanceObserver(l=>{for(const r of l.getEntries())if(type==='layout-shift'){if(!r.hadRecentInput)perf.cls+=r.value}else perf[r.name||type]=Math.round(r.startTime)}).observe({type,buffered:true})})
+for(const v of ['portrait','memory','vow'])await check('original-'+v,async()=>{
+const screens=[]
+for(const folder of ['original/','']){
+await vis.goto(base+folder+v+'.html')
+await vis.evaluate(()=>document.fonts.ready);await vis.waitForTimeout(300)
+await vis.screenshot({path:dir+(folder?'original-':'latest-')+v+'-closed.jpg'})
+await vis.focus('#open');await vis.keyboard.press('Enter');await vis.waitForSelector('#intro',{state:'hidden'})
+await vis.evaluate(()=>Promise.all([...document.images].filter(x=>x.getAttribute('src')).map(x=>{x.loading='eager';return x.decode()})))
+await vis.waitForTimeout(400)
+screens.push(await vis.screenshot({path:dir+(folder?'original-':'latest-')+v+'.png'}))
+const stats=await vis.evaluate(()=>{const entries=performance.getEntriesByType('resource');return {...perf,requests:entries.length,transfer:performance.getEntriesByType('navigation')[0].transferSize+entries.reduce((s,x)=>s+x.transferSize,0),photos:entries.filter(x=>/art-(9|10)\.webp/.test(x.name)).length}})
+console.log('METRIC',v,folder||'latest',JSON.stringify(stats))
+if(!folder){assert.equal(stats.photos,v==='portrait'?2:v==='memory'?1:0);await vis.click('.ending button');assert(await vis.isVisible('#intro'));await vis.click('#skip')}
+}
+console.log('EQUAL',v,screens[0].equals(screens[1]))
+})
+await check('slow',async()=>{
+await vis.route('**/assets/*',async r=>{await new Promise(ok=>setTimeout(ok,350));await r.continue()})
+await vis.goto(base+'portrait.html',{waitUntil:'domcontentloaded'});await vis.click('#openText');await vis.waitForFunction(()=>document.querySelector('#pic1').naturalWidth>0)
+await vis.unrouteAll({behavior:'wait'});await vis.route('**/art-9.webp',r=>r.abort());await vis.goto(base+'memory.html?skip=1');await vis.waitForSelector('body.typographic');assert(!await vis.isVisible('#first'))
+})
+await vis.close()
+}
+
 await check('editor',async()=>{
 await go('editor')
 const mode=async c=>assert.equal(await p.getAttribute('body','class'),c)
@@ -54,6 +82,7 @@ await p.selectOption('.photo-controls select','contain');await p.selectOption('.
 await fill('#name1','María de los Ángeles');await fill('#name2','G'.repeat(60))
 await fill('[data-copy=story]','Historia de prueba');await fill('#weddingTime','23:55')
 await click('#previewGuest');assert(!await view('#editor'));assert.equal(await p.textContent('[data-t=story]'),'Historia de prueba')
+if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))console.log('OVERFLOW',await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=='none'&&!e.closest('#intro')).map(e=>e.id||e.className).slice(0,6)),[])
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
 await p.screenshot({path:dir+engine+'-long.jpg'})
 await click('#returnEditor');await click('#restorePhotos');await size(2)

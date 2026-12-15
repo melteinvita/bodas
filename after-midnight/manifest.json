@@ -2,56 +2,100 @@
   {
     "path": "assets/art-2.webp",
     "gitBlob": "ff02e1ef862d8f6995bda68fa36dc72ea4a454ef",
-    "bytes": 93376
+    "bytes": 93376,
+    "width": 658,
+    "height": 911,
+    "fmt": "VP8X",
+    "role": "papel de carta"
   },
   {
     "path": "assets/art-0.webp",
     "gitBlob": "fd892ec8d453e56224a4956688b5224d51c20a50",
-    "bytes": 75068
+    "bytes": 75068,
+    "width": 900,
+    "height": 900,
+    "fmt": "VP8 ",
+    "role": "terciopelo"
   },
   {
     "path": "assets/art-1.webp",
     "gitBlob": "9dbd8c404805a33d276f9e5aa971104d5489e561",
-    "bytes": 73528
+    "bytes": 73528,
+    "width": 967,
+    "height": 1200,
+    "fmt": "VP8X",
+    "role": "marco"
   },
   {
     "path": "assets/art-5.webp",
     "gitBlob": "e14ed9b8d3e6781e8fe3366e6190f3278ab2e0c6",
-    "bytes": 109054
+    "bytes": 109054,
+    "width": 960,
+    "height": 1192,
+    "fmt": "VP8 ",
+    "role": "sobre abierto"
   },
   {
     "path": "assets/art-3.webp",
     "gitBlob": "634a001915e58b3da917586ee6fef1f2d17e02f9",
-    "bytes": 118594
+    "bytes": 118594,
+    "width": 960,
+    "height": 1192,
+    "fmt": "VP8 ",
+    "role": "interior"
   },
   {
     "path": "assets/art-4.webp",
     "gitBlob": "566c69a7e3db39ee48c6b2cd29da88f537d1efcf",
-    "bytes": 47194
+    "bytes": 47194,
+    "width": 960,
+    "height": 1192,
+    "fmt": "VP8X",
+    "role": "bolsillo"
   },
   {
     "path": "assets/art-8.webp",
     "gitBlob": "60b17e44e2588ba5c0fda110cc80e52d523e21b1",
-    "bytes": 115124
+    "bytes": 115124,
+    "width": 960,
+    "height": 1192,
+    "fmt": "VP8 ",
+    "role": "sobre cerrado"
   },
   {
     "path": "assets/art-7.webp",
     "gitBlob": "1d588e1ebeca24e02cdbbe047885f6be8b81c2d0",
-    "bytes": 116804
+    "bytes": 116804,
+    "width": 1118,
+    "height": 271,
+    "fmt": "VP8X",
+    "role": "ornamento"
   },
   {
     "path": "assets/art-6.webp",
     "gitBlob": "a59c1dde352863dfb0b737957534bcca13ed6fc3",
-    "bytes": 108326
+    "bytes": 108326,
+    "width": 926,
+    "height": 1150,
+    "fmt": "VP8 ",
+    "role": "mesa"
   },
   {
     "path": "assets/art-10.webp",
     "gitBlob": "1e4fe75275fbd68c537a12b19e0de109d6648383",
-    "bytes": 67722
+    "bytes": 67722,
+    "width": 1128,
+    "height": 1400,
+    "fmt": "VP8 ",
+    "role": "retrato"
   },
   {
     "path": "assets/art-9.webp",
     "gitBlob": "46972d7cf12c7fca3f054b713b0107dd3ed460a8",
-    "bytes": 72898
+    "bytes": 72898,
+    "width": 1500,
+    "height": 1006,
+    "fmt": "VP8 ",
+    "role": "segunda fotografía"
   }
 ]

@@ -14,9 +14,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4
+          path: reference
+          persist-credentials: false
+          sparse-checkout: after-midnight
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
         working-directory: after-midnight
       - run: |
+          cp -r ../reference/after-midnight original
           python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
           sleep 1
           HOME=/tmp node qa.cjs
