@@ -1,0 +1,33 @@
+name: Foto Cotidiana — phase 7 baseline
+on:
+  push:
+    branches:
+      - audit/foto-cotidiana-cierre-profesional
+    paths:
+      - 'prototypes/foto-cotidiana/v5/verificar-fase7.py'
+      - '.github/workflows/foto-cotidiana-phase7.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: npm install --prefix "$RUNNER_TEMP/phase7" --no-audit --no-fund axe-core@4.10.3
+      - run: AXE_PATH="$RUNNER_TEMP/phase7/node_modules/axe-core/axe.min.js" python prototypes/foto-cotidiana/v5/verificar-fase7.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto-cotidiana-phase7-baseline
+          path: prototypes/foto-cotidiana/qa-phase7/
+          retention-days: 7
