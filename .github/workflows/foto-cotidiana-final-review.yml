@@ -1,0 +1,75 @@
+name: Foto Cotidiana — final review evidence
+on:
+  push:
+    branches:
+      - review/foto-cotidiana-candidato-final
+      - audit/foto-cotidiana-cierre-profesional
+    paths:
+      - 'prototypes/foto-cotidiana/**'
+      - '.github/workflows/foto-cotidiana-final-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: npm install --prefix "$RUNNER_TEMP/review" --no-audit --no-fund axe-core@4.10.3
+      - run: AXE_PATH="$RUNNER_TEMP/review/node_modules/axe-core/axe.min.js" python prototypes/foto-cotidiana/v5/verificar-revision-final.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto-cotidiana-final-review-evidence
+          path: prototypes/foto-cotidiana/qa-final-review/
+          retention-days: 7
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python prototypes/foto-cotidiana/v5/construir-preview-final.py
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Test offline previews
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          from PIL import Image
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for name in ("The-Story","The-Moment","The-Essence"):
+                  p=browser.new_page(viewport={"width":390,"height":844},accept_downloads=True,reduced_motion="reduce")
+                  p.add_init_script('Object.defineProperty(navigator,"canShare",{value:()=>false})')
+                  errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
+                  p.goto((Path("preview-output")/(name+".html")).resolve().as_uri()+"?lang=val")
+                  expect(p.locator("#open")).to_have_text("OBRI LA INVITACIÓ")
+                  p.locator("#open").click();expect(p.locator("#mail")).not_to_be_visible(timeout=10000)
+                  p.locator("#mc-stage").select_option("before")
+                  expect(p.locator(".rsvp-quick")).to_have_text("Confirma l'assistència ↗")
+                  with p.expect_download() as dl: p.locator("#save-keepsake").click()
+                  with Image.open(dl.value.path()) as im: assert im.size==(1080,1350)
+                  assert not errors,(name,errors)
+                  print(name,"PASS",flush=True)
+                  p.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: foto-cotidiana-private-review
+          path: preview-output/
+          retention-days: 7

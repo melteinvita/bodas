@@ -1,0 +1,53 @@
+name: Foto Cotidiana — phase 8 locale candidate
+on:
+  push:
+    branches:
+      - feature/foto-cotidiana-valenciano-phase8
+      - audit/foto-cotidiana-cierre-profesional
+    paths:
+      - 'prototypes/foto-cotidiana/**'
+      - '.github/workflows/foto-cotidiana-phase8.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  locale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python prototypes/foto-cotidiana/v5/verificar-fase8-idiomas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto-cotidiana-phase8-locales
+          path: prototypes/foto-cotidiana/qa-phase8/
+          retention-days: 7
+  regressions:
+    if: github.ref_name == 'feature/foto-cotidiana-valenciano-phase8'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python prototypes/foto-cotidiana/v5/verificar-v52.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-core-contrato.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-portadas-refinadas.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-story-adaptativa.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-moment-adaptativa.py
+      - run: python prototypes/foto-cotidiana/v5/verificar-essence-adaptativa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto-cotidiana-phase8-regression
+          path: prototypes/foto-cotidiana/qa-*/
+          retention-days: 7

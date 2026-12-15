@@ -32,7 +32,7 @@
     }
   }
   function artwork(){
-    const en=document.documentElement.lang==='en';
+    const en=document.documentElement.lang==='en',val=document.documentElement.lang==='ca-ES-valencia';
     const svg=document.createElementNS(ns,'svg');
     function node(tag,attrs={},value){
       const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
@@ -44,7 +44,7 @@
     node('rect',{x:54,y:54,width:972,height:1242,fill:'none',stroke:'#e1c49b','stroke-width':.8});
     const text=(x,y,s,size,extra={})=>node('text',{x,y,fill:'#fff6e8','text-anchor':'middle','font-family':'Georgia, serif','font-size':size,...extra},s);
     const small=(x,y,s,size)=>text(x,y,s,size,{'font-family':'Arial, sans-serif','letter-spacing':4,fill:'#e1c49b'});
-    small(540,148,en?'A DAY TO REMEMBER':'UN DÍA PARA RECORDAR',26);
+    small(540,148,en?'A DAY TO REMEMBER':val?'UN DIA PER RECORDAR':'UN DÍA PARA RECORDAR',26);
     for(const r of [142,132])node('ellipse',{cx:540,cy:358,rx:r,ry:r+15,fill:'none',stroke:'#e1c49b','stroke-width':r===142?1.8:1});
     node('path',{d:'M511 445L570 271',fill:'none',stroke:'#e1c49b','stroke-width':1.5});
     text(478,352,initials[0],92,{'font-style':'italic',fill:'#e1c49b'});
@@ -56,7 +56,7 @@
     for(const line of f.b){text(540,y,line,f.size);y+=f.lineHeight}
     node('path',{d:'M410 1080H670',stroke:'#e1c49b','stroke-width':1.3});
     small(540,1142,date.toUpperCase(),30);
-    text(540,1210,en?'Our story continues.':'Una historia que continúa.',33,{'font-style':'italic'});
+    text(540,1210,en?'Our story continues.':val?'Una història que continua.':'Una historia que continúa.',33,{'font-style':'italic'});
     return new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});
   }
   function refresh(){
@@ -65,23 +65,23 @@
     if(previous)URL.revokeObjectURL(previous);
   }
   refresh();
-  document.querySelectorAll('[data-mel-lang]').forEach(b=>b.addEventListener('click',()=>queueMicrotask(refresh)));
+  document.addEventListener('mel-language-change',()=>queueMicrotask(refresh));
   button.addEventListener('click',async()=>{
     if(button.disabled)return;button.disabled=true;
-    const en=document.documentElement.lang==='en';
-    status.textContent=en?'Preparing the keepsake…':'Preparando el recuerdo…';
+    const en=document.documentElement.lang==='en',val=document.documentElement.lang==='ca-ES-valencia';
+    status.textContent=en?'Preparing the keepsake…':val?'Preparant el record…':'Preparando el recuerdo…';
     try{
       await img.decode();const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
       canvas.getContext('2d').drawImage(img,0,0,1080,1350);
       const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('PNG');
       const file=new File([blob],'postal-melteinvita.png',{type:'image/png'});
       if(navigator.canShare?.({files:[file]})&&navigator.share){
-        try{await navigator.share({files:[file]});status.textContent=en?'Keepsake ready.':'Postal preparada.';return}
+        try{await navigator.share({files:[file]});status.textContent=en?'Keepsake ready.':val?'Postal preparada.':'Postal preparada.';return}
         catch(e){if(e.name==='AbortError'){status.textContent='';return}}
       }
       const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
-      status.textContent=en?'Keepsake ready to save.':'Postal preparada para guardar.';
-    }catch{status.textContent=en?'Could not prepare the keepsake. Try again.':'No se pudo preparar la postal. Prueba de nuevo.'}
+      status.textContent=en?'Keepsake ready to save.':val?'Postal preparada per guardar.':'Postal preparada para guardar.';
+    }catch{status.textContent=en?'Could not prepare the keepsake. Try again.':val?'No s’ha pogut preparar la postal. Torna-ho a provar.':'No se pudo preparar la postal. Prueba de nuevo.'}
     finally{button.disabled=false}
   });
 })();

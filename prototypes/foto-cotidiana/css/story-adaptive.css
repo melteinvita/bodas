@@ -23,3 +23,6 @@
 .hero.story-full-photo .hero-title{
   position:relative;inset:auto;width:100%;opacity:1;transform:none;order:1;margin:0;
 }
+
+/* Accessible metadata over any user photo: dark translucent editorial labels. */
+.hero-head>span{background:rgba(39,30,26,.78);color:#fffaf0;padding:4px 7px;border-radius:2px;line-height:1.35}

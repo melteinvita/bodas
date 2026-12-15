@@ -4,7 +4,7 @@ on:
     branches:
       - audit/foto-cotidiana-cierre-profesional
     paths:
-      - 'prototypes/foto-cotidiana/v5/verificar-fase7.py'
+      - 'prototypes/foto-cotidiana/**'
       - '.github/workflows/foto-cotidiana-phase7.yml'
   workflow_dispatch:
 permissions:

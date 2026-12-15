@@ -36,3 +36,10 @@ main{max-width:620px}.folio{font-size:10px;letter-spacing:.13em;font-weight:600}
 /* Phase 7: accessible contrast, without changing palette or layout. */
 .reply-card .note{color:#554b40;opacity:1}
 .mel-language button[aria-pressed=false]{color:#712f30;text-decoration:none}
+
+/* Long identity metadata only; leave ordinary names and all approved compositions unchanged. */
+.mel-long-identity :is(.folio span,.toast-index span,.signature,.story-letter small,.story-letter cite){min-width:0;overflow-wrap:anywhere}
+.mel-long-identity .folio span:first-child,.mel-long-identity .toast-index span:last-child{flex-shrink:0}
+.mel-long-identity .folio span:last-child{text-align:right}
+.mel-long-identity .mc-panel-head>div{min-width:0;overflow-wrap:anywhere}
+.mel-long-identity .keepsake-type strong{font-size:clamp(18px,5.3vw,38px);line-height:1.04;overflow-wrap:anywhere}
