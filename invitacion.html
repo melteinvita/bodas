@@ -14,6 +14,17 @@
   <meta property="og:url" content="https://melteinvita.es/invitacion.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    // The known French demo can prioritize the original envelope assets before
+    // styles and scripts finish loading. Other templates remain unchanged.
+    if (new URLSearchParams(location.search).get('demo') === 'french-romance') {
+      for (const name of ['fr-envelope-rose.webp','fr-paper-texture.webp','fr-wax-seal-rose.webp','fr-letter-paper.webp']) {
+        const link=document.createElement('link');
+        link.rel='preload';link.as='image';link.href='img/plantillas/french-romance/'+name;
+        link.fetchPriority=name==='fr-envelope-rose.webp'?'high':'auto';document.head.append(link);
+      }
+    }
+  </script>
   <link rel="stylesheet" href="css/invitacion.css">
   <link rel="stylesheet" href="css/plantillas-v2.css">
   <link rel="stylesheet" href="css/plantillas-v3.css">
