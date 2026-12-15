@@ -1,0 +1,422 @@
+[
+  {
+    "composition": "Mediterranean_Organic_V1.06",
+    "width": 390,
+    "a11y": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-t=\"chapter6\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#memoryText"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p[data-t=\"memoryDemo\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 35
+        }
+      ],
+      "passes": 26
+    },
+    "performance": {
+      "documentBytes": 11062,
+      "totalResourceTransfer": 2972220,
+      "resources": 42,
+      "loadMs": 364,
+      "brokenImages": [],
+      "fonts": [
+        [
+          "Cormorant Garamond",
+          "400",
+          "italic"
+        ],
+        [
+          "Cormorant Garamond",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "700",
+          "normal"
+        ]
+      ],
+      "overflow": false
+    },
+    "failedRequests": []
+  },
+  {
+    "composition": "Mediterranean_Organic_V1.06",
+    "width": 1440,
+    "a11y": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-t=\"chapter6\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#memoryText"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p[data-t=\"memoryDemo\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 35
+        }
+      ],
+      "passes": 26
+    },
+    "performance": {
+      "documentBytes": 11062,
+      "totalResourceTransfer": 2972220,
+      "resources": 42,
+      "loadMs": 81,
+      "brokenImages": [],
+      "fonts": [
+        [
+          "Cormorant Garamond",
+          "400",
+          "italic"
+        ],
+        [
+          "Cormorant Garamond",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "700",
+          "normal"
+        ]
+      ],
+      "overflow": false
+    },
+    "failedRequests": []
+  },
+  {
+    "composition": "The_Keepsake_V1.06",
+    "width": 390,
+    "a11y": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-t=\"chapter6\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#memoryText"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p[data-t=\"memoryDemo\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 35
+        }
+      ],
+      "passes": 26
+    },
+    "performance": {
+      "documentBytes": 11065,
+      "totalResourceTransfer": 2808608,
+      "resources": 44,
+      "loadMs": 73,
+      "brokenImages": [],
+      "fonts": [
+        [
+          "Cormorant Garamond",
+          "400",
+          "italic"
+        ],
+        [
+          "Cormorant Garamond",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "700",
+          "normal"
+        ]
+      ],
+      "overflow": false
+    },
+    "failedRequests": []
+  },
+  {
+    "composition": "The_Keepsake_V1.06",
+    "width": 1440,
+    "a11y": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-t=\"chapter6\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#memoryText"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p[data-t=\"memoryDemo\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 35
+        }
+      ],
+      "passes": 26
+    },
+    "performance": {
+      "documentBytes": 11065,
+      "totalResourceTransfer": 2808608,
+      "resources": 44,
+      "loadMs": 79,
+      "brokenImages": [],
+      "fonts": [
+        [
+          "Cormorant Garamond",
+          "400",
+          "italic"
+        ],
+        [
+          "Cormorant Garamond",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "700",
+          "normal"
+        ]
+      ],
+      "overflow": false
+    },
+    "failedRequests": []
+  },
+  {
+    "composition": "The_Promise_V1.06",
+    "width": 390,
+    "a11y": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-t=\"chapter6\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#memoryText"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p[data-t=\"memoryDemo\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 46
+        }
+      ],
+      "passes": 26
+    },
+    "performance": {
+      "documentBytes": 11064,
+      "totalResourceTransfer": 2735020,
+      "resources": 42,
+      "loadMs": 70,
+      "brokenImages": [],
+      "fonts": [
+        [
+          "Cormorant Garamond",
+          "400",
+          "italic"
+        ],
+        [
+          "Cormorant Garamond",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "700",
+          "normal"
+        ]
+      ],
+      "overflow": false
+    },
+    "failedRequests": []
+  },
+  {
+    "composition": "The_Promise_V1.06",
+    "width": 1440,
+    "a11y": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-t=\"chapter6\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#memoryText"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p[data-t=\"memoryDemo\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #263020, background color: #879174, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 46
+        }
+      ],
+      "passes": 26
+    },
+    "performance": {
+      "documentBytes": 11064,
+      "totalResourceTransfer": 2735020,
+      "resources": 42,
+      "loadMs": 80,
+      "brokenImages": [],
+      "fonts": [
+        [
+          "Cormorant Garamond",
+          "400",
+          "italic"
+        ],
+        [
+          "Cormorant Garamond",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "400",
+          "normal"
+        ],
+        [
+          "Jost",
+          "700",
+          "normal"
+        ]
+      ],
+      "overflow": false
+    },
+    "failedRequests": []
+  }
+]
