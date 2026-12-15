@@ -1,0 +1,28 @@
+name: After Midnight
+on:
+  push:
+    branches: [audit/after-midnight-cierre-profesional]
+    paths: ['after-midnight/**', '.github/workflows/after-midnight.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+        working-directory: after-midnight
+      - run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          sleep 1
+          node qa.cjs
+        working-directory: after-midnight
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: after-midnight
+          path: after-midnight/evidence
