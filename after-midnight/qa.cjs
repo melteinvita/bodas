@@ -27,7 +27,14 @@ if(width<500)await p.tap('#open');else await p.click('#open')
 if(visual&&v==='portrait'){await p.waitForTimeout(1450);await shot('mid');await p.waitForTimeout(800);await shot('late');await p.waitForTimeout(1050);await p.emulateMedia({reducedMotion:'reduce'})}
 await p.waitForSelector('#intro',{state:'hidden',timeout:6000})
 const data=await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.currentSrc||i.getAttribute('src')).map(i=>{i.loading='eager';return i.decode()}));return [document.body.className,document.querySelector('#lang').value,document.documentElement.scrollWidth-innerWidth,document.activeElement.id,document.querySelector('#n1').textContent]})
-if(visual){await shot('cover');await shot('full')}
+if(visual){await shot('cover');await shot('full')
+if(v==='portrait'&&width===390){
+for(const [key,selector] of [['chapter','.chapter'],['reply','#rsvp'],['music','#mel-core-demo'],['ending','.ending']]){
+await p.evaluate(sel=>document.querySelector(sel).scrollIntoView({behavior:'instant'}),selector)
+await shot(key)
+}
+await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+}}
 assert(data[0].includes(cls),data.join());assert.deepEqual(data.slice(1),[lang,0,'title','Elena'])
 await p.locator('#guest').fill('Demo');await p.click('#next');assert(await p.isVisible('#step2'));await p.click('#back')
 assert.deepEqual(errors,[])
@@ -78,6 +85,15 @@ console.log('REMOTE',v,response.status(),await page.evaluate(()=>[document.body.
 }
 }
 
+await check('ics-madrid',async()=>{
+await go('editor')
+for(const [date,time,utc] of [['2027-06-19','20:15','20270619T181500Z'],['2027-01-15','20:15','20270115T191500Z'],['2027-03-28','03:30','20270328T013000Z'],['2027-10-31','03:30','20271031T023000Z'],['2027-06-19','23:55','20270619T215500Z']]){
+await p.evaluate(([d,t])=>{for(const [id,value] of [['weddingDate',d],['weddingTime',t]]){const el=document.getElementById(id);el.value=value;el.dispatchEvent(new Event('change'))}},[date,time])
+assert.equal(await p.textContent('#ceremonyTime'),time)
+const dl=p.waitForEvent('download');await click('#calendar');const f=await dl;assert(fs.readFileSync(await f.path(),'utf8').includes('DTSTART:'+utc))
+}
+assert((await p.locator('time').last().textContent()).includes('04:25'))
+})
 await check('small-square',async()=>{
 await go('editor')
 await click('.photo-controls button');await click('.photo-controls button')
