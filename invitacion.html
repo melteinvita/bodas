@@ -18,6 +18,15 @@
     // The known French demo can prioritize the original envelope assets before
     // styles and scripts finish loading. Other templates remain unchanged.
     if (new URLSearchParams(location.search).get('demo') === 'french-romance') {
+      // Reserve the main's geometry but defer its expensive descendants until
+      // the actual envelope photograph is decoded. Opening/skip always releases it.
+      document.documentElement.classList.add('fr-envelope-loading');
+      const release=()=>document.documentElement.classList.remove('fr-envelope-loading');
+      const cover=new Image();cover.fetchPriority='high';
+      cover.onload=()=>{if(cover.decode)cover.decode().catch(()=>{}).finally(release);else release();};
+      cover.onerror=release;
+      cover.src='img/plantillas/french-romance/fr-envelope-rose.webp';
+      setTimeout(release,12000);
       const fonts=document.createElement('link');fonts.rel='preload';fonts.as='style';fonts.href='fonts/fonts.css';document.head.append(fonts);
       for (const name of ['fr-envelope-rose.webp','fr-paper-texture.webp','fr-wax-seal-rose.webp']) {
         const link=document.createElement('link');

@@ -141,7 +141,7 @@ function render(d,language){
  spread.insertBefore(bg,noteBox);
  bg.replaceChildren();bg.style.backgroundImage='none';bg.hidden=!photos.length;bg.classList.remove('fr-small-source');delete bg.dataset.orientation;
  if(photos.length){
-   const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority='high';
+   const img=document.createElement('img');img.id='fr-hero-photo';img.decoding='async';img.fetchPriority=d.frenchDemo&&document.documentElement.classList.contains('fr-envelope-loading')?'low':'high';
    applyPhoto(img,d,photos[0],d.frenchViewSlots?.[0]);
    img.addEventListener('error',()=>{if(!img.isConnected)return;bg.hidden=true;gallery.hidden=true;gallery.querySelector('#gallery-grid')?.replaceChildren();body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
    img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');bg.dataset.orientation=img.naturalWidth/img.naturalHeight>1.15?'landscape':img.naturalWidth/img.naturalHeight<.88?'portrait':'square';},{once:true});

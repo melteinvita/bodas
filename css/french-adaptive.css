@@ -252,3 +252,11 @@ body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-sta
    main in layout and prepare its assets, but do not paint it behind the opaque
    envelope. Restore when opening starts; the approved geometry is unchanged. */
 body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) #invite-shell{visibility:hidden}
+
+/* Envelope resource scheduling, not a geometry change. The main keeps a
+   viewport-sized box; opening or skipping bypasses this transient gate. */
+@supports (content-visibility: hidden){
+ html.fr-envelope-loading body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) #invite-shell{
+  content-visibility:hidden;contain-intrinsic-size:auto 100vh;min-height:100vh;
+ }
+}
