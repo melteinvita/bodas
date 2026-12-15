@@ -2,7 +2,7 @@ name: Edition Noire baseline audit
 on:
   push:
     branches: [audit/edition-noire-cierre-profesional]
-    paths: ['edition-noire/**', 'tools/qa/edition-noire-baseline.cjs', 'tools/qa/edition-noire-regression.cjs', '.github/workflows/edition-noire-baseline.yml']
+    paths: ['edition-noire/**', 'tools/qa/edition-noire-baseline.cjs', 'tools/qa/edition-noire-regression.cjs', 'tools/qa/edition-noire-personalization.cjs', '.github/workflows/edition-noire-baseline.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,10 @@ jobs:
         env:
           QA_ENGINE: ${{ matrix.engine }}
       - run: node --check tools/qa/edition-noire-regression.cjs && node tools/qa/edition-noire-regression.cjs
+        if: always()
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+      - run: node --check tools/qa/edition-noire-personalization.cjs && node tools/qa/edition-noire-personalization.cjs
         if: always()
         env:
           QA_ENGINE: ${{ matrix.engine }}
