@@ -26,7 +26,7 @@ fs.writeFileSync(path.join(out,'inventory.json'),JSON.stringify(inventory,null,2
    if(lang!=='es')await p.locator('[data-lang="'+lang+'"]').click();
    verify('language',await p.locator('html').getAttribute('lang')===lang);
    verify('edition',await p.locator('html').getAttribute('data-edition')===edition);
-   verify('names',/María|Andrés/.test(await p.locator('#cover-title').innerText()));
+   verify('names',(await p.locator('#cover-title [data-first]').textContent())?.trim()==='María'&&(await p.locator('#cover-title [data-second]').textContent())?.trim()==='Andrés');
    verify('rsvp',await p.locator('#rsvp').count()===1);
    await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>!i.closest('[hidden]')&&i.getAttribute('src')).map(async i=>{try{i.loading='eager';await i.decode()}catch{}}))});
    verify('visibleImages',await p.evaluate(()=>[...document.images].filter(i=>!i.closest('[hidden]')&&i.getAttribute('src')).every(i=>i.complete&&i.naturalWidth>0)));
