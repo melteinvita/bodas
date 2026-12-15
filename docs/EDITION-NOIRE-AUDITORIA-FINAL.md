@@ -3,7 +3,7 @@ Fecha: 15/12/2026. Alcance: prototipo; no aprobado ni certificado.
 - Versión real V0.9. Respaldo y rama feature verificados: ambos apuntan a `8c3f65b515998c7c542008043a70cfc09f98531e`.
 - Rama independiente: `audit/edition-noire-cierre-profesional`. No modificar respaldo, feature, main ni producción.
 - Árbol no truncado; blobs de los tres HTML coinciden con referencias históricas. Editor blob cc32c18a50b7a767ffbdc3720cc2dfea49ecb635.
-- Leídos NOTAS.md, estándar, CORE y auditoría de colección. No consta aprobación artística posterior en el informe histórico; requiere aprobación final del usuario. Mantener estilo existente y recursos. No introducir esculturas ni rellenos eliminados.
+- Leídos NOTAS.md, estándar, CORE y auditoría de colección. NOTAS.md decía pendiente; se recuperó la aprobación explícita anterior de las tres composiciones del 07/12/2026 y el respaldo autorizado inmediatamente posterior. Conservar estética; aprobación de cierre de esta auditoría sigue pendiente. Mantener estilo existente y recursos. No introducir esculturas ni rellenos eliminados.
 - Política CORE vigente: 18 meses, desbloqueo mensajes al comienzo; cápsula anual es hipótesis demo.
 ## Inventario estático
 | HTML | bytes Git |
@@ -18,8 +18,8 @@ Editorial de alta costura, nombres/fecha protagonistas, dos columnas de historia
 ## Matriz
 | Fase | Estado |
 |---|---|
-| 1 Recuperación | INCOMPLETA: integridad estática verificada; capturas y pruebas base pendientes |
-| 2 Dirección artística | REALIZADA, PENDIENTE DE VERIFICACIÓN |
+| 1 Recuperación | SUPERADA Y VERIFICADA: respaldo íntegro, recursos hash, capturas originales, pruebas iniciales |
+| 2 Dirección artística | SUPERADA Y VERIFICADA en contrato artístico recuperado; equivalencia final debe reevaluarse en fase 9 |
 | 3 Photographic | INCOMPLETA |
 | 4 Intimate | INCOMPLETA |
 | 5 Typographic | REALIZADA, PENDIENTE DE VERIFICACIÓN |
@@ -32,3 +32,9 @@ Editorial de alta costura, nombres/fecha protagonistas, dos columnas de historia
 Se incorpora una matriz básica reproducible de 108 perfiles (36 por motor), inventario SHA256 de binarios, capturas de referencia y resultados JSON. No se contabiliza ninguna prueba como ejecutada hasta verificar los jobs. Emulación no equivale a dispositivos físicos. El entorno local no resuelve github.com; se usa GitHub Actions para comprobar el producto por HTTP.
 ## Siguiente acción exacta
 Verificar ejecución de baseline y artefactos, investigar fallos, obtener capturas y cerrar fase 1 solo si cumple. Después extraer recursos sin pérdida y preservar la apertura y el editor, integrar CORE local a partir de módulos auditados, completar personalización, ejecutar pruebas y valorar los 57 criterios sin inflar notas. No detener por decisiones menores; solo aprobación final. No imprimir Base64.
+
+## Evidencias de recuperación y candidato estructural
+- Run 49591534906: los tres motores completaron 36 perfiles cada uno; 396/432 comprobaciones por motor. Único fallo: aserción de nombres sobre innerText transformado a mayúsculas por CSS. Los recursos y el producto no se cambiaron. Se corrigió el test a comprobación de los dos nodos semánticos. Run 49591850068: Chromium, Firefox y WebKit success. No se cierra fase 8: falta cobertura funcional y accesibilidad.
+- Capturas de referencia reales en artefactos 16904928934 (Chromium), 16904759034 (Firefox), 16905376941 (WebKit). Portadas de 390 px inspeccionadas: protagonista foto a sangre, impresión de una foto y portada tipográfica con nombres/fecha; comparten tipografía y paginación editorial. Intimate y Typographic conservan ritmo propio y tacones. Contrato aprobado preservado. Fases 3–5 requieren más personalización y pruebas.
+- Los ocho recursos decodificados suman 527708 bytes y sus SHA256 coinciden entre los cuatro originales. Candidato exclusivamente estructural: se externalizan ocho archivos sin recomprimir, cuatro bloques CSS comunes (uno inicial y tres finales consolidados), bloque de titulares con variante de editor recuperada (se detectó diferencia de tamaño de fuente, se conserva expresamente), JS común y entradas independientes. Se mantiene la licencia en el HTML y todo el arte. Manifest con SHA256 históricos; comprobación binaria y regresión pixel a pixel añadidas. No se afirma todavía equivalencia visual ni mejora de rendimiento hasta confirmar CI.
+- French Romance reconciliada en la matriz maestra, commit 73a1815f0f0a41fed08a9ddc6d03fc74be016a2d; 30/70 antes de contabilizar Édition Noire.

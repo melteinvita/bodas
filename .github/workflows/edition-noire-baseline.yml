@@ -2,7 +2,7 @@ name: Edition Noire baseline audit
 on:
   push:
     branches: [audit/edition-noire-cierre-profesional]
-    paths: ['edition-noire/**', 'tools/qa/edition-noire-baseline.cjs', '.github/workflows/edition-noire-baseline.yml']
+    paths: ['edition-noire/**', 'tools/qa/edition-noire-baseline.cjs', 'tools/qa/edition-noire-regression.cjs', '.github/workflows/edition-noire-baseline.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,17 +16,23 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: |
-          npm install --no-save playwright@1.58.2
+          npm install --no-save playwright@1.58.2 pngjs@7.0.0
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: |
           python3 -m http.server 8147 --bind 127.0.0.1 >/tmp/edition-noire.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/edition-noire/photographic.html >/dev/null && exit 0; sleep 1; done
           exit 1
       - run: node --check tools/qa/edition-noire-baseline.cjs && node tools/qa/edition-noire-baseline.cjs
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+      - run: node --check tools/qa/edition-noire-regression.cjs && node tools/qa/edition-noire-regression.cjs
+        if: always()
         env:
           QA_ENGINE: ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4

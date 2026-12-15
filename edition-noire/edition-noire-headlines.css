@@ -1,0 +1,14 @@
+
+/* 0.7 — keep editorial headlines intact, using the full available column. */
+.story-copy { min-width:0; container-type:inline-size; }
+.story-copy .story-head {
+  max-width:none; width:100%; font-size:clamp(28px, 11.7cqi, 70px);
+  line-height:1.04; letter-spacing:-.035em; hyphens:none;
+  -webkit-hyphens:none; word-break:normal; overflow-wrap:normal; text-wrap:balance;
+}
+@media (min-width:1101px) {
+  .story {grid-template-columns:minmax(0,1.04fr) minmax(0,1.22fr) minmax(0,.7fr);}
+}
+@media (max-width:700px) {
+  .story-copy .story-head {font-size:clamp(28px, 11.7cqi, 65px);}
+}
