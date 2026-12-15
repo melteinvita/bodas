@@ -1,6 +1,6 @@
 # Foto Cotidiana — entrega de revisión y preparación de cierre
 
-**Fecha:** 2026-12-15. **Estado:** candidato de prototipo profesional local verificado; pendiente de aprobación artística explícita. No es un lanzamiento ni una aprobación comercial. Se conserva denominación Foto Cotidiana Adaptive Edition, sin imponer nuevo número de versión.
+**Fecha:** 2026-12-15. **Estado:** prototipo profesional local verificado y aprobado artísticamente. No es un lanzamiento ni una aprobación comercial. Se conserva denominación Foto Cotidiana Adaptive Edition, sin imponer nuevo número de versión.
 
 ## Identificación y pruebas
 - Producto probado: `c311e9324514b479c0930e5d93a69a4b894513ae`.
@@ -31,7 +31,7 @@ Se preservan el sobre de 48 fotogramas, las tres direcciones adaptativas, los re
 - [x] Cinco ejecuciones del mismo commit comprobadas.
 - [x] ZIP de revisión íntegro y referencias de pruebas guardadas.
 - [x] Candidato con respaldo independiente, respaldos históricos conservados.
-- [ ] Aprobación explícita de Anderson sobre las tres composiciones.
-- [ ] Congelación y registro de cierre definitivo tras aprobación.
+- [x] Conformidad de Anderson tras visualizar las tres composiciones: «perfecto» (15/12/2026).
+- [x] Congelación documental y registro de cierre local. Respaldo: `backup/foto-cotidiana-final-aprobada-2026-12-15`.
 
-No fusionar con main ni desplegar. No marcar fase 10 como cerrada sin aprobación.
+Fase 10 cerrada en alcance local. No fusionar con main ni desplegar. Cambios artísticos posteriores requerirán autorización y nueva revisión.
