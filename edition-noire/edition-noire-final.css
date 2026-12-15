@@ -94,3 +94,11 @@ html[data-long-names=true] [data-names]{overflow-wrap:anywhere;max-width:100%;wo
 
 /* Narrow typographic long names: reserve extra line-box room for WebKit serif metrics. */
 @media(max-width:360px){html[data-edition=typographic][data-long-names=true] .cover .names{font-size:clamp(23px,7vw,25px);line-height:1.35;padding-block:.22em .4em;letter-spacing:-.02em}html[data-edition=typographic][data-long-names=true] .cover .names>span{line-height:inherit}}
+
+/* Long personalised titles only: atomic words and generous line boxes avoid
+   transformed serif text fragmentation in WebKit. Normal covers are untouched. */
+html[data-edition][data-long-names=true] #cover-title{height:auto;min-height:0;line-height:1.42;box-sizing:border-box;padding:.25em .12em .45em;overflow:visible}
+html[data-edition][data-long-names=true] #cover-title [data-first],html[data-edition][data-long-names=true] #cover-title [data-second]{line-height:inherit;white-space:normal;overflow-wrap:normal}
+html[data-edition][data-long-names=true] #cover-title .noire-name-word{display:inline-block;max-width:100%;width:auto;vertical-align:baseline;line-height:inherit;white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:0!important}
+html[data-edition][data-long-names=true] #cover-title .noire-name-word-long{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){html[data-edition][data-long-names=true] #cover-title{font-size:clamp(23px,7.4vw,27px);letter-spacing:-.025em;margin-top:0;line-height:1.42}}
