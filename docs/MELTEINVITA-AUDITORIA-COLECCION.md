@@ -29,10 +29,10 @@ Los estados conservadores de fase completa no niegan las pruebas parciales reali
 | French Romance | V | V | V | V | V | V | V | V | V | V |
 | Black Tie | V | V | V | V | V | V | E | V | E | V |
 | Édition Noire | V | V | V | V | V | V | V | V | V | V |
-| After Midnight | I | R | R | R | R | I | I | I | I | I |
+| After Midnight | V | V | V | V | V | V | V | V | V | R |
 | Mediterranean Organic | R | R | R | R | R | I | I | I | I | I |
 | Blooming Garden | R | R | R | R | R | I | I | I | I | I |
-Total vigente (15/12/2026): 38 V, 2 E, 14 R, 16 I. 40/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. French Romance cerrada en alcance de prototipo según informe individual y respaldo final verificados; conservar también V3.09. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
+Total vigente (15/12/2026): 47 V, 2 E, 11 R, 10 I. 49/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. French Romance cerrada en alcance de prototipo según informe individual y respaldo final verificados; conservar también V3.09. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
 
 ## Evidencias y pendientes por identidad
 ### Black Tie
@@ -83,7 +83,7 @@ Total vigente (15/12/2026): 38 V, 2 E, 14 R, 16 I. 40/70 cerradas o verificadas;
 Línea base independiente creada y verificada por listado de ramas: [backup/edition-noire-v0.9-2026-12-09](https://github.com/melteinvita/bodas/tree/backup/edition-noire-v0.9-2026-12-09), SHA 8c3f65b515998c7c542008043a70cfc09f98531e, idéntico a rama de origen. Fase 1 sigue incompleta por pruebas y referencias pendientes.
 Siguiente acción exacta: preservar HTML y editor, recuperar referencias aprobadas y recursos originales; extraer inventario/hash de data URI fuera del contexto y comprobar equivalencia y funcionamiento real antes de externalizar. Probar 320/390/768/1440, ES/EN/VAL, RSVP afirmativo/negativo, apertura, fotos adaptables, sin imágenes rotas ni overflow, teclado y movimiento reducido. Completar informe fase 1 antes de modificar implementación. No sustituir tacones ni otros materiales aprobados.
 
-### After Midnight — siguiente prioridad
+### After Midnight — referencia inicial, actualizada al final
 [NOTAS](https://github.com/melteinvita/bodas/blob/a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4/after-midnight/NOTAS.md), [design-qa](https://github.com/melteinvita/bodas/blob/a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4/after-midnight/design-qa.md). NOTAS confirma aprobación posterior; QA anterior todavía dice pendiente. 45 combinaciones Chromium documentadas, editor cuatro fotos probado, no máximo de 12, ni otros motores, rendimiento o accesibilidad exhaustiva. HTML ~2,48 MB cada uno. Capturas y JSON originales no presentes en esa rama según NOTAS. CORE pendiente, no recrear arte. Sin nota nueva.
 
 ### Mediterranean Organic
@@ -103,3 +103,6 @@ No se han ejecutado nuevos navegadores ni capturas, descargado artefactos de CI 
 
 
 **2026-12-15 — Édition Noire, fase 10 cerrada y diseño congelado:** aprobación expresa de Anderson tras visualizar las tres demos («Me encantan! Respalda con github y terminamos»). 10/10 fases verificadas en el alcance de prototipo; 57/57 valoraciones ≥9, medias 9,32/9,31/9,33 (meta 9,5 no alcanzada). [Respaldo definitivo aprobado](https://github.com/melteinvita/bodas/tree/backup/edition-noire-final-aprobada-2026-12-15), SHA `e0ebd195589e9dc73b662b58409cf50bef8986a5`; verificado vía API que el árbol del producto es exactamente `c7356895b96756780b54b1cfb868a24f7579ba73`, idéntico al candidato aprobado c63c98e. Comparación con respaldo candidato: solo cambia el [informe de cierre](https://github.com/melteinvita/bodas/blob/e0ebd195589e9dc73b662b58409cf50bef8986a5/docs/EDITION-NOIRE-AUDITORIA-FINAL.md). Respaldo original y candidato intactos; no despliegue ni fusión. Colección: **40/70** (38 V, 2 E, 14 R, 16 I). Las cuatro primeras identidades quedan cerradas en los alcances documentados; siguiente prioridad After Midnight. No equivale a certificación comercial ni backend operativo.
+
+
+**15/12/2026 · After Midnight V1.04**. Fases 1 a 9 verificadas para prototipo y fase 10 pendiente del veredicto visual de Anderson. [Informe](https://github.com/melteinvita/bodas/blob/fe4c186e932edcabcfed670d279039b7ab2ada89/docs/AFTER-MIDNIGHT-AUDITORIA-FINAL.md) · [Galería](https://github.com/melteinvita/bodas/blob/fe4c186e932edcabcfed670d279039b7ab2ada89/docs/AFTER-MIDNIGHT-GALERIA.md) · [Candidata respaldada](https://github.com/melteinvita/bodas/tree/backup/after-midnight-v1.04-candidata-2026-12-15) · [158/158 bloques automatizados](https://github.com/melteinvita/bodas/actions/runs/49638148266). Producto 0ace02eb0fd60b4304bfd8d2970110ed3ba987c4, respaldo con documentación fe4c186e932edcabcfed670d279039b7ab2ada89. CORE local, sin certificación comercial ni dispositivos físicos. El visor externo devolvió aviso. Disponibles HTML autónomos de la ejecución. Sigue vigente el cierre de las cuatro primeras identidades. Total actual 49/70 (47 V, 2 E, 11 R, 10 I).
