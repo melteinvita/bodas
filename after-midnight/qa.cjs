@@ -16,11 +16,15 @@ for(const [v,cls] of Object.entries({portrait:'photo',memory:'intimate',vow:'typ
 if(width===360&&lang!=='es')continue
 await test([engine,width,v,lang].join('-'),async()=>{
 errors=[];await p.goto(base+v+'.html?lang='+lang)
-const shot=x=>p.screenshot({path:dir+engine+'-'+width+'-'+v+'-'+x+'.jpg',quality:78,fullPage:x==='full'})
+const shot=async x=>{
+const name=engine+'-'+width+'-'+v+'-'+x
+const jpg=await p.screenshot({path:dir+name+'.jpg',quality:70,scale:'css',fullPage:x==='full'})
+if(width===390&&x!=='full'){const b=jpg.toString('base64');for(let i=0;i<b.length;i+=6000)console.log('VIS/'+v+x+'/'+b.slice(i,i+6000))}
+}
 const visual=lang==='es'&&engine==='chromium'&&[390,1440].includes(width)
 if(visual&&v==='portrait'){await shot('closed');await p.emulateMedia({reducedMotion:'no-preference'})}
 if(width<500)await p.tap('#open');else await p.click('#open')
-if(visual&&v==='portrait'){await p.waitForTimeout(1450);await shot('mid');await p.waitForTimeout(800);await shot('late');await p.emulateMedia({reducedMotion:'reduce'})}
+if(visual&&v==='portrait'){await p.waitForTimeout(1450);await shot('mid');await p.waitForTimeout(800);await shot('late');await p.waitForTimeout(1050);await p.emulateMedia({reducedMotion:'reduce'})}
 await p.waitForSelector('#intro',{state:'hidden',timeout:6000})
 const data=await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.currentSrc||i.getAttribute('src')).map(i=>{i.loading='eager';return i.decode()}));return [document.body.className,document.querySelector('#lang').value,document.documentElement.scrollWidth-innerWidth,document.activeElement.id,document.querySelector('#n1').textContent]})
 if(visual){await shot('cover');await shot('full')}

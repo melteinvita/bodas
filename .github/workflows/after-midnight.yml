@@ -19,7 +19,7 @@ jobs:
       - run: |
           python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
           sleep 1
-          node qa.cjs
+          HOME=/tmp node qa.cjs
         working-directory: after-midnight
       - uses: actions/upload-artifact@v4
         if: always()
