@@ -11,7 +11,7 @@ Se enumeraron las ramas (26) y los árboles completos de los siete candidatos y 
 | Identidad / versión | Rama de referencia | SHA | Composiciones / entradas |
 |---|---|---|---|
 | Foto Cotidiana V5.2 | backup/foto-cotidiana-v5.2-2026-12-09 | 3d13e7daa7618ec2df441903b5ecfc9950d89a77 | The Story (v4.1/index.html), The Moment (v5/moment.html), The Essence (v5/essence.html), dentro de prototypes/foto-cotidiana |
-| French Romance V3.09 | backup/french-romance-v3.09-2026-12-09 | 913a5cc90612f1f4809b3a02b94f830481555d6b | La Galerie, Le Souvenir, Les Promesses; motor invitacion.html compartido |
+| French Romance V3 Adaptive final | backup/french-romance-final-2026-12-15 | c7e2cf9f0b237fedf62fbfe6c6df769a1a760976 | La Galerie, Le Souvenir, Les Promesses; motor invitacion.html compartido |
 | Black Tie V3.4 Final | backup/black-tie-v3.4-final-2026-12-09 | 5ee95b059b5ce12e497c7a82b8107c369d34d908 | The Editorial, The Private Moment, The Signature — A Private Promise |
 | Édition Noire V0.9 | feature/edition-noire-v1 | 8c3f65b515998c7c542008043a70cfc09f98531e | edition-noire/photographic.html, intimate.html, typographic.html |
 | After Midnight V1.03 | feature/after-midnight-v1 | a5c8ef0d3b7f9350abdb9c08b47603fdbc2b25e4 | after-midnight/portrait.html, memory.html, vow.html |
@@ -26,13 +26,13 @@ Los estados conservadores de fase completa no niegan las pruebas parciales reali
 | Identidad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Foto Cotidiana | V | V | V | V | V | V | V | V | V | V |
-| French Romance | V | V | R | R | R | I | I | I | I | I |
+| French Romance | V | V | V | V | V | V | V | V | V | V |
 | Black Tie | V | V | V | V | V | V | E | V | E | V |
 | Édition Noire | I | R | I | I | R | I | I | I | I | I |
 | After Midnight | I | R | R | R | R | I | I | I | I | I |
 | Mediterranean Organic | R | R | R | R | R | I | I | I | I | I |
 | Blooming Garden | R | R | R | R | R | I | I | I | I | I |
-Total: 20 V, 2 E, 19 R, 29 I. 22/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. El respaldo autorizado de French V3.09 no implica cierre de las diez fases; conservarlo. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
+Total vigente (15/12/2026): 28 V, 2 E, 16 R, 24 I. 30/70 cerradas o verificadas; una única excepción Black Tie afecta fases 7 y 9. French Romance cerrada en alcance de prototipo según informe individual y respaldo final verificados; conservar también V3.09. La auditoría conjunta real de rendimiento, dispositivos físicos y backend permanece fuera del cierre de prototipo.
 
 ## Evidencias y pendientes por identidad
 ### Black Tie
@@ -94,3 +94,5 @@ Siguiente acción exacta: preservar HTML y editor, recuperar referencias aprobad
 
 ## Límites de la auditoría inicial
 No se han ejecutado nuevos navegadores ni capturas, descargado artefactos de CI o comprobado dispositivos físicos hoy. Los resultados históricos se indican como documentados; únicamente los seis runs enumerados se consultaron en vivo. Sin puntuaciones nuevas ni certificación comercial. Matriz CORE detallada de 21 composiciones, notas por 19 criterios y previsualizaciones verificadas quedan para las fases correspondientes. Prioridad: Édition Noire, After Midnight, Mediterranean, Blooming, Foto, French, Black únicamente cierre. No cargar Base64 en conversación. Guardar avances en esta rama documental; ramas de producto independientes.
+
+**2026-12-15 — reconciliación documental de French Romance:** el respaldo definitivo apunta a `c7e2cf9f0b237fedf62fbfe6c6df769a1a760976`; [informe final](https://github.com/melteinvita/bodas/blob/c7e2cf9f0b237fedf62fbfe6c6df769a1a760976/docs/FRENCH-ROMANCE-AUDITORIA-FINAL.md) registra aprobación de Anderson, 10/10 fases en alcance de prototipo, 57/57 notas ≥9 y 399/399 comprobaciones. Se corrige solo la matriz y referencia documental; ningún código o respaldo se modifica. Progreso vigente: 30/70. Édition Noire: auditoría iniciada en `audit/edition-noire-cierre-profesional`; sin fases adicionales cerradas hasta evidencia de ejecución.
