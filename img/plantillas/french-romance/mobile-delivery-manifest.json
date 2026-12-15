@@ -1,0 +1,38 @@
+[
+  {
+    "original": "fr-envelope-rose.webp",
+    "sha256": "03b2b93d62c74c7a42dfc4b1d2af07248a7c66db016125e089cfee4d8be328be",
+    "derivative": "fr-envelope-rose-mobile-768.webp",
+    "originalBytes": 274768,
+    "bytes": 153636,
+    "physicalWidth": 741,
+    "psnr": 42.72
+  },
+  {
+    "original": "fr-envelope-rose.webp",
+    "sha256": "03b2b93d62c74c7a42dfc4b1d2af07248a7c66db016125e089cfee4d8be328be",
+    "derivative": "fr-envelope-rose-mobile-840.webp",
+    "originalBytes": 274768,
+    "bytes": 187686,
+    "physicalWidth": 817,
+    "psnr": 42.58
+  },
+  {
+    "original": "fr-dried-flowers.webp",
+    "sha256": "96f5884f7046798fce854aed49c40002506595bd378a0cdf56749f8fb1be257b",
+    "derivative": "fr-dried-flowers-mobile-420.webp",
+    "originalBytes": 200100,
+    "bytes": 79254,
+    "physicalWidth": 220,
+    "psnr": 48.66
+  },
+  {
+    "original": "fr-wax-seal-rose.webp",
+    "sha256": "dda0f73a1a2f49de1aecc36503f9b92d90f60dde5567d0b4abffe1646f9a4a1d",
+    "derivative": "fr-wax-seal-rose-mobile-240.webp",
+    "originalBytes": 29506,
+    "bytes": 17298,
+    "physicalWidth": 160,
+    "psnr": 46.16
+  }
+]
