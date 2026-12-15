@@ -56,7 +56,9 @@ const out='qa-french-quality';
  const start=Date.now();await p.goto('http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1',{waitUntil:'load',timeout:90000});await p.locator('#wax-seal').waitFor();await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
  item.metrics=await p.evaluate(()=>{const rs=performance.getEntriesByType('resource');return {fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,lcp:window.__perf.lcp,lcpElement:window.__perf.lcpElement,cls:window.__perf.cls,transferBytes:rs.reduce((n,r)=>n+(r.transferSize||0),0),resources:rs.map(r=>({name:r.name.replace(location.origin,''),bytes:r.transferSize||0})).sort((a,b)=>b.bytes-a.bytes).slice(0,20)}});
  item.metrics.loadWallMs=Date.now()-start;
- const opened=Date.now();await p.locator('#wax-seal').click();await p.waitForFunction(()=>!document.querySelector('#invite-shell').inert);item.metrics.openMs=Date.now()-opened;
+ item.metrics.envelopeVisible=await p.locator('#wax-seal').isVisible();assert(item.metrics.envelopeVisible);
+ await p.screenshot({path:out+'/'+variant+'-'+profile+'-envelope.jpg',type:'jpeg',quality:85});
+ const opened=Date.now();await p.locator('#wax-seal').click();await p.waitForFunction(()=>!document.querySelector('#invite-shell').inert);item.metrics.openMs=Date.now()-opened;assert(await p.locator('#hero').isVisible());await p.evaluate(()=>document.fonts.ready);
  await p.screenshot({path:out+'/'+variant+'-'+profile+'.jpg',type:'jpeg',quality:75});
  }catch(e){item.errors.push(e.message)}finally{await ctx.close()}
  }

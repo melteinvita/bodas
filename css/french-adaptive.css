@@ -247,3 +247,8 @@ body.theme-french-romance[data-fr-composition] #sec-rsvp .section-text{line-heig
 body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) :is(#sec-location,#sec-story){background-image:none}
 body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) #sec-story::after{background-image:none}
 
+
+/* The closed overlay is the visible invitation surface. Keep the underlying
+   main in layout and prepare its assets, but do not paint it behind the opaque
+   envelope. Restore when opening starts; the approved geometry is unchanged. */
+body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) #invite-shell{visibility:hidden}
