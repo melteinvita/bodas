@@ -1,0 +1,29 @@
+name: French Romance compressed delivery benchmark
+on:
+  push:
+    branches: [audit/french-romance-cierre-profesional]
+    paths: ['tools/qa/serve-french.py','tools/qa/french-delivery.cjs','.github/workflows/french-delivery.yml']
+permissions:
+  contents: read
+jobs:
+  delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 tools/qa/serve-french.py --port 8147 >/tmp/french.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/invitacion.html >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - run: node tools/qa/french-delivery.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: french-delivery
+          path: qa-french-delivery/
