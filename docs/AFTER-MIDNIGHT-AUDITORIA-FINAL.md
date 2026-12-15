@@ -1,9 +1,9 @@
 # After Midnight · The Night We Chose
-## V1.04 · Candidata visual del 15 de diciembre de 2026
+## V1.04 · Edición aprobada el 15 de diciembre de 2026
 
 [Repositorio](https://github.com/melteinvita/bodas) · rama `audit/after-midnight-cierre-profesional` · [producto probado](https://github.com/melteinvita/bodas/tree/0ace02eb0fd60b4304bfd8d2970110ed3ba987c4/after-midnight) · [evidencias](https://github.com/melteinvita/bodas/actions/runs/49638148266).
 
-La V1.03 fue aprobada estéticamente según NOTAS.md aunque design-qa.md todavía registraba pendiente la aprobación. Se respetan su fotografía, tipografías de sistema y el gesto único con entrada automática del estándar A6, salto y repetición. No se impone el segundo toque de otras identidades. La aprobación final de esta revisión corresponde a Anderson.
+La V1.03 fue aprobada estéticamente según NOTAS.md aunque design-qa.md todavía registraba pendiente la aprobación. Se respetan su fotografía, tipografías de sistema y el gesto único con entrada automática del estándar A6, salto y repetición. No se impone el segundo toque de otras identidades. Anderson aprobó visualmente las tres composiciones tras abrir las demos el 15 de diciembre de 2026: «Son perfectas».
 
 ### Alcance y fases
 
@@ -18,7 +18,7 @@ La V1.03 fue aprobada estéticamente según NOTAS.md aunque design-qa.md todaví
 |7 Optimización y accesibilidad|SUPERADA Y VERIFICADA|Extracción binaria, control de foco, texto alternativo, validación, salto, movimiento reducido, comparación de portada y red. Sin certificación WCAG.|
 |8 Pruebas|SUPERADA Y VERIFICADA|Alcance de prototipo HTTP automatizado. Ver resultados y límites.|
 |9 Valoración|SUPERADA Y VERIFICADA|57 criterios evaluados con mínimo interno de 9. Meta aspiracional de 9,5 pendiente.|
-|10 Cierre|REALIZADA, PENDIENTE DE VERIFICACIÓN|Candidata respaldada para revisión visual. No hay aprobación nueva ni excepción concedida.|
+|10 Cierre|SUPERADA Y VERIFICADA|Aprobación visual expresa de Anderson. El producto probado queda congelado; respaldo independiente de cierre.|
 
 ### Arquitectura e inventario
 
@@ -89,4 +89,4 @@ Como pareja elegiría The Memory para guardar una imagen especialmente querida. 
 |---|---|
 |<img src="after-midnight-evidencias/portraitmusic.jpg" width="275" alt="Música">|<img src="after-midnight-evidencias/portraitending.jpg" width="275" alt="Cierre">|
 
-La próxima acción es valorar las tres demos de este SHA y registrar el veredicto visual antes de congelar el diseño. Sin cambios en main, producción, otras identidades o reglas generales.
+Las tres demos se abrieron en el navegador; el aviso de raw.githack se resolvió mediante el botón Open the page y cargaron las tres experiencias. Anderson expresó su aprobación. Se da por cerrada la identidad artística en alcance de prototipo. No se modifican archivos del producto aprobado. Sin cambios en main, producción, otras identidades o reglas generales.
