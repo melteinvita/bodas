@@ -1,0 +1,31 @@
+name: French Romance quality and accessibility
+on:
+  push:
+    branches: [audit/french-romance-cierre-profesional]
+    paths: ['js/**', 'css/**', 'invitacion.html', 'tools/qa/french-quality.cjs', '.github/workflows/french-quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.58.2 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8147 --bind 127.0.0.1 >/tmp/french.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/invitacion.html >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - run: node tools/qa/french-quality.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: french-quality
+          path: qa-french-quality/
+          retention-days: 14
