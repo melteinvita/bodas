@@ -91,3 +91,6 @@ html[data-long-names=true] [data-names]{overflow-wrap:anywhere;max-width:100%;wo
 /* Ensure off-screen album images have a layout box before decode (Firefox/WebKit). */
 .mc-polaroid img{min-height:1px;max-width:100%;object-fit:contain}
 
+
+/* Narrow typographic long names: reserve extra line-box room for WebKit serif metrics. */
+@media(max-width:360px){html[data-edition=typographic][data-long-names=true] .cover .names{font-size:clamp(23px,7vw,25px);line-height:1.35;padding-block:.22em .4em;letter-spacing:-.02em}html[data-edition=typographic][data-long-names=true] .cover .names>span{line-height:inherit}}
