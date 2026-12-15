@@ -76,7 +76,7 @@ html[data-memory-photo=false] .memories>div:last-child{order:1;grid-row:auto}
 @media(max-width:700px){html[data-memory-photo=false] .memories{display:flex;flex-direction:column;gap:28px}html[data-memory-photo=false] .memories>div{width:100%;align-self:stretch}html[data-memory-photo=false] .memories>div:first-child{order:0}html[data-memory-photo=false] .memories>div:last-child{order:1}}
 
 /* Adaptaciones de personalización; el aspecto de las demos originales no cambia. */
-html[data-long-names=true] .cover .names{font-size:clamp(28px,6.2vw,85px);line-height:1.04;letter-spacing:-.035em;overflow-wrap:anywhere;word-break:normal;min-width:0}
+html[data-edition][data-long-names=true] .cover .names{font-size:clamp(28px,6.2vw,85px);line-height:1.04;letter-spacing:-.035em;overflow-wrap:anywhere;word-break:normal;min-width:0}
 html[data-long-names=true] [data-names]{overflow-wrap:anywhere;max-width:100%;word-break:normal}
 .noire-extra-photos[hidden]{display:none!important}.noire-extra-photos{padding-block:3rem}.noire-extra-photos h2{margin-bottom:1.5rem}.noire-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1.5rem;align-items:start}.noire-extra-grid figure{margin:0;max-width:100%;justify-self:center;width:100%;padding:10px;background:#e8e5df}.noire-extra-grid img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
 

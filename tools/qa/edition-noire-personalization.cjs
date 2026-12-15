@@ -13,7 +13,7 @@ await apply(config);verify('typographic',await apply({mode:'typographic'})==='ty
 verify('manual',await apply({mode:'intimate'})==='intimate');
 verify('restored',await apply({mode:'photographic'})==='photographic');
 await apply({mode:name});verify('names',await p.evaluate(()=>window.MelteinvitaWeddingAdapter.apply({first:'María de los Ángeles Fernández de Córdoba',second:'Alejandro Maximiliano Rodríguez de la Vega',start:'2028-10-12T17:30:00+02:00'})));
-await p.evaluate(()=>document.fonts.ready);verify('nameContent',(await p.locator('#cover-title [data-first]').textContent()).includes('Fernández'));verify('date',await p.locator('.big-date').textContent()==='12.10.2028');verify('overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:path.join(out,'long-names-'+name+'.png')});
+await p.evaluate(()=>document.fonts.ready);verify('nameContent',(await p.locator('#cover-title [data-first]').textContent()).includes('Fernández'));verify('date',await p.locator('.big-date').textContent()==='12.10.2028');verify('overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));verify('longNameScale',await p.locator('#cover-title').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=32));await p.screenshot({path:path.join(out,'long-names-'+name+'.png')});
 }catch(e){checks.execution=false;errors.push(String(e).slice(0,500));}verify('jsErrors',!errors.length);results.push({name,checks,errors});await p.close();}
 
 const ed=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}),checks={},errors=[];ed.on('pageerror',e=>errors.push(String(e)));const verify=(k,v)=>checks[k]=Boolean(v);try{
