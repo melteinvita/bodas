@@ -1,19 +1,21 @@
 # French Romance — Lettres d’Amour: auditoría profesional
 Fecha de corte: 15/12/2026. **Candidato de cierre, no aprobado definitivamente.**
-Versión de partida V3.09, respaldo intacto `backup/french-romance-v3.09-2026-12-09`, SHA 913a5cc90612f1f4809b3a02b94f830481555d6b. Rama de auditoría: audit/french-romance-cierre-profesional. Código candidato de19b4fd02c5709e19aec1720a99a2f454484a86; las modificaciones posteriores de documentación no cambian el producto. No se asigna número de versión definitivo. No se ha desplegado ni fusionado.
-## Diez fases
+Versión de partida V3.09, respaldo intacto `backup/french-romance-v3.09-2026-12-09`, SHA 913a5cc90612f1f4809b3a02b94f830481555d6b. Rama de auditoría: audit/french-romance-cierre-profesional. Código candidato 7bea9fbe13c80c1b6e42942338e143e8e89bf851; las modificaciones posteriores de documentación no cambian el producto. No se asigna número de versión definitivo. No se ha desplegado ni fusionado.
+## Diez fases — estado vigente
+Base funcional y visual verificada: e4ee744a4310bb25245318351fde23b62bf16da1 (producto idéntico en 80edf88 y 30571db, cambios posteriores de QA). Candidato móvil 7bea9fb en verificación; no hereda automáticamente la aprobación de la base.
 | Fase | Estado | Evidencia y límite |
 |---|---|---|
-| 1 Recuperación | SUPERADA Y VERIFICADA | Rama de origen y respaldo coinciden; histórico, estándar y CORE recuperados. |
-| 2 Dirección artística | SUPERADA Y VERIFICADA | Aprobación histórica, capturas recuperadas y recursos originales conservados. No implica nueva nota 9,5. |
-| 3 La Galerie | REALIZADA, PENDIENTE DE VERIFICACIÓN | Pruebas de fotos sintéticas y nombres largos pasan en Chromium y Firefox del candidato anterior; falta verificación integral del SHA actual. |
-| 4 Le Souvenir | REALIZADA, PENDIENTE DE VERIFICACIÓN | Igual, una foto y tratamiento reversible; sin validación artística exhaustiva de fotos de clientes. |
-| 5 Les Promesses | REALIZADA, PENDIENTE DE VERIFICACIÓN | Sin foto, monograma y carta personalizados; pruebas sintéticas pasan Chromium/Firefox anteriores. |
-| 6 CORE | REALIZADA, PENDIENTE DE VERIFICACIÓN | Cambios de RSVP y álbum binario; repetir pruebas completas, especialmente WebKit y recarga. |
-| 7 Rendimiento y accesibilidad | INCOMPLETA | LCP lento de 10,97–12,05 s; axe sin violaciones reportadas en 18 escaneos anteriores, no certificación WCAG. |
-| 8 Compatibilidad | INCOMPLETA | Chromium/Firefox de baseline pasan; WebKit falla en álbum, candidato corregido todavía sin confirmación. Idiomas ampliados; QA pendiente. |
-| 9 Puntuación | INCOMPLETA | Matriz provisional más abajo; no hay 57 notas certificadas ≥9. |
-| 10 Cierre | BLOQUEADA | Requiere 1–9 verificadas y conformidad visual explícita de Anderson. No crear respaldo final aprobado todavía. |
+| 1 Recuperación | SUPERADA | Origen y respaldo íntegros, histórico recuperado. |
+| 2 Dirección artística | SUPERADA EN ALCANCE APROBADO | Recursos y composición conservados; valoración subjetiva todavía por debajo de meta 9,5. |
+| 3 La Galerie | SUPERADA EN QA DE BASE | Fotografías, nombres extremos, adaptabilidad y galería narrativa verificadas. |
+| 4 Le Souvenir | SUPERADA EN QA DE BASE | Una/pocas fotos, dedicatoria, encuadre y tratamientos reversibles. |
+| 5 Les Promesses | SUPERADA EN QA DE BASE | Carta, monograma, firma y ausencia de marco fotográfico; originales preservados. |
+| 6 CORE | SUPERADA EN ALCANCE LOCAL EJERCITADO | RSVP, acompañantes, mesas, música, cartas, álbum WebKit, moderación, proyección, postal, estados y aislamiento local; no backend real. |
+| 7 Rendimiento y accesibilidad | INCOMPLETA | Accesibilidad muestreada y automatizada favorable; LCP lento de base 5,61–6,22 s y candidato móvil pendiente. |
+| 8 Compatibilidad | SUPERADA EN BASE AUTOMATIZADA | Tres motores, 36 perfiles, 399 comprobaciones y evidencia visual. No teléfonos físicos; repetir sobre candidato móvil antes de aceptar. |
+| 9 Puntuación | REALIZADA, UMBRAL NO SUPERADO | Matriz 57 valoraciones de base, 54/57 ≥9; las tres notas de rendimiento inferiores a 9. No declarar cierre. |
+| 10 Cierre | BLOQUEADA | Exige notas ≥9, decisión de versión y conformidad visual definitiva. Respaldos provisionales independientes, no respaldo final aprobado. |
+
 
 ## Identidad y arquitectura
 La Galerie (2+ fotos), Le Souvenir (una o pocas), Les Promesses (sin fotos). Sobre rosa, textura papel, sello, tipografía editorial, carta, decoración y navegación compartidas; sin sustituir ni rediseñar recursos aprobados. Motor compartido `invitacion.html`, CSS `css/french-lettres.css`, `css/french-adaptive.css`, adaptación `js/french-adaptive.js`, CORE local `js/core-demo.js`, `js/core-demo-event.js`, `js/core-demo-panel.js`, `js/core-policy.js`. Panel y proyección de demostración locales. Inventario verificado: 10 recursos WebP de papelería y decoración y dos retratos demo en img/plantillas/french-romance; tipografías locales WOFF2. No imágenes embebidas nuevas ni cambios CSS. CORE comercial, autenticación, sincronización entre dispositivos, cifrado real, pagos y producción fuera del alcance. Se conserva política vigente de la rama; propuestas futuras de duración y mensajes no se implementan sin aprobación de CORE.
@@ -33,32 +35,33 @@ La Galerie (2+ fotos), Le Souvenir (una o pocas), Les Promesses (sin fotos). Sob
 | Le Souvenir | 212 ms | 12048 ms | 0,010 | 2.609.956 B |
 | Les Promesses | 220 ms | 10968 ms | 0,021 | 2.409.199 B |
 Mediciones de laboratorio, no de producción. Apertura en torno a 1,6 s una vez cargada. Rendimiento lento claramente pendiente. No eliminar arte para reducir peso sin medir; priorizar carga del sobre, diferir recursos interiores y medir regresión.
-## Matriz 19 × 3, provisional
-Notas artísticas históricas globales (no certificación actual): 9,2 / 9,1 / 9,2. Personalización histórica 8,8, CORE local 8,6. NE = no evaluado con evidencia suficiente para nota actual. Las puntuaciones visuales de esta tabla son observaciones subjetivas de capturas del respaldo, no validación del candidato ni notas de usuario.
+## Matriz 19 × 3 — evaluación independiente de la base e4ee744
+Las notas artísticas son juicio profesional sobre capturas reales, no métricas certificadas ni opinión del cliente. Las técnicas reflejan el alcance del prototipo ensayado; no se puntúan como producción, teléfonos físicos o cumplimiento WCAG completo. La escala exige 9 en cada celda; una nota 8,x bloquea el cierre. No se premia el número de fotos.
 | Criterio | Galerie | Souvenir | Promesses | Fundamento |
 |---|---:|---:|---:|---|
-| Primera impresión | 9,1 | 9,1 | 9,1 | Sobre y sello comunes, papelería artesanal; aviso inferior reduce limpieza inicial. |
-| Experiencia apertura | NE | NE | NE | QA histórica y foco, falta verificar movimiento del candidato. |
-| Identidad artística | 9,2 | 9,2 | 9,2 | Materiales y carta coherentes entre las tres. |
-| Originalidad | 9,1 | 9,1 | 9,2 | Fotografía en papel, recuerdo y carta/monograma diferenciados. |
-| Protagonismo de novios | 9,2 | 9,1 | 9,2 | Nombres, foto o carta/monograma; no se premia cantidad de fotos. |
-| Composición visual | 9,1 | 9,1 | 9,1 | Portadas diferenciadas, mismas jerarquías y remates. |
-| Tipografía | 9,1 | 9,1 | 9,1 | Serif editorial y contraste de estilos; falta estrés extremo. |
-| Paleta cromática | 9,2 | 9,2 | 9,2 | Marfil, rosa empolvado y burdeos coherentes. |
-| Emoción | 9,1 | 9,2 | 9,2 | Historia fotográfica, recuerdo íntimo, carta personal. |
-| Animaciones | NE | NE | NE | Sin inspección directa del movimiento actual. |
-| Legibilidad móvil | NE | NE | NE | Capturas normales y geometría favorables, faltan estrés y validación actual. |
-| Navegación | NE | NE | NE | CTA y secciones históricamente operativas, pendiente integral. |
-| Confirmación asistencia | NE | NE | NE | Correcciones y QA actuales pendientes. |
-| Adaptabilidad fotográfica | NE | NE | NE | Pruebas sintéticas parciales; en Promesses verificar ausencia de fotos en portada y CORE fotográfico. |
-| Personalización | NE | NE | NE | Histórica 8,8; no elevar automáticamente. |
-| Compatibilidad CORE | NE | NE | NE | Histórica 8,6; álbum WebKit y recarga pendientes. |
-| Rendimiento | NE | NE | NE | LCP lento insuficiente; sin nota inventada. |
-| Accesibilidad | NE | NE | NE | Axe anterior sin violaciones, pruebas manuales y cierre de candidato pendientes. |
-| Estabilidad | NE | NE | NE | CI anterior no íntegramente verde. |
+| Primera impresión | 9,1 | 9,1 | 9,1 | Sobre rosa con lacre botánico, textura y remitente; aviso técnico resta algo de pureza. |
+| Experiencia apertura | 9,1 | 9,1 | 9,1 | Secuencia real sello/solapa/carta/fundido, foco al h1, alternativa y reducción de movimiento. |
+| Identidad artística | 9,2 | 9,2 | 9,2 | Correspondencia romántica, papel y lacre comunes, preservación del original. |
+| Originalidad | 9,1 | 9,2 | 9,2 | Recuerdos integrados, postal con nota y monograma epistolar, no simples variantes vacías. |
+| Protagonismo de novios | 9,2 | 9,1 | 9,2 | Nombres jerárquicos; foto, recuerdo o carta según composición. |
+| Composición visual | 9,2 | 9,1 | 9,2 | Portada diferenciada, ritmo y CTA; nombres largos conservan jerarquía. |
+| Tipografía | 9,1 | 9,1 | 9,1 | Cormorant editorial, jerarquía y peso legible; pruebas de nombres extremos. |
+| Paleta cromática | 9,2 | 9,2 | 9,2 | Marfil, rosa y tinta profunda, contraste medido y corrección localizada. |
+| Emoción | 9,3 | 9,2 | 9,3 | Historia fotográfica, dedicatoria junto al recuerdo, carta y firma; ninguna inferior por ausencia de fotos. |
+| Animaciones | 9,0 | 9,0 | 9,0 | Frames reales, evolución de transformaciones y fundido; breve solapamiento visual de carta/remitente, no vídeo físico. |
+| Legibilidad móvil | 9,2 | 9,2 | 9,2 | 320/390 px, nombres largos, textos de 16–17 px en formulario, contraste de muestras. |
+| Navegación | 9,0 | 9,0 | 9,0 | CTA directo, calendario, controles de idioma, foco y enlaces verificados. |
+| Confirmación asistencia | 9,2 | 9,2 | 9,2 | Sí/no, edición, recarga, plazas, menús y alergias individuales; persistencia local. |
+| Adaptabilidad fotográfica | 9,2 | 9,2 | 9,1 | Vertical/horizontal/cuadrada/pequeña, fallback, restauración de originales, no marco vacío. Imágenes sintéticas no certifican todas las fotos de clientes. |
+| Personalización | 9,1 | 9,1 | 9,1 | Editor, encuadre, tratamientos reversibles, carta, nombres largos, dedicatoria y monograma; no backend. |
+| Compatibilidad CORE | 9,0 | 9,0 | 9,0 | Flujos locales verificados en tres motores, álbum corregido; no seguridad ni sincronización comercial. |
+| Rendimiento | **8,3** | **8,3** | **8,5** | LCP lento 6,216/6,192/5,608 s; normal 152/140/100 ms, CLS lento 0,047; mejora sustancial pero insuficiente. |
+| Accesibilidad | 9,0 | 9,0 | 9,0 | 18 escaneos axe sin violaciones reportadas; 35/35 muestras de contraste, teclado y movimiento reducido. No certificación WCAG completa. |
+| Estabilidad | 9,2 | 9,2 | 9,2 | 121/121 comprobaciones por motor + 36/36 calidad y cero fallos JS/recursos inesperados en alcance. |
+**54/57 ≥9; 3/57 no alcanzan el mínimo.** Objetivo artístico 9,5 aún no alcanzado en valoración independiente; no rediseñar estética aprobada para subir décimas sin justificación. Preferencia por Galerie si la pareja desea narración fotográfica; Souvenir si prefiere un recuerdo íntimo; Promesses si prima el mensaje y el monograma. Ninguna debe tratarse como versión económica o inferior.
 
 ## Siguiente acción exacta
-Leer resultados y artefactos de 49559699644 y 49559940581, corregir fallos reales sin debilitar tests, comprobar idiomas, mejorar LCP lento preservando recursos, completar matriz de 57 notas fundamentadas, presentar tres visualizaciones para aprobación y solo entonces crear respaldo final independiente. No hay excepciones autorizadas. No se ha comprobado un preview alojado. Para reproducir: clonar rama de auditoría, ejecutar `python -m http.server 8147` en la raíz y abrir `http://localhost:8147/invitacion.html?demo=french-romance&composition=galerie&replay=1`, sustituyendo galerie por souvenir o promesses. Las capturas históricas están en el artefacto de 48322025245; las del candidato en sus runs. No confundir enlaces de código con demo renderizada.
+Verificar candidato móvil 7bea9fb en los tres motores, calidad, contraste, equivalencia de recursos y transporte comprimido; rechazar cualquier regresión. Reevaluar exclusivamente criterios afectados con evidencia, en especial rendimiento. Si permanece <9, no cerrar ni solicitar conformidad prematura. No hay excepción autorizada. No hay preview alojado confirmado. Reproducir localmente con `python tools/qa/serve-french.py --port 8147` desde la raíz y abrir `http://localhost:8147/invitacion.html?demo=french-romance&composition=galerie&replay=1`, sustituyendo galerie por souvenir/promesses; `fr-full-css=1` y `fr-full-res=1` permiten diagnóstico comparativo. El navegador aislado del chat bloqueó acceso local, pero las rutas se verificaron en CI. No confundir código de GitHub con invitación renderizada.
 
 ## 15/12/2026 — verificación de correcciones y optimización de entrega
 Se han recuperado informes JSON y capturas reales de los artefactos 16888717288 (Chromium), 16888507197 (WebKit) y 16890780620 (calidad). Run [49559699644](https://github.com/melteinvita/bodas/actions/runs/49559699644), commit 67b717524e0b2cc6c08841bbcb156d77c55fc2c2: **363/363** comprobaciones (121 por motor, 36 perfiles en total); los tres motores completados con éxito, incluidos álbum/moderación/proyección, RSVP edición/recarga y acompañantes, fotos sintéticas y nombres largos. No hubo errores JS reportados. La persistencia binaria del álbum resuelve el fallo anterior de WebKit en el alcance ejercitado. Run [49559940581](https://github.com/melteinvita/bodas/actions/runs/49559940581), commit 94548b654584aa4b032f8d7a04e931ee65644147: **36/36** comprobaciones, 18 escaneos axe sin violaciones reportadas (3 composiciones × 3 idiomas × sobre/interior), seis perfiles de rendimiento. No sumar pruebas históricas al resultado actual. Entre ambos commits solo cambió el script de calidad. La base funcional está verificada; la nueva modificación de rendimiento aún requiere regresión.
@@ -79,3 +82,9 @@ Runs 49577234778 y 49577234845 completados correctamente: tres motores, 36 perfi
 En el candidato 427f43b (runs 49578801550 y 49578801734) tres motores y calidad en verde: 399/399 comprobaciones. LCP normal 136–172 ms, lento 7.608–8.096 ms, CLS lento 0,006. La comparación con a2135b5 de las tres portadas de 390 px y tres historias da diferencia píxel a píxel cero; el foco del lacre y avisos de capturas sintéticas explican pequeñas variaciones en otras tomas. Se verificó descarga de fuentes canónicas idénticas por hash. 
 El CSS compartido específico generado en 23cd8e3 reduce los tres ficheros de 353.469 a 63.540 caracteres (-82,0%) conservando reglas genéricas, tema sobre y francés; sin modificar las fuentes canónicas. Run 49579941926 calidad verde, LCP lento 7.252–7.668 ms, FCP lento 3.308–3.376 ms, transferencia lenta 1.498.079–1.846.614 B. La comparación controlada full/subset del run 49580494222, artefacto 16897729981, produce **18/18 pares PNG idénticos píxel a píxel** (3 composiciones × 3 anchos 320/390/1440 × 2 estados sobre/portada). Se conserva el parámetro de diagnóstico fr-full-css=1. No extrapolar a todas las secciones sin revisión de las capturas adicionales. 
 Mismo artefacto: 35 muestras de contraste real en español sobre textura, usando capturas de glifos y fondo sin cambiar geometría; se calcularon ratios WCAG por píxel en posiciones de texto (foreground CSS y fondo visible, muestra de glifos cercanos al color). Sender, hint, skip, nombre, folio, fecha, lugar, CTA, historia, consentimiento y carta/dedicatoria presentan mínimos entre 4,91:1 y 9,58:1 según elemento; todos por encima de su umbral. La etiqueta de nombre RSVP alcanza p05 4,83:1 pero mínimo 4,40–4,43:1 sobre fibra oscura, por debajo de 4,5:1. Se corrige conservadoramente con tinta rosa existente #67443e y placeholder #6e5147, sin eliminar textura. Repetir prueba. Este muestreo complementa axe, no certifica WCAG completa. El intento de ejecución aislada local del snapshot 16898528774 fue bloqueado por la política del navegador (ERR_BLOCKED_BY_ADMINISTRATOR); no se han realizado pruebas físicas ni se declara preview local dentro del chat. No se intenta eludir esa restricción.
+
+### Base e4ee744 — cierre de contraste, movimiento y compatibilidad
+Runs [49581197226](https://github.com/melteinvita/bodas/actions/runs/49581197226) y [49581197110](https://github.com/melteinvita/bodas/actions/runs/49581197110): tres motores en verde y calidad verde, 399/399 comprobaciones. Medidas frías lentas LCP 6,216/6,192/5,608 s, FCP 3,556/3,552/3,532 s, CLS 0,04657; transferencia 1.847.455/1.699.677/1.498.920 bytes. Normal 152/140/100 ms de LCP. [49581391255](https://github.com/melteinvita/bodas/actions/runs/49581391255), artefacto 16900825974, código de producto idéntico: **35/35 muestras de contraste cumplen umbral**, mínimos de etiqueta corregida 6,221/6,221/6,262:1; 18/18 comparaciones de CSS completo/subconjunto exactamente iguales; 3 secuencias reales de movimiento con transformaciones cambiantes, inert durante transición y foco final. Capturas de frames revisadas: lacre desaparece, solapa se levanta, carta emerge y fundido al interior. El remitente queda parcialmente detrás de la solapa durante el movimiento, leve detalle sin introducir rediseño. No es una certificación física ni WCAG. 
+Contrato de apertura: ESTADO-V3.md histórico documenta explícitamente un toque y desbloqueo a ~1,6 s; se conserva el contrato francés. Existe diferencia con el estándar general de dos acciones discutido en la colección; no se modifica silenciosamente ni se presupone excepción universal. La integración central deberá resolver esa diferencia conforme a decisión autorizada de producto.
+Run [49581910360](https://github.com/melteinvita/bodas/actions/runs/49581910360) comprueba transporte gzip local (sin despliegue), FCP 1,932/1,896/1,944 s; LCP 5,456/5,452 s, Promesses no capturado al instante de interacción (NE, no 0 ms). Las tres portadas visibles y fotos listas al desbloqueo, apertura 1,625/1,633/1,674 s. Preparación completa de arte del sobre 6,305/6,242/4,639 s. No sustituir resultados raw por gzip para fingir mejor nota.
+Respaldos: original intacto; provisional `backup/french-romance-qa-verificada-2026-12-15` apunta a 23cd8e3. Nuevo candidato 7bea9fb incorpora derivados responsivos de originales aprobados para 430 px/DPR≤2, con PSNR 42,58–48,66 dB y manifest SHA-256, originales intactos, selecciona fuente por viewport, anticipa tema y difiere inicio de retrato/carta hasta decodificación del sobre o interacción. Experimento aislado 2c9edb8, run 49582378304; no se ha alterado producción. Requiere comparación visual de navegador, rendimiento y QA completa antes de aceptar. La matriz anterior describe únicamente la base ya verificada.
