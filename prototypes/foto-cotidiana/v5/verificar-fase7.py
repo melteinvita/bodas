@@ -34,7 +34,7 @@ try:
                 context=browser.new_context(viewport={"width":width,"height":844},reduced_motion="no-preference")
                 p=context.new_page();errors=[]
                 p.on("pageerror",lambda e: errors.append(str(e)))
-                p.add_init_script("""()=>{window.__phase7={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__phase7.lcp=e.startTime}).observe({type:"largest-contentful-paint",buffered:true})}catch{}try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__phase7.cls+=e.value}).observe({type:"layout-shift",buffered:true})}catch{}}""")
+                p.add_init_script("""(()=>{window.__phase7={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__phase7.lcp=e.startTime}).observe({type:"largest-contentful-paint",buffered:true})}catch{}try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__phase7.cls+=e.value}).observe({type:"layout-shift",buffered:true})}catch{}})()""")
                 entry(p,mode)
                 # Record fixed observation window on a cold browser context, not a Lighthouse score.
                 p.wait_for_timeout(2000)
