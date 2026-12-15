@@ -24,6 +24,8 @@ s=s.replace('let wedding=null,lang=', 'let restored=false,wedding=null,lang=').r
 # Ensure expired content is hidden rather than merely inert, and overlay cannot survive.
 s=s.replace("closed.hidden=p!=='expired';","closed.hidden=p!=='expired';shell.hidden=p==='expired';document.getElementById('scene').hidden=p==='expired';")
 s=s.replace("x.fillStyle='#080808'","x.fillStyle='#414b36'").replace("x.strokeStyle='#080808'","x.strokeStyle='#414b36'")
+# Keep async photo errors diagnostically observable without claiming persistence.
+s=s.replace("catch{out.textContent=t.fail}finally{b.disabled=false}", "catch(err){console.warn('CORE local photo save failed:',err?.name,err?.message);out.textContent=t.fail}finally{b.disabled=false}")
 write('core-demo-event.js',s)
 write('core-demo-panel.js',get('core-demo-panel.js'))
 scripts=''.join(f'<script src="core/{x}"></script>' for x in ['bridge.js','core-policy.js','core-demo.js','core-demo-event.js'])

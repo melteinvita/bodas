@@ -1,0 +1,38 @@
+{
+  "roots": {
+    "dimensions": [
+      390,
+      844
+    ],
+    "mean_abs_rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pixels_over_12_percent": 0.0
+  },
+  "keepsake": {
+    "dimensions": [
+      390,
+      844
+    ],
+    "mean_abs_rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pixels_over_12_percent": 0.0
+  },
+  "promise": {
+    "dimensions": [
+      390,
+      844
+    ],
+    "mean_abs_rgb": [
+      0.0752916514764856,
+      0.06954064892453518,
+      0.07402175233928789
+    ],
+    "pixels_over_12_percent": 0.07807753068416576
+  }
+}

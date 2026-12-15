@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  for engine in ([sys.argv[3]] if len(sys.argv)>3 else ['chromium','firefox','webkit']):
   try:
    b=getattr(pw,engine).launch(); ctx=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
-   p=ctx.new_page();p.on('pageerror',lambda e: errors.append(str(e)));p.route('https://fonts.googleapis.com/**',lambda r:r.abort())
+   p=ctx.new_page();p.on('pageerror',lambda e: errors.append(str(e)));p.on('console',lambda msg: print('PHOTO DEBUG',msg.text) if 'CORE local photo save failed' in msg.text else None);p.route('https://fonts.googleapis.com/**',lambda r:r.abort())
    panel=ctx.new_page();panel.on('pageerror',lambda e: errors.append(str(e)));panel.goto(url+'/panel.html');panel.locator('#mc-stage').select_option('before')
    enter(p,'Mediterranean_Organic_V1.06')
    p.wait_for_function("[...document.styleSheets].some(x=>x.href?.endsWith('atelier-fonts.css'))");p.evaluate("Promise.all([document.fonts.load('400 24px Cormorant Garamond'),document.fonts.load('400 16px Jost')])");check(engine+' local fonts',p.evaluate("[...document.fonts].filter(f=>f.status==='loaded').some(f=>f.family.includes('Cormorant'))&&[...document.fonts].filter(f=>f.status==='loaded').some(f=>f.family.includes('Jost'))"));choose(p);check(engine+' RSVP stored',p.evaluate("Object.values(MelCoreEvent.read().responses)[0]?.companions[0]?.menu==='vegan'"))
@@ -27,16 +27,35 @@ with sync_playwright() as pw:
      p.set_viewport_size({'width':width,'height':844})
      for lang in ['es','en','va']:
       p.locator('#lang').select_option(lang);check(engine+' '+name+' '+str(width)+' '+lang,p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+   p.set_viewport_size({'width':320,'height':844});p.evaluate("cfg.name1='María de los Ángeles';cfg.name2='Alejandro Sebastián';render()");check(engine+' long names',p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+   p.evaluate("cfg.name1='Lucía';cfg.name2='Mateo';render()")
    panel.reload();panel.locator('#mc-table-name').fill('Olivo');panel.locator('#mc-table-cap').fill('2');panel.get_by_role('button',name='Añadir mesa').click();panel.locator('#mc-assignments select').first.select_option(index=1);check(engine+' seating',panel.evaluate('Object.keys(MelCoreEvent.read().seats).length===1'))
    panel.locator('#mc-stage').select_option('day');p.reload();p.locator('#open').click();p.locator('#enter').click();p.locator('#mc-day').wait_for(state='visible');check(engine+' wedding day',p.locator('#mc-day').is_visible())
    check(engine+' photo form',p.locator('#mc-photo-file').is_visible());p.locator('#mc-photo-file').set_input_files({'name':'test.png','mimeType':'image/png','buffer':fixture.getvalue()});p.locator('#mc-photo-consent').check()
-   p.locator('#mc-day').get_by_role('button').first.click()
-   p.wait_for_function("MelCoreEvent.read().photoRevision===1")
+   p.locator('#mc-day').get_by_role('button',name='Guardar Polaroid').click()
+   try:
+    p.wait_for_function("MelCoreEvent.read().photoRevision>=1",timeout=12000)
+   except Exception:
+    print('PHOTO DEBUG',p.locator('#mc-day').inner_text()[:1000],p.evaluate('MelCoreEvent.read().photoRevision'))
+    raise
    panel.reload();panel.get_by_role('button',name='Aprobar',exact=True).click();p.reload();p.locator('#open').click();p.locator('#enter').click();p.locator('#mc-approved-album img').wait_for();check(engine+' approved album',p.locator('#mc-approved-album img').count()==1)
    projection=ctx.new_page();projection.goto(url+'/projection.html');projection.locator('#mc-projection img').wait_for();check(engine+' separate projection',projection.locator('#mc-projection img').count()==1);projection.close()
 
    panel.locator('#mc-stage').select_option('after');p.reload();p.locator('#open').click();p.locator('#enter').click();check(engine+' thanks',p.locator('#mc-day').is_visible())
    panel.locator('#mc-stage').select_option('expired');p.reload();check(engine+' expiration',p.locator('#mc-expired-screen').is_visible() and not p.locator('#scene').is_visible())
+   editor=ctx.new_page();editor.goto(url+'/Editor_The_Olive_Estate_V1.06.html')
+   editor.locator('#preview').wait_for();frame=editor.frame_locator('#preview')
+   frame.locator('#invitation').wait_for(state='visible')
+   check(engine+' editor roots',frame.locator('#invitation').get_attribute('data-mode')=='roots')
+   editor.locator('#files').set_input_files({'name':'test.png','mimeType':'image/png','buffer':fixture.getvalue()})
+   editor.get_by_text('Descargar original',exact=True).wait_for();check(engine+' original retained',editor.get_by_text('Descargar original',exact=True).count()>0)
+   editor.locator('#empty').click();frame.locator('[data-mode=promise]').wait_for();check(engine+' editor no photos',frame.locator('#hero-host .main-photo').count()==0)
+   editor.locator('#files').set_input_files({'name':'test.png','mimeType':'image/png','buffer':fixture.getvalue()})
+   frame.locator('[data-mode=keepsake]').wait_for();check(engine+' low resolution keepsake',frame.locator('.keepsake-photo').count()==1)
+   editor.get_by_text('Descargar original',exact=True).wait_for()
+   editor.get_by_text('Tratamiento reversible',exact=True).locator('..').locator('select').last.select_option('mono')
+   frame.locator('.keepsake-photo[style*="grayscale"]').wait_for();check(engine+' reversible treatment',frame.locator('.keepsake-photo[style*="grayscale"]').count()==1)
+   editor.close()
    ctx.close();b.close()
   except Exception as e:
    errors.append(engine+': '+str(e)[:800])

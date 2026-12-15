@@ -45,3 +45,8 @@ Commit 89126125ca9e5515bce42df327e7a9b769b44975: GitHub Actions 49649693347, éx
 
 ## Hito 3: CORE experimental independiente
 Commit 89b39e7028ad656a87730024a40d04523a876f73: candidate-core/ con adaptadores del CORE común de After Midnight; registro de RSVP, grupos y plazas, mesas, cartas, cápsula, música, álbum moderado, proyección separada, agradecimiento y laboratorio. Se conserva la estructura original y no se modifica main. La variante del editor permite tratamientos CSS (sin transformar original) y descarga del original cargado durante la sesión. Las fuentes locales están bajo SIL OFL, con versiones 4.001 Cormorant Garamond y 3.710 Jost; disponibles pesos 400/700, no equivalen exactamente a las variantes solicitadas 500/600. Los CSS se cargan al entrar como antes; debe verificarse la fidelidad y el impacto de estas variantes, no se declara aprobación artística. CORE y fuentes siguen pendientes de QA y visual.
+
+## Resultado de verificación visual
+Artefacto 16929604086 de la ejecución 49649693347, capturas 390×844: Roots y Keepsake idénticas píxel a píxel; Promise 0,0781% de píxeles superan diferencia de 12 niveles, correspondiente visualmente al cambio de segundos de la cuenta atrás. Comparativa preservada. Es evidencia del candidato optimizado sin fuentes nuevas, no del CORE experimental.
+## CORE: resultados intermedios
+Ejecución 49650766705: Chromium y WebKit pasan 50 comprobaciones cada uno hasta el formulario de Polaroid, pero la persistencia de fotografía no pudo verificarse (timeout de 30 s). No aprobar fase 6. Se conserva el candidato optimizado 54/54 sin cambios y se añade diagnóstico de fotografía y nuevas pruebas de editor. No se asignan puntuaciones finales.
