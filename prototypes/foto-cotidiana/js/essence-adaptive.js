@@ -25,13 +25,13 @@
     const cite=document.querySelector('.story-letter cite');if(cite)cite.textContent=a;
     const projection=document.querySelector('#mc-projection>p');if(projection)projection.textContent=pair.toLocaleUpperCase()+' · 19.06.27';
     function labels(){
-      const en=document.documentElement.lang==='en';
+      const en=document.documentElement.lang==='en',val=document.documentElement.lang==='ca-ES-valencia';
       const letter=document.querySelector('.story-letter small'),reply=document.querySelector('#asistencia .folio span:last-child');
-      if(letter)letter.textContent=a.toLocaleUpperCase()+(en?' · TO ':' · PARA ')+b.toLocaleUpperCase();
-      if(reply)reply.textContent=(en?'For ':'Para ')+pair;
+      if(letter)letter.textContent=a.toLocaleUpperCase()+(en?' · TO ':val?' · PER A ':' · PARA ')+b.toLocaleUpperCase();
+      if(reply)reply.textContent=(en?'For ':val?'Per a ':'Para ')+pair;
     }
     labels();
-    document.querySelectorAll('[data-mel-lang]').forEach(button=>button.addEventListener('click',labels));
+    document.addEventListener('mel-language-change',labels);
     // Keep wide alternative initials inside the existing oval, without changing its artwork.
     for(const el of document.querySelectorAll('.essence-ornament .seal-initial')){
       if(el.getComputedTextLength()>37){el.setAttribute('textLength','37');el.setAttribute('lengthAdjust','spacingAndGlyphs');}
