@@ -1,0 +1,25 @@
+name: French Romance responsive asset experiment
+on:
+  push:
+    branches: [experiment/french-romance-mobile-assets-2026-12-15]
+    paths: ['.github/workflows/french-responsive-build.yml','tools/qa/build-french-mobile.py']
+permissions:
+  contents: write
+jobs:
+  derivatives:
+    if: github.ref == 'refs/heads/experiment/french-romance-mobile-assets-2026-12-15'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv /tmp/fr-assets
+          /tmp/fr-assets/bin/pip install Pillow==11.3.0
+          /tmp/fr-assets/bin/python tools/qa/build-french-mobile.py
+      - run: |
+          git add img/plantillas/french-romance/*-mobile-*.webp img/plantillas/french-romance/mobile-delivery-manifest.json
+          git diff --cached --name-only
+          git config user.name "MELTEINVITA QA"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generate verified responsive derivatives from original French Romance assets"
+          git push origin HEAD:refs/heads/experiment/french-romance-mobile-assets-2026-12-15
