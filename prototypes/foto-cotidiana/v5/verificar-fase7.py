@@ -34,10 +34,12 @@ try:
                 context=browser.new_context(viewport={"width":width,"height":844},reduced_motion="no-preference")
                 p=context.new_page();errors=[]
                 p.on("pageerror",lambda e: errors.append(str(e)))
+                p.add_init_script("""()=>{window.__phase7={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__phase7.lcp=e.startTime}).observe({type:"largest-contentful-paint",buffered:true})}catch{}try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__phase7.cls+=e.value}).observe({type:"layout-shift",buffered:true})}catch{}}""")
                 entry(p,mode)
                 # Record fixed observation window on a cold browser context, not a Lighthouse score.
                 p.wait_for_timeout(2000)
                 before=resources(p)
+                paint=p.evaluate("""()=>({fcp:performance.getEntriesByName("first-contentful-paint")[0]?.startTime??null,lcp:window.__phase7.lcp,cls:window.__phase7.cls})""")
                 env=audit(p,"#mail")
                 focus=[]
                 for _ in range(10):
@@ -58,17 +60,23 @@ try:
                 after=resources(p)
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(mode,width,"overflow")
                 assert not errors,(mode,width,errors)
-                record({"mode":mode,"width":width,"scenario":"normal","before":before,"after":after,"openingMs":elapsed,"openingResult":p.locator("#stage").get_attribute("data-result"),"focusAfterOpen":focused,"tabFocus":focus,"axeEnvelope":env,"axeInvitation":inv,"axeRSVP":rsvp})
+                assert not any(x["violations"] for x in (env,inv,rsvp)),(mode,width,"automated WCAG violations",env["violations"],inv["violations"],rsvp["violations"])
+                record({"mode":mode,"width":width,"scenario":"normal","paintBeforeOpen":paint,"before":before,"after":after,"openingMs":elapsed,"openingResult":p.locator("#stage").get_attribute("data-result"),"focusAfterOpen":focused,"tabFocus":focus,"axeEnvelope":env,"axeInvitation":inv,"axeRSVP":rsvp})
                 context.close()
-            for scenario in ("reduced","missing-frame"):
+            for scenario in ("reduced","missing-frame","slow-network"):
                 context=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce" if scenario=="reduced" else "no-preference")
                 p=context.new_page();errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
                 if scenario=="missing-frame": p.route("**/img/sobre/20.webp",lambda r:r.abort())
+                if scenario=="slow-network":
+                    cdp=context.new_cdp_session(p)
+                    cdp.send("Network.enable")
+                    cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":150,"downloadThroughput":200000,"uploadThroughput":75000,"connectionType":"cellular3g"})
                 entry(p,mode)
                 t=time.monotonic();p.locator("#open").click()
                 expect(p.locator("#mail")).not_to_be_visible(timeout=8000)
                 elapsed=round((time.monotonic()-t)*1000)
-                assert p.locator("#stage").get_attribute("data-result")!="animated",(mode,scenario)
+                if scenario!="slow-network": assert p.locator("#stage").get_attribute("data-result")!="animated",(mode,scenario)
+                assert elapsed<8000,(mode,scenario,"opening timeout",elapsed)
                 assert p.evaluate("()=>document.activeElement?.tagName")== "H1",(mode,scenario,"focus")
                 assert not errors,(mode,scenario,errors)
                 record({"mode":mode,"width":390,"scenario":scenario,"openingMs":elapsed,"result":p.locator("#stage").get_attribute("data-result")})
