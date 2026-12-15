@@ -29,6 +29,7 @@ const out='qa-french-delivery';
    await p.waitForTimeout(1000);
    await p.screenshot({path:out+'/'+variant+'-after.jpg',type:'jpeg',quality:90});
    item.heroReadyMs=Date.now()-t;
+   assert(item.photoAtOpen,'portrait was not ready at the first interior frame');
    item.finalBytes=await p.evaluate(()=>performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0));
    assert(item.ready.compressedText.some(r=>r.encoded<r.decoded/2),'server did not compress text');
   }catch(e){item.errors.push(e.message)}finally{await ctx.close()}
