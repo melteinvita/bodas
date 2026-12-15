@@ -14,9 +14,9 @@ Fecha: 2026-12-09. Alcance: prototipo local. No despliegue, no fusión, no cambi
 | 5 The Essence | SUPERADA Y VERIFICADA | 30 escenarios, 9 exportaciones PNG idénticas a vista previa y 10 pruebas de demo; siete aspectos artísticos ≥9; QA 49001879615 y 49002060909. |
 | 6 CORE | SUPERADA Y VERIFICADA | Alcance local: 39/39 bloques, WebKit álbum y cambio ES/EN; QA 49007223093, regresión 49007223073. VAL pendiente fase 8; integración central pendiente. |
 | 7 Optimización y accesibilidad | SUPERADA Y VERIFICADA | Reducción de transferencia 26,4/13,1/14,0%, QA 49550423816 y 49550423795. Alcance local; revisión manual compleja y alojamiento real pendientes. |
-| 8 Pruebas | SUPERADA Y VERIFICADA | 135 escenarios ES/EN/VAL, 39 CORE, tres motores y cuatro anchos; regresión anterior 49547877831 success. Regresión final 49550423714 pendiente. |
-| 9 Puntuación | EN REVISIÓN | Matriz de 19 criterios creada; estabilidad pendiente del último QA. No cerrar antes de verificar. |
-| 10 Cierre | INCOMPLETA | Aprobación, documentación y respaldo final pendientes. |
+| 8 Pruebas | SUPERADA Y VERIFICADA | 135 escenarios ES/EN/VAL, 39 CORE, tres motores y cuatro anchos; regresión anterior 49547877831 success. Regresión final 49550423714 success. |
+| 9 Puntuación | SUPERADA Y VERIFICADA | Matriz de 19 criterios: 57/57 valoraciones locales ≥9; cinco regresiones finales PASS. Objetivo artístico 9,5 pendiente. |
+| 10 Cierre | INCOMPLETA | Candidato, documentación, respaldo y demos preparados; pendiente aprobación explícita de Anderson y congelación definitiva. |
 ## Inventario verificado
 Raíz `prototypes/foto-cotidiana/`.
 | Composición | Entrada | bytes | blob |
@@ -32,7 +32,7 @@ Total 60715 bytes, reducción 99,30 % frente a V5 histórico (8626999 bytes). No
 ## Decisiones y límites
 Conservar estética original, papelería, postal, sobre, novios protagonistas. Tres composiciones de igual valor; fotos no obligatorias; originales y encuadres reversibles; elección manual. CORE común, 18 meses y mensajes al inicio; aniversario de cápsula solo hipótesis demo. Sin puntuaciones nuevas, sin excepciones autorizadas. No se ha modificado código de invitación. Sin acceso a pruebas físicas nuevas ni inspección visual en este bloque. No certificar backend, seguridad, sincronización ni producción.
 ## Siguiente acción exacta
-Fase 9: verificar regresión final 49550423714, completar estabilidad en matriz de 19 criterios y presentar a Anderson antes de congelación y respaldo definitivo.
+Fase 10: presentar las tres demos del candidato verificado a Anderson; solicitar aprobación artística y congelar únicamente tras confirmación expresa. No desplegar ni fusionar.
 
 ## Fase 2 — Evaluación visual V5.2 (2026-12-09)
 Recuperado ZIP original de CI, [artefacto 16278492557](https://github.com/melteinvita/bodas/actions/runs/48293678910/artifacts/16278492557): 27 PNG, tres composiciones, 320/390/1440 px, sobre/portada/RSVP. Inspección comparativa de portadas y RSVP móvil; sobre compartido observado. Capturas estáticas de CI, no una prueba nueva ni recorrido completo. Scroll de captura puede diferir entre composiciones.
@@ -163,3 +163,6 @@ Rama candidata independiente feature/foto-cotidiana-valenciano-phase8 desde 28bd
 
 ## 2026-12-15 — Fases 7 y 8 verificadas, candidato de cierre
 Fase 7: QA 49547680683 y regresiones 49547680973/49547680650 success, comparación directa de capturas a 390 px: portada Story y hero Moment/Essence idénticos píxel a píxel al original; diferencias únicamente en etiqueta de idioma en sobre/portadas. QA fase 8 candidato 49547877831 success (117 perfiles/recorridos y seis scripts de regresión). Candidato integrado c311e9324514b479c0930e5d93a69a4b894513ae: 250 claves VAL, corrección de tres grupos ARIA, fondo oscuro discreto en metadatos Story (7,65:1 teórico sobre fondo blanco), nombres personalizados en Story/Moment y límite de ancho PNG. Se preservan imágenes y sobre. QA 49550423836 success: 135/135; CORE 49550423875 success, 39/39; fase 7 49550423816 success, 27 escenarios, subrecursos a 390: 2.080.246 / 1.821.443 / 1.676.943 bytes (26,4/13,1/14,0% menos frente a baseline); normal animated, red lenta fallback 1,82–1,83s, FCP 80–144ms LCP 80–156ms CLS 0–0,0462 preapertura local. Revisión 49550423795 success: 27 perfiles y vídeo, 81 análisis axe sin violaciones detectadas, sin pendientes ARIA, contraste de imágenes requiere revisión manual; tres previews offline PASS. Capturas finales y nombres largos revisados. Regresión integrada 49550423714 in_progress/pendiente. Matriz individual: docs/FOTO-COTIDIANA-MATRIZ-19-CRITERIOS.md. Fases 7–8 verificadas en su alcance local; fase 9 abierta, 8/10, colección 20/70. Fase 10 requiere aprobación explícita; no desplegar ni fusionar. ZIP candidato artefacto 16885490906. VAL invitado verificado, panel demo ES, integración central y pruebas físicas pendientes.
+
+## 2026-12-15 — Fase 9 cerrada y preparación de fase 10
+Última regresión 49550423714 completed/success (artefacto 16885182082); los cinco workflows del candidato c311e9324514b479c0930e5d93a69a4b894513ae concluyeron success. Se verifica identidad de los 119 blobs del prototipo respecto a la revisión probada. Matriz consolidada: 57/57 valoraciones locales ≥9; medias mixtas Story 9.17, Moment 9.15, Essence 9.17, objetivo artístico 9,5 no alcanzado. ZIP de revisión artefacto 16885490906 comprobado íntegro, tres HTML y servidor-local. Entrega documentada en docs/FOTO-COTIDIANA-ENTREGA-CANDIDATO.md. Fases 1–9 verificadas, 9/10; colección 21/70. Fase 10 preparada pero incompleta hasta aprobación explícita. No se modifica producto ni producción; no congelación sin aprobación.
