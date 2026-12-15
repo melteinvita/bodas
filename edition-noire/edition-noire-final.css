@@ -86,3 +86,6 @@ html[data-long-names=true] [data-names]{overflow-wrap:anywhere;max-width:100%;wo
 
 /* Ensure off-screen album images have a layout box before decode (Firefox/WebKit). */
 .mc-polaroid img{min-height:1px;max-width:100%;object-fit:contain}
+
+/* Avoid layout shifts behind the closed edition while styles, fonts and scripts arrive. */
+body.locked #content{visibility:hidden}
