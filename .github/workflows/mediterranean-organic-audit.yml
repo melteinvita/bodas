@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps chromium firefox webkit
       - name: Verify unchanged original and rebuild candidate
         run: |
           cd mediterranean-organic
@@ -28,6 +28,9 @@ jobs:
           PY
           python audit/build_candidate.py . /tmp/olive-rebuild
           diff -qr candidate /tmp/olive-rebuild
+          cp -a /tmp/olive-rebuild /tmp/olive-core-rebuild
+          python audit/integrate_core.py /tmp/olive-core-rebuild audit/reference-core
+          diff -qr candidate-core /tmp/olive-core-rebuild
       - name: Browser QA baseline and candidate
         run: |
           cd mediterranean-organic
@@ -37,6 +40,12 @@ jobs:
           sleep 2
           python audit/qa.py . 8765 /tmp/olive-results/baseline.json
           python audit/qa.py candidate 8766 /tmp/olive-results/candidate.json
+      - name: CORE laboratory across three browsers
+        run: |
+          cd mediterranean-organic
+          python -m http.server 8767 -d candidate-core > /tmp/olive-core.log 2>&1 &
+          sleep 2
+          python audit/qa_core.py http://127.0.0.1:8767 /tmp/olive-results/core.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
