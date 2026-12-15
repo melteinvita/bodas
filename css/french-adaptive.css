@@ -260,3 +260,8 @@ body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-sta
   content-visibility:hidden;contain-intrinsic-size:auto 100vh;min-height:100vh;
  }
 }
+
+/* Measured texture contrast: the original RSVP label dipped to 4.40:1
+   on a dark paper fibre. Use an existing deeper rose-ink tone. */
+body.theme-french-romance[data-fr-composition] #rsvp-form label:not(.consent-label){color:#67443e}
+body.theme-french-romance[data-fr-composition] #rsvp-form input::placeholder{color:#6e5147;opacity:1}
