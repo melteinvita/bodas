@@ -64,9 +64,24 @@ function applyPhoto(img,d,src,slot){
  img.style.objectFit=o.fit;
  img.dataset.treatment=o.treatment;
 }
+const practical={
+es:{eyebrow:'¡NOS CASAMOS!',dress:'Cóctel Elegante (Se ruega reservar el color blanco para la novia)',transport:'Habrá servicio de autobuses desde el centro de Elche a las 11:45h y regreso a las 02:00h.',gift:'Vuestra presencia es nuestro mejor regalo. Si además queréis tener un detalle con nosotros para nuestra luna de miel:',deadline:'15 de mayo de 2027',events:[['Ceremonia','Jardines de la Finca'],['Cóctel de Bienvenida','Terraza de los Olivos'],['Banquete','Salón Acristalado'],['Gran Fiesta','Zona Chill & Dance']],open:'Abrir la invitación',music:'Activar o pausar la música',language:'Idioma de la invitación'},
+val:{eyebrow:'ENS CASEM!',dress:'Còctel elegant (Es prega reservar el color blanc per a la nóvia)',transport:'Hi haurà servei d’autobusos des del centre d’Elx a les 11:45 h i tornada a les 02:00 h.',gift:'La vostra presència és el nostre millor regal. Si a més voleu tindre un detall amb nosaltres per a la lluna de mel:',deadline:'15 de maig de 2027',events:[['Cerimònia','Jardins de la finca'],['Còctel de benvinguda','Terrassa de les Oliveres'],['Banquet','Saló de vidre'],['Gran festa','Zona Chill & Dance']],open:'Obrir la invitació',music:'Activar o pausar la música',language:'Idioma de la invitació'},
+en:{eyebrow:'WE ARE GETTING MARRIED!',dress:'Elegant cocktail attire (Please reserve white for the bride)',transport:'Buses will leave central Elche at 11:45 am and return at 2:00 am.',gift:'Your presence is our greatest gift. If you would also like to contribute to our honeymoon:',deadline:'15 May 2027',events:[['Ceremony','Estate gardens'],['Welcome reception','Olive terrace'],['Wedding banquet','Glass hall'],['Celebration','Chill & Dance area']],open:'Open the invitation',music:'Play or pause music',language:'Invitation language'}
+};
 function translate(){
  if(!data)return;
  const l=labels[lang]||labels.es;
+ const p=practical[lang]||practical.es;
+ el('wax-seal')?.setAttribute('aria-label',p.open);
+ el('music-toggle')?.setAttribute('aria-label',p.music);
+ el('music-toggle')?.setAttribute('title',p.music);
+ el('lang-switcher')?.setAttribute('aria-label',p.language);
+ document.querySelectorAll('#gallery-grid img').forEach((img,i)=>{img.alt=l.photo+' '+(i+1)});
+ if(data.frenchDemo){
+   for(const [id,value] of [['env-eyebrow',p.eyebrow],['eyebrow',p.eyebrow],['dress-code',p.dress],['transport-info',p.transport],['gift-message',p.gift],['rsvp-deadline',p.deadline]]){const n=el(id);if(n)n.textContent=value}
+   document.querySelectorAll('#timeline-list .timeline-item').forEach((n,i)=>{const copy=p.events[i];if(copy){n.querySelector('.timeline-title').textContent=copy[0];n.querySelector('.timeline-place').textContent=copy[1]}});
+ }
  const sender=el('fr-envelope-sender');if(sender)sender.textContent=[data.n1,data.n2].filter(Boolean).join(' & ');
  const cta=el('fr-rsvp-link');if(cta)cta.textContent=l.rsvp;
  const e=editorial[lang]||editorial.es;
