@@ -26,7 +26,7 @@ const out='qa-french-quality';
  item.axeInvitation=await axe();
  await check('localized-guest-controls',async()=>{
  const expected={es:['Confirmar asistencia','Guardar petición','Sellar mis palabras'],en:['Confirm attendance','Save request','Seal my words'],val:['Confirmar assistència','Guardar petició','Segellar les meues paraules']}[lang];
- assert.equal(await p.locator('#fr-rsvp-link').innerText(),expected[0]);assert.equal(await p.locator('#env-eyebrow').innerText(),({es:'¡NOS CASAMOS!',en:'WE ARE GETTING MARRIED!',val:'ENS CASEM!'})[lang]);assert.equal(await p.locator('.timeline-title').first().innerText(),({es:'Ceremonia',en:'Ceremony',val:'Cerimònia'})[lang]);
+ assert.equal(await p.locator('#fr-rsvp-link').innerText(),expected[0]);assert.equal(await p.locator('#env-eyebrow').textContent(),({es:'¡NOS CASAMOS!',en:'WE ARE GETTING MARRIED!',val:'ENS CASEM!'})[lang]);assert.equal(await p.locator('.timeline-title').first().innerText(),({es:'Ceremonia',en:'Ceremony',val:'Cerimònia'})[lang]);
  assert(await p.getByRole('button',{name:expected[1],exact:true}).isVisible());
  assert(await p.getByRole('button',{name:expected[2],exact:true}).isVisible());
  const labels=await p.evaluate(()=>Array.from(document.querySelectorAll('#rsvp-form input:not([type=hidden]),#rsvp-form select,#mel-core-demo input,#mel-core-demo textarea')).filter(n=>n.getClientRects().length&&n.offsetWidth&&n.getAttribute('tabindex')!=='-1').map(n=>({id:n.id,label:n.getAttribute('aria-label')||n.labels?.[0]?.textContent?.trim()||''})));assert(labels.every(x=>x.label),JSON.stringify(labels));
