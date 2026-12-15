@@ -36,6 +36,30 @@ const out='qa-french-contrast';
   if(variant==='souvenir')await sample('note','#fr-note');if(variant==='promesses')await sample('vow','#fr-vow');
   await ctx.close();
  }
+ // Capture real motion separately from reduced-motion accessibility profiles.
+ for(const variant of ['galerie','souvenir','promesses']){
+  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,reducedMotion:'no-preference'});
+  const p=await ctx.newPage();
+  await p.goto('http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1');
+  await p.locator('#wax-seal').waitFor();await p.evaluate(()=>document.fonts.ready);
+  await p.locator('.fr-cookie-compact .primary').click().catch(()=>{});
+  await p.screenshot({path:out+'/'+variant+'-motion-0.jpg',type:'jpeg',quality:90});
+  const t=Date.now();await p.locator('#wax-seal').click();
+  const frames=[];
+  for(const ms of [220,550,900,1200]){
+   await p.waitForTimeout(Math.max(0,ms-(Date.now()-t)));
+   const state=await p.evaluate(()=>({flap:getComputedStyle(document.querySelector('.envelope-flap')).transform,letter:getComputedStyle(document.querySelector('.envelope-letter')).transform,overlay:getComputedStyle(document.querySelector('#envelope-overlay')).opacity,inert:document.querySelector('#invite-shell').inert}));
+   frames.push({ms:Date.now()-t,...state});
+   await p.screenshot({path:out+'/'+variant+'-motion-'+ms+'.jpg',type:'jpeg',quality:90});
+  }
+  await p.waitForFunction(()=>!document.querySelector('#invite-shell').inert);
+  assert(await p.locator('#hero h1').evaluate(n=>n===document.activeElement));
+  await p.screenshot({path:out+'/'+variant+'-motion-open.jpg',type:'jpeg',quality:90});
+  assert(frames.some(f=>f.inert),'no protected transition captured');
+  assert(new Set(frames.map(f=>f.flap+'|'+f.letter)).size>1,'no transform evolution captured');
+  report.push({variant,key:'opening-motion',frames,unlocked:true});
+  await ctx.close();
+ }
  // Visual equivalence: full canonical stylesheet and generated subset, same route and data.
  for(const variant of ['galerie','souvenir','promesses']){
   for(const width of [320,390,1440]){
