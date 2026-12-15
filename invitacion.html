@@ -18,7 +18,7 @@
     // The known French demo can prioritize the original envelope assets before
     // styles and scripts finish loading. Other templates remain unchanged.
     if (new URLSearchParams(location.search).get('demo') === 'french-romance') {
-      for (const name of ['fr-envelope-rose.webp','fr-paper-texture.webp','fr-wax-seal-rose.webp','fr-letter-paper.webp']) {
+      for (const name of ['fr-envelope-rose.webp','fr-paper-texture.webp','fr-wax-seal-rose.webp']) {
         const link=document.createElement('link');
         link.rel='preload';link.as='image';link.href='img/plantillas/french-romance/'+name;
         link.fetchPriority=name==='fr-envelope-rose.webp'?'high':'auto';document.head.append(link);

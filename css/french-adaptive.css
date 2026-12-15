@@ -242,7 +242,8 @@ body.theme-french-romance[data-fr-composition] .info-card p{font-size:18px;line-
 body.theme-french-romance[data-fr-composition] #sec-rsvp .section-text{line-height:1.55}
 @media(max-width:390px){body.theme-french-romance[data-fr-composition] #sec-story{padding-inline:10%}body.theme-french-romance[data-fr-composition] #sec-gallery.fr-story-inset{padding-inline:3%}}
 
-/* Envelope-first delivery: defer interior CSS background requests while the
-   envelope is closed; restore the entire approved layout as opening begins.
-   No asset, layout, animation duration or color is changed. */
-body.theme-french-romance.envelope-locked:has(#envelope-stage:not(.opening)) #invite-shell{display:none}
+/* Keep body and hero geometry intact. Only defer decorative backgrounds
+   below the fold; restore on seal activation, or on skipping the envelope. */
+body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) :is(#sec-location,#sec-story){background-image:none}
+body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-stage:not(.opening)) #sec-story::after{background-image:none}
+
