@@ -1,0 +1,39 @@
+name: Edition Noire opening and calendar extras
+on:
+  push:
+    branches: [audit/edition-noire-cierre-profesional]
+    paths: ['edition-noire/**', 'tools/qa/edition-noire-extras.cjs', '.github/workflows/edition-noire-extras.yml']
+permissions:
+  contents: read
+concurrency:
+  group: edition-noire-extras-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 8147 --bind 127.0.0.1 >/tmp/edition-noire.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8147/edition-noire/photographic.html >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - run: node --check tools/qa/edition-noire-extras.cjs && node tools/qa/edition-noire-extras.cjs
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: noire-extras-${{ matrix.engine }}
+          path: qa-noire-extras-${{ matrix.engine }}/
+          retention-days: 30
