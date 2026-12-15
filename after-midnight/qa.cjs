@@ -1,4 +1,5 @@
 const pw=require('playwright'),fs=require('fs'),assert=require('node:assert/strict')
+require('./standalone.cjs')
 const results=[],base='http://127.0.0.1:8080/',dir='evidence/'
 fs.mkdirSync(dir,{recursive:true})
 async function test(id,fn){
@@ -70,7 +71,17 @@ console.log('EQUAL',v,screens[0].equals(screens[1]))
 await check('slow',async()=>{
 await vis.route('**/assets/*',async r=>{await new Promise(ok=>setTimeout(ok,350));await r.continue()})
 await vis.goto(base+'portrait.html',{waitUntil:'domcontentloaded'});await vis.click('#openText');await vis.waitForFunction(()=>document.querySelector('#pic1').naturalWidth>0)
-await vis.unrouteAll({behavior:'wait'});await vis.route('**/art-9.webp',r=>r.abort());await vis.goto(base+'memory.html?skip=1');await vis.waitForSelector('body.typographic');assert(!await vis.isVisible('#first'))
+await vis.unrouteAll({behavior:'wait'});const broken=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
+let blocked=0
+await broken.route('**/art-9.webp',r=>{blocked++;return r.abort()});await broken.goto(base+'memory.html?skip=1');await broken.waitForTimeout(500)
+console.log('FALLBACK',blocked,await broken.evaluate(()=>[document.body.className,document.querySelector('#pic1').naturalWidth]))
+assert(blocked>0);await broken.waitForSelector('body.typographic',{timeout:3000});assert(!await broken.isVisible('#first'));await broken.close()
+})
+for(const v of ['portrait','memory','vow','editor'])await check('standalone-'+v,async()=>{
+await vis.goto(require('node:url').pathToFileURL(process.cwd()+'/standalone/'+v+'.html').href)
+if(v!=='editor')await vis.click('#open');await vis.waitForSelector('#title')
+assert.equal(await vis.textContent('#n1'),'Elena')
+assert(await vis.evaluate(()=>document.querySelector('.closed-img').naturalWidth>0))
 })
 await vis.close()
 if(process.env.GITHUB_SHA){
@@ -78,7 +89,7 @@ const remote='https://raw.githack.com/melteinvita/bodas/'+process.env.GITHUB_SHA
 await Promise.all(['portrait','memory','vow'].map(async v=>{
 const page=await browser.newPage({reducedMotion:'reduce'});page.setDefaultTimeout(9000)
 try{const bad=[];page.on('pageerror',err=>bad.push(err.message));page.on('response',r=>{if(r.status()>=400)bad.push(r.status())})
-const response=await page.goto(remote+v+'.html',{timeout:22000});await page.click('#open');await page.waitForSelector('#title')
+const response=await page.goto(remote+v+'.html',{timeout:22000});console.log('HOST',v,response.status(),await page.title(),bad);await page.click('#open');await page.waitForSelector('#title')
 console.log('REMOTE',v,response.status(),await page.evaluate(()=>[document.body.className,document.querySelector('#n1').textContent,!!window.MelCoreEvent,document.querySelector('.closed-img').naturalWidth]),bad)
 }catch(e){console.log('REMOTE',v,e.message.slice(0,115))}finally{await page.close()}
 }))

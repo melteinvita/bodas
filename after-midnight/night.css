@@ -37,4 +37,4 @@ html:has(#intro:not([hidden])){overflow:hidden}.night-heading p{max-width:48ch}
 
 .intimate #first .photo-mount{max-width:calc(var(--print-width,540px) + 2 * clamp(24px,5vw,56px));margin-inline:auto}.intimate #pic1,.intimate #extraPhotos img{width:min(100%,var(--native-width,100%));margin:auto;display:block}.intimate #extraPhotos img{object-fit:contain;aspect-ratio:auto;max-height:420px}.intimate #extraPhotos figure{align-self:center}.intimate #extraPhotos figure:only-child{grid-column:1/-1;max-width:440px;margin:auto}
 
-.vow-caption{overflow-wrap:anywhere;max-width:85%}
+.vow-caption{overflow-wrap:anywhere}
