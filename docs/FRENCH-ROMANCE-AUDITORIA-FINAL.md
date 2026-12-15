@@ -1,21 +1,20 @@
 # French Romance — Lettres d’Amour: auditoría profesional
-Fecha de corte: 15/12/2026. **Candidato de cierre, no aprobado definitivamente.**
+Fecha de corte: 15/12/2026. **Auditoría técnica y evaluación independiente completadas en alcance de prototipo. Candidato pendiente de aprobación visual definitiva.**
 Versión de partida V3.09, respaldo intacto `backup/french-romance-v3.09-2026-12-09`, SHA 913a5cc90612f1f4809b3a02b94f830481555d6b. Rama de auditoría: audit/french-romance-cierre-profesional. Código candidato ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e; las modificaciones posteriores de documentación no cambian el producto. No se asigna número de versión definitivo. No se ha desplegado ni fusionado.
 ## Diez fases — estado vigente
-Base funcional y visual verificada: e4ee744a4310bb25245318351fde23b62bf16da1 (producto idéntico en 80edf88 y 30571db, cambios posteriores de QA). Candidato móvil ce0ea4d: entrega comprimida, calidad, Chromium y evidencia visual verificados; Firefox bloqueado por instalación del runner y WebKit pendiente en la última comprobación. No hereda automáticamente la aprobación de la base.
+Candidato probado: `ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e`. Las verificaciones de este candidato han concluido en los tres motores; se aplica el mínimo individual de 9 al alcance ensayado. No se declaran producción ni aprobación de Anderson.
 | Fase | Estado | Evidencia y límite |
 |---|---|---|
 | 1 Recuperación | SUPERADA | Origen y respaldo íntegros, histórico recuperado. |
-| 2 Dirección artística | SUPERADA EN ALCANCE APROBADO | Recursos y composición conservados; valoración subjetiva todavía por debajo de meta 9,5. |
-| 3 La Galerie | SUPERADA EN QA DE BASE | Fotografías, nombres extremos, adaptabilidad y galería narrativa verificadas. |
-| 4 Le Souvenir | SUPERADA EN QA DE BASE | Una/pocas fotos, dedicatoria, encuadre y tratamientos reversibles. |
-| 5 Les Promesses | SUPERADA EN QA DE BASE | Carta, monograma, firma y ausencia de marco fotográfico; originales preservados. |
-| 6 CORE | SUPERADA EN ALCANCE LOCAL EJERCITADO | RSVP, acompañantes, mesas, música, cartas, álbum WebKit, moderación, proyección, postal, estados y aislamiento local; no backend real. |
-| 7 Rendimiento y accesibilidad | INCOMPLETA | Candidato: 35/35 muestras, 36/36 calidad, LCP lento 3,732–3,800 s (raw) y 3,700–3,716 s (gzip); primera portada lista 3/3 con apertura temprana. Nota técnica provisional 9,0 en alcance de prototipo, condicionada a cierre de compatibilidad. |
-| 8 Compatibilidad | SUPERADA EN BASE AUTOMATIZADA | Base: tres motores, 36 perfiles, 399 comprobaciones. Candidato: Chromium 121/121; Firefox no ejecutado por HTTP 403 en repositorio de paquetes del runner; WebKit todavía pendiente al corte. No teléfonos físicos. |
-| 9 Puntuación | REALIZADA, UMBRAL NO SUPERADO | Matriz de base: 54/57 ≥9. Las tres notas de rendimiento se reevalúan provisionalmente a 9,0 con la evidencia nueva (57/57 provisional); no son puntuaciones finales del candidato hasta verificar los motores restantes. No declarar cierre. |
-| 10 Cierre | BLOQUEADA | Exige notas ≥9, decisión de versión y conformidad visual definitiva. Respaldos provisionales independientes, no respaldo final aprobado. |
-
+| 2 Dirección artística | SUPERADA EN ALCANCE APROBADO | Recursos originales conservados y equivalencia visual comprobada. Objetivo artístico 9,5 no alcanzado en valoración independiente. |
+| 3 La Galerie | SUPERADA | Portada, galería narrativa, nombres largos, variantes de foto y fallback verificados. |
+| 4 Le Souvenir | SUPERADA | Una/pocas fotos, dedicatoria, encuadre y tratamientos reversibles. |
+| 5 Les Promesses | SUPERADA | Carta, monograma, firma, ausencia de marcos vacíos y originales preservados. |
+| 6 CORE | SUPERADA EN ALCANCE LOCAL EJERCITADO | RSVP, acompañantes, mesas, música, cartas, álbum, moderación, proyección, postal, estados y aislamiento local; no backend real. |
+| 7 Rendimiento y accesibilidad | SUPERADA EN ALCANCE DE PROTOTIPO | 35/35 muestras de contraste, 36/36 checks calidad, LCP lento 3,732–3,800 s raw, 3,700–3,716 s gzip, 3/3 portadas listas en apertura temprana; nota 9,0, no certificación Web Vitals o WCAG completa. |
+| 8 Compatibilidad | SUPERADA EN ALCANCE AUTOMATIZADO | 363/363 comprobaciones en tres motores y 36/36 calidad. 18 escaneos axe sin violaciones reportadas. Pruebas físicas no realizadas. |
+| 9 Puntuación | MÍNIMO INDIVIDUAL SUPERADO | 57/57 valoraciones ≥9, matriz del candidato al final. Meta artística 9,5 no alcanzada; no rediseñar sin autorización. |
+| 10 Cierre | CANDIDATO RESPALDADO; APROBACIÓN VISUAL PENDIENTE | Respaldo independiente verificado. Solo queda conformidad visual explícita y congelación definitiva. No desplegar ni fusionar. |
 
 ## Identidad y arquitectura
 La Galerie (2+ fotos), Le Souvenir (una o pocas), Les Promesses (sin fotos). Sobre rosa, textura papel, sello, tipografía editorial, carta, decoración y navegación compartidas; sin sustituir ni rediseñar recursos aprobados. Motor compartido `invitacion.html`, CSS `css/french-lettres.css`, `css/french-adaptive.css`, adaptación `js/french-adaptive.js`, CORE local `js/core-demo.js`, `js/core-demo-event.js`, `js/core-demo-panel.js`, `js/core-policy.js`. Panel y proyección de demostración locales. Inventario verificado: 10 recursos WebP de papelería y decoración y dos retratos demo en img/plantillas/french-romance; tipografías locales WOFF2. No imágenes embebidas nuevas ni cambios CSS. CORE comercial, autenticación, sincronización entre dispositivos, cifrado real, pagos y producción fuera del alcance. Se conserva política vigente de la rama; propuestas futuras de duración y mensajes no se implementan sin aprobación de CORE.
@@ -101,3 +100,37 @@ Run 49583198441, candidato 20e3959: raw lento LCP 3,676/3,768/3,716 s, normal 11
 - [49584094625](https://github.com/melteinvita/bodas/actions/runs/49584094625), visual success, artefacto 16901821866 descargado y analizado: 35/35 muestras válidas de contraste; 18/18 pares CSS equivalentes visualmente (17 idénticos, uno MAE 0,00003/255); 12 comparaciones originales/derivados, MAE sobre 0,33464–0,44432 y portada 0,02687–0,04282. Capturas actuales de las tres portadas inspeccionadas. Se conservan 12/12 recursos originales por hash.
 - [49584094603](https://github.com/melteinvita/bodas/actions/runs/49584094603), Chromium 121/121, 12 perfiles sin errores. Firefox falló antes de instalar navegador por HTTP 403 de packages.microsoft.com; intento de relanzamiento rechazado mientras el workflow seguía activo. WebKit aún activo al corte. No se clasifica como defecto de invitación ni se contabiliza como PASS.
 - Reevaluación provisional del criterio 17 (rendimiento): 9,0/9,0/9,0 en alcance de prototipo, por primera superficie visible <4 s bajo estrés, <0,5 s normal, CLS <0,1 y primera portada sin marcos vacíos. Es juicio de calidad del prototipo, no certificación Core Web Vitals: los LCP de estrés están por encima del umbral bueno de 2,5 s y la carga completa es más larga. Requiere verificación en alojamiento y repetir compatibilidad completa. No se cambia artificialmente la nota artística global (~9,2, meta 9,5). No se declara aprobado ni se crea respaldo final sin conformidad visual.
+
+## Cierre de QA — 15/12/2026
+El candidato ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e ha superado los tres motores. El fallo previo de instalación de Firefox (HTTP 403 del repositorio de paquetes del runner) se resolvió relanzando únicamente el job fallido; el nuevo job 152690981513 termina success. Artefacto Firefox 16903820022, informe de log inspeccionado: 12 perfiles, 121/121 comprobaciones, cero errores JS o recursos inesperados. Artefactos Chromium 16900718250 y WebKit 16901943692 descargados, informes JSON comprobados: 121/121 cada uno, sin errores. Calidad 16902202221: 36/36, 18 escaneos sin violaciones axe reportadas. Total de ejecución vigente 399/399 comprobaciones (no se suman ejecuciones anteriores). Evidencia visual 16901821866, entrega comprimida 16901766760. No se ha modificado el código después del candidato. Las notas del candidato consideran las nuevas capturas, comparativas de fidelidad, pruebas actuales y la protección de apertura lenta. 
+Respaldo independiente `backup/french-romance-candidato-cierre-2026-12-15` creado y verificado, SHA exacto ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e. Respaldo histórico `backup/french-romance-v3.09-2026-12-09` verificado intacto en 913a5cc90612f1f4809b3a02b94f830481555d6b. No nombrar final aprobada ni modificar main. 
+## Matriz definitiva de auditoría del candidato ce0ea4d (19 × 3)
+Las notas artísticas son juicio profesional sobre capturas reales, no métricas certificadas ni opinión del cliente. Las técnicas reflejan el alcance del prototipo ensayado; no se puntúan como producción, teléfonos físicos o cumplimiento WCAG completo. La escala exige 9 en cada celda; una nota 8,x bloquea el cierre. No se premia el número de fotos.
+| Criterio | Galerie | Souvenir | Promesses | Fundamento |
+|---|---:|---:|---:|---|
+| Primera impresión | 9,1 | 9,1 | 9,1 | Sobre rosa con lacre botánico, textura y remitente; aviso técnico resta algo de pureza. |
+| Experiencia apertura | 9,1 | 9,1 | 9,1 | Secuencia real sello/solapa/carta/fundido, foco al h1, alternativa y reducción de movimiento. |
+| Identidad artística | 9,2 | 9,2 | 9,2 | Correspondencia romántica, papel y lacre comunes, preservación del original. |
+| Originalidad | 9,1 | 9,2 | 9,2 | Recuerdos integrados, postal con nota y monograma epistolar, no simples variantes vacías. |
+| Protagonismo de novios | 9,2 | 9,1 | 9,2 | Nombres jerárquicos; foto, recuerdo o carta según composición. |
+| Composición visual | 9,2 | 9,1 | 9,2 | Portada diferenciada, ritmo y CTA; nombres largos conservan jerarquía. |
+| Tipografía | 9,1 | 9,1 | 9,1 | Cormorant editorial, jerarquía y peso legible; pruebas de nombres extremos. |
+| Paleta cromática | 9,2 | 9,2 | 9,2 | Marfil, rosa y tinta profunda, contraste medido y corrección localizada. |
+| Emoción | 9,3 | 9,2 | 9,3 | Historia fotográfica, dedicatoria junto al recuerdo, carta y firma; ninguna inferior por ausencia de fotos. |
+| Animaciones | 9,0 | 9,0 | 9,0 | Frames reales, evolución de transformaciones y fundido; breve solapamiento visual de carta/remitente, no vídeo físico. |
+| Legibilidad móvil | 9,2 | 9,2 | 9,2 | 320/390 px, nombres largos, textos de 16–17 px en formulario, contraste de muestras. |
+| Navegación | 9,0 | 9,0 | 9,0 | CTA directo, calendario, controles de idioma, foco y enlaces verificados. |
+| Confirmación asistencia | 9,2 | 9,2 | 9,2 | Sí/no, edición, recarga, plazas, menús y alergias individuales; persistencia local. |
+| Adaptabilidad fotográfica | 9,2 | 9,2 | 9,1 | Vertical/horizontal/cuadrada/pequeña, fallback, restauración de originales, no marco vacío. Imágenes sintéticas no certifican todas las fotos de clientes. |
+| Personalización | 9,1 | 9,1 | 9,1 | Editor, encuadre, tratamientos reversibles, carta, nombres largos, dedicatoria y monograma; no backend. |
+| Compatibilidad CORE | 9,0 | 9,0 | 9,0 | Flujos locales verificados en tres motores, álbum corregido; no seguridad ni sincronización comercial. |
+| Rendimiento | 9,0 | 9,0 | 9,0 | LCP raw lento 3,800/3,732/3,772 s; normal 100/112/104 ms; CLS ≤0,000731. Gzip LCP 3,704/3,700/3,716 s. Primera portada lista 3/3 en apertura temprana. Juicio en alcance de prototipo; no cumple el umbral bueno de 2,5 s en estrés. |
+| Accesibilidad | 9,0 | 9,0 | 9,0 | 18 escaneos axe sin violaciones reportadas; 35/35 muestras de contraste, teclado y movimiento reducido. No certificación WCAG completa. |
+| Estabilidad | 9,2 | 9,2 | 9,2 | 121/121 comprobaciones por motor + 36/36 calidad y cero fallos JS/recursos inesperados en alcance. |
+**57/57 ≥9; 0 valoraciones inferiores a 9.** Objetivo artístico 9,5 no alcanzado en valoración independiente; no rediseñar estética aprobada para subir décimas sin justificación. Preferencia por Galerie si la pareja desea narración fotográfica; Souvenir si prefiere un recuerdo íntimo; Promesses si prima el mensaje y el monograma. Ninguna debe tratarse como versión económica o inferior.
+
+
+### Resultado y límites de aceptación
+El criterio individual mínimo 9,0 se satisface en el alcance profesional del prototipo automatizado. La nota de rendimiento 9,0 se basa en experiencia del sobre, estabilidad visual, protección de la primera portada y escenario de laboratorio normal y lento, no en un certificado de rendimiento de producción. En estrés sigue superando el umbral bueno de LCP 2,5 s; tiempo de preparación total de papelería y retrato puede llegar a ~6,3 s y descarga completa raw a ~10,7 s. Si la foto tarda, el fundido espera y puede aplicar fallback conservador sin borrar originales. No se ha medido alojamiento, móviles físicos ni conformidad WCAG completa. 
+La meta artística 9,5 permanece como aspiración; no se han inventado notas ni se reconstruye una dirección artística previamente aprobada para subir décimas. Desde la perspectiva de compra, las tres tienen una propuesta defendible: Galerie para parejas que quieren mostrar recuerdos, Souvenir para una única fotografía significativa, Promesses para parejas que desean que la carta y los nombres sean protagonistas. No hay jerarquía comercial por número de fotos. 
+Queda exclusivamente la decisión visual final de Anderson para congelar el candidato y registrar respaldo definitivo como aprobado. No hay preview alojado verificado; el procedimiento reproducible local se conserva. Acceso a capturas y resultados desde los artefactos de las ejecuciones, no confundir GitHub HTML con preview. No hay excepción formal autorizada ni despliegue. 
