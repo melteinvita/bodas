@@ -145,7 +145,13 @@ function render(d,language){
    applyPhoto(img,d,photos[0],d.frenchViewSlots?.[0]);
    img.addEventListener('error',()=>{if(!img.isConnected)return;bg.hidden=true;gallery.hidden=true;gallery.querySelector('#gallery-grid')?.replaceChildren();body.classList.remove('has-hero-photo');body.dataset.frComposition='promesses';translate();},{once:true});
    img.addEventListener('load',()=>{if(img.naturalWidth<500||img.naturalHeight<500)bg.classList.add('fr-small-source');bg.dataset.orientation=img.naturalWidth/img.naturalHeight>1.15?'landscape':img.naturalWidth/img.naturalHeight<.88?'portrait':'square';},{once:true});
-   img.src=photos[0];bg.appendChild(img);
+   bg.appendChild(img);
+   const startPhoto=()=>{if(img.isConnected&&!img.getAttribute('src')){img.fetchPriority='high';img.src=photos[0];}};
+   if(d.frenchDemo&&document.documentElement.classList.contains('fr-envelope-loading')&&window.FrenchEnvelopeArtworkReady){
+     window.FrenchEnvelopeArtworkReady.then(startPhoto);
+     el('wax-seal')?.addEventListener('click',startPhoto,{once:true});
+     el('env-skip')?.addEventListener('click',startPhoto,{once:true});
+   }else startPhoto();
  }
  gallery.hidden=!(d.sections&&d.sections.gallery)||photos.length<2;
  const galleryTitle=gallery.querySelector('h2');if(galleryTitle)galleryTitle.removeAttribute('data-i18n');

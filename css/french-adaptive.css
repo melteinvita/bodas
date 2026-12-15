@@ -265,3 +265,23 @@ body.theme-french-romance[data-fr-composition].envelope-locked:has(#envelope-sta
    on a dark paper fibre. Use an existing deeper rose-ink tone. */
 body.theme-french-romance[data-fr-composition] #rsvp-form label:not(.consent-label){color:#67443e}
 body.theme-french-romance[data-fr-composition] #rsvp-form input::placeholder{color:#6e5147;opacity:1}
+
+/* Responsive derivatives preserve approved originals and exceed the physical
+   display width on the selected mobile profiles. Full resolution elsewhere. */
+@media(max-width:430px) and (max-resolution:2dppx){
+ html.fr-mobile-delivery body.theme-french-romance{
+  --envelope:url("../img/plantillas/french-romance/fr-envelope-rose-mobile-840.webp");
+  --seal:url("../img/plantillas/french-romance/fr-wax-seal-rose-mobile-240.webp");
+ }
+ html.fr-mobile-delivery body.theme-french-romance #hero .hero-content::before{
+  background-image:url("../img/plantillas/french-romance/fr-dried-flowers-mobile-420.webp");
+ }
+}
+@media(max-width:390px) and (max-resolution:2dppx){
+ html.fr-mobile-delivery body.theme-french-romance{
+  --envelope:url("../img/plantillas/french-romance/fr-envelope-rose-mobile-768.webp");
+ }
+}
+/* The closed flap conceals the letter. Avoid competing with the envelope image
+   until it is decoded; any user activation restores the letter immediately. */
+html.fr-envelope-loading body.theme-french-romance.envelope-locked:has(#envelope-stage:not(.opening)) #envelope-overlay .envelope-letter{background-image:none}

@@ -21,17 +21,24 @@
       // Reserve the main's geometry but defer its expensive descendants until
       // the actual envelope photograph is decoded. Opening/skip always releases it.
       document.documentElement.classList.add('fr-envelope-loading');
-      const release=()=>document.documentElement.classList.remove('fr-envelope-loading');
+      const responsive=new URLSearchParams(location.search).get('fr-full-res')!=='1';
+      if(responsive)document.documentElement.classList.add('fr-mobile-delivery');
+      const mobile=responsive&&matchMedia('(max-width:430px) and (max-resolution:2dppx)').matches;
+      const envelopeName=mobile?(matchMedia('(max-width:390px)').matches?'fr-envelope-rose-mobile-768.webp':'fr-envelope-rose-mobile-840.webp'):'fr-envelope-rose.webp';
+      const sealName=mobile?'fr-wax-seal-rose-mobile-240.webp':'fr-wax-seal-rose.webp';
+      let resolveEnvelope;
+      window.FrenchEnvelopeArtworkReady=new Promise(resolve=>{resolveEnvelope=resolve;});
+      const release=()=>{document.documentElement.classList.remove('fr-envelope-loading');resolveEnvelope();};
       const cover=new Image();cover.fetchPriority='high';
       cover.onload=()=>{if(cover.decode)cover.decode().catch(()=>{}).finally(release);else release();};
       cover.onerror=release;
-      cover.src='img/plantillas/french-romance/fr-envelope-rose.webp';
+      cover.src='img/plantillas/french-romance/'+envelopeName;
       setTimeout(release,12000);
       const fonts=document.createElement('link');fonts.rel='preload';fonts.as='style';fonts.href='fonts/fonts.css';document.head.append(fonts);
-      for (const name of ['fr-envelope-rose.webp','fr-paper-texture.webp','fr-wax-seal-rose.webp']) {
+      for (const name of [envelopeName,'fr-paper-texture.webp',sealName]) {
         const link=document.createElement('link');
         link.rel='preload';link.as='image';link.href='img/plantillas/french-romance/'+name;
-        link.fetchPriority=name==='fr-envelope-rose.webp'?'high':'auto';document.head.append(link);
+        link.fetchPriority=name===envelopeName?'high':'auto';document.head.append(link);
       }
     }
   </script>
@@ -63,6 +70,7 @@
   </script>
 </head>
 <body class="theme-sobre preload">
+  <script>if(new URLSearchParams(location.search).get("demo")==="french-romance")document.body.className="theme-french-romance preload";</script>
 
   <!-- CAPA 1: SOBRE INTERACTIVO 3D CON SELLO DE LACRE -->
   <div id="envelope-overlay" class="envelope-overlay env-marfil">

@@ -78,6 +78,26 @@ const out='qa-french-contrast';
    }
   }
  }
+ // Compare responsive image delivery against original source assets at the
+ // largest tested mobile width; both runs retain the same CSS and layout.
+ for(const variant of ['galerie','souvenir','promesses']){
+  for(const width of [390,430]){
+   for(const full of [true,false]){
+    const ctx=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:2,hasTouch:true,reducedMotion:'reduce'});
+    const p=await ctx.newPage();
+    await p.goto('http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1'+(full?'&fr-full-res=1':''));
+    await p.locator('#wax-seal').waitFor();await p.evaluate(()=>document.fonts.ready);
+    await p.waitForFunction(()=>!document.documentElement.classList.contains('fr-envelope-loading'));
+    await p.locator('.fr-cookie-compact .primary').click().catch(()=>{});await p.locator('#wax-seal').focus();
+    const prefix=variant+'-'+width+'-'+(full?'original-art':'mobile-art');
+    await p.screenshot({path:out+'/'+prefix+'-envelope.png',animations:'disabled'});
+    await p.locator('#wax-seal').click();await p.waitForFunction(()=>!document.querySelector('#invite-shell').inert);
+    await p.evaluate(()=>document.fonts.ready);if(variant!=='promesses')await p.waitForFunction(()=>document.querySelector('#fr-hero-photo')?.naturalWidth>0);
+    await p.waitForTimeout(500);
+    await p.screenshot({path:out+'/'+prefix+'-hero.png',animations:'disabled'});await ctx.close();
+   }
+  }
+ }
  }finally{await browser.close();await fs.writeFile(out+'/report.json',JSON.stringify(report,null,2));}
  console.log('Captured '+report.length+' contrast samples and 18 full/subset envelope + hero pairs.');
 })().catch(e=>{console.error(e);process.exitCode=1});

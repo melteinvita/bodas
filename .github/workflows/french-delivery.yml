@@ -2,7 +2,7 @@ name: French Romance compressed delivery benchmark
 on:
   push:
     branches: [audit/french-romance-cierre-profesional]
-    paths: ['tools/qa/serve-french.py','tools/qa/french-delivery.cjs','.github/workflows/french-delivery.yml']
+    paths: ['invitacion.html','css/french-adaptive.css','js/french-adaptive.js','tools/qa/serve-french.py','tools/qa/french-delivery.cjs','.github/workflows/french-delivery.yml']
 permissions:
   contents: read
 jobs:

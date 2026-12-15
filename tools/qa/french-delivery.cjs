@@ -17,7 +17,7 @@ const out='qa-french-delivery';
    await p.addInitScript(()=>{window.__perf={lcp:0,cls:0};new PerformanceObserver(l=>{for(const e of l.getEntries()){__perf.lcp=e.startTime;__perf.element=e.element?.id||e.element?.className||e.url}}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)__perf.cls+=e.value}).observe({type:'layout-shift',buffered:true})});
    const url='http://127.0.0.1:8147/invitacion.html?demo=french-romance&composition='+variant+'&replay=1';
    await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.locator('#wax-seal').waitFor();
-   await p.waitForFunction(()=>['fr-envelope-rose.webp','fr-paper-texture.webp','fr-wax-seal-rose.webp','fr-letter-paper.webp'].every(n=>performance.getEntriesByType('resource').some(r=>r.name.endsWith(n)&&r.responseEnd>0)),{},{timeout:45000});
+   await p.waitForFunction(()=>['fr-envelope-rose','fr-paper-texture','fr-wax-seal-rose','fr-letter-paper'].every(n=>performance.getEntriesByType('resource').some(r=>r.name.split('/').pop().startsWith(n)&&r.responseEnd>0)),{},{timeout:45000});
    await p.evaluate(()=>document.fonts.ready);
    item.ready=await p.evaluate(()=>({time:performance.now(),...__perf,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,bytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0),compressedText:performance.getEntriesByType('resource').filter(r=>r.name.endsWith('.css')||r.name.endsWith('.js')).map(r=>({name:r.name.split('/').pop(),encoded:r.encodedBodySize,decoded:r.decodedBodySize}))}));
    await p.screenshot({path:out+'/'+variant+'-ready.jpg',type:'jpeg',quality:90});
