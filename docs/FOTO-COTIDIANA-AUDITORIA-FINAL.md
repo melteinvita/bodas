@@ -12,7 +12,7 @@ Fecha: 2026-12-09. Alcance: prototipo local. No despliegue, no fusión, no cambi
 | 3 The Story | SUPERADA Y VERIFICADA | Vista previa local, tratamientos reversibles, restauración, nombres largos y encuadre completo validados; CI 48590789315. |
 | 4 The Moment | SUPERADA Y VERIFICADA | 36 cargas, 18 configuraciones de álbum, tratamientos reversibles, restauración y portada compacta; CI 48998709197; siete aspectos artísticos ≥9. |
 | 5 The Essence | SUPERADA Y VERIFICADA | 30 escenarios, 9 exportaciones PNG idénticas a vista previa y 10 pruebas de demo; siete aspectos artísticos ≥9; QA 49001879615 y 49002060909. |
-| 6 CORE | INCOMPLETA | Matriz por composición, idioma y datos compartidos; pruebas locales. |
+| 6 CORE | SUPERADA Y VERIFICADA | Alcance local: 39/39 bloques, WebKit álbum y cambio ES/EN; QA 49007223093, regresión 49007223073. VAL pendiente fase 8; integración central pendiente. |
 | 7 Optimización y accesibilidad | INCOMPLETA | Separación de recursos verificada; faltan métricas, carga lenta, accesibilidad. |
 | 8 Pruebas | INCOMPLETA | CI V5.2 Chromium exitoso, cobertura incompleta. |
 | 9 Puntuación | INCOMPLETA | Sin calificación nueva, requiere evidencia visual y técnica. |
@@ -32,7 +32,7 @@ Total 60715 bytes, reducción 99,30 % frente a V5 histórico (8626999 bytes). No
 ## Decisiones y límites
 Conservar estética original, papelería, postal, sobre, novios protagonistas. Tres composiciones de igual valor; fotos no obligatorias; originales y encuadres reversibles; elección manual. CORE común, 18 meses y mensajes al inicio; aniversario de cápsula solo hipótesis demo. Sin puntuaciones nuevas, sin excepciones autorizadas. No se ha modificado código de invitación. Sin acceso a pruebas físicas nuevas ni inspección visual en este bloque. No certificar backend, seguridad, sincronización ni producción.
 ## Siguiente acción exacta
-Fase 6: verificar QA del commit bbd77e9327fac7f43da4f745149f055bb6089a8d, álbum WebKit, consentimiento RSVP y traducciones ES/EN; completar 39/39 y comprobar regresiones. VAL permanece pendiente.
+Fase 7: medir recursos, rendimiento, carga diferida y accesibilidad de las tres composiciones; conservar arte y sobre, corregir defectos con pruebas reproducibles. VAL pendiente de fase 8, backend central pendiente.
 
 ## Fase 2 — Evaluación visual V5.2 (2026-12-09)
 Recuperado ZIP original de CI, [artefacto 16278492557](https://github.com/melteinvita/bodas/actions/runs/48293678910/artifacts/16278492557): 27 PNG, tres composiciones, 320/390/1440 px, sobre/portada/RSVP. Inspección comparativa de portadas y RSVP móvil; sobre compartido observado. Capturas estáticas de CI, no una prueba nueva ni recorrido completo. Scroll de captura puede diferir entre composiciones.
@@ -148,3 +148,6 @@ QA 49006519770: WebKit Essence pasó seis bloques, incluyendo álbum, Polaroid, 
 
 ## 2026-12-12 — Fase 6: avisos del álbum bilingües
 Commit bbd77e9327fac7f43da4f745149f055bb6089a8d: 14 traducciones EN de mensajes de estado y error del álbum. Se añade al bloque de álbum la comprobación de cambio ES→EN→ES con estado de éxito, contador y fotografía aprobada conservados. No cambia el total de 39 bloques ni las condiciones de aprobación. QA anterior 49006927179 completed/success; nuevo QA [49007223093](https://github.com/melteinvita/bodas/actions/runs/49007223093) in_progress. Pendientes validación de cambios, VAL y pruebas físicas. Fase 6 abierta; 5/10 y colección 17/70. Sin modificar arte, sobre ni producción.
+
+## 2026-12-15 — Cierre fase 6: CORE local
+QA 49007223093 y regresión 49007223073 completed/success en el mismo commit bbd77e9327fac7f43da4f745149f055bb6089a8d. Revisión de registros: 39/39 bloques PASS: Chromium tres composiciones (21), Firefox Moment (7), WebKit Essence (7), modelo compartido (3), identidad personalizada (1). Incluye persistencia binaria, recarga, consentimiento, aprobación, proyección y cambio reversible ES/EN del álbum. Se verifica el contrato local ejercitado, no una calificación artística ni certificación de producción. Música: heurística y catálogo de 24 canciones, no IA real. VAL se mantiene pendiente de fase 8; dispositivos físicos, panel universal autenticado, sincronización multiusuario, autorización y borrado verificable a 18 meses se reservan al producto central. Cápsula al aniversario sigue hipótesis. No se aplican propuestas comerciales no aprobadas. Fase 6 cerrada en alcance local; 6/10, colección 18/70. Sin fusionar ni desplegar.
