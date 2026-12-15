@@ -66,8 +66,52 @@ await vis.goto(base+'portrait.html',{waitUntil:'domcontentloaded'});await vis.cl
 await vis.unrouteAll({behavior:'wait'});await vis.route('**/art-9.webp',r=>r.abort());await vis.goto(base+'memory.html?skip=1');await vis.waitForSelector('body.typographic');assert(!await vis.isVisible('#first'))
 })
 await vis.close()
+if(process.env.GITHUB_SHA){
+const remote='https://raw.githack.com/melteinvita/bodas/'+process.env.GITHUB_SHA+'/after-midnight/'
+await Promise.all(['portrait','memory','vow'].map(async v=>{
+const page=await browser.newPage({reducedMotion:'reduce'});page.setDefaultTimeout(9000)
+try{const bad=[];page.on('pageerror',err=>bad.push(err.message));page.on('response',r=>{if(r.status()>=400)bad.push(r.status())})
+const response=await page.goto(remote+v+'.html',{timeout:22000});await page.click('#open');await page.waitForSelector('#title')
+console.log('REMOTE',v,response.status(),await page.evaluate(()=>[document.body.className,document.querySelector('#n1').textContent,!!window.MelCoreEvent,document.querySelector('.closed-img').naturalWidth]),bad)
+}catch(e){console.log('REMOTE',v,e.message.slice(0,115))}finally{await page.close()}
+}))
+}
 }
 
+await check('small-square',async()=>{
+await go('editor')
+await click('.photo-controls button');await click('.photo-controls button')
+await p.evaluate(async()=>{
+const files=new DataTransfer()
+for(const [w,h] of [[96,96],[320,120],[180,360]]){
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=w===96?'#ffedad':'#381731';x.fillRect(0,0,w,h);x.fillStyle='#be8749';x.fillRect(3,5,15,28)
+const blob=await new Promise(ok=>c.toBlob(ok));files.items.add(new File([blob],'test.png',{type:'image/png'}))}
+const input=document.querySelector('#addPhotos');input.files=files.files;input.dispatchEvent(new Event('change'))
+})
+await p.waitForFunction(()=>photos.length===3&&document.querySelector('#pic1').naturalWidth===96)
+assert(await view('body.intimate'));assert.equal(await p.locator('#extraPhotos img').count(),2)
+assert((await p.locator('#pic1').boundingBox()).width<=97)
+const image=await p.getAttribute('#pic1','src')
+await p.locator('.tone').first().selectOption('mono');assert((await p.evaluate(()=>document.querySelector('#pic1').style.filter)).includes('grayscale'))
+await p.locator('.tone').first().selectOption('original');assert.equal(await p.getAttribute('#pic1','src'),image)
+await p.selectOption('#mode','photo');assert(await view('#second'));await p.selectOption('#mode','typographic');assert(!await view('#first'))
+await p.selectOption('#mode','intimate');assert.equal(await p.getAttribute('#pic1','src'),image)
+await p.evaluate(()=>{const r=document.querySelectorAll('.photo-controls input')[2];r.value=18;r.dispatchEvent(new Event('input'))})
+assert((await p.evaluate(()=>document.querySelector('#pic1').style.objectPosition)).startsWith('18%'))
+})
+await check('val-and-time',async()=>{
+await go('memory','&lang=val&editor=1');assert(!await view('#editor'));assert.equal(await p.getAttribute('html','lang'),'ca-valencia')
+const texts=new Set();for(const lang of ['en','es','va']){await p.selectOption('#lang',lang);texts.add(await p.textContent('#mel-core-demo h2'))}assert.equal(texts.size,3)
+const stages=await p.evaluate(()=>{const w={date:'2027-06-19',time:'23:55',endTime:'02:00'},s=MelCorePolicy.schedule(w);return [s.start-1,s.start,s.end,s.anniversary,s.expires].map(t=>MelCorePolicy.phase(w,t))})
+assert.deepEqual(stages,['before','day','after','anniversary','expired'])
+})
+await check('monogram',async()=>{
+await go('editor');await p.selectOption('#mode','typographic');await fill('#name1','Ángela María del Río');await fill('#name2','Álex García-López')
+await fill('[data-copy=vowSignature]','Nuestro día');assert.equal(await p.textContent('[data-t=vowSignature]'),'Nuestro día')
+assert.equal(await p.textContent('#vowA'),'Á');assert.equal(await p.textContent('#vowB'),'Á');assert(await view('#vowMono'))
+await fill('#weddingDate','2028-02-29');assert.equal(await p.textContent('#letterDate'),'29 · 02 · 2028')
+await click('#reopen');assert(await view('#intro'));await click('#skip');assert(await view('#title'))
+})
 await check('editor',async()=>{
 await go('editor')
 const mode=async c=>assert.equal(await p.getAttribute('body','class'),c)

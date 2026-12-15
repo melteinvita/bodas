@@ -34,3 +34,7 @@ html:has(#intro:not([hidden])){overflow:hidden}.night-heading p{max-width:48ch}
 .letter-clip .letter #letterNames.long-pair{font-size:clamp(10px,2.7vw,21px);line-height:1.13}.ending button{display:block;margin:2rem auto}.rsvp form :focus-visible{outline:3px solid #6c2235}.mc-demo button:focus-visible{outline:3px solid #ffd2ad}
 
 .hero-copy h1 #n1,.hero-copy h1 #n2{max-width:100%;overflow-wrap:anywhere;white-space:normal;word-break:normal}.ending .closing{overflow-wrap:anywhere;white-space:normal;max-width:100%}.extra-photos,.extra-photos figure{min-width:0}.hero-copy h1{min-width:0}
+
+.intimate #first .photo-mount{max-width:calc(var(--print-width,540px) + 2 * clamp(24px,5vw,56px));margin-inline:auto}.intimate #pic1,.intimate #extraPhotos img{width:min(100%,var(--native-width,100%));margin:auto;display:block}.intimate #extraPhotos img{object-fit:contain;aspect-ratio:auto;max-height:420px}.intimate #extraPhotos figure{align-self:center}.intimate #extraPhotos figure:only-child{grid-column:1/-1;max-width:440px;margin:auto}
+
+.vow-caption{overflow-wrap:anywhere;max-width:85%}
