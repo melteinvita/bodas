@@ -44,3 +44,6 @@ Se añade API de datos de boda (nombres y fechas), controles de editor, fotos ad
 
 ## Correcciones de QA y sintaxis
 Se detectó y corrigió antes de validación una expresión regular doblemente escapada en el candidato de personalización; el JavaScript resultante supera análisis sintáctico. El editor se abre de forma automática, por lo que la prueba de regresión no debe pulsar un control oculto. Se fija la comparación visual al SHA exclusivamente estructural 5210b4cd17f606bb968cdbc9ec10d6744604a53f para no mezclar con mejoras funcionales posteriores. Run baseline corregido 49591850068: 108/108 perfiles, 1296/1296 aserciones básicas, confirmado por logs de los tres motores. No equivale a auditoría integral.
+
+## Integración CORE candidata (sin certificar)
+Adaptación de los módulos de French Romance auditados (SHA c7e2cf9f0b237fedf62fbfe6c6df769a1a760976), con puentes mínimos a RSVP y estilos Noir: persistencia local compartida por boda y composición, consentimiento, música, cartas, estados, grupos y plazas, mesas, Polaroids/moderación/álbum y proyección. Se conserva el mecanismo ArrayBuffer de IndexedDB usado en WebKit. El laboratorio CORE es local, no panel comercial. No se conectan datos reales, servidor, Spotify ni IA. La integración cambia secciones funcionales y añade controles; requiere pruebas y revisión visual. No se declara fase 6 superada.
