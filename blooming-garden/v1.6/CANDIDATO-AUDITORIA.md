@@ -31,3 +31,54 @@ Se reutilizan los módulos `core-policy.js`, `core-music.js`, `core-event.js` y 
 
 ## Casos límite adicionales
 `candidate/qa-edge.py` contiene pruebas de nombres compuestos, fotografías de demostración degradadas a 90×160, 160×90 y 120×120 (baja resolución y brillo alterado; no sustituye pruebas con parejas diversas reales), validación de RSVP, música duplicada, mensajes, cápsula, persistencia, etapas del ciclo de vida y proyección vacía.
+
+## Resultados finales del candidato (producto b2a84042df029a0cea580c283a7e8b9d880631ea)
+- Matriz inicial 135/135: run 49752836030, commit 1b4240450a304dd4ac68e99e9394f84bd72aa792.
+- Matriz tras CORE 135/135: run 49753375487, commit b2a84042df029a0cea580c283a7e8b9d880631ea. 45 perfiles por navegador (Chromium, Firefox, WebKit), 45 por idioma, 27 con casos RSVP/rechazo/repetición/salto/recarga. En la matriz no se registraron errores JavaScript, solicitudes fallidas, imágenes rotas ni desbordamientos. Artefacto 16976588987. Matriz y seis capturas guardadas en candidate/evidence/.
+- Casos límite 3/3: run 49753715606, commit f7a83744acdb8ce7ce316f8cf5f7823d01ce5fad, artefacto 16978337233. 16 comprobaciones booleanas por composición (48 en total): nombres largos, variantes de foto de prueba, validación, RSVP, música, duplicados, mensaje, cápsula, persistencia, álbum en día, cierre RSVP, control de foto, después, caducidad y proyección vacía. Capturas nombres 320px inspeccionadas. No se comprobó una sesión física, diversidad de fotos reales ni carga/moderación completa de Polaroids.
+- Navegador cloud Chrome: tres URLs de producto verificadas, apertura natural Bloom y salto/repetición, portadas de escritorio, ausencia de imágenes rotas/desbordamiento, selector inglés y valenciano, RSVP con acompañante y menú, canción duplicada y cápsula, recarga y recuperación de datos entre composiciones. Datos de prueba limpiados. No certificar producción.
+- HTML candidato 75.157/75.023/74.971 bytes frente a 9.208.543/8.862.889/8.616.495 bytes históricos. Total HTML 225.151 B (−99,16% frente a 26.687.927 B; no incluye recursos). Recursos locales referenciados 5,45/5,56/5,32 MB por composición, 6,31 MB únicos combinados, caché compartible. Sin mediciones reales de carga/CWV/Lighthouse, no puntuar rendimiento como certificado.
+- Histórico 137/137 verificado; rama inicial y originales intactos. Capturas móviles del candidato antes/después de CORE mantienen el arte; no se generan nuevos recursos florales. Editor experimental histórico solo exporta la versión autónoma histórica: el editor universal del candidato queda para integración central.
+
+## Puntuación editorial razonada (provisional, no certificación ciega)
+| Apartado | Bloom | Petal | Vow | Evidencia y límite |
+|---|---:|---:|---:|---|
+| Primera impresión | 9,5 | 9,5 | 9,5 | Sobre de jardín con papel, lazo y sello, comprobado en navegador |
+| Identidad artística | 9,4 | 9,4 | 9,4 | Glicinias, peonías y pradera; personalidad botánica distinta |
+| Originalidad | 9,2 | 9,3 | 9,4 | Retrato en arco, fotografía impresa inclinada, monograma/pradera; juicio editorial |
+| Sensación de lujo | 9,3 | 9,3 | 9,3 | Materiales, serif y ornamentación controlada |
+| Calidad del sobre | 9,5 | 9,5 | 9,5 | Capas y texturas preservadas, tamaño y recursos renderizados |
+| Experiencia de apertura | 9,3 | 9,3 | 9,3 | Animación aprobada, salto, repetición y reduced motion en matriz |
+| Emoción | 9,3 | 9,3 | 9,3 | Ritual, historia y despedida en jardín |
+| Diseño interior | 9,2 | 9,2 | 9,2 | Continuidad con escenas, carta, RSVP; inspección visual histórica y portadas actuales |
+| Composición | 9,4 | 9,3 | 9,4 | Tres lenguajes visuales equilibrados, adaptaciones móviles comprobadas |
+| Tipografía | 9,3 | 9,2 | 9,3 | Serif legible y nombres largos en 320 px; selector idioma funcional |
+| Recursos visuales | 9,4 | 9,4 | 9,4 | Inventario íntegro, recursos byte por byte, sin fallos en matriz |
+| Adaptabilidad fotográfica | NE | NE | 9,3 | Bloom/Petal: fixtures degradados sin desbordamiento, calidad con fotos reales diversas pendiente; Vow no depende de foto |
+| Usabilidad | 9,1 | 9,1 | 9,1 | Formularios y estados locales validados, no prueba de usuarios reales |
+| Experiencia móvil | 9,2 | 9,2 | 9,2 | 135 perfiles, capturas 390 y nombres 320; no dispositivos físicos |
+| Accesibilidad | NE | NE | NE | Foco, teclado básico y reduced motion; contraste exhaustivo y lector de pantalla pendientes |
+| CORE | NE | NE | NE | Funciones locales validadas; producción, panel universal y seguridad pendientes |
+| Rendimiento | NE | NE | NE | HTML externo y recursos deduplicados; Lighthouse/CWV pendientes |
+| Calidad técnica | 9,1 | 9,1 | 9,1 | Matriz 135/135 y 3/3 límites, compilación verificable; prototipo |
+| Equivalencia comercial | 9,3 | 9,3 | 9,3 | Tres composiciones igualmente intencionadas; no investigación de compra real |
+
+NE = no evaluable íntegramente con la evidencia disponible. Las notas son valoración editorial/prototipo, no evaluación objetiva de usuarios ni certificación de producción. Todos los apartados puntuados ≥9; no se afirman 57/57 notas ni certificación plena. Media solo de apartados puntuados: Bloom 9,30; Petal 9,29; Vow 9,31 (cálculo comprobado). Fase 9 completada con limitaciones explícitas; fase 10 candidato listo para valoración, respaldo definitivo pendiente de aprobación expresamente requerida.
+
+## Demos verificadas
+https://raw.githack.com/melteinvita/bodas/b2a84042df029a0cea580c283a7e8b9d880631ea/blooming-garden/v1.6/candidate/bloom.html
+https://raw.githack.com/melteinvita/bodas/b2a84042df029a0cea580c283a7e8b9d880631ea/blooming-garden/v1.6/candidate/petal.html
+https://raw.githack.com/melteinvita/bodas/b2a84042df029a0cea580c283a7e8b9d880631ea/blooming-garden/v1.6/candidate/vow.html
+
+| Fase | Estado al entregar |
+|---|---|
+| 1 Recuperación | Completada y verificada |
+| 2 Arte | Completada y verificada en alcance editorial |
+| 3 Apertura | Completada y verificada en alcance de navegador |
+| 4 Composiciones / fotos | Completada con limitaciones de diversidad de fotos reales y editor común |
+| 5 CORE | Completada con limitaciones de integración de producción, moderación y panel universal |
+| 6 Usabilidad / accesibilidad | Completada con limitaciones (sin dispositivo físico ni lector de pantalla exhaustivo) |
+| 7 Técnica / rendimiento | Completada con limitaciones (sin Lighthouse/CWV de alojamiento) |
+| 8 Perfeccionamiento | Completada y verificada en alcance local |
+| 9 Validación | Completada con limitaciones; 135/135 + 3/3, 46/57 notas razonadas y 11 NE |
+| 10 Entrega | Candidato verificado y disponible; respaldo final deliberadamente pendiente de aprobación expresa |
