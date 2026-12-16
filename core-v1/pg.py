@@ -22,6 +22,12 @@ class Conn:
 class PgCore(Core):
     def __init__(self,dsn,media):
         self.dsn=dsn;self.media=pathlib.Path(media);self.media.mkdir(exist_ok=True)
+    def assert_runtime_role(self):
+        # A server login must be unprivileged and inherit the CORE role, never postgres/service_role.
+        with psycopg.connect(self.dsn,row_factory=row_factory) as c:
+            r=c.execute("SELECT current_user AS login, rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, pg_has_role(current_user,'melte_core_app','USAGE') AS core_member FROM pg_roles WHERE rolname=current_user").fetchone()
+            if not r or r["login"] in ("postgres","service_role","authenticator","anon","authenticated") or any(r[k] for k in ("rolsuper","rolbypassrls","rolcreaterole","rolcreatedb")) or not r["core_member"]:
+                raise RuntimeError("Unsafe or unauthorized CORE database role")
     @contextmanager
     def tx(self):
         with psycopg.connect(self.dsn,row_factory=row_factory) as c:

@@ -20,3 +20,7 @@ No se modifica arte aprobado ni se fusiona main; datos ficticios únicamente. El
 
 ## Verificación posterior
 Migración registrada, 11 tablas/políticas RLS forzadas, aislamiento SQL y persistencia de dos bodas sintéticas confirmados en Supabase real; fixtures retirados. La API y almacenamiento de producción no están conectados, y los módulos restantes de 18 composiciones siguen pendientes. No declarar cierre.
+
+
+## Extensión de cobertura técnica de las 21 composiciones
+CI 49917118256, 8/8: además del RSVP/menú y calendario, las 21 composiciones probaron el componente común guest-tools (música, mensajes, cápsula, idiomas, subida de fotografía, galería, moderación, proyección, agradecimientos y aislamiento) con datos ficticios. El widget no sustituye los diseños originales ni certifica que los controles artísticos propios estén vinculados. Se añadió WSGI reutilizando las reglas Python existentes, validación de rol servidor, caducidad de enlace conforme a vigencia, renovación operativa de credenciales, lanzador de fragmento sin persistencia navegador. Pruebas locales de WSGI, HTTP, aislamiento, revocación y enlaces pasaron. Suite local completa limitada por ausencia de Pillow; CI anterior sí verificó fotografía. Nueva CI pendiente. No existe host Python conectado al Supabase real ni almacenamiento multimedia duradero configurado. No iniciar fase 3.

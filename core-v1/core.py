@@ -46,6 +46,17 @@ class Core:
             if hasattr(c,"set_context"):c.set_context("admin",None,None)
             if c.execute("SELECT 1 FROM credential").fetchone(): raise Conflict("already initialized")
             return self._issue(c,"admin",None,None,now()+dt.timedelta(days=1))
+    def rotate_admin(self):
+        # Offline operator command only: requires direct trusted database access.
+        with self.tx() as c:
+            if hasattr(c,"set_context"):c.set_context("admin",None,None)
+            c.execute("UPDATE credential SET revoked=1 WHERE role='admin' AND revoked=0")
+            return self._issue(c,"admin",None,None,now()+dt.timedelta(days=1))
+    def couple_session(self,t,w):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin",))
+            if not c.execute("SELECT id FROM wedding WHERE id=?",(w,)).fetchone():raise Denied()
+            return self._issue(c,"couple",w,None,now()+dt.timedelta(days=1))
     def _issue(self,c,role,w,g,expires):
         token=secrets.token_urlsafe(32)
         c.execute("INSERT INTO credential(hash,role,wedding,group_id,expires) VALUES(?,?,?,?,?)",(digest(token),role,w,g,stamp(expires)))
@@ -96,7 +107,8 @@ class Core:
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple")); g=uid()
             c.execute("INSERT INTO invitation VALUES(?,?,?,?)",(w,g,string(name,150),seats))
-            return {"id":g,"guest_token":self._issue(c,"guest",w,g,now()+dt.timedelta(days=30))}
+            expiry=instant(c.execute("SELECT expires FROM wedding WHERE id=?",(w,)).fetchone()[0])
+            return {"id":g,"guest_token":self._issue(c,"guest",w,g,expiry)}
     def grant_service(self,t,w):
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple"));return self._issue(c,"service",w,None,now()+dt.timedelta(hours=8))
@@ -226,7 +238,7 @@ class Core:
             c.execute("UPDATE wedding SET composition=?,data=?,modified=CURRENT_TIMESTAMP WHERE id=?",(composition,json.dumps(d),w))
     def revoke(self,t,w,token):
         with self.tx() as c:
-            self._auth(c,t,w,("admin","couple"));c.execute("UPDATE credential SET revoked=1 WHERE wedding=? AND hash=?",(w,digest(token)))
+            a=self._auth(c,t,w,("admin","couple"));c.execute("UPDATE credential SET revoked=1 WHERE wedding=? AND hash=? AND (?=\'admin\' OR role IN (\'guest\',\'service\'))",(w,digest(token),a["role"]))
     def calendar(self,t,w):
         data=self.read(t,w)
         def esc(s): return str(s).replace("\\","\\\\").replace("\n","\\n").replace(";","\\;").replace(",","\\,").replace("\r","")

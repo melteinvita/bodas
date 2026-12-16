@@ -11,8 +11,8 @@ try{
   const response=await page.goto(base+"/"+session.path,{waitUntil:"domcontentloaded"});
   assert.equal(response.status(),200);
   await page.evaluate(async session=>{
-   const {mountMediterranean}=await import("/__core/pilot.mjs");
-   await mountMediterranean(session);
+   const {mountInvitation}=await import("/__core/launch.mjs");
+   await mountInvitation(session);
   },session);
   await page.locator("#open").click();
   await page.locator("#enter").click();

@@ -20,7 +20,7 @@ try{
   const response=await page.goto(base+"/"+session.path,{waitUntil:"domcontentloaded"});
   assert.equal(response.status(),200);
   await page.evaluate(async session=>{
-   const {mountFamily}=await import("/__core/family.mjs");await mountFamily(session);
+   const {mountInvitation}=await import("/__core/launch.mjs");await mountInvitation(session);
   },session);
   const sent=page.waitForResponse(r=>r.url().endsWith("/rsvp")&&r.request().method()==="POST",{timeout:10000});
   // Technical DOM submit: exercise actual approved form controls and final event,

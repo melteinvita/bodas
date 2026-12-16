@@ -18,8 +18,8 @@ jobs:
         run: |
           python3 -m pip install Pillow==12.1.1
           cd core-v1
-          python3 -m unittest -v test_core
-          node --test pilot.test.mjs
+          python3 -m unittest -v test_core test_wsgi
+          node --test pilot.test.mjs launch.test.mjs
       - name: Materialize exact approved pilot
         run: |
           git fetch --depth=1 origin 'backup/mediterranean-organic-final-aprobada-2026-12-16'

@@ -12,7 +12,7 @@ class Preview(Handler):
         if path.startswith("/v1/"):return super().do_GET()
         if path.startswith("/__core/"):
             name=path.rsplit("/",1)[-1]
-            if name not in ("pilot.mjs","family.mjs","client.mjs","guest-tools.mjs"):return self.reply(404,{"error":"not_found"})
+            if name not in ("pilot.mjs","family.mjs","client.mjs","guest-tools.mjs","launch.mjs"):return self.reply(404,{"error":"not_found"})
             return self.reply(200,(ROOT/name).read_bytes(),"text/javascript")
         root=self.server.art_root
         f=(root/path.lstrip("/")).resolve()
