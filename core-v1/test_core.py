@@ -39,4 +39,20 @@ class Test(unittest.TestCase):
   for comp in REGISTRY:
    event=self.core.wedding(self.a,{"composition":comp,"partner1":"X","partner2":"Y","timezone":"UTC","start":stamp(now()),"published":True})
    self.assertEqual(self.core.read(event["couple_token"],event["id"])["composition"],comp)
+ def test_http(self):
+  import threading,urllib.request,urllib.error
+  from http.server import ThreadingHTTPServer
+  from api import Handler
+  s=ThreadingHTTPServer(("127.0.0.1",0),Handler);s.core=self.core
+  thread=threading.Thread(target=s.serve_forever,daemon=True);thread.start()
+  try:
+   base="http://127.0.0.1:"+str(s.server_port)+"/v1/weddings/"
+   req=urllib.request.Request(base+self.w,headers={"Authorization":"Bearer "+self.t})
+   self.assertEqual(urllib.request.urlopen(req).status,200)
+   req=urllib.request.Request(base+self.w2["id"],headers={"Authorization":"Bearer "+self.t})
+   with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(req)
+   self.assertEqual(e.exception.code,403)
+   req=urllib.request.Request(base+self.w+"/calendar",headers={"Authorization":"Bearer "+self.t})
+   self.assertIn(b"BEGIN:VEVENT",urllib.request.urlopen(req).read())
+  finally:s.shutdown();s.server_close();thread.join()
 if __name__=="__main__":unittest.main()

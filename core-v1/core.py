@@ -168,3 +168,21 @@ class Core:
             self._auth(c,t,w,("admin","couple"));when=stamp(instant(publish))
             if when<c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("before wedding")
             c.execute("INSERT INTO thanks VALUES(?,?,?,?) ON CONFLICT(wedding,group_id) DO UPDATE SET body=excluded.body,publish=excluded.publish",(w,g,string(body,5000),when))
+
+    def edit_art(self,t,w,composition,art):
+        if composition not in REGISTRY or not isinstance(art,dict):raise ValueError("art")
+        # Store only bounded configuration, never data URLs or inline images.
+        if len(json.dumps(art))>16000 or set(art)-{"photos","crop","treatment","options"}:raise ValueError("art configuration")
+        if "data:" in json.dumps(art).lower():raise ValueError("inline image")
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));r=c.execute("SELECT data FROM wedding WHERE id=?",(w,)).fetchone()
+            d=json.loads(r[0]);d["art"]=art
+            c.execute("UPDATE wedding SET composition=?,data=?,modified=CURRENT_TIMESTAMP WHERE id=?",(composition,json.dumps(d),w))
+    def revoke(self,t,w,token):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));c.execute("UPDATE credential SET revoked=1 WHERE wedding=? AND hash=?",(w,digest(token)))
+    def calendar(self,t,w):
+        data=self.read(t,w)
+        def esc(s): return str(s).replace("\\","\\\\").replace("\n","\\n").replace(";","\\;").replace(",","\\,").replace("\r","")
+        start=instant(data["start"]).strftime("%Y%m%dT%H%M%SZ")
+        return "\r\n".join(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MELTEINVITA//CORE v1//ES","BEGIN:VEVENT","UID:"+w+"@melteinvita","DTSTAMP:"+now().strftime("%Y%m%dT%H%M%SZ"),"DTSTART:"+start,"SUMMARY:"+esc(data["data"]["partner1"]+" & "+data["data"]["partner2"]),"END:VEVENT","END:VCALENDAR",""])
