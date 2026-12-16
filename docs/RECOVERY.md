@@ -27,4 +27,4 @@ La base artística queda congelada. Ver [RECOVERY-CORE.md](RECOVERY-CORE.md) par
 
 
 ## Fase 2 · actualización
-Ver [RECOVERY-CORE.md](RECOVERY-CORE.md). Cuenta Supabase conectada; proyecto histórico reactivándose. Migración aislada pendiente de comprobar y aplicar. No iniciar fase 3.
+Ver [RECOVERY-CORE.md](RECOVERY-CORE.md). Cuenta Supabase conectada; proyecto histórico activo. Migración aislada aplicada; evidencia SQL en CORE-V1-SUPABASE-EVIDENCE.md. API productiva y módulos UI restantes pendientes. No iniciar fase 3.

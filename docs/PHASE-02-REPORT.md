@@ -4,7 +4,7 @@ Base fase 1: 7588874; rama feature/melteinvita-core-v1. Código comprobado: bf6a
 |---|---|
 | 1 | Completo: manifiesto, principios, respaldo y 7 referencias recuperados. |
 | 2 | Modelo relacional y API implementados; contratos y adaptadores comunes. |
-| 3 | Persistencia real SQLite y PostgreSQL desechable, aislamiento verificable entre bodas y grupos, RLS en esquema privado, credenciales hash. Producción y login real pendientes. |
+| 3 | Persistencia real SQLite y PostgreSQL desechable, aislamiento verificable entre bodas y grupos, RLS en esquema privado, credenciales hash. Persistencia Supabase real verificada (ver evidencia); conexión del backend y login real pendientes. |
 | 4 | Servicios funcionales preliminares para los 11 módulos; ventanas y controles servidor; no están certificados todos los flujos de producto. |
 | 5 | Mediterranean 3/3: Chromium móvil, apertura, RSVP titular/acompañante, menú, música, mensaje, cápsula e ICS; flujo álbum Roots, moderación y acceso de proyección. No certificación de producción ni de todos los flujos. |
 | 6 | 21/21: RSVP afirmativo y negativo, menú y calendario en Chromium. 18 pruebas de DOM programáticas, no recorrido visual completo. Funciones restantes, idioma, datos de boda/arte y álbum en todas aún pendientes. |
@@ -14,6 +14,9 @@ No se modifica arte aprobado ni se fusiona main; datos ficticios únicamente. El
 
 
 ## Recuperación de acceso Supabase (16/12/2026)
-- Conector de la cuenta MELTEINVITA confirmado. Proyecto histórico `Invitaciones-Boda` localizado; estaba pausado. Restauración aceptada por Supabase; estado `COMING_UP`, aún no se autoriza ejecutar consultas hasta `ACTIVE_HEALTHY`.
+- Conector de la cuenta MELTEINVITA confirmado. Proyecto histórico `Invitaciones-Boda` localizado; estaba pausado. Restauración aceptada por Supabase; estado finalmente `ACTIVE_HEALTHY`.
 - Segunda ejecución CI 49874301204 confirmada: **8/8 trabajos exitosos**.
-- Migración inicial versionada y prueba SQL con fixtures ficticios y rollback preparadas en `core-v1/migrations/`; nueva CI comprueba SQL exacto en PostgreSQL desechable y ausencia de accesos directos API. Aún no aplicada ni verificada en Supabase real al guardar este informe.
+- Migración inicial versionada y prueba SQL con fixtures ficticios y rollback preparadas en `core-v1/migrations/`; nueva CI comprueba SQL exacto en PostgreSQL desechable y ausencia de accesos directos API. Aplicada y verificada en Supabase real; nueva CI exitosa. Véase CORE-V1-SUPABASE-EVIDENCE.md.
+
+## Verificación posterior
+Migración registrada, 11 tablas/políticas RLS forzadas, aislamiento SQL y persistencia de dos bodas sintéticas confirmados en Supabase real; fixtures retirados. La API y almacenamiento de producción no están conectados, y los módulos restantes de 18 composiciones siguen pendientes. No declarar cierre.

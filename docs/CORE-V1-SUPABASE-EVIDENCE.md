@@ -1,0 +1,9 @@
+# Evidencia de persistencia real · 16/12/2026
+Proyecto Supabase original **Invitaciones-Boda**, cuenta MELTEINVITA, región EU. Se reactivó el proyecto pausado; no se creó otro proyecto ni se cambió de plan.
+Migración registrada: `20261216215818 melte_core_v1` (SQL versionado en core-v1/migrations/20261216_melte_core_v1.sql).
+- Inspección previa: tablas públicas bodas, confirmaciones, administradores con RLS; un bucket previo. No existían esquema ni rol CORE. No se modificaron objetos legacy.
+- Resultado de catálogo tras migración: 11 tablas, 11 RLS forzadas, 11 políticas. anon/authenticated/service_role: sin USAGE en esquema; rol melte_core_app NOLOGIN y NOBYPASSRLS.
+- Prueba RLS real: script verify_rls.sql con permiso SET ROLE temporal dentro de la transacción, rollback. Resultado PASS: aislamiento por boda, grupo, privacidad del servicio, ausencia de contexto; no quedó permiso SET ni fixtures.
+- Persistencia real (sesiones independientes): se insertaron y confirmaron dos bodas sintéticas; nueva consulta devolvió 2 bodas, 2 invitaciones, 2 menús, 3 asistentes, 1 mesa, 1 asignación, 1 canción, 2 memorias (mensaje/cápsula) y 1 agradecimiento. Se eliminaron solo las dos bodas de prueba y sus dependencias por FK; última consulta confirmó 0 bodas, 0 asistentes, 0 memorias, 0 canciones CORE. No se subió ningún fichero al almacenamiento real.
+- CI exacta de migración, PostgreSQL 17 desechable: https://github.com/melteinvita/bodas/actions/runs/49915068748 (success). CI funcional anterior: https://github.com/melteinvita/bodas/actions/runs/49874301204 (8/8).
+Alcance: persistencia y seguridad SQL verificadas en la instancia real, no prueba de API Python conectada a esa instancia. No se ha configurado LOGIN del backend, credenciales productivas, aplicación alojada ni almacenamiento privado definitivo. No se han publicado datos ni endpoints. La fase 2 permanece abierta.
