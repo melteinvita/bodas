@@ -1,0 +1,36 @@
+name: CORE Mediterranean pilot
+on:
+  push:
+    branches: [feature/melteinvita-core-v1]
+    paths: ['core-v1/**', '.github/workflows/core-v1-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Local contracts
+        run: |
+          cd core-v1
+          python3 -m unittest -v test_core
+          node --test pilot.test.mjs
+      - name: Materialize exact approved pilot
+        run: |
+          git fetch --depth=1 origin 'backup/mediterranean-organic-final-aprobada-2026-12-16'
+          test "$(git rev-parse FETCH_HEAD)" = '578b8382d86d2640c7c3ca9763f37e1a8918140d'
+          git worktree add --detach "$RUNNER_TEMP/olive" '578b8382d86d2640c7c3ca9763f37e1a8918140d'
+      - name: Browser integration
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/core-private"
+          python3 core-v1/pilot_preview.py "$RUNNER_TEMP/olive" "$RUNNER_TEMP/core-private" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do test -f "$RUNNER_TEMP/core-private/sessions.json" && break; sleep 1; done
+          node core-v1/pilot.browser.mjs "$RUNNER_TEMP/core-private/sessions.json"
