@@ -11,3 +11,9 @@ Base fase 1: 7588874; rama feature/melteinvita-core-v1. Código comprobado: bf6a
 | 7 | Documentación, versión GitHub, CI repetible. No cerrar fase con requisitos pendientes. |
 Pruebas: 8/8 Python en último trabajo piloto, 3/3 mapeos piloto JS, 3/3 mapeos familias JS por cada trabajo; PostgreSQL 17 con pruebas de persistencia, RLS por boda/grupo, y liberación de plaza. 21 composiciones en evidencia CI 49874044133; consulta https://github.com/melteinvita/bodas/actions/runs/49874044133. Última revisión https://github.com/melteinvita/bodas/actions/runs/49874301204. Los intentos fallidos previos permitieron corregir apertura de acordeón música y alias classic/veggie de Black Tie; no ocultar que las pruebas no son certificación de producción.
 No se modifica arte aprobado ni se fusiona main; datos ficticios únicamente. El proyecto Supabase configurado devolvió explícitamente permiso denegado (conector). Git local sin DNS, resuelto para pruebas mediante worktrees fijados de GitHub Actions. No se ha aplicado el esquema al proyecto real, no se han usado proyectos ajenos, no se han publicado datos. Aún se requiere conexión autorizada al proyecto original, migración revisada, autenticación/entrega de enlaces y almacenamiento seguros, completar todos los adaptadores y regresión visual. Fase 3 no iniciada.
+
+
+## Recuperación de acceso Supabase (16/12/2026)
+- Conector de la cuenta MELTEINVITA confirmado. Proyecto histórico `Invitaciones-Boda` localizado; estaba pausado. Restauración aceptada por Supabase; estado `COMING_UP`, aún no se autoriza ejecutar consultas hasta `ACTIVE_HEALTHY`.
+- Segunda ejecución CI 49874301204 confirmada: **8/8 trabajos exitosos**.
+- Migración inicial versionada y prueba SQL con fixtures ficticios y rollback preparadas en `core-v1/migrations/`; nueva CI comprueba SQL exacto en PostgreSQL desechable y ausencia de accesos directos API. Aún no aplicada ni verificada en Supabase real al guardar este informe.

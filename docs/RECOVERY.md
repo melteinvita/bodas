@@ -24,3 +24,7 @@ Fase 1 cerrada en alcance técnico de prototipo. Para repetir, seguir pasos 1–
 
 ## Continuación de fase 2 (16/12/2026)
 La base artística queda congelada. Ver [RECOVERY-CORE.md](RECOVERY-CORE.md) para el estado actualizado del CORE; no iniciar fase 3.
+
+
+## Fase 2 · actualización
+Ver [RECOVERY-CORE.md](RECOVERY-CORE.md). Cuenta Supabase conectada; proyecto histórico reactivándose. Migración aislada pendiente de comprobar y aplicar. No iniciar fase 3.
