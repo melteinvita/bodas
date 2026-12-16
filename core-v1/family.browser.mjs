@@ -56,6 +56,8 @@ try{
   assert.equal((await yes).status(),200);
   const update=await page.evaluate(async session=>(await fetch("/v1/weddings/"+session.wedding,{headers:{Authorization:"Bearer "+session.token}})).json(),session);
   assert.equal(update.rsvp.length,1);assert.equal(update.rsvp[0].status,"yes");assert.ok(update.rsvp[0].menu_id);
-  await ctx.close();console.log(session.composition+": actual DOM positive RSVP/menu persisted");
+  console.log(session.composition+": actual DOM positive RSVP/menu persisted");
+  const cal=page.waitForEvent("download",{timeout:10000});await page.evaluate(()=>document.querySelector("#calendar,#calendar-btn,#bg-calendar").click());assert.equal((await cal).suggestedFilename(),"boda.ics");
+  await ctx.close();console.log(session.composition+": server calendar downloaded");
  }
 }finally{await browser.close()}

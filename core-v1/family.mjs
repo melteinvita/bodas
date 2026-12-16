@@ -6,7 +6,7 @@ const value=(form,n)=>form.elements.namedItem(n)?.value||"";
 const checked=(form,n)=>!!form.elements.namedItem(n)?.checked;
 const pick=(id)=>byId(id)?.value||"";
 const normalized=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-const aliases=new Map([["estandar","standard"],["general","standard"],["standard","standard"],["0","standard"],["vegetariano","vegetarian"],["vegetarian","vegetarian"],["vegetaria","vegetarian"],["1","vegetarian"],["vegano","vegan"],["vegan","vegan"],["vega","vegan"],["2","vegan"],["infantil","child"],["child","child"]]);
+const aliases=new Map([["estandar","standard"],["general","standard"],["classic","standard"],["veggie","vegetarian"],["standard","standard"],["0","standard"],["vegetariano","vegetarian"],["vegetarian","vegetarian"],["vegetaria","vegetarian"],["1","vegetarian"],["vegano","vegan"],["vegan","vegan"],["vega","vegan"],["2","vegan"],["infantil","child"],["child","child"]]);
 const config={
  "black-tie":{form:"rsvp-form",status:"rsvp-status",name:"guest",attendance:"attend",count:"companions",consent:"consent"},
  "foto-cotidiana":{form:"rsvp-form",status:"reply-status",name:"rsvp-name",attendance:"attending",count:"rsvp-guests",consent:"rsvp-consent"},
@@ -79,7 +79,10 @@ export async function mountFamily(session){
  // Explicit legacy guest forms; editor upload controls are deliberately excluded.
  const extra={"black-tie":[["secret-form","message"]],"edition-noire":[["letterForm","message"]],"blooming-garden":[["bg-song","song"],["bg-message","message"]]}[id]||[];
  for(const [formId,kind] of extra){const extraForm=byId(formId);if(!extraForm)continue;let output=extraForm.querySelector("output,[role=status]")||byId(formId==="secret-form"?"secret-status":"letterStatus");if(!output){output=document.createElement("output");extraForm.append(output)}let pending=false;document.addEventListener("submit",async e=>{if(e.target!==extraForm)return;e.preventDefault();e.stopImmediatePropagation();if(pending)return;pending=true;output.textContent=labels[lang()][2];try{if(!data||!extraForm.checkValidity())throw Error("invalid");if(kind==="song"){const [title,artist]=parseSong(extraForm.querySelector("input[name=song]").value);await client.song(title,artist)}else await client.message(extraForm.querySelector("textarea").value);output.textContent=labels[lang()][0]}catch{output.textContent=labels[lang()][1]}finally{pending=false}},true)}
+ // Calendar uses the canonical server event rather than the artistic demo date.
+ document.addEventListener("click",async e=>{const target=e.target.closest("#calendar,#calendar-btn,#bg-calendar");if(!target)return;e.preventDefault();e.stopImmediatePropagation();try{if(!data)throw Error("not ready");const blob=await client.calendar(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="boda.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch{status.hidden=false;status.textContent=labels[lang()][1]}},true);
  data=await client.load();if(!data.invitation)throw Error("Guest credentials required");
+ if(id==="edition-noire"&&window.MelteinvitaWeddingAdapter)window.MelteinvitaWeddingAdapter.apply({first:data.data.partner1,second:data.data.partner2,start:data.start});
  const input=c.name?byId(c.name):f.elements.namedItem(id==="edition-noire"?"guest":"name");if(input&&!input.value)input.value=data.invitation.name;
  const cap=c.count?byId(c.count):f.elements.namedItem("companions");if(cap)for(const opt of cap.options||[]){const total=id==="foto-cotidiana"||id==="french-romance"?Number(opt.value):Number(opt.value)+1;opt.disabled=total>data.invitation.seats}
  return {connected:true,composition:session.composition};
