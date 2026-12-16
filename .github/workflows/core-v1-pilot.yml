@@ -18,7 +18,7 @@ jobs:
         run: |
           python3 -m pip install Pillow==12.1.1
           cd core-v1
-          python3 -m unittest -v test_core test_wsgi
+          python3 -m unittest -v test_core test_wsgi test_photo_store
           node --test pilot.test.mjs launch.test.mjs
       - name: Materialize exact approved pilot
         run: |

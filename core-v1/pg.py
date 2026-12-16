@@ -20,8 +20,13 @@ class Conn:
         for key,val in (("role",role),("wedding",wedding or ""),("group",group or "")):
             self.c.execute("SELECT set_config(%s,%s,true)",("melte."+key,val))
 class PgCore(Core):
-    def __init__(self,dsn,media):
-        self.dsn=dsn;self.media=pathlib.Path(media);self.media.mkdir(exist_ok=True)
+    def __init__(self,dsn,media=None,photo_store=None):
+        self.dsn=dsn
+        if photo_store is None:
+            from photo_store import LocalPhotoStore
+            self.media=pathlib.Path(media);self.media.mkdir(exist_ok=True)
+            photo_store=LocalPhotoStore(self.media)
+        self.photo_store=photo_store
     def assert_runtime_role(self):
         # A server login must be unprivileged and inherit the CORE role, never postgres/service_role.
         with psycopg.connect(self.dsn,row_factory=row_factory) as c:

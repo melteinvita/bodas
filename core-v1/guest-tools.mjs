@@ -37,7 +37,7 @@ export async function mountGuestTools({session,host}){
  unit("music",f=>client.song(f.title.value,f.artist.value),form=>({title:field(form,"song","text",200),artist:(()=>{const input=field(form,"artist","text",200);input.required=false;return input})()}));
  unit("message",f=>client.message(f.body.value),form=>({body:field(form,"message","textarea",5000)}));
  unit("capsule",f=>client.capsule(f.body.value),form=>({body:field(form,"capsule","textarea",5000)}));
- unit("photo",f=>{const file=f.file.files[0];if(!file||file.size>5_000_000)throw Error("Invalid file");return client.photo(file)},form=>{const file=field(form,"photo","file");file.accept="image/jpeg,image/png,image/webp";return {file}});
+ unit("photo",f=>{const file=f.file.files[0];if(!file||file.size>5_000_000)throw Error("Invalid file");return client.photo(file)},form=>{const file=field(form,"photo","file");file.accept="image/jpeg,image/png";return {file}});
  const album=el("section",{"data-module":"gallery"});el("h3",{"data-word":"gallery"},album);const refresh=el("button",{type:"button","data-word":"refresh"},album);const list=el("ul",{"data-core":"gallery"},album);
  const thanks=el("section",{"data-module":"thanks"});el("h3",{"data-word":"thanks"},thanks);const text=el("p",{"data-core":"thanks"},thanks);
  const cal=el("button",{type:"button","data-word":"calendar","data-core":"calendar"});cal.addEventListener("click",async()=>{try{const blob=await client.calendar();const url=URL.createObjectURL(blob);objects.add(url);const a=el("a",{href:url,download:"boda.ics"});a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(url);objects.delete(url)},1000)}catch{status.textContent=copy[lang].error}});

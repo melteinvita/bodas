@@ -27,6 +27,8 @@ class Core:
         self.path=pathlib.Path(path)
         self.media=self.path.parent/(self.path.stem+"-media")
         self.media.mkdir(exist_ok=True)
+        from photo_store import LocalPhotoStore
+        self.photo_store=LocalPhotoStore(self.media)
         with self.tx() as c:
             c.executescript((ROOT/"001.sql").read_text(encoding="utf-8-sig"))
     @contextmanager
@@ -193,17 +195,19 @@ class Core:
     def photo(self,t,w,blob,mime):
         from media import sanitized_photo
         # Authorize before decoding attacker-controlled bytes. Media remains private.
-        p=None
+        stored=None
         try:
             with self.tx() as c:
                 a=self._auth(c,t,w,("guest",));policy=self._policy(c,w);current=stamp(now())
                 if not policy["photo_open"]<=current<policy["photo_close"]:raise Conflict("photo window closed")
-                clean=sanitized_photo(blob,mime);i=uid();p=self.media/i
+                clean=sanitized_photo(blob,mime);i=uid()
                 c.execute("INSERT INTO photo(wedding,group_id,id,mime) VALUES(?,?,?,?)",(w,a["group_id"],i,"image/jpeg"))
-                with p.open("xb") as f:f.write(clean)
+                self.photo_store.put(w,i,clean);stored=i
                 return i
         except BaseException:
-            if p is not None:p.unlink(missing_ok=True)
+            if stored is not None:
+                try:self.photo_store.delete(w,stored)
+                except Exception:pass # reconcile orphan objects using private operator procedure
             raise
     def moderate(self,t,w,i,state):
         with self.tx() as c:
@@ -219,7 +223,7 @@ class Core:
             a=self._auth(c,t,w,("admin","couple","guest","service"))
             p=c.execute("SELECT * FROM photo WHERE wedding=? AND id=?",(w,i)).fetchone()
             if not p or not (p["state"]=="approved" or a["role"] in ("admin","couple") or p["group_id"]==a["group_id"]):raise Denied()
-            return p["mime"],(self.media/p["id"]).read_bytes()
+            return p["mime"],self.photo_store.get(w,p["id"])
     def thanks(self,t,w,g,body,publish):
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple"));when=stamp(instant(publish))

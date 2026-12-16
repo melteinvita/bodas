@@ -6,9 +6,13 @@ def create_app(core=None):
     if core is None:
         from pg import PgCore
         dsn=os.environ["CORE_DSN"]
-        media=pathlib.Path(os.environ["CORE_MEDIA_DIR"]).resolve()
-        if not media.is_dir():raise RuntimeError("Private persistent media directory is required")
-        core=PgCore(dsn,media)
+        if os.environ.get("CORE_STORAGE")=="supabase":
+            from photo_store import SupabasePhotoStore
+            core=PgCore(dsn,photo_store=SupabasePhotoStore(os.environ["CORE_SUPABASE_URL"],os.environ["CORE_SUPABASE_STORAGE_SECRET"]))
+        else:
+            media=pathlib.Path(os.environ["CORE_MEDIA_DIR"]).resolve()
+            if not media.is_dir():raise RuntimeError("Private persistent media directory is required")
+            core=PgCore(dsn,media)
         core.assert_runtime_role()
     def application(environ,start_response):
         method=environ.get("REQUEST_METHOD","")
