@@ -12,7 +12,7 @@ class Preview(Handler):
         if path.startswith("/v1/"):return super().do_GET()
         if path.startswith("/__core/"):
             name=path.rsplit("/",1)[-1]
-            if name not in ("pilot.mjs","client.mjs"):return self.reply(404,{"error":"not_found"})
+            if name not in ("pilot.mjs","family.mjs","client.mjs"):return self.reply(404,{"error":"not_found"})
             return self.reply(200,(ROOT/name).read_bytes(),"text/javascript")
         root=self.server.art_root
         f=(root/path.lstrip("/")).resolve()
@@ -24,12 +24,12 @@ class Preview(Handler):
             blob+=HOOK.encode("utf-8");kind="text/javascript"
         return self.reply(200,blob,kind)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("art_root");p.add_argument("private_dir");p.add_argument("--port",type=int,default=8091);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("art_root");p.add_argument("private_dir");p.add_argument("--port",type=int,default=8091);p.add_argument("--identity",default="mediterranean-organic");a=p.parse_args()
     private=pathlib.Path(a.private_dir).resolve();private.mkdir(parents=True,exist_ok=True)
     art=pathlib.Path(a.art_root).resolve()
     if private.is_relative_to(art):raise ValueError("private data must be outside art root")
     core=Core(private/"demo.sqlite"); admin=core.bootstrap();sessions=[]
-    for comp in [k for k in REGISTRY if k.startswith("mediterranean-organic.")]:
+    for comp in [k for k in REGISTRY if k.startswith(a.identity+".")]:
         start=now()+dt.timedelta(days=30)
         event=core.wedding(admin,{"composition":comp,"partner1":"Demo Uno","partner2":"Demo Dos","timezone":"Europe/Madrid","language":"es","start":stamp(start),"published":True})
         for menu in ("standard","vegetarian","vegan","child"):core.add_menu(event["couple_token"],event["id"],menu)

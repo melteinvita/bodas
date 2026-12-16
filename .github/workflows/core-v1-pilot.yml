@@ -66,3 +66,37 @@ jobs:
         run: |
           cd core-v1
           python3 -m unittest -v test_pg
+  families:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"identity":"black-tie","ref":"backup/black-tie-v3.4-final-2026-12-09","sha":"5ee95b059b5ce12e497c7a82b8107c369d34d908"},{"identity":"foto-cotidiana","ref":"backup/foto-cotidiana-final-aprobada-2026-12-15","sha":"c564ff34a943ee6399a24137d3237b8feeb00d55"},{"identity":"french-romance","ref":"backup/french-romance-final-2026-12-15","sha":"c7e2cf9f0b237fedf62fbfe6c6df769a1a760976"},{"identity":"edition-noire","ref":"backup/edition-noire-final-aprobada-2026-12-15","sha":"e0ebd195589e9dc73b662b58409cf50bef8986a5"},{"identity":"after-midnight","ref":"backup/after-midnight-final-aprobada-2026-12-15","sha":"134c93932d7be04c6f35720304497314a21eec14"},{"identity":"blooming-garden","ref":"backup/blooming-garden-final-aprobada-2026-12-16","sha":"8edd678896db3f8476250dec350355e011638219"}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Shared contract mapping
+        run: node --test core-v1/family.test.mjs
+      - name: Materialize exact approved identity
+        env:
+          REF: ${{ matrix.ref }}
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          git fetch --depth=1 origin "$REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED"
+          git worktree add --detach "$RUNNER_TEMP/identity" "$EXPECTED"
+      - name: Test actual DOM contract
+        env:
+          IDENTITY: ${{ matrix.identity }}
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/core-private"
+          python3 core-v1/pilot_preview.py "$RUNNER_TEMP/identity" "$RUNNER_TEMP/core-private" --identity "$IDENTITY" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do test -f "$RUNNER_TEMP/core-private/sessions.json" && break; sleep 1; done
+          node core-v1/family.browser.mjs "$RUNNER_TEMP/core-private/sessions.json"
