@@ -109,3 +109,36 @@ No se han ejecutado nuevos navegadores ni capturas, descargado artefactos de CI 
 
 
 **15/12/2026 — After Midnight V1.04 cerrada y aprobada.** Anderson visualizó las tres invitaciones y respondió «Son perfectas». 10/10 fases verificadas en alcance de prototipo. [Respaldo definitivo](https://github.com/melteinvita/bodas/tree/backup/after-midnight-final-aprobada-2026-12-15) · SHA `134c93932d7be04c6f35720304497314a21eec14`. Las 158/158 pruebas y 57/57 valoraciones ≥9 se mantienen; el producto no ha cambiado. Total vigente **50/70** (48 V, 2 E, 10 R, 10 I). Cinco identidades cerradas; quedan Mediterranean Organic y Blooming Garden en esta auditoría. Sin despliegue, fusión con main ni certificación comercial.
+
+
+## 16/12/2026 — Cierre artístico de la primera colección (estado vigente)
+Se verificaron vía GitHub las siete referencias definitivas y sus actas. Sustituye inventario y conteos anteriores; se conserva el historial sin modificar otras identidades.
+
+| Identidad | Composiciones | Estado artístico | Respaldo definitivo | SHA | Puntuación documentada | Acta y recuperación |
+|---|---|---|---|---|---|---|
+| Black Tie V3.4 | The Editorial / The Private Moment / The Signature | Aprobada | [backup/black-tie-v3.4-final-2026-12-09](https://github.com/melteinvita/bodas/tree/backup/black-tie-v3.4-final-2026-12-09) | `5ee95b059b5ce12e497c7a82b8107c369d34d908` | 9,41 / 9,41 / 9,39 artísticas; excepción rendimiento | [Acta](https://github.com/melteinvita/bodas/blob/5ee95b059b5ce12e497c7a82b8107c369d34d908/docs/black-tie-phase10.md) |
+| Foto Cotidiana Adaptive Edition | The Story / The Moment / The Essence | Aprobada | [backup/foto-cotidiana-final-aprobada-2026-12-15](https://github.com/melteinvita/bodas/tree/backup/foto-cotidiana-final-aprobada-2026-12-15) | `c564ff34a943ee6399a24137d3237b8feeb00d55` | 57/57 ≥9 en alcance local | [Acta](https://github.com/melteinvita/bodas/blob/c564ff34a943ee6399a24137d3237b8feeb00d55/docs/FOTO-COTIDIANA-AUDITORIA-FINAL.md) |
+| French Romance V3 Adaptive | La Galerie / Le Souvenir / Les Promesses | Aprobada | [backup/french-romance-final-2026-12-15](https://github.com/melteinvita/bodas/tree/backup/french-romance-final-2026-12-15) | `c7e2cf9f0b237fedf62fbfe6c6df769a1a760976` | 57/57 ≥9 en alcance local | [Acta](https://github.com/melteinvita/bodas/blob/c7e2cf9f0b237fedf62fbfe6c6df769a1a760976/docs/FRENCH-ROMANCE-AUDITORIA-FINAL.md) |
+| Édition Noire final | Photographic / Intimate / Typographic | Aprobada | [backup/edition-noire-final-aprobada-2026-12-15](https://github.com/melteinvita/bodas/tree/backup/edition-noire-final-aprobada-2026-12-15) | `e0ebd195589e9dc73b662b58409cf50bef8986a5` | 9,32 / 9,31 / 9,33 | [Acta](https://github.com/melteinvita/bodas/blob/e0ebd195589e9dc73b662b58409cf50bef8986a5/docs/EDITION-NOIRE-AUDITORIA-FINAL.md) |
+| After Midnight V1.04 | The Portrait / The Memory / The Vow | Aprobada | [backup/after-midnight-final-aprobada-2026-12-15](https://github.com/melteinvita/bodas/tree/backup/after-midnight-final-aprobada-2026-12-15) | `134c93932d7be04c6f35720304497314a21eec14` | 57/57 ≥9 en alcance local | [Acta](https://github.com/melteinvita/bodas/blob/134c93932d7be04c6f35720304497314a21eec14/docs/AFTER-MIDNIGHT-AUDITORIA-FINAL.md) |
+| Mediterranean Organic V1.06 | The Roots / The Keepsake / The Promise | Aprobada | [backup/mediterranean-organic-final-aprobada-2026-12-16](https://github.com/melteinvita/bodas/tree/backup/mediterranean-organic-final-aprobada-2026-12-16) | `578b8382d86d2640c7c3ca9763f37e1a8918140d` | 9,33 / 9,33 / 9,29 artísticas | [Acta](https://github.com/melteinvita/bodas/blob/578b8382d86d2640c7c3ca9763f37e1a8918140d/mediterranean-organic/audit/APROBACION-FINAL.md) |
+| Blooming Garden V1.6 perfeccionada | The Bloom / The Petal / The Vow | Aprobada | [backup/blooming-garden-final-aprobada-2026-12-16](https://github.com/melteinvita/bodas/tree/backup/blooming-garden-final-aprobada-2026-12-16) | `8edd678896db3f8476250dec350355e011638219` | 57/57 ≥9 en valoración del prototipo | [Acta](https://github.com/melteinvita/bodas/blob/8edd678896db3f8476250dec350355e011638219/blooming-garden/v1.6/APROBACION-FINAL.md) |
+
+**Mediterranean Organic:** acta y CI 49652473378 de 300/300 pruebas. Fase 10 resuelta por aprobación expresa; fases 7–9 con limitaciones técnicas registradas en CIERRE-CANDIDATO.md.
+**Blooming Garden:** 135/135 perfiles, 27/27 CORE local, 66/66 muestras de contraste, 0 infracciones axe en 9 estados; rendimiento Lighthouse 84–99 según la repetición. Aprobación expresa y respaldo verificado. Fases 4,5,6,7,9 con limitaciones del alcance documentadas.
+
+### Matriz de cierre (alcance artístico y prototipo)
+L = fase cerrada para la identidad artística con limitaciones técnicas pendientes, sin certificar producción. V y E conservan el significado histórico.
+| Identidad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Foto Cotidiana | V | V | V | V | V | V | V | V | V | V |
+| French Romance | V | V | V | V | V | V | V | V | V | V |
+| Black Tie | V | V | V | V | V | V | E | V | E | V |
+| Édition Noire | V | V | V | V | V | V | V | V | V | V |
+| After Midnight | V | V | V | V | V | V | V | V | V | V |
+| Mediterranean Organic | V | V | V | V | V | V | L | L | L | V |
+| Blooming Garden | V | V | V | L | L | L | L | V | L | V |
+
+70/70 fases documentadas y cerradas **en alcance artístico**: 60 V, 2 E, 8 L. No son 70 fases de certificación comercial. No se repitieron las 21 demos en esta actualización documental; se recuperan a partir de las ramas y actas verificadas. Blooming Garden demos fijadas al producto aprobado: [Bloom](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/bloom.html), [Petal](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/petal.html), [Vow](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/vow.html).
+
+Cierre de 7 identidades, 21 composiciones y 7 respaldos verificados. Quedan fuera del cierre: backend CORE, seguridad, sincronización, validación física/lectores de pantalla, métricas reales de campo, alojamiento y preparación comercial. Secret Garden aplazada. No iniciar catálogo, panel ni despliegue; no fusionar a main.
