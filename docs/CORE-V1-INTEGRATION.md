@@ -1,27 +1,28 @@
-# Estado de integración: 21 composiciones registradas, 0 integradas visualmente
-Selección recomendada de piloto: After Midnight (familia core-demo con bridge y HTML separados). Se inspeccionaron bridge.js, core-demo.js y core-demo-event.js del respaldo fijado; tienen contratos de fechas/eventos reutilizables, pero read/save usan localStorage síncrono y IndexedDB. No sustituir esas APIs por fetch síncrono ni fingir persistencia. El adaptador necesita controlar estados asíncronos, deshabilitar doble envío y conservar estilos y apertura. No se modificaron los 19 HTML ni sus recursos.
-El registro core-v1/registry.json conserva los 21 IDs, SHA, rutas y modalidad de foto del manifiesto. El backend reconoce todos y el cliente común valida el ID al cargar. Pruebas de contrato de registro 21/21; integración funcional de interfaz 0/21. La matriz siguiente describe pendiente por composición, no un fallo artístico.
-| Composición | Contrato registrado | UI conectada |
-|---|---|---|
-| black-tie.editorial | Sí | Pendiente |
-| black-tie.private-moment | Sí | Pendiente |
-| black-tie.signature | Sí | Pendiente |
-| foto-cotidiana.story | Sí | Pendiente |
-| foto-cotidiana.moment | Sí | Pendiente |
-| foto-cotidiana.essence | Sí | Pendiente |
-| french-romance.galerie | Sí | Pendiente |
-| french-romance.souvenir | Sí | Pendiente |
-| french-romance.promesses | Sí | Pendiente |
-| edition-noire.photographic | Sí | Pendiente |
-| edition-noire.intimate | Sí | Pendiente |
-| edition-noire.typographic | Sí | Pendiente |
-| after-midnight.portrait | Sí | Pendiente |
-| after-midnight.memory | Sí | Pendiente |
-| after-midnight.vow | Sí | Pendiente |
-| mediterranean-organic.roots | Sí | Pendiente |
-| mediterranean-organic.keepsake | Sí | Pendiente |
-| mediterranean-organic.promise | Sí | Pendiente |
-| blooming-garden.bloom | Sí | Pendiente |
-| blooming-garden.petal | Sí | Pendiente |
-| blooming-garden.vow | Sí | Pendiente |
-Próximo: obtener los siete worktrees con collection/recover.py, puerto local de prueba y acceso al proyecto Supabase configurado. Integrar y comprobar piloto; luego reutilizar los adaptadores por familias y verificar todos los formularios, idiomas, errores y regresión visual. No publicar ninguna invitación con datos reales.
+# Integración de la colección — resultados y pendientes
+Se preservaron los 19 HTML originales, sus ramas de respaldo y sus CSS/recursos. Las pruebas recuperan 7 commits aprobados desde GitHub y sirven el arte intacto con un adaptador en memoria. 21/21 IDs registrados, con comprobación automatizada del contrato de RSVP afirmativo y negativo, menú y calendario (CI 49874044133). Para 18 se ejercitó técnicamente el DOM y el envío final — no todo el recorrido visual; Mediterranean se probó con apertura/interacción Chromium a 390 px.
+| Composición | RSVP + menú | Calendario servidor | Otros módulos UI |
+|---|---|---|---|
+| black-tie.editorial | Verificado | Verificado | Parcial / no certificado |
+| black-tie.private-moment | Verificado | Verificado | Parcial / no certificado |
+| black-tie.signature | Verificado | Verificado | Parcial / no certificado |
+| foto-cotidiana.story | Verificado | Verificado | Parcial / no certificado |
+| foto-cotidiana.moment | Verificado | Verificado | Parcial / no certificado |
+| foto-cotidiana.essence | Verificado | Verificado | Parcial / no certificado |
+| french-romance.galerie | Verificado | Verificado | Parcial / no certificado |
+| french-romance.souvenir | Verificado | Verificado | Parcial / no certificado |
+| french-romance.promesses | Verificado | Verificado | Parcial / no certificado |
+| edition-noire.photographic | Verificado | Verificado | Parcial / no certificado |
+| edition-noire.intimate | Verificado | Verificado | Parcial / no certificado |
+| edition-noire.typographic | Verificado | Verificado | Parcial / no certificado |
+| after-midnight.portrait | Verificado | Verificado | Parcial / no certificado |
+| after-midnight.memory | Verificado | Verificado | Parcial / no certificado |
+| after-midnight.vow | Verificado | Verificado | Parcial / no certificado |
+| mediterranean-organic.roots | Verificado | Verificado | Música, mensaje y cápsula verificados; álbum Roots probado |
+| mediterranean-organic.keepsake | Verificado | Verificado | Música, mensaje y cápsula verificados; álbum Roots probado |
+| mediterranean-organic.promise | Verificado | Verificado | Música, mensaje y cápsula verificados; álbum Roots probado |
+| blooming-garden.bloom | Verificado | Verificado | Parcial / no certificado |
+| blooming-garden.petal | Verificado | Verificado | Parcial / no certificado |
+| blooming-garden.vow | Verificado | Verificado | Parcial / no certificado |
+Mediterranean: las tres composiciones abren el sobre, entran a invitación, confirman titular/acompañante con menús, envían canción y mensajes/cápsula y descargan ICS. Prueba específica Roots en fase de boda: PNG sintético válido convertido a JPEG, subida, galería privada de dueño, ausencia en proyección antes de moderar y disponibilidad tras aprobación. No certifica cámara real, iOS/Safari/Firefox ni proyección visual en salón.
+Otras 18: family.mjs usa contratos y mapeos por familia, controla envío final sin fallback a localStorage para ese RSVP, muestra estado, asocia menú, limita plazas en servidor, y descarga ICS. En las pruebas de DOM se prepararon algunos pasos programáticamente; no equivalen a recorrido completo real. Formularios de música/mensajes explícitos de algunas familias tienen adaptadores parciales aún no certificados, otros controles siguen en modo demo. No cargar datos reales. Binding de nombres, agenda, fotos de novios, idioma, agradecimientos, álbum completo y gestión de módulos en todas las familias siguen pendientes. Los adaptadores se montan por sesión privada en QA, no existe cargador productivo de todas las invitaciones.
+Bloqueo de producción: conexión Supabase denegada; terminar integración de funcionalidades restantes y regresión visual antes de certificar. No mezclar los resultados de persistencia PostgreSQL de CI con una base remota en producción.

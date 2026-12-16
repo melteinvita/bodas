@@ -20,3 +20,7 @@ Rama `integration/collection-v1`. Requiere Git autenticado y Python 3; no desact
 - 8: primer commit de integración e0b93716fa4affe214f5f0dd235dd033cf115245 confirmado; resultados de recuperación se guardan en commit posterior de cierre.
 
 Fase 1 cerrada en alcance técnico de prototipo. Para repetir, seguir pasos 1–6. Mantener congelado el arte. Siguiente fase: arquitectura universal CORE, no iniciada.
+
+
+## Continuación de fase 2 (16/12/2026)
+La base artística queda congelada. Ver [RECOVERY-CORE.md](RECOVERY-CORE.md) para el estado actualizado del CORE; no iniciar fase 3.

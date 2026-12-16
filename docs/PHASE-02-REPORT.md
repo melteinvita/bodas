@@ -1,9 +1,13 @@
-# Fase 2 — checkpoint, NO cerrada
-1. Recuperación: completada por API (base 7588874; manifiesto/actas/contrato). Git local bloqueado por DNS, no checkout físico en esta sesión.
-2. Arquitectura: modelo relacional y registro de 21 composiciones; arquitectura definitiva de producción pendiente acceso Supabase.
-3. Persistencia: SQLite real, aislada en fichero, autorización por credenciales hash y alcance (dos bodas ficticias). Sin RLS ni identidad de producción.
-4. Banco de módulos: boda, invitados/RSVP, menús, mesas, música, mensajes/cápsula, fotos/moderación/proyección, agradecimiento, calendario y arte básico; no todas las reglas funcionales de producción, no gestión completa de solicitudes, no flujo editor/novios final.
-5–6. After Midnight identificado como piloto candidato; no integrada interfaz. 21/21 IDs registrados, 0/21 UI probadas. No se alteró arte ni respaldos.
-7. Pruebas ejecutadas en Windows/Python 3.12/Node 24: 7/7 unittest, comprobación sintáctica JS correcta. Incluyen dos bodas, aislamiento, reabrir DB, RSVP y duplicados, menú, capacidad, canciones, mensajes/cápsula, foto (fixture de firma, no imagen decodificable), moderación, proyección, revocación, regla temporal, HTTP 200/403, calendario y registro de 21 IDs. No medición de interfaz, PostgreSQL, rendimiento ni auditoría completa de seguridad.
-Bloqueos: proyecto Supabase configurado no visible en conexión disponible; red local no resuelve github.com. No crear proyecto nuevo, no modificar producción, no alterar diseños. Se necesita autenticar conexión al proyecto correcto y acceso Git local o entorno con los worktrees. No se inicia fase 3.
-Conservación privacidad: datos ficticios solamente. Antes de producción definir consentimiento, acceso a alergias y mensajes, exportación/borrado, expiración/retención legal, políticas multimedia, registros y copias cifradas. Ver README para limitaciones técnicas.
+# Fase 02 — consolidación técnica adicional, cierre de producción NO realizado
+Base fase 1: 7588874; rama feature/melteinvita-core-v1. Código comprobado: bf6ac8494c9fbe98966cd9868ebcb0214c33789e (CI 49874044133, 8/8 jobs exitosos). Revisión temporal adicional: 09535dd0fd9ab29533eded2b7959fea7a176840d, CI 49874301204: al guardar este informe 7/8 jobs exitosos y Édition Noire aún en curso. No se repiten auditorías artísticas.
+| Hito | Resultado |
+|---|---|
+| 1 | Completo: manifiesto, principios, respaldo y 7 referencias recuperados. |
+| 2 | Modelo relacional y API implementados; contratos y adaptadores comunes. |
+| 3 | Persistencia real SQLite y PostgreSQL desechable, aislamiento verificable entre bodas y grupos, RLS en esquema privado, credenciales hash. Producción y login real pendientes. |
+| 4 | Servicios funcionales preliminares para los 11 módulos; ventanas y controles servidor; no están certificados todos los flujos de producto. |
+| 5 | Mediterranean 3/3: Chromium móvil, apertura, RSVP titular/acompañante, menú, música, mensaje, cápsula e ICS; flujo álbum Roots, moderación y acceso de proyección. No certificación de producción ni de todos los flujos. |
+| 6 | 21/21: RSVP afirmativo y negativo, menú y calendario en Chromium. 18 pruebas de DOM programáticas, no recorrido visual completo. Funciones restantes, idioma, datos de boda/arte y álbum en todas aún pendientes. |
+| 7 | Documentación, versión GitHub, CI repetible. No cerrar fase con requisitos pendientes. |
+Pruebas: 8/8 Python en último trabajo piloto, 3/3 mapeos piloto JS, 3/3 mapeos familias JS por cada trabajo; PostgreSQL 17 con pruebas de persistencia, RLS por boda/grupo, y liberación de plaza. 21 composiciones en evidencia CI 49874044133; consulta https://github.com/melteinvita/bodas/actions/runs/49874044133. Última revisión https://github.com/melteinvita/bodas/actions/runs/49874301204. Los intentos fallidos previos permitieron corregir apertura de acordeón música y alias classic/veggie de Black Tie; no ocultar que las pruebas no son certificación de producción.
+No se modifica arte aprobado ni se fusiona main; datos ficticios únicamente. El proyecto Supabase configurado devolvió explícitamente permiso denegado (conector). Git local sin DNS, resuelto para pruebas mediante worktrees fijados de GitHub Actions. No se ha aplicado el esquema al proyecto real, no se han usado proyectos ajenos, no se han publicado datos. Aún se requiere conexión autorizada al proyecto original, migración revisada, autenticación/entrega de enlaces y almacenamiento seguros, completar todos los adaptadores y regresión visual. Fase 3 no iniciada.
