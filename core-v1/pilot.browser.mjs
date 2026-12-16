@@ -32,6 +32,8 @@ try{
   },session);
   assert.equal(state.rsvp.length,2);
   assert.equal(state.rsvp[1].name,"Acompañante Ficticio");
+  console.log(session.composition+": RSVP persisted via browser");
+  await page.locator("details.song-piece summary").click();
   await page.locator("#song").fill("Canción Prueba");
   await page.locator("#artist").fill("Artista Prueba");
   const song=page.waitForResponse(r=>r.url().endsWith("/song")&&r.request().method()==="POST");

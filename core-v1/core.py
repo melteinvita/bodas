@@ -43,6 +43,7 @@ class Core:
         finally: c.close()
     def bootstrap(self):
         with self.tx() as c:
+            if hasattr(c,"set_context"):c.set_context("admin",None,None)
             if c.execute("SELECT 1 FROM credential").fetchone(): raise Conflict("already initialized")
             return self._issue(c,"admin",None,None,now()+dt.timedelta(days=1))
     def _issue(self,c,role,w,g,expires):
@@ -51,8 +52,10 @@ class Core:
         return token
     def _auth(self,c,t,w,roles):
         if not isinstance(t,str) or len(t)>100: raise Denied()
+        if hasattr(c,"set_token"):c.set_token(digest(t))
         row=c.execute("SELECT * FROM credential WHERE hash=? AND revoked=0 AND expires>?",(digest(t),stamp(now()))).fetchone()
         if not row or row["role"] not in roles or (row["role"]!="admin" and row["wedding"]!=w): raise Denied()
+        if hasattr(c,"set_context"):c.set_context(row["role"],w,row["group_id"])
         if w is not None and row["role"] in ("guest","service"):
             event=c.execute("SELECT published,expires FROM wedding WHERE id=?",(w,)).fetchone()
             if not event or not event["published"] or event["expires"]<=stamp(now()): raise Denied()
@@ -73,6 +76,10 @@ class Core:
             # Whitelist only public wedding fields. No owner/contact data.
             public={k:data[k] for k in ("partner1","partner2","timezone","language","ceremony","celebration","itinerary","dress_code","translations","art") if k in data}
             public["message_unlock"]=stamp(unlock)
+            if data.get("capsule_unlock"):
+                capsule=instant(data["capsule_unlock"])
+                if not start<=capsule<expiration:raise ValueError("capsule unlock")
+                public["capsule_unlock"]=stamp(capsule)
             c.execute("INSERT INTO wedding(id,composition,data,start,expires,published) VALUES(?,?,?,?,?,?)",(w,composition,json.dumps(public),stamp(start),stamp(expiration),int(data.get("published",False))))
             return {"id":w,"couple_token":self._issue(c,"couple",w,None,now()+dt.timedelta(days=1))}
     def invite(self,t,w,name,seats):
@@ -138,7 +145,7 @@ class Core:
             a=self._auth(c,t,w,("guest",));i=uid();start=c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]
             if kind not in ("message","capsule"): raise ValueError("kind")
             policy=json.loads(c.execute("SELECT data FROM wedding WHERE id=?",(w,)).fetchone()[0])
-            when=policy["message_unlock"] if kind=="message" else stamp(instant(unlock))
+            when=policy["message_unlock"] if kind=="message" else policy.get("capsule_unlock") or stamp(instant(unlock))
             if when<start or when>=c.execute("SELECT expires FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("unlock outside availability")
             c.execute("INSERT INTO memory(wedding,group_id,id,kind,body,unlock) VALUES(?,?,?,?,?,?)",(w,a["group_id"],i,kind,string(body,5000),when));return i
     def memories(self,t,w):

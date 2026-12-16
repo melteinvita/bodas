@@ -63,6 +63,7 @@ export async function mountMediterranean(session){
  // The approved composition provides an explicit configuration hook in the derived build.
  if(typeof window.MeltePilotConfig!=="function")throw Error("Missing configuration hook");
  window.MeltePilotConfig(data);
+ const note=document.querySelector('[data-t="local"]');if(note){note.removeAttribute("data-t");const label=()=>{note.textContent=({es:"Prueba CORE: respuesta guardada en el servidor de pruebas.",en:"CORE test: response saved on the test server.",va:"Prova CORE: resposta guardada al servidor de proves."})[locale()]};label();$("lang")?.addEventListener("change",label);}
  const max=data.invitation.seats-1,select=$("companions");
  for(const opt of select.options)opt.disabled=Number(opt.value)>max;
  if(Number(select.value)>max)select.value="0";
