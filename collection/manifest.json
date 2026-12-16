@@ -16,7 +16,7 @@
       "approval_document": "docs/black-tie-phase10.md",
       "approval_document_blob": "5921958c8d4cea677226241887aa2093e68b0bb1",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 48403235825,
         "status": "completed",
@@ -73,7 +73,7 @@
       "approval_document": "docs/FOTO-COTIDIANA-AUDITORIA-FINAL.md",
       "approval_document_blob": "8e2f74ce0e5f60b641bf62ac5aaf334f51f9fbf2",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 49550423714,
         "status": "completed",
@@ -154,7 +154,7 @@
       "approval_document": "docs/FRENCH-ROMANCE-AUDITORIA-FINAL.md",
       "approval_document_blob": "e0220b79fd6832f6673b9882fe750fa2788df066",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 49584094625,
         "status": "completed",
@@ -200,7 +200,7 @@
       "approval_document": "docs/EDITION-NOIRE-AUDITORIA-FINAL.md",
       "approval_document_blob": "3d5701798437dd9e15d926add65dfd6e71103a6f",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 49609114195,
         "status": "completed",
@@ -253,7 +253,7 @@
       "approval_document": "docs/AFTER-MIDNIGHT-AUDITORIA-FINAL.md",
       "approval_document_blob": "adca36bca166cb02b8c2abbe67b632a3e360bc33",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 49638148266,
         "status": "completed",
@@ -314,7 +314,7 @@
       "approval_document": "mediterranean-organic/audit/APROBACION-FINAL.md",
       "approval_document_blob": "f491792d2f41c70ef7a93d28da262e1dc64703af",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 49652473378,
         "status": "completed",
@@ -365,7 +365,7 @@
       "approval_document": "blooming-garden/v1.6/APROBACION-FINAL.md",
       "approval_document_blob": "e4dc705a9c677ac91e9792614c7660c1ff1b87df",
       "approval": "owner-approved",
-      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "recovery": "PASS: complete detached worktree materialized from backup, clean HEAD, pinned files hashed; historical product tree compared",
       "historical_ci": {
         "id": 49756523147,
         "status": "completed",
@@ -526,7 +526,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/48403235825",
       "preview_provider_status": "not retested"
     },
@@ -637,7 +637,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/48403235825",
       "preview_provider_status": "not retested"
     },
@@ -752,7 +752,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/48403235825",
       "preview_provider_status": "not retested"
     },
@@ -847,7 +847,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49550423714",
       "preview_provider_status": "not retested"
     },
@@ -938,7 +938,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49550423714",
       "preview_provider_status": "not retested"
     },
@@ -1025,7 +1025,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49550423714",
       "preview_provider_status": "not retested"
     },
@@ -1124,7 +1124,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49584094625",
       "preview_provider_status": "not retested"
     },
@@ -1223,7 +1223,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49584094625",
       "preview_provider_status": "not retested"
     },
@@ -1322,7 +1322,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49584094625",
       "preview_provider_status": "not retested"
     },
@@ -1385,7 +1385,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49609114195",
       "preview_provider_status": "not retested"
     },
@@ -1448,7 +1448,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49609114195",
       "preview_provider_status": "not retested"
     },
@@ -1511,7 +1511,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49609114195",
       "preview_provider_status": "not retested"
     },
@@ -1586,7 +1586,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49638148266",
       "preview_provider_status": "not retested"
     },
@@ -1661,7 +1661,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49638148266",
       "preview_provider_status": "not retested"
     },
@@ -1736,7 +1736,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49638148266",
       "preview_provider_status": "not retested"
     },
@@ -1815,7 +1815,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49652473378",
       "preview_provider_status": "not retested"
     },
@@ -1894,7 +1894,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49652473378",
       "preview_provider_status": "not retested"
     },
@@ -1973,7 +1973,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49652473378",
       "preview_provider_status": "not retested"
     },
@@ -2152,7 +2152,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49756523147",
       "preview_provider_status": "not retested"
     },
@@ -2339,7 +2339,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49756523147",
       "preview_provider_status": "not retested"
     },
@@ -2518,7 +2518,7 @@
       ],
       "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
       "approval": "owner-approved",
-      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "recovery": "PASS: source and direct resource paths materialized and Git blob verified; local demo HTTP 200",
       "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49756523147",
       "preview_provider_status": "not retested"
     }
@@ -2577,7 +2577,7 @@
         "expected": 3745083
       }
     ],
-    "status": "25/25 paths present; total bytes per file match; SHA-256 recomputation pending local recovery"
+    "status": "25/25 fragment paths/sizes/SHA-256 and 7/7 concatenated file SHA-256 verified locally"
   },
   "excluded": [
     "Secret Garden"

@@ -4,11 +4,11 @@
 | Paso | Estado | Resultado |
 |---|---|---|
 | 1 | Completo | Siete ramas de respaldo, productos exactos y actas, verificados por API. |
-| 2 | Parcial verificable | 7/7 refs, árboles no truncados, entradas y dependencias con blobs iguales. Paquetes y fragmentos por metadata; lectura binaria integral no ejecutada. |
+| 2 | Completo | 7/7 respaldos recuperados localmente; 3/3 ZIP íntegros por CRC, 25/25 hashes de fragmentos y 7/7 hashes de concatenaciones. |
 | 3 | Completo | 21 IDs, 19 HTML, modalidades, fuentes/entradas, commits y dependencias registrados. |
-| 4 | Completo documental | Rama independiente, consolidación lógica por instantáneas Git, script de recuperación sin duplicación del arte. Ensamblado físico no probado. |
+| 4 | Completo | Rama independiente; recuperación física comprobada en siete worktrees detached y limpios. Git comparte objetos; no se duplica arte en integración. |
 | 5 | Completo diagnóstico | CORE local, divergencias, riesgos y matriz; cero implementación nueva. |
-| 6 | Parcial verificable | 19/19 HTML leídos en script sin volcar contenido; 28/28 CSS; 269 rutas/blobs únicos por identidad iguales entre producto y respaldo; ninguna dependencia literal faltante. Reutilización CI exacta (EN: 26/26 blobs producto idénticos con SHA de CI). No navegador nuevo, enlaces externos sin comprobación en vivo. |
+| 6 | Completo en alcance rápido | 19/19 HTML, 28/28 CSS, 269/269 rutas/blobs materializados e iguales; 21/21 HTTP 200 local. Reutilización CI exacta (EN: 26/26 blobs producto idénticos con SHA de CI). No navegador nuevo ni comprobación en vivo del proveedor externo. |
 | 7 | Completo | Inventario, matriz, transición, recuperación y actualización matriz histórica. |
 | 8 | Publicación independiente | Este informe viaja con el commit documental; verificar que el HEAD remoto contiene los nueve archivos. |
 
@@ -21,10 +21,10 @@
 | Mediterranean Organic — The Olive Estate | V1.06 | `2d316d860f86` | `578b8382d86d` | 3 | [Acta](https://github.com/melteinvita/bodas/blob/578b8382d86d2640c7c3ca9763f37e1a8918140d/mediterranean-organic/audit/APROBACION-FINAL.md) · [CI](https://github.com/melteinvita/bodas/actions/runs/49652473378) |
 | Blooming Garden — The Enchanted Experience | V1.6 | `3d094f31885d` | `8edd678896db` | 3 | [Acta](https://github.com/melteinvita/bodas/blob/8edd678896db3f8476250dec350355e011638219/blooming-garden/v1.6/APROBACION-FINAL.md) · [CI](https://github.com/melteinvita/bodas/actions/runs/49756523147) |
 
-- Blooming Garden: 7 archivos históricos, 25/25 partes presentes; sumas de tamaños por archivo correctas. Manifest contiene SHA-256 y procedimiento. No se descargan ni concatena binario en esta sesión; script de recuperación verifica hashes de partes y concatenaciones. El candidato aprobado es ligero y distinto del respaldo original fragmentado.
+- Blooming Garden: 7 archivos históricos, 25/25 partes presentes; sumas de tamaños por archivo correctas. Manifest contiene SHA-256 y procedimiento. Verificación local ejecutada: 25/25 SHA-256 de partes y 7/7 SHA-256 de concatenaciones, sin volcar bytes en conversación. El candidato aprobado es ligero y distinto del respaldo original fragmentado.
 - Se comprobaron 406 referencias HTML (con repeticiones), 28 CSS, y módulos de cada identidad. Dos falsos positivos del CSS French eran filtros internos de SVG, no recursos perdidos. Rutas de fuentes declaradas literalmente verificadas por Git; carga real de fuentes, animaciones, JavaScript y funciones principales se sustentan en CI histórica, no retest.
-- Git local: la conexión directa a github.com falló por certificado SSL. No desactivar validación TLS. API autenticada funcionó para lectura y respaldo documental; checkout físico de 7 identidades, hash binario y test de ZIP completo quedan pendientes de entorno Git autorizado. Git blob IDs prueban igualdad de las referencias, no descarga independiente de los bytes.
-- Las demos están fijadas a commits; disponibilidad del proveedor RawGitHack no se comprobó. No hay certificación de producción/hosting/dispositivos físicos/WCAG. Excepción vigente Black Tie (rendimiento lento). No alterar fuentes, versiones ni notas.
+- Git local: error de confianza SSL inicial resuelto con la CA suministrada por el entorno, manteniendo TLS. Clon parcial, descarga agrupada, 7/7 worktrees completos limpios y 269/269 hashes de archivos materializados. Se corrigió el script para desactivar sparse-checkout solo en los worktrees de recuperación. ZIP presentes: Foto Cotidiana V51 (79 entradas), Mediterranean demos (4) y recursos/código (45), todos CRC correctos.
+- Las demos están fijadas a commits; 21/21 rutas HTTP local respondieron 200. Disponibilidad del proveedor RawGitHack no se comprobó. No hay certificación de producción/hosting/dispositivos físicos/WCAG. Excepción vigente Black Tie (rendimiento lento). No alterar fuentes, versiones ni notas.
 - No se tocó arte, HTML, JS, CSS de producto ni ramas de origen; no main ni Secret Garden. La rama contiene el histórico Black Tie de su base y la nueva capa documental; demás identidades se recuperan por manifiesto.
 
-Cierre: consolidación de referencias y documentación realizada; cierre técnico integral condicionado a ejecutar recuperación física y verificación binaria en entorno Git autorizado. La fase 2 puede diseñarse desde estos contratos/evidencias, pero no se declara Fase 1 íntegramente verificada hasta ejecutar esas comprobaciones.
+Cierre: Fase 1 completada en el alcance de consolidación técnica de prototipos. Recuperación física y verificación binaria ejecutadas con éxito. Fase 2 preparada y no iniciada; limitaciones comerciales y de producción permanecen documentadas.

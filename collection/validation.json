@@ -2085,12 +2085,127 @@
         "expected": 3745083
       }
     ],
-    "status": "25/25 paths present; total bytes per file match; SHA-256 recomputation pending local recovery"
+    "status": "25/25 fragment paths/sizes/SHA-256 and 7/7 concatenated file SHA-256 verified locally"
   },
   "limitations": [
-    "No local git checkout: HTTPS direct clone/list failed certificate verification; GitHub connector read and write available.",
     "No new browser tests: historical CI exact product evidence reused; no raw.githack live service checks.",
-    "No binary payload downloaded or SHA-256 recomputed in this session; archive byte integrity not newly tested.",
     "Static literal HTML and CSS urls only; dynamic network routes not exhaustively checked."
-  ]
+  ],
+  "local_verification": {
+    "integration_commit_before_validation": "e0b93716fa4affe214f5f0dd235dd033cf115245",
+    "git_fetch": "PASS 7/7",
+    "pinned_paths": "PASS 269/269",
+    "fragment_hashes": "PASS 25/25",
+    "concatenated_files": "PASS 7/7",
+    "zip_integrity": "PASS 3/3 (CRC all entries: 79, 4, 45)",
+    "tls": "initial SSL trust failure resolved using environment-provided CA; TLS verification enabled",
+    "restore_worktrees": "PASS 7/7 clean detached HEADs; 269 materialized blob checks",
+    "demo_http": [
+      {
+        "id": "black-tie.editorial",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "black-tie.private-moment",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "black-tie.signature",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "foto-cotidiana.story",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "foto-cotidiana.moment",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "foto-cotidiana.essence",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "french-romance.galerie",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "french-romance.souvenir",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "french-romance.promesses",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "edition-noire.photographic",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "edition-noire.intimate",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "edition-noire.typographic",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "after-midnight.portrait",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "after-midnight.memory",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "after-midnight.vow",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "mediterranean-organic.roots",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "mediterranean-organic.keepsake",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "mediterranean-organic.promise",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "blooming-garden.bloom",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "blooming-garden.petal",
+        "http_status": 200,
+        "content_type": "text/html"
+      },
+      {
+        "id": "blooming-garden.vow",
+        "http_status": 200,
+        "content_type": "text/html"
+      }
+    ]
+  }
 }

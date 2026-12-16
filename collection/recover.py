@@ -68,6 +68,10 @@ def main():
             else:
                 target.parent.mkdir(parents=True,exist_ok=True)
                 git("worktree","add","--detach",str(target),ref,capture=False)
+            # A sparse integration checkout can propagate its configuration to new worktrees.
+            # The approved snapshots must have their complete file trees.
+            if subprocess.run(["git","-C",str(target),"config","--bool","core.sparseCheckout"],capture_output=True,text=True).stdout.strip() == "true":
+                git("sparse-checkout","disable",cwd=target,capture=False)
             for path,sha in checks.items():
                 if git("hash-object",str(target/path),cwd=target)!=sha: raise ValueError(f"Materialized file differs: {path}")
         print(f"{identity['id']}: {len(checks)} pinned paths OK")

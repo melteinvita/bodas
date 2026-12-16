@@ -42,4 +42,4 @@ Fecha: 16/12/2026. Aprobada por propietario; alcance prototipo, no producción.
 - **The Petal** (`blooming-garden.petal`): [demo fijada](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/petal.html) · `blooming-garden/v1.6/candidate/petal.html`
 - **The Vow** (`blooming-garden.vow`): [demo fijada](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/vow.html) · `blooming-garden/v1.6/candidate/vow.html`
 
-Vistas externas no comprobadas en vivo en esta sesión; rutas Git verificadas y pruebas históricas de navegador reutilizadas.
+7/7 respaldos materializados, 269/269 rutas/blobs comprobados, 21/21 demos HTTP 200 local, 25 fragmentos y 7 concatenaciones SHA-256 correctos, 3/3 ZIP íntegros. Vistas externas no comprobadas en vivo; pruebas históricas de navegador reutilizadas.

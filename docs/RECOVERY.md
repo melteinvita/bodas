@@ -11,12 +11,12 @@ Rama `integration/collection-v1`. Requiere Git autenticado y Python 3; no desact
 
 ## Hitos
 - 1: refs y actas definitivas confirmadas.
-- 2: árboles/blobs y tamaños de fragmentos confirmados; SHA-256 binario y ZIP pendientes de ejecución local.
+- 2: árboles/blobs, 25/25 SHA-256 partes, 7/7 concatenaciones y 3/3 ZIP íntegros comprobados.
 - 3: 21 entradas indexadas.
-- 4: integración independiente, script reproducible (sintaxis Python verificada).
+- 4: integración independiente, script reproducible; 7/7 worktrees materializados, limpios y con HEAD exacto. Se corrigió sparse-checkout heredado y se verificó la recuperación.
 - 5: matriz CORE y divergencias documentadas.
-- 6: validación estática e historial CI; local Git bloqueado por SSL, pruebas físicas y proveedor demo no retest.
+- 6: 269/269 blobs materializados, 21/21 HTTP 200 local e historial CI; SSL resuelto usando CA del entorno sin desactivar TLS. Navegador, dispositivos físicos y proveedor externo no retest.
 - 7: documentación y matriz maestra actualizada.
-- 8: rama y commit de integración a verificar tras publicación.
+- 8: primer commit de integración e0b93716fa4affe214f5f0dd235dd033cf115245 confirmado; resultados de recuperación se guardan en commit posterior de cierre.
 
-Siguiente acción de cierre: ejecutar pasos 2 y 3 en entorno con Git autorizado; comprobar ZIP de origen con herramientas de archivo si corresponde y registrar resultados. Mantener congelado el arte.
+Fase 1 cerrada en alcance técnico de prototipo. Para repetir, seguir pasos 1–6. Mantener congelado el arte. Siguiente fase: arquitectura universal CORE, no iniciada.
