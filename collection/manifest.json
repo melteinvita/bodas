@@ -1,0 +1,2585 @@
+{
+  "schema_version": 1,
+  "collection": "MELTEINVITA",
+  "date": "2026-12-16",
+  "repository": "https://github.com/melteinvita/bodas",
+  "strategy": "immutable source snapshots; one isolated checkout per identity; no product code duplicated or modified",
+  "identities": [
+    {
+      "id": "black-tie",
+      "name": "Black Tie — The Private Gala",
+      "version": "V3.4 final (Adaptive Edition)",
+      "source_root": "prototypes/black-tie",
+      "backup_branch": "backup/black-tie-v3.4-final-2026-12-09",
+      "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+      "approved_product_commit": "7cf9d73128f39178328e33b1fb01847b894f806d",
+      "approval_document": "docs/black-tie-phase10.md",
+      "approval_document_blob": "5921958c8d4cea677226241887aa2093e68b0bb1",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 48403235825,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7cf9d73128f39178328e33b1fb01847b894f806d",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/48403235825"
+      },
+      "core_modules": [
+        {
+          "path": "prototypes/core/core-compositions.js",
+          "blob": "4f9de59d650962ae77dc08d37e1f550adeeccca4"
+        },
+        {
+          "path": "prototypes/core/core-event.js",
+          "blob": "f080df79307143cea3c60ece7d57b2dc79a69ddf"
+        },
+        {
+          "path": "prototypes/core/core-music.js",
+          "blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "prototypes/core/core-panel.js",
+          "blob": "661f748d431b34fc89902addb61f93f9982e29bc"
+        },
+        {
+          "path": "prototypes/core/core-policy.js",
+          "blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [
+          "ESTADO-BLACK-TIE-V3.md",
+          "docs/MELTEINVITA-CORE-PRINCIPIOS.md",
+          "docs/MELTEINVITA-ESTANDAR-INVITACIONES.md",
+          "docs/black-tie-phase9.md",
+          "tools/qa/black-tie-phase9-derivatives.py"
+        ],
+        "added": [
+          ".github/workflows/black-tie-phase9-resource-export.yml",
+          "docs/black-tie-phase10.md"
+        ]
+      },
+      "font_note": "see source styles/fonts and historical QA",
+      "verified_distinct_paths": 49
+    },
+    {
+      "id": "foto-cotidiana",
+      "name": "Foto Cotidiana — Adaptive Edition",
+      "version": "V5.2 (base); edición final 15/12/2026",
+      "source_root": "prototypes/foto-cotidiana",
+      "backup_branch": "backup/foto-cotidiana-final-aprobada-2026-12-15",
+      "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+      "approved_product_commit": "c311e9324514b479c0930e5d93a69a4b894513ae",
+      "approval_document": "docs/FOTO-COTIDIANA-AUDITORIA-FINAL.md",
+      "approval_document_blob": "8e2f74ce0e5f60b641bf62ac5aaf334f51f9fbf2",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 49550423714,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c311e9324514b479c0930e5d93a69a4b894513ae",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/49550423714"
+      },
+      "core_modules": [
+        {
+          "path": "prototypes/foto-cotidiana/js/carta-adaptive.js",
+          "blob": "32091170d0d6e57cb3b5234b3cd267a685abae26"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/core.js",
+          "blob": "4862fa86690d3feb53ab5e66a22ec4637e3b727f"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/essence-adaptive.js",
+          "blob": "fbeb8329873a9a67c3daa66c05c4078d59bd5baa"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/essence-postal.js",
+          "blob": "55307343ae874d897288453034d736b59e136554"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/idiomas.js",
+          "blob": "0da546862b193e1b367d538c552514e52f1def0b"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/moment-adaptive.js",
+          "blob": "5a6b5e3427cd35581223e3f9b90659207ed3bd2e"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/movimiento.js",
+          "blob": "c0444c813b74e7e0baaf6cd4f9402f95e95ea166"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/postal.js",
+          "blob": "00d6563a225f9489215a406897255a7a6141fabc"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/rsvp.js",
+          "blob": "a1c7eac5341e62255d5d1702423b999a3ea423a9"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/sobre.js",
+          "blob": "8193584f77a6ebe9b542073bd6154928a753e8e6"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/story-adaptive.js",
+          "blob": "44e6c08fd40296ee0c98546965275eb1aa8797d9"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/suma-nombres.js",
+          "blob": "07c3760ec1ab945ecc20972dc6c0f59926ef0b49"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [
+          "docs/FOTO-COTIDIANA-AUDITORIA-FINAL.md"
+        ],
+        "added": [
+          "docs/FOTO-COTIDIANA-ENTREGA-CANDIDATO.md",
+          "docs/FOTO-COTIDIANA-MATRIZ-19-CRITERIOS.md"
+        ]
+      },
+      "font_note": "see source styles/fonts and historical QA",
+      "verified_distinct_paths": 31
+    },
+    {
+      "id": "french-romance",
+      "name": "French Romance — Lettres d’Amour",
+      "version": "V3 Adaptive, edición final auditada 15/12/2026",
+      "source_root": ".",
+      "backup_branch": "backup/french-romance-final-2026-12-15",
+      "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+      "approved_product_commit": "ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e",
+      "approval_document": "docs/FRENCH-ROMANCE-AUDITORIA-FINAL.md",
+      "approval_document_blob": "e0220b79fd6832f6673b9882fe750fa2788df066",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 49584094625,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/49584094625"
+      },
+      "core_modules": [
+        {
+          "path": "js/core-demo-event.js",
+          "blob": "e543e6ecd40573a2fe269fc87c1d0ae366b0b3c7"
+        },
+        {
+          "path": "js/core-demo-panel.js",
+          "blob": "ebf68e8afdac24ed89c0573e55565890a21100bd"
+        },
+        {
+          "path": "js/core-demo.js",
+          "blob": "3d62edd3dc1c675871a030244febabf0a1a93045"
+        },
+        {
+          "path": "js/core-policy.js",
+          "blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [
+          "docs/FRENCH-ROMANCE-AUDITORIA-FINAL.md"
+        ],
+        "added": []
+      },
+      "font_note": "see source styles/fonts and historical QA",
+      "verified_distinct_paths": 87
+    },
+    {
+      "id": "edition-noire",
+      "name": "Édition Noire",
+      "version": "Cierre aprobado a partir de V0.9",
+      "source_root": "edition-noire",
+      "backup_branch": "backup/edition-noire-final-aprobada-2026-12-15",
+      "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+      "approved_product_commit": "c63c98e0702c5b7ce8bfda1efc7bce8c74da2867",
+      "approval_document": "docs/EDITION-NOIRE-AUDITORIA-FINAL.md",
+      "approval_document_blob": "3d5701798437dd9e15d926add65dfd6e71103a6f",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 49609114195,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "0d74bf95a16f5ec1b643baca1f0c3928bf8f8f01",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/49609114195"
+      },
+      "core_modules": [
+        {
+          "path": "edition-noire/core/bridge.js",
+          "blob": "9fb4c19a4d1c41d92c452e69a1b597c0046381cc"
+        },
+        {
+          "path": "edition-noire/core/core-demo-event.js",
+          "blob": "fac8d0618cd4f46bf2802e204785a22528c0ea81"
+        },
+        {
+          "path": "edition-noire/core/core-demo-panel.js",
+          "blob": "1db69b95793db7296b514ebcac60f312d8092a7e"
+        },
+        {
+          "path": "edition-noire/core/core-demo.js",
+          "blob": "1a0e3838713a3ed2fb54efcb8d47a70b419c1286"
+        },
+        {
+          "path": "edition-noire/core/core-policy.js",
+          "blob": "a1d530cb71e193654395d9b248e04b66fb43f6eb"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [
+          "docs/EDITION-NOIRE-AUDITORIA-FINAL.md",
+          "tools/qa/edition-noire-regression.cjs"
+        ],
+        "added": [
+          ".github/workflows/edition-noire-extraction-proof.yml"
+        ]
+      },
+      "font_note": "see source styles/fonts and historical QA",
+      "verified_distinct_paths": 15
+    },
+    {
+      "id": "after-midnight",
+      "name": "After Midnight — The Night We Chose",
+      "version": "V1.04",
+      "source_root": "after-midnight",
+      "backup_branch": "backup/after-midnight-final-aprobada-2026-12-15",
+      "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+      "approved_product_commit": "0ace02eb0fd60b4304bfd8d2970110ed3ba987c4",
+      "approval_document": "docs/AFTER-MIDNIGHT-AUDITORIA-FINAL.md",
+      "approval_document_blob": "adca36bca166cb02b8c2abbe67b632a3e360bc33",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 49638148266,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "0ace02eb0fd60b4304bfd8d2970110ed3ba987c4",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/49638148266"
+      },
+      "core_modules": [
+        {
+          "path": "after-midnight/core/bridge.js",
+          "blob": "5a8b35a540719e8eb12cde6334394b506b9453dc"
+        },
+        {
+          "path": "after-midnight/core/core-demo-event.js",
+          "blob": "e96037de28e4f63d355bda4de3bc8238ef04839f"
+        },
+        {
+          "path": "after-midnight/core/core-demo-panel.js",
+          "blob": "1db69b95793db7296b514ebcac60f312d8092a7e"
+        },
+        {
+          "path": "after-midnight/core/core-demo.js",
+          "blob": "cd9a4c40546b17d6bdaf2010539b8f53dc2a72e2"
+        },
+        {
+          "path": "after-midnight/core/core-policy.js",
+          "blob": "6dac283bf9dfb8d1abe491a55529e136592ed6b0"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [],
+        "added": [
+          "docs/AFTER-MIDNIGHT-AUDITORIA-FINAL.md",
+          "docs/AFTER-MIDNIGHT-GALERIA.md",
+          "docs/after-midnight-evidencias/memorycover.jpg",
+          "docs/after-midnight-evidencias/portraitchapter.jpg",
+          "docs/after-midnight-evidencias/portraitclosed.jpg",
+          "docs/after-midnight-evidencias/portraitcover.jpg",
+          "docs/after-midnight-evidencias/portraitending.jpg",
+          "docs/after-midnight-evidencias/portraitlate.jpg",
+          "docs/after-midnight-evidencias/portraitmid.jpg",
+          "docs/after-midnight-evidencias/portraitmusic.jpg",
+          "docs/after-midnight-evidencias/portraitreply.jpg",
+          "docs/after-midnight-evidencias/vowcover.jpg"
+        ]
+      },
+      "font_note": "system fonts",
+      "verified_distinct_paths": 19
+    },
+    {
+      "id": "mediterranean-organic",
+      "name": "Mediterranean Organic — The Olive Estate",
+      "version": "V1.06",
+      "source_root": "mediterranean-organic/candidate-core",
+      "backup_branch": "backup/mediterranean-organic-final-aprobada-2026-12-16",
+      "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+      "approved_product_commit": "2d316d860f86d29d131d756e0723514e2341853a",
+      "approval_document": "mediterranean-organic/audit/APROBACION-FINAL.md",
+      "approval_document_blob": "f491792d2f41c70ef7a93d28da262e1dc64703af",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 49652473378,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2d316d860f86d29d131d756e0723514e2341853a",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/49652473378"
+      },
+      "core_modules": [
+        {
+          "path": "mediterranean-organic/candidate-core/core/bridge.js",
+          "blob": "203ab64af3f38196ffe2378521895913f7721f6f"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo-event.js",
+          "blob": "fe9800ad13519c441f5164af96d044839674c7b5"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo-panel.js",
+          "blob": "b7bb5ca3c476bd4444d7363e2e7070d614497f34"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo.js",
+          "blob": "1fab762ee9304d919dd1aaf1ce0dad8874f5360d"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-policy.js",
+          "blob": "7d13a2d2e7a35d89ba11cd5aca7e5ad85d0f4f15"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [],
+        "added": [
+          "mediterranean-organic/audit/APROBACION-FINAL.md",
+          "mediterranean-organic/audit/CIERRE-CANDIDATO.md"
+        ]
+      },
+      "font_note": "local Cormorant Garamond/Jost 400/700; 500/600 not exact",
+      "verified_distinct_paths": 20
+    },
+    {
+      "id": "blooming-garden",
+      "name": "Blooming Garden — The Enchanted Experience",
+      "version": "V1.6",
+      "source_root": "blooming-garden/v1.6/candidate",
+      "backup_branch": "backup/blooming-garden-final-aprobada-2026-12-16",
+      "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+      "approved_product_commit": "3d094f31885d574e0d1ebcf6f1a19117abefa611",
+      "approval_document": "blooming-garden/v1.6/APROBACION-FINAL.md",
+      "approval_document_blob": "e4dc705a9c677ac91e9792614c7660c1ff1b87df",
+      "approval": "owner-approved",
+      "recovery": "git-refs-and-tree-verified; full checkout not tested in this session",
+      "historical_ci": {
+        "id": 49756523147,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3d094f31885d574e0d1ebcf6f1a19117abefa611",
+        "html_url": "https://github.com/melteinvita/bodas/actions/runs/49756523147"
+      },
+      "core_modules": [
+        {
+          "path": "blooming-garden/v1.6/candidate/core/bootstrap.js",
+          "blob": "bb409435b911eeea1efefae8d328a446832aecbb"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-event.js",
+          "blob": "9dd8a4f78d3735bdad27d216f56328aea0930dc6"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-music.js",
+          "blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-policy.js",
+          "blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        }
+      ],
+      "product_to_backup_diff": {
+        "changed": [
+          "blooming-garden/v1.6/CANDIDATO-AUDITORIA.md",
+          "blooming-garden/v1.6/candidate/qa-pro.mjs"
+        ],
+        "added": [
+          "blooming-garden/v1.6/APROBACION-FINAL.md",
+          "blooming-garden/v1.6/candidate/evidence/professional/README.md",
+          "blooming-garden/v1.6/candidate/evidence/professional/apertura.jpg",
+          "blooming-garden/v1.6/candidate/evidence/professional/audit-pro.json",
+          "blooming-garden/v1.6/candidate/evidence/professional/baseline-pro.json",
+          "blooming-garden/v1.6/candidate/evidence/professional/contrast.json",
+          "blooming-garden/v1.6/candidate/evidence/professional/core-complete.json",
+          "blooming-garden/v1.6/candidate/evidence/professional/fotos.jpg",
+          "blooming-garden/v1.6/candidate/evidence/professional/interior-1440.jpg",
+          "blooming-garden/v1.6/candidate/evidence/professional/interior-390.jpg",
+          "blooming-garden/v1.6/candidate/evidence/professional/matrix.json"
+        ]
+      },
+      "font_note": "see source styles/fonts and historical QA",
+      "verified_distinct_paths": 48
+    }
+  ],
+  "compositions": [
+    {
+      "id": "black-tie.editorial",
+      "identity": "black-tie",
+      "identity_name": "Black Tie — The Private Gala",
+      "name": "The Editorial",
+      "photo_mode": "sufficient-photos",
+      "version": "V3.4 final (Adaptive Edition)",
+      "source_branch": "backup/black-tie-v3.4-final-2026-12-09",
+      "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+      "commit": "7cf9d73128f39178328e33b1fb01847b894f806d",
+      "source_path": "prototypes/black-tie/editorial-core.html",
+      "source_git_blob": "df3c3962a113287dcf99b4dc633fe1ecb5a8e65b",
+      "source_bytes": 25235,
+      "demo_path": "prototypes/black-tie/editorial-core.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/7cf9d73128f39178328e33b1fb01847b894f806d/prototypes/black-tie/editorial-core.html",
+      "dependencies": [
+        {
+          "path": "prototypes/black-tie/original-1.css",
+          "git_blob": "eb8e5f87f075dcc290d9c586ccc8f6e317096e3e"
+        },
+        {
+          "path": "prototypes/black-tie/editorial.css",
+          "git_blob": "c1d91b093e13dcf847453cd8c55b711455aaad9e"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.3.css",
+          "git_blob": "28f17f8fe3ac7a8b15f48659e2f7ad2df4868aa1"
+        },
+        {
+          "path": "prototypes/core/core.css",
+          "git_blob": "5d2254746db11ec455159db1cecfd2d195e7c41b"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.4/black-tie-paper.webp",
+          "git_blob": "bf38f09b27f7beed39886f5fb179bf66cbcbcf00"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.4/black-tie-ribbon.webp",
+          "git_blob": "0ff9786d6af89422f24ef4cc3784244bd39d6937"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.1/black-tie-medallion.webp",
+          "git_blob": "64b282c30b31ed63d7a7017bf3b003c21e3e4e9f"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.4-optimized.css",
+          "git_blob": "2a89f74d691326fd77b9aa376455ac97abc8deb9"
+        },
+        {
+          "path": "prototypes/black-tie/assets/couple-dance.webp",
+          "git_blob": "3021ce148e44ead55bb20bad732faa14b8d15825"
+        },
+        {
+          "path": "prototypes/black-tie/assets/couple-portrait.webp",
+          "git_blob": "e12ea21c5d00a19a5d2f245f1039fd9f360c098c"
+        },
+        {
+          "path": "prototypes/black-tie/assets/gala-lamp.webp",
+          "git_blob": "60ca4da1f4cdc53ff5b03ce75114f056e3391113"
+        },
+        {
+          "path": "prototypes/black-tie/assets/dress-code.webp",
+          "git_blob": "3d1877dba8cfe7bd526adbe974bc585e4a7d50b3"
+        },
+        {
+          "path": "prototypes/black-tie/assets/concierge.webp",
+          "git_blob": "eaab0e52a0cce88d0286d2bdb481ff30f45f9c08"
+        },
+        {
+          "path": "prototypes/black-tie/assets/private-letter.webp",
+          "git_blob": "55492155c73e790d136aa81fcd91a543c012d253"
+        },
+        {
+          "path": "prototypes/black-tie/assets/final-ballroom.webp",
+          "git_blob": "ab63fd81c2dd839b489b50cf2694e7c9909511eb"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.3-engine.js",
+          "git_blob": "3be6ffaa0c3e89170b416b45ec6be49d2a7c5992"
+        },
+        {
+          "path": "prototypes/black-tie/editorial-config.js",
+          "git_blob": "4a1203546b9c1092c00c108428affccd84a0abef"
+        },
+        {
+          "path": "prototypes/black-tie/editorial.js",
+          "git_blob": "c0db012bd55492217f51a84754941d49c1db8b5b"
+        },
+        {
+          "path": "prototypes/black-tie/core-bootstrap.js",
+          "git_blob": "1b6707d16a831e29da805f49175f31aa1a186a87"
+        },
+        {
+          "path": "prototypes/core/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "prototypes/core/core-music.js",
+          "git_blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "prototypes/core/core-event.js",
+          "git_blob": "f080df79307143cea3c60ece7d57b2dc79a69ddf"
+        },
+        {
+          "path": "prototypes/black-tie/core-guest-adapter.js",
+          "git_blob": "e5a927a68a28e4d0325d6188643e7ef471ded33f"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/48403235825",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "black-tie.private-moment",
+      "identity": "black-tie",
+      "identity_name": "Black Tie — The Private Gala",
+      "name": "The Private Moment",
+      "photo_mode": "limited-photos",
+      "version": "V3.4 final (Adaptive Edition)",
+      "source_branch": "backup/black-tie-v3.4-final-2026-12-09",
+      "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+      "commit": "7cf9d73128f39178328e33b1fb01847b894f806d",
+      "source_path": "prototypes/black-tie/private-moment-core.html",
+      "source_git_blob": "d6c0e97bccac631b8e273da40eac44015df806f7",
+      "source_bytes": 24871,
+      "demo_path": "prototypes/black-tie/private-moment-core.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/7cf9d73128f39178328e33b1fb01847b894f806d/prototypes/black-tie/private-moment-core.html",
+      "dependencies": [
+        {
+          "path": "prototypes/black-tie/original-1.css",
+          "git_blob": "eb8e5f87f075dcc290d9c586ccc8f6e317096e3e"
+        },
+        {
+          "path": "prototypes/black-tie/private-moment.css",
+          "git_blob": "02b257475d80dd43a75a30a4fefce45199837366"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.3.css",
+          "git_blob": "28f17f8fe3ac7a8b15f48659e2f7ad2df4868aa1"
+        },
+        {
+          "path": "prototypes/core/core.css",
+          "git_blob": "5d2254746db11ec455159db1cecfd2d195e7c41b"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.4/black-tie-paper.webp",
+          "git_blob": "bf38f09b27f7beed39886f5fb179bf66cbcbcf00"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.4/black-tie-ribbon.webp",
+          "git_blob": "0ff9786d6af89422f24ef4cc3784244bd39d6937"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.1/black-tie-medallion.webp",
+          "git_blob": "64b282c30b31ed63d7a7017bf3b003c21e3e4e9f"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.4-optimized.css",
+          "git_blob": "2a89f74d691326fd77b9aa376455ac97abc8deb9"
+        },
+        {
+          "path": "prototypes/black-tie/moment-accessibility.css",
+          "git_blob": "8b0ec71a218f4598002db946af79ee2695778306"
+        },
+        {
+          "path": "prototypes/black-tie/assets/couple-portrait.webp",
+          "git_blob": "e12ea21c5d00a19a5d2f245f1039fd9f360c098c"
+        },
+        {
+          "path": "prototypes/black-tie/assets/dress-code.webp",
+          "git_blob": "3d1877dba8cfe7bd526adbe974bc585e4a7d50b3"
+        },
+        {
+          "path": "prototypes/black-tie/assets/concierge.webp",
+          "git_blob": "eaab0e52a0cce88d0286d2bdb481ff30f45f9c08"
+        },
+        {
+          "path": "prototypes/black-tie/assets/private-letter.webp",
+          "git_blob": "55492155c73e790d136aa81fcd91a543c012d253"
+        },
+        {
+          "path": "prototypes/black-tie/assets/final-ballroom.webp",
+          "git_blob": "ab63fd81c2dd839b489b50cf2694e7c9909511eb"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.3-engine.js",
+          "git_blob": "3be6ffaa0c3e89170b416b45ec6be49d2a7c5992"
+        },
+        {
+          "path": "prototypes/black-tie/private-moment-config.js",
+          "git_blob": "9f784e15ec9694fe9c823e63bc3ee2c978b38e65"
+        },
+        {
+          "path": "prototypes/black-tie/private-moment.js",
+          "git_blob": "f6567dfbbac1fbf468b63b33a9f70f7b2e62b1c7"
+        },
+        {
+          "path": "prototypes/black-tie/core-bootstrap.js",
+          "git_blob": "1b6707d16a831e29da805f49175f31aa1a186a87"
+        },
+        {
+          "path": "prototypes/core/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "prototypes/core/core-music.js",
+          "git_blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "prototypes/core/core-event.js",
+          "git_blob": "f080df79307143cea3c60ece7d57b2dc79a69ddf"
+        },
+        {
+          "path": "prototypes/black-tie/core-guest-adapter.js",
+          "git_blob": "e5a927a68a28e4d0325d6188643e7ef471ded33f"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/48403235825",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "black-tie.signature",
+      "identity": "black-tie",
+      "identity_name": "Black Tie — The Private Gala",
+      "name": "The Signature — A Private Promise",
+      "photo_mode": "no-personal-photos",
+      "version": "V3.4 final (Adaptive Edition)",
+      "source_branch": "backup/black-tie-v3.4-final-2026-12-09",
+      "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+      "commit": "7cf9d73128f39178328e33b1fb01847b894f806d",
+      "source_path": "prototypes/black-tie/signature-core.html",
+      "source_git_blob": "654a03a0a1afd63b55061c876f5580d16cb95f98",
+      "source_bytes": 25229,
+      "demo_path": "prototypes/black-tie/signature-core.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/7cf9d73128f39178328e33b1fb01847b894f806d/prototypes/black-tie/signature-core.html",
+      "dependencies": [
+        {
+          "path": "prototypes/black-tie/original-1.css",
+          "git_blob": "eb8e5f87f075dcc290d9c586ccc8f6e317096e3e"
+        },
+        {
+          "path": "prototypes/black-tie/signature.css",
+          "git_blob": "4c15f5813717e2099faa9d088ca3767b09964124"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.3.css",
+          "git_blob": "28f17f8fe3ac7a8b15f48659e2f7ad2df4868aa1"
+        },
+        {
+          "path": "prototypes/black-tie/private-promise.css",
+          "git_blob": "6ef8df470813f801344aebdac99b27373bc0011a"
+        },
+        {
+          "path": "prototypes/core/core.css",
+          "git_blob": "5d2254746db11ec455159db1cecfd2d195e7c41b"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.4/black-tie-paper.webp",
+          "git_blob": "bf38f09b27f7beed39886f5fb179bf66cbcbcf00"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.4/black-tie-ribbon.webp",
+          "git_blob": "0ff9786d6af89422f24ef4cc3784244bd39d6937"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.1/black-tie-medallion.webp",
+          "git_blob": "64b282c30b31ed63d7a7017bf3b003c21e3e4e9f"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.4-optimized.css",
+          "git_blob": "2a89f74d691326fd77b9aa376455ac97abc8deb9"
+        },
+        {
+          "path": "prototypes/black-tie/assets/hero-hotel.webp",
+          "git_blob": "284ff2c3d99a8c5dc739b42c7ab4922de0e77841"
+        },
+        {
+          "path": "prototypes/black-tie/assets/v3.1/black-tie-private-promise.webp",
+          "git_blob": "f1d993359f9c5d6dedff5549006d943b8f47b2ce"
+        },
+        {
+          "path": "prototypes/black-tie/assets/dress-code.webp",
+          "git_blob": "3d1877dba8cfe7bd526adbe974bc585e4a7d50b3"
+        },
+        {
+          "path": "prototypes/black-tie/assets/concierge.webp",
+          "git_blob": "eaab0e52a0cce88d0286d2bdb481ff30f45f9c08"
+        },
+        {
+          "path": "prototypes/black-tie/assets/private-letter.webp",
+          "git_blob": "55492155c73e790d136aa81fcd91a543c012d253"
+        },
+        {
+          "path": "prototypes/black-tie/assets/final-ballroom.webp",
+          "git_blob": "ab63fd81c2dd839b489b50cf2694e7c9909511eb"
+        },
+        {
+          "path": "prototypes/black-tie/case-v3.3-engine.js",
+          "git_blob": "3be6ffaa0c3e89170b416b45ec6be49d2a7c5992"
+        },
+        {
+          "path": "prototypes/black-tie/signature-config.js",
+          "git_blob": "5f28cf45145d0516235a373a4f5f378adfabe352"
+        },
+        {
+          "path": "prototypes/black-tie/private-promise.js",
+          "git_blob": "f7a1264f3c35dc4e4aacd561d9642733f69fcb5b"
+        },
+        {
+          "path": "prototypes/black-tie/core-bootstrap.js",
+          "git_blob": "1b6707d16a831e29da805f49175f31aa1a186a87"
+        },
+        {
+          "path": "prototypes/core/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "prototypes/core/core-music.js",
+          "git_blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "prototypes/core/core-event.js",
+          "git_blob": "f080df79307143cea3c60ece7d57b2dc79a69ddf"
+        },
+        {
+          "path": "prototypes/black-tie/core-guest-adapter.js",
+          "git_blob": "e5a927a68a28e4d0325d6188643e7ef471ded33f"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/48403235825",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "foto-cotidiana.story",
+      "identity": "foto-cotidiana",
+      "identity_name": "Foto Cotidiana — Adaptive Edition",
+      "name": "The Story",
+      "photo_mode": "sufficient-photos",
+      "version": "V5.2 (base); edición final 15/12/2026",
+      "source_branch": "backup/foto-cotidiana-final-aprobada-2026-12-15",
+      "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+      "commit": "c311e9324514b479c0930e5d93a69a4b894513ae",
+      "source_path": "prototypes/foto-cotidiana/v4.1/index.html",
+      "source_git_blob": "7ffb65469872714289946b0df8b39497da02b3c3",
+      "source_bytes": 20442,
+      "demo_path": "prototypes/foto-cotidiana/v4.1/index.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/c311e9324514b479c0930e5d93a69a4b894513ae/prototypes/foto-cotidiana/v4.1/index.html",
+      "dependencies": [
+        {
+          "path": "prototypes/foto-cotidiana/css/invitacion.css",
+          "git_blob": "66f123468b897e008824dddbb6268880012fa322"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/story-adaptive.css",
+          "git_blob": "90de8633a6785c9168a484dcf471eb1e324b6e2b"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/clara-y-martin.jpg",
+          "git_blob": "8f5e14cea6ad9266c79f90b0dd8808184e9839b0"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/foto-demostracion.webp",
+          "git_blob": "0592bad1a7c0fcc908f5a894c56e23fd71ce07f5"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/papel-original.webp",
+          "git_blob": "115ecd686d8b964d3ad85f61de5ce9af914e094e"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/anochecer.webp",
+          "git_blob": "0be01d87a0607e7b986512af7fc71c36789f5269"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/brindis-video.webp",
+          "git_blob": "2217fc61226d3226e5b1809869c8bc9053508a03"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/brindis.mp4",
+          "git_blob": "e9782e38ddce087d56d995a727099f10e1dc9be4"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/brindis.webp",
+          "git_blob": "b73cbe18276ec4dd75e74e025397c83f567d99d3"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/postal-story.webp",
+          "git_blob": "50fa9a3a2f1b8f38d999d0a576fd7d3d2eba98db"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/sobre.js",
+          "git_blob": "8193584f77a6ebe9b542073bd6154928a753e8e6"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/rsvp.js",
+          "git_blob": "a1c7eac5341e62255d5d1702423b999a3ea423a9"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/postal.js",
+          "git_blob": "00d6563a225f9489215a406897255a7a6141fabc"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/movimiento.js",
+          "git_blob": "c0444c813b74e7e0baaf6cd4f9402f95e95ea166"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/suma-nombres.js",
+          "git_blob": "07c3760ec1ab945ecc20972dc6c0f59926ef0b49"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/core.js",
+          "git_blob": "4862fa86690d3feb53ab5e66a22ec4637e3b727f"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/idiomas.js",
+          "git_blob": "0da546862b193e1b367d538c552514e52f1def0b"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/story-adaptive.js",
+          "git_blob": "44e6c08fd40296ee0c98546965275eb1aa8797d9"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49550423714",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "foto-cotidiana.moment",
+      "identity": "foto-cotidiana",
+      "identity_name": "Foto Cotidiana — Adaptive Edition",
+      "name": "The Moment",
+      "photo_mode": "limited-photos",
+      "version": "V5.2 (base); edición final 15/12/2026",
+      "source_branch": "backup/foto-cotidiana-final-aprobada-2026-12-15",
+      "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+      "commit": "c311e9324514b479c0930e5d93a69a4b894513ae",
+      "source_path": "prototypes/foto-cotidiana/v5/moment.html",
+      "source_git_blob": "6bbd0c00bb24b0382bdec8326febc10a74928728",
+      "source_bytes": 20796,
+      "demo_path": "prototypes/foto-cotidiana/v5/moment.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/c311e9324514b479c0930e5d93a69a4b894513ae/prototypes/foto-cotidiana/v5/moment.html",
+      "dependencies": [
+        {
+          "path": "prototypes/foto-cotidiana/css/invitacion.css",
+          "git_blob": "66f123468b897e008824dddbb6268880012fa322"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/adaptive.css",
+          "git_blob": "5261c6945a9cd3b863e6640084c7bc956da6487f"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/cover-refinement.css",
+          "git_blob": "ea549a4e4f868797fecf54f3a1510ff84bc38c63"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/moment-adaptive.css",
+          "git_blob": "6be3a51538123d80c337079af95338a4b6f0f7e8"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/foto-demostracion.webp",
+          "git_blob": "0592bad1a7c0fcc908f5a894c56e23fd71ce07f5"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/papel-original.webp",
+          "git_blob": "115ecd686d8b964d3ad85f61de5ce9af914e094e"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/anochecer.webp",
+          "git_blob": "0be01d87a0607e7b986512af7fc71c36789f5269"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/postal-adaptive.svg",
+          "git_blob": "ae1923fe49be97c50a063569ae00d23458507bf2"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/sobre.js",
+          "git_blob": "8193584f77a6ebe9b542073bd6154928a753e8e6"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/rsvp.js",
+          "git_blob": "a1c7eac5341e62255d5d1702423b999a3ea423a9"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/postal.js",
+          "git_blob": "00d6563a225f9489215a406897255a7a6141fabc"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/movimiento.js",
+          "git_blob": "c0444c813b74e7e0baaf6cd4f9402f95e95ea166"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/suma-nombres.js",
+          "git_blob": "07c3760ec1ab945ecc20972dc6c0f59926ef0b49"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/core.js",
+          "git_blob": "4862fa86690d3feb53ab5e66a22ec4637e3b727f"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/idiomas.js",
+          "git_blob": "0da546862b193e1b367d538c552514e52f1def0b"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/carta-adaptive.js",
+          "git_blob": "32091170d0d6e57cb3b5234b3cd267a685abae26"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/moment-adaptive.js",
+          "git_blob": "5a6b5e3427cd35581223e3f9b90659207ed3bd2e"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49550423714",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "foto-cotidiana.essence",
+      "identity": "foto-cotidiana",
+      "identity_name": "Foto Cotidiana — Adaptive Edition",
+      "name": "The Essence",
+      "photo_mode": "no-personal-photos",
+      "version": "V5.2 (base); edición final 15/12/2026",
+      "source_branch": "backup/foto-cotidiana-final-aprobada-2026-12-15",
+      "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+      "commit": "c311e9324514b479c0930e5d93a69a4b894513ae",
+      "source_path": "prototypes/foto-cotidiana/v5/essence.html",
+      "source_git_blob": "4c3c8405fa525ff7a72bf37a8228831508259119",
+      "source_bytes": 21341,
+      "demo_path": "prototypes/foto-cotidiana/v5/essence.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/c311e9324514b479c0930e5d93a69a4b894513ae/prototypes/foto-cotidiana/v5/essence.html",
+      "dependencies": [
+        {
+          "path": "prototypes/foto-cotidiana/css/invitacion.css",
+          "git_blob": "66f123468b897e008824dddbb6268880012fa322"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/adaptive.css",
+          "git_blob": "5261c6945a9cd3b863e6640084c7bc956da6487f"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/cover-refinement.css",
+          "git_blob": "ea549a4e4f868797fecf54f3a1510ff84bc38c63"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/css/essence-adaptive.css",
+          "git_blob": "840c14e615d27d357ed6e337a10a32bad52817e5"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/papel-original.webp",
+          "git_blob": "115ecd686d8b964d3ad85f61de5ce9af914e094e"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/anochecer.webp",
+          "git_blob": "0be01d87a0607e7b986512af7fc71c36789f5269"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/img/postal-adaptive.svg",
+          "git_blob": "ae1923fe49be97c50a063569ae00d23458507bf2"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/sobre.js",
+          "git_blob": "8193584f77a6ebe9b542073bd6154928a753e8e6"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/rsvp.js",
+          "git_blob": "a1c7eac5341e62255d5d1702423b999a3ea423a9"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/essence-postal.js",
+          "git_blob": "55307343ae874d897288453034d736b59e136554"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/movimiento.js",
+          "git_blob": "c0444c813b74e7e0baaf6cd4f9402f95e95ea166"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/suma-nombres.js",
+          "git_blob": "07c3760ec1ab945ecc20972dc6c0f59926ef0b49"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/core.js",
+          "git_blob": "4862fa86690d3feb53ab5e66a22ec4637e3b727f"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/idiomas.js",
+          "git_blob": "0da546862b193e1b367d538c552514e52f1def0b"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/carta-adaptive.js",
+          "git_blob": "32091170d0d6e57cb3b5234b3cd267a685abae26"
+        },
+        {
+          "path": "prototypes/foto-cotidiana/js/essence-adaptive.js",
+          "git_blob": "fbeb8329873a9a67c3daa66c05c4078d59bd5baa"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49550423714",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "french-romance.galerie",
+      "identity": "french-romance",
+      "identity_name": "French Romance — Lettres d’Amour",
+      "name": "La Galerie",
+      "photo_mode": "sufficient-photos",
+      "version": "V3 Adaptive, edición final auditada 15/12/2026",
+      "source_branch": "backup/french-romance-final-2026-12-15",
+      "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+      "commit": "ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e",
+      "source_path": "invitacion.html",
+      "source_git_blob": "4f4b2df67820edfe0d3398bb056f45d41cb7bbfb",
+      "source_bytes": 24991,
+      "demo_path": "invitacion.html?demo=french-romance&composition=galerie&replay=1",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e/invitacion.html?demo=french-romance&composition=galerie&replay=1",
+      "dependencies": [
+        {
+          "path": "img/favicon.svg",
+          "git_blob": "c506f5f835b113e8e51d3688ced06839f4620d14"
+        },
+        {
+          "path": "fonts/fonts.css",
+          "git_blob": "c0c30711caae6de0de62193758d040e39addae09"
+        },
+        {
+          "path": "css/invitacion.css",
+          "git_blob": "a9e0c3f0623d0226a6a0e9b1ee86d71ab6f0150f"
+        },
+        {
+          "path": "css/plantillas-v2.css",
+          "git_blob": "a6b85025c69706b2c393d0f0ce7307d8561daf4f"
+        },
+        {
+          "path": "css/plantillas-v3.css",
+          "git_blob": "2777c9f11d42673e3434013a6fbbaecd5c1011e7"
+        },
+        {
+          "path": "css/french-lettres.css",
+          "git_blob": "15d77852475cc7bf9b12bf7d7e8626a590416c1c"
+        },
+        {
+          "path": "css/french-adaptive.css",
+          "git_blob": "e5f6ffd65c712e5b13a6e8f776177a9a6331030f"
+        },
+        {
+          "path": "css/core-demo.css",
+          "git_blob": "916f160b777d74efe7b357ca8b37657da133bc35"
+        },
+        {
+          "path": "js/config.js",
+          "git_blob": "fd53ceb2b8132ee159f174a3bc63e9df77e3d8e9"
+        },
+        {
+          "path": "js/comun.js",
+          "git_blob": "6f13a7abaa99d32c4c182dfbc3f5b394abad9cc0"
+        },
+        {
+          "path": "js/plantillas.js",
+          "git_blob": "801350cf2706d47bc9f65efd079eb1544b19201e"
+        },
+        {
+          "path": "js/french-adaptive.js",
+          "git_blob": "38f1bb5921935e89d1a2b7df6b0d158e35e78e5e"
+        },
+        {
+          "path": "js/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "js/core-demo.js",
+          "git_blob": "3d62edd3dc1c675871a030244febabf0a1a93045"
+        },
+        {
+          "path": "js/core-demo-event.js",
+          "git_blob": "e543e6ecd40573a2fe269fc87c1d0ae366b0b3c7"
+        },
+        {
+          "path": "js/invite.js",
+          "git_blob": "49936b1ec33bbdb5d9e9f1395a26a7acbbec07ab"
+        },
+        {
+          "path": "js/nube.js",
+          "git_blob": "50774fa45c7fdbe0aa229bf8d752c434bb883806"
+        },
+        {
+          "path": "js/idiomas.js",
+          "git_blob": "291a095ed54e855e3c1caca38a679ddbc486b214"
+        },
+        {
+          "path": "js/cookies.js",
+          "git_blob": "c77951100fed5be4eb74c64d3895b12788a689d2"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49584094625",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "french-romance.souvenir",
+      "identity": "french-romance",
+      "identity_name": "French Romance — Lettres d’Amour",
+      "name": "Le Souvenir",
+      "photo_mode": "limited-photos",
+      "version": "V3 Adaptive, edición final auditada 15/12/2026",
+      "source_branch": "backup/french-romance-final-2026-12-15",
+      "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+      "commit": "ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e",
+      "source_path": "invitacion.html",
+      "source_git_blob": "4f4b2df67820edfe0d3398bb056f45d41cb7bbfb",
+      "source_bytes": 24991,
+      "demo_path": "invitacion.html?demo=french-romance&composition=souvenir&replay=1",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e/invitacion.html?demo=french-romance&composition=souvenir&replay=1",
+      "dependencies": [
+        {
+          "path": "img/favicon.svg",
+          "git_blob": "c506f5f835b113e8e51d3688ced06839f4620d14"
+        },
+        {
+          "path": "fonts/fonts.css",
+          "git_blob": "c0c30711caae6de0de62193758d040e39addae09"
+        },
+        {
+          "path": "css/invitacion.css",
+          "git_blob": "a9e0c3f0623d0226a6a0e9b1ee86d71ab6f0150f"
+        },
+        {
+          "path": "css/plantillas-v2.css",
+          "git_blob": "a6b85025c69706b2c393d0f0ce7307d8561daf4f"
+        },
+        {
+          "path": "css/plantillas-v3.css",
+          "git_blob": "2777c9f11d42673e3434013a6fbbaecd5c1011e7"
+        },
+        {
+          "path": "css/french-lettres.css",
+          "git_blob": "15d77852475cc7bf9b12bf7d7e8626a590416c1c"
+        },
+        {
+          "path": "css/french-adaptive.css",
+          "git_blob": "e5f6ffd65c712e5b13a6e8f776177a9a6331030f"
+        },
+        {
+          "path": "css/core-demo.css",
+          "git_blob": "916f160b777d74efe7b357ca8b37657da133bc35"
+        },
+        {
+          "path": "js/config.js",
+          "git_blob": "fd53ceb2b8132ee159f174a3bc63e9df77e3d8e9"
+        },
+        {
+          "path": "js/comun.js",
+          "git_blob": "6f13a7abaa99d32c4c182dfbc3f5b394abad9cc0"
+        },
+        {
+          "path": "js/plantillas.js",
+          "git_blob": "801350cf2706d47bc9f65efd079eb1544b19201e"
+        },
+        {
+          "path": "js/french-adaptive.js",
+          "git_blob": "38f1bb5921935e89d1a2b7df6b0d158e35e78e5e"
+        },
+        {
+          "path": "js/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "js/core-demo.js",
+          "git_blob": "3d62edd3dc1c675871a030244febabf0a1a93045"
+        },
+        {
+          "path": "js/core-demo-event.js",
+          "git_blob": "e543e6ecd40573a2fe269fc87c1d0ae366b0b3c7"
+        },
+        {
+          "path": "js/invite.js",
+          "git_blob": "49936b1ec33bbdb5d9e9f1395a26a7acbbec07ab"
+        },
+        {
+          "path": "js/nube.js",
+          "git_blob": "50774fa45c7fdbe0aa229bf8d752c434bb883806"
+        },
+        {
+          "path": "js/idiomas.js",
+          "git_blob": "291a095ed54e855e3c1caca38a679ddbc486b214"
+        },
+        {
+          "path": "js/cookies.js",
+          "git_blob": "c77951100fed5be4eb74c64d3895b12788a689d2"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49584094625",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "french-romance.promesses",
+      "identity": "french-romance",
+      "identity_name": "French Romance — Lettres d’Amour",
+      "name": "Les Promesses",
+      "photo_mode": "no-personal-photos",
+      "version": "V3 Adaptive, edición final auditada 15/12/2026",
+      "source_branch": "backup/french-romance-final-2026-12-15",
+      "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+      "commit": "ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e",
+      "source_path": "invitacion.html",
+      "source_git_blob": "4f4b2df67820edfe0d3398bb056f45d41cb7bbfb",
+      "source_bytes": 24991,
+      "demo_path": "invitacion.html?demo=french-romance&composition=promesses&replay=1",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/ce0ea4d902cc451bc7d8fe9c20347f5d5ba71b2e/invitacion.html?demo=french-romance&composition=promesses&replay=1",
+      "dependencies": [
+        {
+          "path": "img/favicon.svg",
+          "git_blob": "c506f5f835b113e8e51d3688ced06839f4620d14"
+        },
+        {
+          "path": "fonts/fonts.css",
+          "git_blob": "c0c30711caae6de0de62193758d040e39addae09"
+        },
+        {
+          "path": "css/invitacion.css",
+          "git_blob": "a9e0c3f0623d0226a6a0e9b1ee86d71ab6f0150f"
+        },
+        {
+          "path": "css/plantillas-v2.css",
+          "git_blob": "a6b85025c69706b2c393d0f0ce7307d8561daf4f"
+        },
+        {
+          "path": "css/plantillas-v3.css",
+          "git_blob": "2777c9f11d42673e3434013a6fbbaecd5c1011e7"
+        },
+        {
+          "path": "css/french-lettres.css",
+          "git_blob": "15d77852475cc7bf9b12bf7d7e8626a590416c1c"
+        },
+        {
+          "path": "css/french-adaptive.css",
+          "git_blob": "e5f6ffd65c712e5b13a6e8f776177a9a6331030f"
+        },
+        {
+          "path": "css/core-demo.css",
+          "git_blob": "916f160b777d74efe7b357ca8b37657da133bc35"
+        },
+        {
+          "path": "js/config.js",
+          "git_blob": "fd53ceb2b8132ee159f174a3bc63e9df77e3d8e9"
+        },
+        {
+          "path": "js/comun.js",
+          "git_blob": "6f13a7abaa99d32c4c182dfbc3f5b394abad9cc0"
+        },
+        {
+          "path": "js/plantillas.js",
+          "git_blob": "801350cf2706d47bc9f65efd079eb1544b19201e"
+        },
+        {
+          "path": "js/french-adaptive.js",
+          "git_blob": "38f1bb5921935e89d1a2b7df6b0d158e35e78e5e"
+        },
+        {
+          "path": "js/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "js/core-demo.js",
+          "git_blob": "3d62edd3dc1c675871a030244febabf0a1a93045"
+        },
+        {
+          "path": "js/core-demo-event.js",
+          "git_blob": "e543e6ecd40573a2fe269fc87c1d0ae366b0b3c7"
+        },
+        {
+          "path": "js/invite.js",
+          "git_blob": "49936b1ec33bbdb5d9e9f1395a26a7acbbec07ab"
+        },
+        {
+          "path": "js/nube.js",
+          "git_blob": "50774fa45c7fdbe0aa229bf8d752c434bb883806"
+        },
+        {
+          "path": "js/idiomas.js",
+          "git_blob": "291a095ed54e855e3c1caca38a679ddbc486b214"
+        },
+        {
+          "path": "js/cookies.js",
+          "git_blob": "c77951100fed5be4eb74c64d3895b12788a689d2"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49584094625",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "edition-noire.photographic",
+      "identity": "edition-noire",
+      "identity_name": "Édition Noire",
+      "name": "Photographic",
+      "photo_mode": "sufficient-photos",
+      "version": "Cierre aprobado a partir de V0.9",
+      "source_branch": "backup/edition-noire-final-aprobada-2026-12-15",
+      "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+      "commit": "c63c98e0702c5b7ce8bfda1efc7bce8c74da2867",
+      "source_path": "edition-noire/photographic.html",
+      "source_git_blob": "c471d86e8ca2e05cf354fc2363aeeeca49028263",
+      "source_bytes": 17581,
+      "demo_path": "edition-noire/photographic.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/c63c98e0702c5b7ce8bfda1efc7bce8c74da2867/edition-noire/photographic.html",
+      "dependencies": [
+        {
+          "path": "edition-noire/assets/editorial-serif.woff2",
+          "git_blob": "5532784e0de9c9f25591c79a88dcf612cfe145d4"
+        },
+        {
+          "path": "edition-noire/assets/editorial-sans.woff2",
+          "git_blob": "1e282565a91cbd30d325014609274e64701b7615"
+        },
+        {
+          "path": "edition-noire/edition-noire-base.css",
+          "git_blob": "e3f6433ea9b53311017f94d19d9a2ecf8911636c"
+        },
+        {
+          "path": "edition-noire/edition-noire-headlines.css",
+          "git_blob": "0373c9ff04976e175000b80a47948a739bd58001"
+        },
+        {
+          "path": "edition-noire/edition-noire-final.css",
+          "git_blob": "fdebbe8719c77adf1736f12e72371e34e1a0855f"
+        },
+        {
+          "path": "edition-noire/core/bridge.js",
+          "git_blob": "9fb4c19a4d1c41d92c452e69a1b597c0046381cc"
+        },
+        {
+          "path": "edition-noire/core/core-policy.js",
+          "git_blob": "a1d530cb71e193654395d9b248e04b66fb43f6eb"
+        },
+        {
+          "path": "edition-noire/core/core-demo.js",
+          "git_blob": "1a0e3838713a3ed2fb54efcb8d47a70b419c1286"
+        },
+        {
+          "path": "edition-noire/core/core-demo-event.js",
+          "git_blob": "fac8d0618cd4f46bf2802e204785a22528c0ea81"
+        },
+        {
+          "path": "edition-noire/edition-noire.js",
+          "git_blob": "383b195b37ae0cb18b396d0ba8307a0bb195662a"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49609114195",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "edition-noire.intimate",
+      "identity": "edition-noire",
+      "identity_name": "Édition Noire",
+      "name": "Intimate",
+      "photo_mode": "limited-photos",
+      "version": "Cierre aprobado a partir de V0.9",
+      "source_branch": "backup/edition-noire-final-aprobada-2026-12-15",
+      "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+      "commit": "c63c98e0702c5b7ce8bfda1efc7bce8c74da2867",
+      "source_path": "edition-noire/intimate.html",
+      "source_git_blob": "0cc066029dba69fd91805200237303d8441cabda",
+      "source_bytes": 17595,
+      "demo_path": "edition-noire/intimate.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/c63c98e0702c5b7ce8bfda1efc7bce8c74da2867/edition-noire/intimate.html",
+      "dependencies": [
+        {
+          "path": "edition-noire/assets/editorial-serif.woff2",
+          "git_blob": "5532784e0de9c9f25591c79a88dcf612cfe145d4"
+        },
+        {
+          "path": "edition-noire/assets/editorial-sans.woff2",
+          "git_blob": "1e282565a91cbd30d325014609274e64701b7615"
+        },
+        {
+          "path": "edition-noire/edition-noire-base.css",
+          "git_blob": "e3f6433ea9b53311017f94d19d9a2ecf8911636c"
+        },
+        {
+          "path": "edition-noire/edition-noire-headlines.css",
+          "git_blob": "0373c9ff04976e175000b80a47948a739bd58001"
+        },
+        {
+          "path": "edition-noire/edition-noire-final.css",
+          "git_blob": "fdebbe8719c77adf1736f12e72371e34e1a0855f"
+        },
+        {
+          "path": "edition-noire/core/bridge.js",
+          "git_blob": "9fb4c19a4d1c41d92c452e69a1b597c0046381cc"
+        },
+        {
+          "path": "edition-noire/core/core-policy.js",
+          "git_blob": "a1d530cb71e193654395d9b248e04b66fb43f6eb"
+        },
+        {
+          "path": "edition-noire/core/core-demo.js",
+          "git_blob": "1a0e3838713a3ed2fb54efcb8d47a70b419c1286"
+        },
+        {
+          "path": "edition-noire/core/core-demo-event.js",
+          "git_blob": "fac8d0618cd4f46bf2802e204785a22528c0ea81"
+        },
+        {
+          "path": "edition-noire/edition-noire.js",
+          "git_blob": "383b195b37ae0cb18b396d0ba8307a0bb195662a"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49609114195",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "edition-noire.typographic",
+      "identity": "edition-noire",
+      "identity_name": "Édition Noire",
+      "name": "Typographic",
+      "photo_mode": "no-personal-photos",
+      "version": "Cierre aprobado a partir de V0.9",
+      "source_branch": "backup/edition-noire-final-aprobada-2026-12-15",
+      "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+      "commit": "c63c98e0702c5b7ce8bfda1efc7bce8c74da2867",
+      "source_path": "edition-noire/typographic.html",
+      "source_git_blob": "26e7c1b7ee1280cf427a7b40ee6dd44aca057920",
+      "source_bytes": 17621,
+      "demo_path": "edition-noire/typographic.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/c63c98e0702c5b7ce8bfda1efc7bce8c74da2867/edition-noire/typographic.html",
+      "dependencies": [
+        {
+          "path": "edition-noire/assets/editorial-serif.woff2",
+          "git_blob": "5532784e0de9c9f25591c79a88dcf612cfe145d4"
+        },
+        {
+          "path": "edition-noire/assets/editorial-sans.woff2",
+          "git_blob": "1e282565a91cbd30d325014609274e64701b7615"
+        },
+        {
+          "path": "edition-noire/edition-noire-base.css",
+          "git_blob": "e3f6433ea9b53311017f94d19d9a2ecf8911636c"
+        },
+        {
+          "path": "edition-noire/edition-noire-headlines.css",
+          "git_blob": "0373c9ff04976e175000b80a47948a739bd58001"
+        },
+        {
+          "path": "edition-noire/edition-noire-final.css",
+          "git_blob": "fdebbe8719c77adf1736f12e72371e34e1a0855f"
+        },
+        {
+          "path": "edition-noire/core/bridge.js",
+          "git_blob": "9fb4c19a4d1c41d92c452e69a1b597c0046381cc"
+        },
+        {
+          "path": "edition-noire/core/core-policy.js",
+          "git_blob": "a1d530cb71e193654395d9b248e04b66fb43f6eb"
+        },
+        {
+          "path": "edition-noire/core/core-demo.js",
+          "git_blob": "1a0e3838713a3ed2fb54efcb8d47a70b419c1286"
+        },
+        {
+          "path": "edition-noire/core/core-demo-event.js",
+          "git_blob": "fac8d0618cd4f46bf2802e204785a22528c0ea81"
+        },
+        {
+          "path": "edition-noire/edition-noire.js",
+          "git_blob": "383b195b37ae0cb18b396d0ba8307a0bb195662a"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49609114195",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "after-midnight.portrait",
+      "identity": "after-midnight",
+      "identity_name": "After Midnight — The Night We Chose",
+      "name": "The Portrait",
+      "photo_mode": "sufficient-photos",
+      "version": "V1.04",
+      "source_branch": "backup/after-midnight-final-aprobada-2026-12-15",
+      "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+      "commit": "0ace02eb0fd60b4304bfd8d2970110ed3ba987c4",
+      "source_path": "after-midnight/portrait.html",
+      "source_git_blob": "f790a941d5a9ac9f49df477b4cce574494614749",
+      "source_bytes": 11583,
+      "demo_path": "after-midnight/portrait.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/0ace02eb0fd60b4304bfd8d2970110ed3ba987c4/after-midnight/portrait.html",
+      "dependencies": [
+        {
+          "path": "after-midnight/night.css",
+          "git_blob": "349591a0815fc922a51ee3785ff92fe2074c3f71"
+        },
+        {
+          "path": "after-midnight/assets/art-3.webp",
+          "git_blob": "634a001915e58b3da917586ee6fef1f2d17e02f9"
+        },
+        {
+          "path": "after-midnight/assets/art-4.webp",
+          "git_blob": "566c69a7e3db39ee48c6b2cd29da88f537d1efcf"
+        },
+        {
+          "path": "after-midnight/assets/art-5.webp",
+          "git_blob": "e14ed9b8d3e6781e8fe3366e6190f3278ab2e0c6"
+        },
+        {
+          "path": "after-midnight/assets/art-6.webp",
+          "git_blob": "a59c1dde352863dfb0b737957534bcca13ed6fc3"
+        },
+        {
+          "path": "after-midnight/assets/art-7.webp",
+          "git_blob": "1d588e1ebeca24e02cdbbe047885f6be8b81c2d0"
+        },
+        {
+          "path": "after-midnight/assets/art-2.webp",
+          "git_blob": "ff02e1ef862d8f6995bda68fa36dc72ea4a454ef"
+        },
+        {
+          "path": "after-midnight/assets/art-8.webp",
+          "git_blob": "60b17e44e2588ba5c0fda110cc80e52d523e21b1"
+        },
+        {
+          "path": "after-midnight/core/bridge.js",
+          "git_blob": "5a8b35a540719e8eb12cde6334394b506b9453dc"
+        },
+        {
+          "path": "after-midnight/core/core-policy.js",
+          "git_blob": "6dac283bf9dfb8d1abe491a55529e136592ed6b0"
+        },
+        {
+          "path": "after-midnight/core/core-demo.js",
+          "git_blob": "cd9a4c40546b17d6bdaf2010539b8f53dc2a72e2"
+        },
+        {
+          "path": "after-midnight/core/core-demo-event.js",
+          "git_blob": "e96037de28e4f63d355bda4de3bc8238ef04839f"
+        },
+        {
+          "path": "after-midnight/night.js",
+          "git_blob": "69011e2f3d7e903c5f2fd80060f6fcf4fcbfc064"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49638148266",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "after-midnight.memory",
+      "identity": "after-midnight",
+      "identity_name": "After Midnight — The Night We Chose",
+      "name": "The Memory",
+      "photo_mode": "limited-photos",
+      "version": "V1.04",
+      "source_branch": "backup/after-midnight-final-aprobada-2026-12-15",
+      "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+      "commit": "0ace02eb0fd60b4304bfd8d2970110ed3ba987c4",
+      "source_path": "after-midnight/memory.html",
+      "source_git_blob": "544184dbfad6de8b0c6c119dc0f177fc553f0e3c",
+      "source_bytes": 11586,
+      "demo_path": "after-midnight/memory.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/0ace02eb0fd60b4304bfd8d2970110ed3ba987c4/after-midnight/memory.html",
+      "dependencies": [
+        {
+          "path": "after-midnight/night.css",
+          "git_blob": "349591a0815fc922a51ee3785ff92fe2074c3f71"
+        },
+        {
+          "path": "after-midnight/assets/art-3.webp",
+          "git_blob": "634a001915e58b3da917586ee6fef1f2d17e02f9"
+        },
+        {
+          "path": "after-midnight/assets/art-4.webp",
+          "git_blob": "566c69a7e3db39ee48c6b2cd29da88f537d1efcf"
+        },
+        {
+          "path": "after-midnight/assets/art-5.webp",
+          "git_blob": "e14ed9b8d3e6781e8fe3366e6190f3278ab2e0c6"
+        },
+        {
+          "path": "after-midnight/assets/art-6.webp",
+          "git_blob": "a59c1dde352863dfb0b737957534bcca13ed6fc3"
+        },
+        {
+          "path": "after-midnight/assets/art-7.webp",
+          "git_blob": "1d588e1ebeca24e02cdbbe047885f6be8b81c2d0"
+        },
+        {
+          "path": "after-midnight/assets/art-2.webp",
+          "git_blob": "ff02e1ef862d8f6995bda68fa36dc72ea4a454ef"
+        },
+        {
+          "path": "after-midnight/assets/art-8.webp",
+          "git_blob": "60b17e44e2588ba5c0fda110cc80e52d523e21b1"
+        },
+        {
+          "path": "after-midnight/core/bridge.js",
+          "git_blob": "5a8b35a540719e8eb12cde6334394b506b9453dc"
+        },
+        {
+          "path": "after-midnight/core/core-policy.js",
+          "git_blob": "6dac283bf9dfb8d1abe491a55529e136592ed6b0"
+        },
+        {
+          "path": "after-midnight/core/core-demo.js",
+          "git_blob": "cd9a4c40546b17d6bdaf2010539b8f53dc2a72e2"
+        },
+        {
+          "path": "after-midnight/core/core-demo-event.js",
+          "git_blob": "e96037de28e4f63d355bda4de3bc8238ef04839f"
+        },
+        {
+          "path": "after-midnight/night.js",
+          "git_blob": "69011e2f3d7e903c5f2fd80060f6fcf4fcbfc064"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49638148266",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "after-midnight.vow",
+      "identity": "after-midnight",
+      "identity_name": "After Midnight — The Night We Chose",
+      "name": "The Vow",
+      "photo_mode": "no-personal-photos",
+      "version": "V1.04",
+      "source_branch": "backup/after-midnight-final-aprobada-2026-12-15",
+      "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+      "commit": "0ace02eb0fd60b4304bfd8d2970110ed3ba987c4",
+      "source_path": "after-midnight/vow.html",
+      "source_git_blob": "d7cc0da92cfb4fda66c80ffc9cd257fb983b1d95",
+      "source_bytes": 11589,
+      "demo_path": "after-midnight/vow.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/0ace02eb0fd60b4304bfd8d2970110ed3ba987c4/after-midnight/vow.html",
+      "dependencies": [
+        {
+          "path": "after-midnight/night.css",
+          "git_blob": "349591a0815fc922a51ee3785ff92fe2074c3f71"
+        },
+        {
+          "path": "after-midnight/assets/art-3.webp",
+          "git_blob": "634a001915e58b3da917586ee6fef1f2d17e02f9"
+        },
+        {
+          "path": "after-midnight/assets/art-4.webp",
+          "git_blob": "566c69a7e3db39ee48c6b2cd29da88f537d1efcf"
+        },
+        {
+          "path": "after-midnight/assets/art-5.webp",
+          "git_blob": "e14ed9b8d3e6781e8fe3366e6190f3278ab2e0c6"
+        },
+        {
+          "path": "after-midnight/assets/art-6.webp",
+          "git_blob": "a59c1dde352863dfb0b737957534bcca13ed6fc3"
+        },
+        {
+          "path": "after-midnight/assets/art-7.webp",
+          "git_blob": "1d588e1ebeca24e02cdbbe047885f6be8b81c2d0"
+        },
+        {
+          "path": "after-midnight/assets/art-2.webp",
+          "git_blob": "ff02e1ef862d8f6995bda68fa36dc72ea4a454ef"
+        },
+        {
+          "path": "after-midnight/assets/art-8.webp",
+          "git_blob": "60b17e44e2588ba5c0fda110cc80e52d523e21b1"
+        },
+        {
+          "path": "after-midnight/core/bridge.js",
+          "git_blob": "5a8b35a540719e8eb12cde6334394b506b9453dc"
+        },
+        {
+          "path": "after-midnight/core/core-policy.js",
+          "git_blob": "6dac283bf9dfb8d1abe491a55529e136592ed6b0"
+        },
+        {
+          "path": "after-midnight/core/core-demo.js",
+          "git_blob": "cd9a4c40546b17d6bdaf2010539b8f53dc2a72e2"
+        },
+        {
+          "path": "after-midnight/core/core-demo-event.js",
+          "git_blob": "e96037de28e4f63d355bda4de3bc8238ef04839f"
+        },
+        {
+          "path": "after-midnight/night.js",
+          "git_blob": "69011e2f3d7e903c5f2fd80060f6fcf4fcbfc064"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49638148266",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "mediterranean-organic.roots",
+      "identity": "mediterranean-organic",
+      "identity_name": "Mediterranean Organic — The Olive Estate",
+      "name": "The Roots",
+      "photo_mode": "sufficient-photos",
+      "version": "V1.06",
+      "source_branch": "backup/mediterranean-organic-final-aprobada-2026-12-16",
+      "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+      "commit": "2d316d860f86d29d131d756e0723514e2341853a",
+      "source_path": "mediterranean-organic/candidate-core/Mediterranean_Organic_V1.06.html",
+      "source_git_blob": "d3864d284a8aedabb11f7b30f6d509d9852c714b",
+      "source_bytes": 11062,
+      "demo_path": "mediterranean-organic/candidate-core/Mediterranean_Organic_V1.06.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/2d316d860f86d29d131d756e0723514e2341853a/mediterranean-organic/candidate-core/Mediterranean_Organic_V1.06.html",
+      "dependencies": [
+        {
+          "path": "mediterranean-organic/candidate-core/olive.css",
+          "git_blob": "ab98adff2a496f35c1c66f8ea29683d4ebb26ef3"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/1161f46f732ccdf216e315e3.webp",
+          "git_blob": "e88fc42a31a31fae94df595ec1a1c7193d2e0226"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/946649e0fa4cb36fdecd2bcf.webp",
+          "git_blob": "acc36d7e5b120fd1c433402df9b5c4725cce3324"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4ac6a23ed40bd4fa74174004.webp",
+          "git_blob": "5c481d97dc243f422de5024551c82f8d3d7d0017"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4ebf8dc8de3aed2cb20db871.webp",
+          "git_blob": "f117b969cd09b6e4c7a85a366e430d8641dfa2ce"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/a86a6679547962555fa4d494.webp",
+          "git_blob": "db9efdeb34d573ada9132958a131dcb43a5ea0ce"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4b0e66ed794159714584a27e.webp",
+          "git_blob": "afb605cab4e2f5177ee558a9468f3f38161c04e4"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/00b24c6e557e122a5403bfa2.webp",
+          "git_blob": "2a443db9e8fda2100345aeab5fc0d3546cc5f9d7"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/c28065de873657f3b5c5e814.webp",
+          "git_blob": "71ed054a36addcd851ca2040091d6601f2c6bbef"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/bridge.js",
+          "git_blob": "203ab64af3f38196ffe2378521895913f7721f6f"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-policy.js",
+          "git_blob": "7d13a2d2e7a35d89ba11cd5aca7e5ad85d0f4f15"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo.js",
+          "git_blob": "1fab762ee9304d919dd1aaf1ce0dad8874f5360d"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo-event.js",
+          "git_blob": "fe9800ad13519c441f5164af96d044839674c7b5"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/olive.js",
+          "git_blob": "a809c9e669e04a9d93020e25f732d7528abe4dbb"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49652473378",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "mediterranean-organic.keepsake",
+      "identity": "mediterranean-organic",
+      "identity_name": "Mediterranean Organic — The Olive Estate",
+      "name": "The Keepsake",
+      "photo_mode": "limited-photos",
+      "version": "V1.06",
+      "source_branch": "backup/mediterranean-organic-final-aprobada-2026-12-16",
+      "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+      "commit": "2d316d860f86d29d131d756e0723514e2341853a",
+      "source_path": "mediterranean-organic/candidate-core/The_Keepsake_V1.06.html",
+      "source_git_blob": "45e9f19e295d0f74b73b169e3894404e98efd329",
+      "source_bytes": 11065,
+      "demo_path": "mediterranean-organic/candidate-core/The_Keepsake_V1.06.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/2d316d860f86d29d131d756e0723514e2341853a/mediterranean-organic/candidate-core/The_Keepsake_V1.06.html",
+      "dependencies": [
+        {
+          "path": "mediterranean-organic/candidate-core/olive.css",
+          "git_blob": "ab98adff2a496f35c1c66f8ea29683d4ebb26ef3"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/1161f46f732ccdf216e315e3.webp",
+          "git_blob": "e88fc42a31a31fae94df595ec1a1c7193d2e0226"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/946649e0fa4cb36fdecd2bcf.webp",
+          "git_blob": "acc36d7e5b120fd1c433402df9b5c4725cce3324"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4ac6a23ed40bd4fa74174004.webp",
+          "git_blob": "5c481d97dc243f422de5024551c82f8d3d7d0017"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4ebf8dc8de3aed2cb20db871.webp",
+          "git_blob": "f117b969cd09b6e4c7a85a366e430d8641dfa2ce"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/a86a6679547962555fa4d494.webp",
+          "git_blob": "db9efdeb34d573ada9132958a131dcb43a5ea0ce"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4b0e66ed794159714584a27e.webp",
+          "git_blob": "afb605cab4e2f5177ee558a9468f3f38161c04e4"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/00b24c6e557e122a5403bfa2.webp",
+          "git_blob": "2a443db9e8fda2100345aeab5fc0d3546cc5f9d7"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/c28065de873657f3b5c5e814.webp",
+          "git_blob": "71ed054a36addcd851ca2040091d6601f2c6bbef"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/bridge.js",
+          "git_blob": "203ab64af3f38196ffe2378521895913f7721f6f"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-policy.js",
+          "git_blob": "7d13a2d2e7a35d89ba11cd5aca7e5ad85d0f4f15"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo.js",
+          "git_blob": "1fab762ee9304d919dd1aaf1ce0dad8874f5360d"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo-event.js",
+          "git_blob": "fe9800ad13519c441f5164af96d044839674c7b5"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/olive.js",
+          "git_blob": "a809c9e669e04a9d93020e25f732d7528abe4dbb"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49652473378",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "mediterranean-organic.promise",
+      "identity": "mediterranean-organic",
+      "identity_name": "Mediterranean Organic — The Olive Estate",
+      "name": "The Promise",
+      "photo_mode": "no-personal-photos",
+      "version": "V1.06",
+      "source_branch": "backup/mediterranean-organic-final-aprobada-2026-12-16",
+      "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+      "commit": "2d316d860f86d29d131d756e0723514e2341853a",
+      "source_path": "mediterranean-organic/candidate-core/The_Promise_V1.06.html",
+      "source_git_blob": "3cf6a51b29e41d20d9b3cfcd2305c8da18a58bbe",
+      "source_bytes": 11064,
+      "demo_path": "mediterranean-organic/candidate-core/The_Promise_V1.06.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/2d316d860f86d29d131d756e0723514e2341853a/mediterranean-organic/candidate-core/The_Promise_V1.06.html",
+      "dependencies": [
+        {
+          "path": "mediterranean-organic/candidate-core/olive.css",
+          "git_blob": "ab98adff2a496f35c1c66f8ea29683d4ebb26ef3"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/1161f46f732ccdf216e315e3.webp",
+          "git_blob": "e88fc42a31a31fae94df595ec1a1c7193d2e0226"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/946649e0fa4cb36fdecd2bcf.webp",
+          "git_blob": "acc36d7e5b120fd1c433402df9b5c4725cce3324"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4ac6a23ed40bd4fa74174004.webp",
+          "git_blob": "5c481d97dc243f422de5024551c82f8d3d7d0017"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4ebf8dc8de3aed2cb20db871.webp",
+          "git_blob": "f117b969cd09b6e4c7a85a366e430d8641dfa2ce"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/a86a6679547962555fa4d494.webp",
+          "git_blob": "db9efdeb34d573ada9132958a131dcb43a5ea0ce"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/4b0e66ed794159714584a27e.webp",
+          "git_blob": "afb605cab4e2f5177ee558a9468f3f38161c04e4"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/00b24c6e557e122a5403bfa2.webp",
+          "git_blob": "2a443db9e8fda2100345aeab5fc0d3546cc5f9d7"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/assets/c28065de873657f3b5c5e814.webp",
+          "git_blob": "71ed054a36addcd851ca2040091d6601f2c6bbef"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/bridge.js",
+          "git_blob": "203ab64af3f38196ffe2378521895913f7721f6f"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-policy.js",
+          "git_blob": "7d13a2d2e7a35d89ba11cd5aca7e5ad85d0f4f15"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo.js",
+          "git_blob": "1fab762ee9304d919dd1aaf1ce0dad8874f5360d"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/core/core-demo-event.js",
+          "git_blob": "fe9800ad13519c441f5164af96d044839674c7b5"
+        },
+        {
+          "path": "mediterranean-organic/candidate-core/olive.js",
+          "git_blob": "a809c9e669e04a9d93020e25f732d7528abe4dbb"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49652473378",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "blooming-garden.bloom",
+      "identity": "blooming-garden",
+      "identity_name": "Blooming Garden — The Enchanted Experience",
+      "name": "The Bloom",
+      "photo_mode": "sufficient-photos",
+      "version": "V1.6",
+      "source_branch": "backup/blooming-garden-final-aprobada-2026-12-16",
+      "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+      "commit": "3d094f31885d574e0d1ebcf6f1a19117abefa611",
+      "source_path": "blooming-garden/v1.6/candidate/bloom.html",
+      "source_git_blob": "8a145e37e55721f839d57e02318e201046bb06bd",
+      "source_bytes": 77246,
+      "demo_path": "blooming-garden/v1.6/candidate/bloom.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/bloom.html",
+      "dependencies": [
+        {
+          "path": "blooming-garden/v1.6/optimizados/09.webp",
+          "git_blob": "cbfe4151649ba9a51a706bad92fb29a2c1a58110"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/refinements.css",
+          "git_blob": "decfe8a2d9c6763f8c779495129db32153693c39"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/01.webp",
+          "git_blob": "0bda9245f70b21451109a3dfca41d1e27037037b"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/12.webp",
+          "git_blob": "45f334fa90ee7f8fed3cdb072fd58937e3a8a133"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/03.webp",
+          "git_blob": "8754ae4212ad7ceef78b6da77a6261e015ebeb3a"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/07.webp",
+          "git_blob": "11ec37f6b9030d7e06d141a8b7c431e1f446680e"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/04.webp",
+          "git_blob": "38ecdafc45d16a1922270e0814d715636a2fbc0c"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13-face.webp",
+          "git_blob": "b76bbb2e21d3a60f850589db37a3d30ee4b465a9"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13-reverse.webp",
+          "git_blob": "4b7994bb4f5cbba8a6a64586065c53670c0c8de5"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/08.webp",
+          "git_blob": "e3abd56cedb5fe55416d7e571345e714444de082"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13.webp",
+          "git_blob": "8a34d963d5525033cf0f6ac81e716c06ebd55ec7"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/10.webp",
+          "git_blob": "2365022436dbbbfa0afc3e2a8aad4639738867bd"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/11.webp",
+          "git_blob": "05b61cfcbe2f3d68b4d8d73d5c78f0b1d5b2ed0f"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-14-couple-portrait.webp",
+          "git_blob": "52c9d9b9b827ab882c4868cdd4ca8ca4ef73df2e"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23a.webp",
+          "git_blob": "a69a2aa5f42fad00b75d6e7755b8eecbdc9ad026"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-15-couple-garden-walk.webp",
+          "git_blob": "00e10a459bef54e119959ccf5b34f69abd2ebaeb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/garden-editorial-bg01.webp",
+          "git_blob": "c0174b80d257574d6ab75e11b979a21078f4a13d"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-20.webp",
+          "git_blob": "2989e245e13d3910d79b7bcfdbfe2684ca9d3a81"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23b.webp",
+          "git_blob": "312804c4cab88f19e23a812122d7e39b316de2cd"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-21.webp",
+          "git_blob": "0ab8e264e56250e443706478788ae4e059df1d23"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27b.webp",
+          "git_blob": "903f1339402ae24d5e20226a0b7a050c0a55b5a8"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-22.webp",
+          "git_blob": "e4cf95a22fc1c0a623c45ba622516848b4e55e88"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27d.webp",
+          "git_blob": "12e0faa4f0a43ce9d9d6a94be39a65538a36a1bc"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23c.webp",
+          "git_blob": "0c4b571a97fd53b18e169bf437263537f08c9e80"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-24.webp",
+          "git_blob": "f5bdceb688c81466088f9554aaf0d68066303aeb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27c.webp",
+          "git_blob": "b22a15496e8ead3bf64939e24ea04f2f8d56407d"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-25.webp",
+          "git_blob": "e76ad23b89359f902fa8895dc662d1fb2403805b"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-26.webp",
+          "git_blob": "22b570c1d13bd2f4e66c9df0bbec2401edb1ffa4"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-28.webp",
+          "git_blob": "f527ec604b986771a9b4a2812d79be230fdca8fb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27a.webp",
+          "git_blob": "79588b56d4b64439eddfd3d427d93b64653ec563"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/refinements.js",
+          "git_blob": "2efd007884172265f94a1d6470f2dff59f945eb3"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/language.js",
+          "git_blob": "90203b0fe09c11a6884c5489eebc23e9ce833ecf"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/bootstrap.js",
+          "git_blob": "bb409435b911eeea1efefae8d328a446832aecbb"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-music.js",
+          "git_blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-event.js",
+          "git_blob": "9dd8a4f78d3735bdad27d216f56328aea0930dc6"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core-adapter.js",
+          "git_blob": "953e251a45edfb2db58a7eccc02d2d27754baa8a"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/deferred-assets.js",
+          "git_blob": "75d9d8d825887d0d0dd71218d30090ba15a83891"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/photo-layout.js",
+          "git_blob": "5be5b0f2cee236751d3d83fb060b2aa83b96bed4"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49756523147",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "blooming-garden.petal",
+      "identity": "blooming-garden",
+      "identity_name": "Blooming Garden — The Enchanted Experience",
+      "name": "The Petal",
+      "photo_mode": "limited-photos",
+      "version": "V1.6",
+      "source_branch": "backup/blooming-garden-final-aprobada-2026-12-16",
+      "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+      "commit": "3d094f31885d574e0d1ebcf6f1a19117abefa611",
+      "source_path": "blooming-garden/v1.6/candidate/petal.html",
+      "source_git_blob": "47a30192a7ad8076527fb3a38fc35878ca707a42",
+      "source_bytes": 77112,
+      "demo_path": "blooming-garden/v1.6/candidate/petal.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/petal.html",
+      "dependencies": [
+        {
+          "path": "blooming-garden/v1.6/optimizados/09.webp",
+          "git_blob": "cbfe4151649ba9a51a706bad92fb29a2c1a58110"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/refinements.css",
+          "git_blob": "decfe8a2d9c6763f8c779495129db32153693c39"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/01.webp",
+          "git_blob": "0bda9245f70b21451109a3dfca41d1e27037037b"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/12.webp",
+          "git_blob": "45f334fa90ee7f8fed3cdb072fd58937e3a8a133"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/03.webp",
+          "git_blob": "8754ae4212ad7ceef78b6da77a6261e015ebeb3a"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/07.webp",
+          "git_blob": "11ec37f6b9030d7e06d141a8b7c431e1f446680e"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/04.webp",
+          "git_blob": "38ecdafc45d16a1922270e0814d715636a2fbc0c"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13-face.webp",
+          "git_blob": "b76bbb2e21d3a60f850589db37a3d30ee4b465a9"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13-reverse.webp",
+          "git_blob": "4b7994bb4f5cbba8a6a64586065c53670c0c8de5"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/08.webp",
+          "git_blob": "e3abd56cedb5fe55416d7e571345e714444de082"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13.webp",
+          "git_blob": "8a34d963d5525033cf0f6ac81e716c06ebd55ec7"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/10.webp",
+          "git_blob": "2365022436dbbbfa0afc3e2a8aad4639738867bd"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/11.webp",
+          "git_blob": "05b61cfcbe2f3d68b4d8d73d5c78f0b1d5b2ed0f"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/petal-border-top.webp",
+          "git_blob": "7029e2f23c870df11579d4e9bd7d7bbadc902d06"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/petal-border-bottom.webp",
+          "git_blob": "c00940a7d752c8ad9d61577d2fa6ce7a53ff53db"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-15-couple-garden-walk.webp",
+          "git_blob": "00e10a459bef54e119959ccf5b34f69abd2ebaeb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-17-petal-silk-bow.webp",
+          "git_blob": "57474bc1bf2533a3c25fcd83d889a083bbf8f5bf"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23a.webp",
+          "git_blob": "a69a2aa5f42fad00b75d6e7755b8eecbdc9ad026"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/garden-editorial-bg01.webp",
+          "git_blob": "c0174b80d257574d6ab75e11b979a21078f4a13d"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-20.webp",
+          "git_blob": "2989e245e13d3910d79b7bcfdbfe2684ca9d3a81"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23b.webp",
+          "git_blob": "312804c4cab88f19e23a812122d7e39b316de2cd"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-21.webp",
+          "git_blob": "0ab8e264e56250e443706478788ae4e059df1d23"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27b.webp",
+          "git_blob": "903f1339402ae24d5e20226a0b7a050c0a55b5a8"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-22.webp",
+          "git_blob": "e4cf95a22fc1c0a623c45ba622516848b4e55e88"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27d.webp",
+          "git_blob": "12e0faa4f0a43ce9d9d6a94be39a65538a36a1bc"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23c.webp",
+          "git_blob": "0c4b571a97fd53b18e169bf437263537f08c9e80"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-24.webp",
+          "git_blob": "f5bdceb688c81466088f9554aaf0d68066303aeb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27c.webp",
+          "git_blob": "b22a15496e8ead3bf64939e24ea04f2f8d56407d"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-25.webp",
+          "git_blob": "e76ad23b89359f902fa8895dc662d1fb2403805b"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-26.webp",
+          "git_blob": "22b570c1d13bd2f4e66c9df0bbec2401edb1ffa4"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-28.webp",
+          "git_blob": "f527ec604b986771a9b4a2812d79be230fdca8fb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27a.webp",
+          "git_blob": "79588b56d4b64439eddfd3d427d93b64653ec563"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/refinements.js",
+          "git_blob": "2efd007884172265f94a1d6470f2dff59f945eb3"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/language.js",
+          "git_blob": "90203b0fe09c11a6884c5489eebc23e9ce833ecf"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/bootstrap.js",
+          "git_blob": "bb409435b911eeea1efefae8d328a446832aecbb"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-music.js",
+          "git_blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-event.js",
+          "git_blob": "9dd8a4f78d3735bdad27d216f56328aea0930dc6"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core-adapter.js",
+          "git_blob": "953e251a45edfb2db58a7eccc02d2d27754baa8a"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/deferred-assets.js",
+          "git_blob": "75d9d8d825887d0d0dd71218d30090ba15a83891"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/photo-layout.js",
+          "git_blob": "5be5b0f2cee236751d3d83fb060b2aa83b96bed4"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49756523147",
+      "preview_provider_status": "not retested"
+    },
+    {
+      "id": "blooming-garden.vow",
+      "identity": "blooming-garden",
+      "identity_name": "Blooming Garden — The Enchanted Experience",
+      "name": "The Vow",
+      "photo_mode": "no-personal-photos",
+      "version": "V1.6",
+      "source_branch": "backup/blooming-garden-final-aprobada-2026-12-16",
+      "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+      "commit": "3d094f31885d574e0d1ebcf6f1a19117abefa611",
+      "source_path": "blooming-garden/v1.6/candidate/vow.html",
+      "source_git_blob": "c6dfadaebbbb9865af72e6922957f1b0112a1444",
+      "source_bytes": 77046,
+      "demo_path": "blooming-garden/v1.6/candidate/vow.html",
+      "demo_url": "https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/vow.html",
+      "dependencies": [
+        {
+          "path": "blooming-garden/v1.6/optimizados/09.webp",
+          "git_blob": "cbfe4151649ba9a51a706bad92fb29a2c1a58110"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/refinements.css",
+          "git_blob": "decfe8a2d9c6763f8c779495129db32153693c39"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/01.webp",
+          "git_blob": "0bda9245f70b21451109a3dfca41d1e27037037b"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/12.webp",
+          "git_blob": "45f334fa90ee7f8fed3cdb072fd58937e3a8a133"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/03.webp",
+          "git_blob": "8754ae4212ad7ceef78b6da77a6261e015ebeb3a"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/07.webp",
+          "git_blob": "11ec37f6b9030d7e06d141a8b7c431e1f446680e"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/04.webp",
+          "git_blob": "38ecdafc45d16a1922270e0814d715636a2fbc0c"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13-face.webp",
+          "git_blob": "b76bbb2e21d3a60f850589db37a3d30ee4b465a9"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13-reverse.webp",
+          "git_blob": "4b7994bb4f5cbba8a6a64586065c53670c0c8de5"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/08.webp",
+          "git_blob": "e3abd56cedb5fe55416d7e571345e714444de082"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/13.webp",
+          "git_blob": "8a34d963d5525033cf0f6ac81e716c06ebd55ec7"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/10.webp",
+          "git_blob": "2365022436dbbbfa0afc3e2a8aad4639738867bd"
+        },
+        {
+          "path": "blooming-garden/v1.6/optimizados/11.webp",
+          "git_blob": "05b61cfcbe2f3d68b4d8d73d5c78f0b1d5b2ed0f"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-18-vow-botanical-arch.webp",
+          "git_blob": "b9dcc24ba4e66e7181c338dc8cd7225b2ca259f2"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23b.webp",
+          "git_blob": "312804c4cab88f19e23a812122d7e39b316de2cd"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-19-vow-wildflower-meadow.webp",
+          "git_blob": "94962eb8f95c552df4f6a162b4751ec06724cdd5"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23a.webp",
+          "git_blob": "a69a2aa5f42fad00b75d6e7755b8eecbdc9ad026"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/garden-editorial-bg01.webp",
+          "git_blob": "c0174b80d257574d6ab75e11b979a21078f4a13d"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-20.webp",
+          "git_blob": "2989e245e13d3910d79b7bcfdbfe2684ca9d3a81"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-21.webp",
+          "git_blob": "0ab8e264e56250e443706478788ae4e059df1d23"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27b.webp",
+          "git_blob": "903f1339402ae24d5e20226a0b7a050c0a55b5a8"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-22.webp",
+          "git_blob": "e4cf95a22fc1c0a623c45ba622516848b4e55e88"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27d.webp",
+          "git_blob": "12e0faa4f0a43ce9d9d6a94be39a65538a36a1bc"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-23c.webp",
+          "git_blob": "0c4b571a97fd53b18e169bf437263537f08c9e80"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-24.webp",
+          "git_blob": "f5bdceb688c81466088f9554aaf0d68066303aeb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27c.webp",
+          "git_blob": "b22a15496e8ead3bf64939e24ea04f2f8d56407d"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-25.webp",
+          "git_blob": "e76ad23b89359f902fa8895dc662d1fb2403805b"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-26.webp",
+          "git_blob": "22b570c1d13bd2f4e66c9df0bbec2401edb1ffa4"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-28.webp",
+          "git_blob": "f527ec604b986771a9b4a2812d79be230fdca8fb"
+        },
+        {
+          "path": "blooming-garden/v1.6/assets/bg-27a.webp",
+          "git_blob": "79588b56d4b64439eddfd3d427d93b64653ec563"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/refinements.js",
+          "git_blob": "2efd007884172265f94a1d6470f2dff59f945eb3"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/language.js",
+          "git_blob": "90203b0fe09c11a6884c5489eebc23e9ce833ecf"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/bootstrap.js",
+          "git_blob": "bb409435b911eeea1efefae8d328a446832aecbb"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-policy.js",
+          "git_blob": "9077f167de1f6e96232b43e78c52a7af603a070e"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-music.js",
+          "git_blob": "e1ea0aa43d6e0845e0d89813b66bca95ad2c5d8d"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core/core-event.js",
+          "git_blob": "9dd8a4f78d3735bdad27d216f56328aea0930dc6"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/core-adapter.js",
+          "git_blob": "953e251a45edfb2db58a7eccc02d2d27754baa8a"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/deferred-assets.js",
+          "git_blob": "75d9d8d825887d0d0dd71218d30090ba15a83891"
+        },
+        {
+          "path": "blooming-garden/v1.6/candidate/photo-layout.js",
+          "git_blob": "5be5b0f2cee236751d3d83fb060b2aa83b96bed4"
+        }
+      ],
+      "dependency_scope": "literal src/href/poster assets; transitive/dynamic dependencies recovered via entire pinned repository tree",
+      "approval": "owner-approved",
+      "recovery": "source and direct resource paths verified in Git; local checkout not exercised",
+      "runtime_evidence": "https://github.com/melteinvita/bodas/actions/runs/49756523147",
+      "preview_provider_status": "not retested"
+    }
+  ],
+  "fragmented_backup": {
+    "identity": "blooming-garden",
+    "manifest_path": "blooming-garden/v1.6/respaldo-fragmentado/manifest.json",
+    "items": [
+      {
+        "path": "demos/Blooming_Garden_V1.6_bloom.html",
+        "parts": 5,
+        "missing": 0,
+        "bytes": 9208543,
+        "expected": 9208543
+      },
+      {
+        "path": "demos/Blooming_Garden_V1.6_petal.html",
+        "parts": 5,
+        "missing": 0,
+        "bytes": 8862889,
+        "expected": 8862889
+      },
+      {
+        "path": "demos/Blooming_Garden_V1.6_vow.html",
+        "parts": 5,
+        "missing": 0,
+        "bytes": 8616495,
+        "expected": 8616495
+      },
+      {
+        "path": "originales/BG-25 — Letters for Tomorrow.png",
+        "parts": 3,
+        "missing": 0,
+        "bytes": 5077214,
+        "expected": 5077214
+      },
+      {
+        "path": "originales/BG-26 — The RSVP Card.png",
+        "parts": 2,
+        "missing": 0,
+        "bytes": 3992920,
+        "expected": 3992920
+      },
+      {
+        "path": "originales/bg-02-envelope-master.png",
+        "parts": 3,
+        "missing": 0,
+        "bytes": 5180424,
+        "expected": 5180424
+      },
+      {
+        "path": "originales/bg-05-envelope-flap.png",
+        "parts": 2,
+        "missing": 0,
+        "bytes": 3745083,
+        "expected": 3745083
+      }
+    ],
+    "status": "25/25 paths present; total bytes per file match; SHA-256 recomputation pending local recovery"
+  },
+  "excluded": [
+    "Secret Garden"
+  ]
+}
