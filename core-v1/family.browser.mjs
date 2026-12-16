@@ -39,6 +39,23 @@ try{
    const r=await fetch("/v1/weddings/"+session.wedding,{headers:{Authorization:"Bearer "+session.token}});return r.json()
   },session);
   assert.equal(state.rsvp.length,1);assert.equal(state.rsvp[0].status,"no");assert.equal(state.rsvp[0].name,"Invitado Ficticio");
-  await ctx.close();console.log(session.composition+": actual DOM RSVP no persisted by HTTP");
+  console.log(session.composition+": actual DOM RSVP no persisted by HTTP");
+  const yes=page.waitForResponse(r=>r.url().endsWith("/rsvp")&&r.request().method()==="POST",{timeout:10000});
+  await page.evaluate(({map,id})=>{
+   const f=document.getElementById(map.f),att=f.elements.namedItem(map.attendance);
+   if(att instanceof HTMLSelectElement){const option=[...att.options].find(o=>["sí","si","yes"].includes(o.value.toLowerCase()));if(!option)throw Error("yes option missing");att.value=option.value;att.dispatchEvent(new Event("change",{bubbles:true}))}
+   else{const radio=f.querySelector('input[name="'+map.attendance+'"][value=yes]');radio.checked=true;radio.dispatchEvent(new Event("change",{bubbles:true}))}
+   const cap=id==="edition-noire"?document.getElementById("companionCount"):id==="after-midnight"||id==="black-tie"?document.getElementById("companions"):id==="blooming-garden"?f.elements.namedItem("companions"):document.getElementById("rsvp-guests");
+   if(cap){cap.value=id==="foto-cotidiana"||id==="french-romance"?"1":"0";cap.dispatchEvent(new Event("change",{bubbles:true}))}
+   const menu=id==="black-tie"?f.elements.namedItem("meal"):id==="foto-cotidiana"||id==="french-romance"?document.getElementById("rsvp-menu"):id==="blooming-garden"?f.elements.namedItem("menu"):document.getElementById("menu0")||f.elements.namedItem("menu0");
+   if(!menu)throw Error("menu missing");const option=[...menu.options].find(o=>o.value&&!o.disabled);if(!option)throw Error("menu option missing");menu.value=option.value;menu.dispatchEvent(new Event("change",{bubbles:true}));
+   const consent=document.getElementById(map.consent)||f.elements.namedItem(map.consent);consent.checked=true;
+   if(id==="after-midnight")document.getElementById("step3").hidden=false;if(id==="edition-noire")f.querySelector('[data-step="2"]').hidden=false;
+   f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+  },{map,id});
+  assert.equal((await yes).status(),200);
+  const update=await page.evaluate(async session=>(await fetch("/v1/weddings/"+session.wedding,{headers:{Authorization:"Bearer "+session.token}})).json(),session);
+  assert.equal(update.rsvp.length,1);assert.equal(update.rsvp[0].status,"yes");assert.ok(update.rsvp[0].menu_id);
+  await ctx.close();console.log(session.composition+": actual DOM positive RSVP/menu persisted");
  }
 }finally{await browser.close()}

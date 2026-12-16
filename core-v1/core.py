@@ -76,6 +76,13 @@ class Core:
             # Whitelist only public wedding fields. No owner/contact data.
             public={k:data[k] for k in ("partner1","partner2","timezone","language","ceremony","celebration","itinerary","dress_code","translations","art") if k in data}
             public["message_unlock"]=stamp(unlock)
+            rsvp_close=instant(data.get("rsvp_close",stamp(start)))
+            song_close=instant(data.get("song_close",stamp(start)))
+            if rsvp_close>start or song_close>start:raise ValueError("submission cutoff")
+            public["rsvp_close"]=stamp(rsvp_close);public["song_close"]=stamp(song_close)
+            limit=data.get("song_limit",3)
+            if type(limit)!=int or not 1<=limit<=30:raise ValueError("song limit")
+            public["song_limit"]=limit
             if data.get("capsule_unlock"):
                 capsule=instant(data["capsule_unlock"])
                 if not start<=capsule<expiration:raise ValueError("capsule unlock")
@@ -105,21 +112,28 @@ class Core:
     def add_menu(self,t,w,label):
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple")); i=uid();c.execute("INSERT INTO menu VALUES(?,?,?)",(w,i,string(label,150)));return i
+    def _policy(self,c,w):
+        return json.loads(c.execute("SELECT data FROM wedding WHERE id=?",(w,)).fetchone()[0])
     def rsvp(self,t,w,people):
         with self.tx() as c:
             a=self._auth(c,t,w,("guest",));g=a["group_id"]
+            if stamp(now())>=self._policy(c,w)["rsvp_close"]:raise Conflict("RSVP closed")
             cap=c.execute("SELECT seats FROM invitation WHERE wedding=? AND id=?",(w,g)).fetchone()[0]
             if not isinstance(people,list) or not 1<=len(people)<=cap: raise ValueError("seat limit")
-            slots=set()
+            slots=set();names=set()
             for item in people:
                 slot=item["slot"]
                 if type(slot)!=int or not 0<=slot<cap or slot in slots: raise ValueError("invalid slot")
                 slots.add(slot)
+                name=string(item["name"],150).casefold()
+                if name in names:raise ValueError("duplicate guest name")
+                names.add(name)
                 allergy=item.get("allergy","")
                 if not isinstance(allergy,str) or len(allergy)>500: raise ValueError("allergy")
                 c.execute("INSERT INTO attendee VALUES(?,?,?,?,?,?,?) ON CONFLICT(wedding,group_id,slot) DO UPDATE SET name=excluded.name,status=excluded.status,menu_id=excluded.menu_id,allergy=excluded.allergy",(w,g,slot,string(item["name"],150),item["status"],item.get("menu_id"),allergy))
                 if item["status"]!="yes": c.execute("DELETE FROM seating WHERE wedding=? AND group_id=? AND slot=?",(w,g,slot))
-            if 0 not in slots: raise ValueError("primary slot required")
+            if slots!=set(range(len(people))): raise ValueError("contiguous slots required")
+            if next(p for p in people if p["slot"]==0)["status"]=="no" and any(p["status"]=="yes" for p in people):raise ValueError("companions require attending primary")
             for row in c.execute("SELECT slot FROM attendee WHERE wedding=? AND group_id=?",(w,g)).fetchall():
                 if row[0] not in slots:c.execute("DELETE FROM attendee WHERE wedding=? AND group_id=? AND slot=?",(w,g,row[0]))
             return {"saved":len(slots)}
@@ -136,16 +150,24 @@ class Core:
             if count>=r[0]:raise Conflict("table full")
             c.execute("INSERT INTO seating VALUES(?,?,?,?) ON CONFLICT(wedding,group_id,slot) DO UPDATE SET table_id=excluded.table_id",(w,g,slot,table))
     def song(self,t,w,title,artist):
-        title=string(title,200);artist=string(artist,200);n=" ".join((title+" "+artist).casefold().split())
+        title=string(title,200)
+        if not isinstance(artist,str) or len(artist)>200:raise ValueError("artist")
+        artist=artist.strip();n=" ".join((title+" "+artist).casefold().split())
         with self.tx() as c:
             a=self._auth(c,t,w,("guest",))
+            policy=self._policy(c,w)
+            if stamp(now())>=policy["song_close"]:raise Conflict("music closed")
+            if c.execute("SELECT count(*) FROM song WHERE wedding=? AND group_id=?",(w,a["group_id"])).fetchone()[0]>=policy["song_limit"]:raise Conflict("song limit")
             c.execute("INSERT INTO song(wedding,group_id,title,artist,normalized) VALUES(?,?,?,?,?)",(w,a["group_id"],title,artist,n))
     def memory(self,t,w,kind,body,unlock=None):
         with self.tx() as c:
             a=self._auth(c,t,w,("guest",));i=uid();start=c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]
             if kind not in ("message","capsule"): raise ValueError("kind")
-            policy=json.loads(c.execute("SELECT data FROM wedding WHERE id=?",(w,)).fetchone()[0])
-            when=policy["message_unlock"] if kind=="message" else policy.get("capsule_unlock") or stamp(instant(unlock))
+            policy=self._policy(c,w)
+            if kind=="message" and stamp(now())>=start:raise Conflict("message submission closed")
+            if kind=="capsule" and not policy.get("capsule_unlock"):raise ValueError("capsule not configured")
+            when=policy["message_unlock"] if kind=="message" else policy["capsule_unlock"]
+            if kind=="capsule" and unlock and stamp(instant(unlock))!=when:raise ValueError("capsule date differs from policy")
             if when<start or when>=c.execute("SELECT expires FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("unlock outside availability")
             c.execute("INSERT INTO memory(wedding,group_id,id,kind,body,unlock) VALUES(?,?,?,?,?,?)",(w,a["group_id"],i,kind,string(body,5000),when));return i
     def memories(self,t,w):
@@ -197,3 +219,21 @@ class Core:
         def esc(s): return str(s).replace("\\","\\\\").replace("\n","\\n").replace(";","\\;").replace(",","\\,").replace("\r","")
         start=instant(data["start"]).strftime("%Y%m%dT%H%M%SZ")
         return "\r\n".join(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MELTEINVITA//CORE v1//ES","BEGIN:VEVENT","UID:"+w+"@melteinvita","DTSTAMP:"+now().strftime("%Y%m%dT%H%M%SZ"),"DTSTART:"+start,"SUMMARY:"+esc(data["data"]["partner1"]+" & "+data["data"]["partner2"]),"END:VEVENT","END:VCALENDAR",""])
+
+    def songs(self,t,w):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("admin","couple","guest"))
+            if a["role"]=="guest":return [dict(x) for x in c.execute("SELECT title,artist,normalized FROM song WHERE wedding=? AND group_id=?",(w,a["group_id"]))]
+            return [dict(x) for x in c.execute("SELECT group_id,title,artist,normalized FROM song WHERE wedding=?",(w,))]
+    def remove_song(self,t,w,normalized,g=None):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("admin","couple","guest"))
+            if a["role"]=="guest":
+                if stamp(now())>=self._policy(c,w)["song_close"]:raise Conflict("music closed")
+                g=a["group_id"]
+            if not g:raise ValueError("group required")
+            return bool(c.execute("DELETE FROM song WHERE wedding=? AND group_id=? AND normalized=?",(w,g,normalized)).rowcount)
+    def publish(self,t,w,published):
+        if type(published)!=bool:raise ValueError("publication flag")
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));c.execute("UPDATE wedding SET published=?,modified=CURRENT_TIMESTAMP WHERE id=?",(int(published),w))

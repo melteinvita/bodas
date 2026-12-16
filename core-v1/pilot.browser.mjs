@@ -38,6 +38,12 @@ try{
   await page.locator("#artist").fill("Artista Prueba");
   const song=page.waitForResponse(r=>r.url().endsWith("/song")&&r.request().method()==="POST");
   await page.locator("#songForm button[type=submit]").click();assert.equal((await song).status(),200);
-  await ctx.close();console.log(session.composition+": RSVP and song persisted by HTTP");
+  await page.locator("details.message-piece summary").click();
+  await page.locator("#from").fill("Invitado Ficticio");await page.locator("#message").fill("Mensaje de prueba");await page.locator("#capsule").fill("Cápsula de prueba");
+  const memories=[];page.on("response",r=>{if(r.url().endsWith("/memory")&&r.request().method()==="POST")memories.push(r.status())});
+  await page.locator("#msgForm button[type=submit]").click();await page.waitForFunction(()=>document.querySelector("#msgStatus").textContent.includes("Guardado"));
+  assert.deepEqual(memories,[200,200]);
+  const calendar=page.waitForEvent("download");await page.locator("#calendar").click();assert.equal((await calendar).suggestedFilename(),"boda.ics");
+  await ctx.close();console.log(session.composition+": RSVP, song, messages, capsule and calendar verified");
  }
 }finally{await browser.close()}

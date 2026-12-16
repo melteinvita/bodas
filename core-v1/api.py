@@ -30,11 +30,12 @@ class Handler(BaseHTTPRequestHandler):
                 if action=="":return self.reply(200,c.read(t,w))
                 if action=="gallery":return self.reply(200,c.gallery(t,w))
                 if action=="memories":return self.reply(200,c.memories(t,w))
+                if action=="songs":return self.reply(200,c.songs(t,w))
                 if action=="calendar":return self.reply(200,c.calendar(t,w).encode(),"text/calendar; charset=utf-8")
                 if action=="photo" and len(parts)==5:
                     mime,b=c.image(t,w,parts[4]);return self.reply(200,b,mime)
             if method=="POST":
-                actions={"invite":c.invite,"menu":c.add_menu,"rsvp":c.rsvp,"table":c.table,"seat":c.seat,"song":c.song,"memory":c.memory,"moderate":c.moderate,"thanks":c.thanks,"art":c.edit_art,"revoke":c.revoke}
+                actions={"invite":c.invite,"menu":c.add_menu,"rsvp":c.rsvp,"table":c.table,"seat":c.seat,"song":c.song,"memory":c.memory,"moderate":c.moderate,"thanks":c.thanks,"art":c.edit_art,"revoke":c.revoke,"remove_song":c.remove_song,"publish":c.publish}
                 if action=="photo":result=c.photo(t,w,raw,self.headers.get("Content-Type",""))
                 elif action=="service":result=c.grant_service(t,w)
                 elif action in actions:result=actions[action](t,w,**payload)

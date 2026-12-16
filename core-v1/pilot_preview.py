@@ -31,7 +31,7 @@ if __name__=="__main__":
     core=Core(private/"demo.sqlite"); admin=core.bootstrap();sessions=[]
     for comp in [k for k in REGISTRY if k.startswith(a.identity+".")]:
         start=now()+dt.timedelta(days=30)
-        event=core.wedding(admin,{"composition":comp,"partner1":"Demo Uno","partner2":"Demo Dos","timezone":"Europe/Madrid","language":"es","start":stamp(start),"published":True})
+        event=core.wedding(admin,{"composition":comp,"partner1":"Demo Uno","partner2":"Demo Dos","timezone":"Europe/Madrid","language":"es","start":stamp(start),"capsule_unlock":stamp(start+dt.timedelta(days=7)),"published":True})
         for menu in ("standard","vegetarian","vegan","child"):core.add_menu(event["couple_token"],event["id"],menu)
         guest=core.invite(event["couple_token"],event["id"],"Invitado Ficticio",2)
         sessions.append({"composition":comp,"wedding":event["id"],"token":guest["guest_token"],"path":REGISTRY[comp]["demo_path"]})

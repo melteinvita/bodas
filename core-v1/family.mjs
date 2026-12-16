@@ -62,9 +62,11 @@ export async function mountFamily(session){
  if(id==="blooming-garden"&&!f.elements.namedItem(c.consent)){const label=document.createElement("label"),box=document.createElement("input");box.name=c.consent;box.type="checkbox";box.required=true;label.append(box,document.createTextNode(labels[lang()][3]));f.insertBefore(label,f.querySelector("button"))}
  let data=null,busy=false;
  const client=coreClient(session);
+ const parseSong=raw=>{const parts=raw.trim().split(/\s+[—–-]\s+/);return [parts.shift()||"",parts.join(" — ")]};
  async function send(){
   if(busy)return;busy=true;status.hidden=false;status.textContent=labels[lang()][2];
-  try{if(!data)throw Error("not ready");const people=buildPeople({...readPayload(id,f,c),seats:data.invitation.seats,menus:data.menus});await client.rsvp(people);status.textContent=labels[lang()][0]}
+  try{if(!data)throw Error("not ready");const people=buildPeople({...readPayload(id,f,c),seats:data.invitation.seats,menus:data.menus});await client.rsvp(people);status.textContent=labels[lang()][0];
+   const song=f.querySelector("[name=song],#song,#rsvp-song");if(people[0].status==="yes"&&song&&!song.disabled&&song.value.trim()){const [title,artist]=parseSong(song.value);try{await client.song(title,artist)}catch{status.textContent+= " · "+labels[lang()][1]}}}
   catch(e){status.textContent=labels[lang()][1]}finally{busy=false}
  }
  function finalStep(){
@@ -74,6 +76,9 @@ export async function mountFamily(session){
  }
  document.addEventListener("submit",e=>{if(e.target!==f||!finalStep())return;e.preventDefault();e.stopImmediatePropagation();send()},true);
  if(id==="edition-noire")document.addEventListener("click",e=>{if(!e.target.closest("#next")||!finalStep())return;e.preventDefault();e.stopImmediatePropagation();send()},true);
+ // Explicit legacy guest forms; editor upload controls are deliberately excluded.
+ const extra={"black-tie":[["secret-form","message"]],"edition-noire":[["letterForm","message"]],"blooming-garden":[["bg-song","song"],["bg-message","message"]]}[id]||[];
+ for(const [formId,kind] of extra){const extraForm=byId(formId);if(!extraForm)continue;let output=extraForm.querySelector("output,[role=status]")||byId(formId==="secret-form"?"secret-status":"letterStatus");if(!output){output=document.createElement("output");extraForm.append(output)}let pending=false;document.addEventListener("submit",async e=>{if(e.target!==extraForm)return;e.preventDefault();e.stopImmediatePropagation();if(pending)return;pending=true;output.textContent=labels[lang()][2];try{if(!data||!extraForm.checkValidity())throw Error("invalid");if(kind==="song"){const [title,artist]=parseSong(extraForm.querySelector("input[name=song]").value);await client.song(title,artist)}else await client.message(extraForm.querySelector("textarea").value);output.textContent=labels[lang()][0]}catch{output.textContent=labels[lang()][1]}finally{pending=false}},true)}
  data=await client.load();if(!data.invitation)throw Error("Guest credentials required");
  const input=c.name?byId(c.name):f.elements.namedItem(id==="edition-noire"?"guest":"name");if(input&&!input.value)input.value=data.invitation.name;
  const cap=c.count?byId(c.count):f.elements.namedItem("companions");if(cap)for(const opt of cap.options||[]){const total=id==="foto-cotidiana"||id==="french-romance"?Number(opt.value):Number(opt.value)+1;opt.disabled=total>data.invitation.seats}

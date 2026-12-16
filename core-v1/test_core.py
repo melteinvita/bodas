@@ -1,10 +1,12 @@
 import tempfile,unittest,datetime as dt,sqlite3
 from pathlib import Path
+from unittest.mock import patch
 from core import Core,Denied,Conflict,REGISTRY,now,stamp
 class Test(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)/"test.db";self.core=Core(self.path);self.a=self.core.bootstrap()
-  def event(comp):return self.core.wedding(self.a,{"composition":comp,"partner1":"Demo","partner2":"Test","timezone":"UTC","start":stamp(now()-dt.timedelta(days=1)),"published":True})
+  self.start=now()+dt.timedelta(minutes=10);self.capsule=self.start+dt.timedelta(days=1)
+  def event(comp):return self.core.wedding(self.a,{"composition":comp,"partner1":"Demo","partner2":"Test","timezone":"UTC","start":stamp(self.start),"capsule_unlock":stamp(self.capsule),"published":True})
   self.w1=event(next(iter(REGISTRY)));self.w2=event(list(REGISTRY)[-1]);self.w=self.w1["id"];self.c=self.w1["couple_token"];self.g=self.core.invite(self.c,self.w,"Group",2);self.t=self.g["guest_token"]
  def tearDown(self):self.tmp.cleanup()
  def test_isolation(self):
@@ -23,11 +25,16 @@ class Test(unittest.TestCase):
  def test_music_memory_thanks(self):
   self.core.song(self.t,self.w,"Song","Artist")
   with self.assertRaises(sqlite3.IntegrityError):self.core.song(self.t,self.w,"song","artist")
-  self.core.memory(self.t,self.w,"message","hello");self.core.memory(self.t,self.w,"capsule","secret",stamp(now()+dt.timedelta(days=1)))
-  self.assertEqual([x["body"] for x in self.core.memories(self.c,self.w)],["hello"])
+  self.core.memory(self.t,self.w,"message","hello");self.core.memory(self.t,self.w,"capsule","secret",stamp(self.capsule))
+  self.assertEqual(self.core.memories(self.c,self.w),[])
   with self.assertRaises(Denied):self.core.memories(self.t,self.w)
-  self.core.thanks(self.c,self.w,self.g["id"],"thank you",stamp(now()-dt.timedelta(seconds=1)))
-  self.assertEqual(self.core.read(self.t,self.w)["thanks"],"thank you")
+  self.core.thanks(self.c,self.w,self.g["id"],"thank you",stamp(self.start))
+  self.assertIsNone(self.core.read(self.t,self.w)["thanks"])
+  with patch("core.now",return_value=self.start+dt.timedelta(seconds=1)):
+   self.assertEqual([x["body"] for x in self.core.memories(self.c,self.w)],["hello"])
+   self.assertEqual(self.core.read(self.t,self.w)["thanks"],"thank you")
+   with self.assertRaises(Conflict):self.core.memory(self.t,self.w,"message","late")
+   with self.assertRaises(Conflict):self.core.song(self.t,self.w,"Late","Artist")
  def test_photo(self):
   # Signature-only fixture, not a valid complete photo.
   i=self.core.photo(self.t,self.w,b"\x89PNG\r\n\x1a\nfixture","image/png");s=self.core.grant_service(self.c,self.w)
@@ -46,6 +53,11 @@ class Test(unittest.TestCase):
   self.assertEqual(self.core.memories(c,w),[])
   self.core.revoke(c,w,g)
   with self.assertRaises(Denied):self.core.read(g,w)
+ def test_song_management_and_publication(self):
+  self.core.song(self.t,self.w,"One","Artist");self.assertEqual(len(self.core.songs(self.t,self.w)),1)
+  n=self.core.songs(self.t,self.w)[0]["normalized"];self.assertTrue(self.core.remove_song(self.t,self.w,n));self.assertEqual(self.core.songs(self.c,self.w),[])
+  self.core.publish(self.c,self.w,False)
+  with self.assertRaises(Denied):self.core.read(self.t,self.w)
  def test_http(self):
   import threading,urllib.request,urllib.error
   from http.server import ThreadingHTTPServer
