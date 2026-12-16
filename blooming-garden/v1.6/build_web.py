@@ -17,7 +17,7 @@ for mode in ('bloom','petal','vow'):
         p=fontdir/(digest[:16]+'.woff'); p.write_bytes(data); return 'fonts/'+p.name
     page=re.sub(r'data:([^;,]+);base64,([A-Za-z0-9+/=]+)',external,raw)
     assert 'base64,' not in page
-    page=page.replace('</head>','<link rel="stylesheet" href="refinements.css"></head>').replace('</body>','<script src="refinements.js"></script><script src="language.js"></script></body>')
+    page=page.replace('</head>','<link rel="stylesheet" href="refinements.css"></head>').replace('</body>','<script src="refinements.js"></script><script src="language.js"></script><script src="core/bootstrap.js"></script><script src="core/core-policy.js"></script><script src="core/core-music.js"></script><script src="core/core-event.js"></script><script src="core-adapter.js"></script></body>')
     out=preview/f'{mode}.html';out.write_text(page)
     report[mode]={'autonomous_bytes':source.stat().st_size,'web_html_bytes':out.stat().st_size}
 (preview/'sizes.json').write_text(json.dumps(report,indent=2)+'\n')

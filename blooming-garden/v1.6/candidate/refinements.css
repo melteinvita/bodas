@@ -7,3 +7,14 @@
 #inside .bg-result:not(:empty){display:block;min-height:1.5em}
 #inside .bg-action,#inside summary{min-height:44px}
 #bg-language{position:fixed;z-index:100;top:max(10px,env(safe-area-inset-top));right:12px;min-height:44px;background:#f9f6ef;color:#46563b;border:1px solid #839078;border-radius:4px;padding:5px 8px;font:14px Georgia,serif}
+#inside .bg-core-notice{font-size:.875rem;line-height:1.55;color:#46563b;margin:0 0 1.25rem;text-align:center}
+#inside .bg-core-clear{display:block;background:transparent;border:0;text-decoration:underline;color:#46563b;margin:12px auto;font-size:.85rem;min-height:44px}
+#inside .bg-core-capsule{max-width:660px;margin:auto;padding:52px 24px;text-align:center}
+#inside .bg-core-capsule textarea{min-height:110px}
+#inside #mc-day{max-width:720px;margin:auto;padding:48px 22px;background:#f9f6ef;color:#4d3d32}
+#inside #mc-day button,#inside #mc-day input{font:inherit;max-width:100%}
+#inside #mc-approved-album img{max-width:100%;height:auto}
+body.mc-expired #scene,body.mc-expired #inside{display:none!important}.mc-expired-screen{padding:40px;color:#46563b;background:#f9f6ef;min-height:100vh;text-align:center}
+#inside #mc-day .mc-card{padding:18px;border:1px solid #aeb39c;margin:18px 0}
+#inside #mc-day label{display:block;margin:10px 0}
+#inside #mc-day button{background:#46563b;color:#fff;padding:12px;border:0;min-height:44px}
