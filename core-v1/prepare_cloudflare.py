@@ -30,7 +30,7 @@ if not re.fullmatch(r"[a-f0-9]{32}", hd):
 config = {
     "name": "melteinvita-core-staging",
     "main": "main.py",
-    "compatibility_date": "2026-12-17",
+    "compatibility_date": "2026-12-15",
     "compatibility_flags": ["python_workers"],
     "workers_dev": True,
     "hyperdrive": [{"binding": "CORE_DB", "id": hd}],
