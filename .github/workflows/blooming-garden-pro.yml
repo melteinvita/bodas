@@ -1,0 +1,27 @@
+name: Blooming Garden professional audit
+on:
+  push:
+    branches: [audit/blooming-garden-cierre-profesional]
+    paths: ['blooming-garden/v1.6/candidate/qa-pro.mjs', 'blooming-garden/v1.6/candidate/qa-fixtures/**', 'blooming-garden/v1.6/candidate/refinements.css', 'blooming-garden/v1.6/candidate/photo-layout.js', 'blooming-garden/v1.6/build_web.py', '.github/workflows/blooming-garden-pro.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright axe-core lighthouse chrome-launcher
+        working-directory: blooming-garden/v1.6/candidate
+      - run: npx playwright install --with-deps chromium
+        working-directory: blooming-garden/v1.6/candidate
+      - run: node qa-pro.mjs
+        working-directory: blooming-garden/v1.6/candidate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blooming-garden-professional-audit
+          path: blooming-garden/v1.6/candidate/qa-pro-output
