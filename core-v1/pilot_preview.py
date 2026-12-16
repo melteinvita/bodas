@@ -12,7 +12,7 @@ class Preview(Handler):
         if path.startswith("/v1/"):return super().do_GET()
         if path.startswith("/__core/"):
             name=path.rsplit("/",1)[-1]
-            if name not in ("pilot.mjs","family.mjs","client.mjs"):return self.reply(404,{"error":"not_found"})
+            if name not in ("pilot.mjs","family.mjs","client.mjs","guest-tools.mjs"):return self.reply(404,{"error":"not_found"})
             return self.reply(200,(ROOT/name).read_bytes(),"text/javascript")
         root=self.server.art_root
         f=(root/path.lstrip("/")).resolve()
@@ -28,13 +28,20 @@ if __name__=="__main__":
     private=pathlib.Path(a.private_dir).resolve();private.mkdir(parents=True,exist_ok=True)
     art=pathlib.Path(a.art_root).resolve()
     if private.is_relative_to(art):raise ValueError("private data must be outside art root")
-    core=Core(private/"demo.sqlite"); admin=core.bootstrap();sessions=[]
+    core=Core(private/"demo.sqlite"); admin=core.bootstrap();sessions=[];guest_tools=[]
     for comp in [k for k in REGISTRY if k.startswith(a.identity+".")]:
         start=now()+dt.timedelta(days=30)
         event=core.wedding(admin,{"composition":comp,"partner1":"Demo Uno","partner2":"Demo Dos","timezone":"Europe/Madrid","language":"es","start":stamp(start),"capsule_unlock":stamp(start+dt.timedelta(days=7)),"published":True})
         for menu in ("standard","vegetarian","vegan","child"):core.add_menu(event["couple_token"],event["id"],menu)
         guest=core.invite(event["couple_token"],event["id"],"Invitado Ficticio",2)
         sessions.append({"composition":comp,"wedding":event["id"],"token":guest["guest_token"],"path":REGISTRY[comp]["demo_path"]})
+        start_after=now()-dt.timedelta(hours=1)
+        past=core.wedding(admin,{"composition":comp,"partner1":"Demo","partner2":"Album","timezone":"Europe/Madrid","language":"es","start":stamp(start_after),"published":True})
+        past_guest=core.invite(past["couple_token"],past["id"],"Invitado Ficticio",1)
+        core.thanks(past["couple_token"],past["id"],past_guest["id"],"Gracias ficticias",stamp(start_after+dt.timedelta(minutes=1)))
+        service=core.grant_service(past["couple_token"],past["id"])
+        guest_tools.append({"before":sessions[-1],"after":{"composition":comp,"wedding":past["id"],"token":past_guest["guest_token"],"path":REGISTRY[comp]["demo_path"],"couple":past["couple_token"],"service":service}})
+    (private/"guest-tools.json").write_text(json.dumps(guest_tools),encoding="utf-8")
     (private/"sessions.json").write_text(json.dumps(sessions),encoding="utf-8")
     if a.identity=="mediterranean-organic":
         start=now()-dt.timedelta(hours=1);comp="mediterranean-organic.roots"
