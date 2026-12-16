@@ -174,13 +174,18 @@ class Core:
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple"));return [dict(x) for x in c.execute("SELECT id,kind,body,unlock FROM memory WHERE wedding=? AND unlock<=?",(w,stamp(now())))]
     def photo(self,t,w,blob,mime):
-        # Development validation only. Production requires full image decoding, metadata stripping and scanning.
-        if len(blob)>5_000_000 or not ((mime=="image/png" and blob.startswith(b"\x89PNG\r\n\x1a\n")) or (mime=="image/jpeg" and blob.startswith(b"\xff\xd8\xff"))):raise ValueError("invalid image")
-        with self.tx() as c:
-            a=self._auth(c,t,w,("guest",));i=uid();p=self.media/i
-            c.execute("INSERT INTO photo(wedding,group_id,id,mime) VALUES(?,?,?,?)",(w,a["group_id"],i,mime))
-            with p.open("xb") as f:f.write(blob)
-            return i
+        from media import sanitized_photo
+        # Authorize before decoding attacker-controlled bytes. Media remains private.
+        p=None
+        try:
+            with self.tx() as c:
+                a=self._auth(c,t,w,("guest",));clean=sanitized_photo(blob,mime);i=uid();p=self.media/i
+                c.execute("INSERT INTO photo(wedding,group_id,id,mime) VALUES(?,?,?,?)",(w,a["group_id"],i,"image/jpeg"))
+                with p.open("xb") as f:f.write(clean)
+                return i
+        except BaseException:
+            if p is not None:p.unlink(missing_ok=True)
+            raise
     def moderate(self,t,w,i,state):
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple"))

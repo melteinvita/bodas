@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer
 from api import Handler
 from core import Core,REGISTRY,now,stamp
 ROOT=pathlib.Path(__file__).parent
-HOOK="\n// CORE test-only configuration hook injected into the response, not the approved file.\nwindow.MeltePilotConfig=function(data){\n const zone=data.data.timezone;\n const local=Object.fromEntries(new Intl.DateTimeFormat(\"en-GB\",{timeZone:zone,year:\"numeric\",month:\"2-digit\",day:\"2-digit\",hour:\"2-digit\",minute:\"2-digit\",hourCycle:\"h23\"}).formatToParts(new Date(data.start)).map(p=>[p.type,p.value]));\n cfg.name1=data.data.partner1; cfg.name2=data.data.partner2;\n cfg.date=local.year+\"-\"+local.month+\"-\"+local.day; cfg.time=local.hour+\":\"+local.minute;\n cfg.language=data.data.language===\"val\"?\"va\":data.data.language||\"es\"; cfg.phase=\"auto\";\n phase=function(){const n=Date.now(),start=Date.parse(data.start);return n<start?\"before\":n<start+8*3600000?\"during\":n<Date.parse(data.expires)?\"after\":\"expired\"};\n render();\n};\n"
+HOOK="\n// CORE test-only configuration hook injected into the response, not the approved file.\nwindow.MeltePilotConfig=function(data){\n const zone=data.data.timezone;\n const local=Object.fromEntries(new Intl.DateTimeFormat(\"en-GB\",{timeZone:zone,year:\"numeric\",month:\"2-digit\",day:\"2-digit\",hour:\"2-digit\",minute:\"2-digit\",hourCycle:\"h23\"}).formatToParts(new Date(data.start)).map(p=>[p.type,p.value]));\n cfg.name1=data.data.partner1; cfg.name2=data.data.partner2;\n cfg.date=local.year+\"-\"+local.month+\"-\"+local.day; cfg.time=local.hour+\":\"+local.minute;\n cfg.language=data.data.language===\"val\"?\"va\":data.data.language||\"es\"; cfg.phase=\"auto\";\n phase=function(){const n=Date.now(),start=Date.parse(data.start);return n<start?\"before\":n<start+8*3600000?\"during\":n<Date.parse(data.expires)?\"after\":\"expired\"};\n const originalPhase=renderPhase;\n renderPhase=function(){\n  originalPhase();const stage=phase();\n  document.getElementById(\"albumControls\").hidden=stage===\"before\"||stage===\"expired\";\n  if(data.thanks&&stage===\"after\")document.getElementById(\"memoryText\").textContent=data.thanks;\n };\n render();\n};\n"
 class Preview(Handler):
     def do_GET(self):
         path=unquote(urlsplit(self.path).path)
@@ -36,4 +36,10 @@ if __name__=="__main__":
         guest=core.invite(event["couple_token"],event["id"],"Invitado Ficticio",2)
         sessions.append({"composition":comp,"wedding":event["id"],"token":guest["guest_token"],"path":REGISTRY[comp]["demo_path"]})
     (private/"sessions.json").write_text(json.dumps(sessions),encoding="utf-8")
+    if a.identity=="mediterranean-organic":
+        start=now()-dt.timedelta(hours=1);comp="mediterranean-organic.roots"
+        event=core.wedding(admin,{"composition":comp,"partner1":"Demo","partner2":"Gallery","timezone":"Europe/Madrid","language":"es","start":stamp(start),"published":True})
+        guest=core.invite(event["couple_token"],event["id"],"Invitado Ficticio",1)
+        service=core.grant_service(event["couple_token"],event["id"])
+        (private/"gallery.json").write_text(json.dumps({"composition":comp,"wedding":event["id"],"token":guest["guest_token"],"couple":event["couple_token"],"service":service,"path":REGISTRY[comp]["demo_path"]}),encoding="utf-8")
     s=ThreadingHTTPServer(("127.0.0.1",a.port),Preview);s.core=core;s.art_root=art;s.serve_forever()

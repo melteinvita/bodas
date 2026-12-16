@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - name: Local contracts
         run: |
+          python3 -m pip install Pillow==12.1.1
           cd core-v1
           python3 -m unittest -v test_core
           node --test pilot.test.mjs
@@ -34,6 +35,7 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do test -f "$RUNNER_TEMP/core-private/sessions.json" && break; sleep 1; done
           node core-v1/pilot.browser.mjs "$RUNNER_TEMP/core-private/sessions.json"
+          node core-v1/gallery.browser.mjs "$RUNNER_TEMP/core-private/gallery.json"
   postgres:
     runs-on: ubuntu-24.04
     timeout-minutes: 8

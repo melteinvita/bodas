@@ -19,4 +19,13 @@ class TestPG(unittest.TestCase):
     c.set_context("guest",w1["id"],g["id"])
     self.assertEqual(c.execute("SELECT count(*) FROM wedding").fetchone()[0],1)
     self.assertEqual(c.execute("SELECT count(*) FROM attendee WHERE wedding=?",(w2["id"],)).fetchone()[0],0)
+   second=core.invite(w1["couple_token"],w1["id"],"Other Group",1)
+   with core.tx() as c:
+    c.set_context("guest",w1["id"],second["id"])
+    self.assertEqual(c.execute("SELECT count(*) FROM attendee").fetchone()[0],0)
+   table=core.table(w1["couple_token"],w1["id"],"Table",1);core.seat(w1["couple_token"],w1["id"],g["id"],0,table)
+   core.rsvp(t,w1["id"],[{"slot":0,"name":"Fiction","status":"no"}])
+   with core.tx() as c:
+    c.set_context("couple",w1["id"],None)
+    self.assertEqual(c.execute("SELECT count(*) FROM seating").fetchone()[0],0)
 if __name__=="__main__":unittest.main()

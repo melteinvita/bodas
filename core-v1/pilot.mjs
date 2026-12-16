@@ -27,7 +27,9 @@ export async function mountMediterranean(session){
  check(["rsvpForm","rsvpStatus","songForm","songStatus","msgForm","msgStatus","photoUpload","calendar","guestName","companions","coreConsent"]);
  if(!session.composition.startsWith("mediterranean-organic."))throw Error("Wrong identity");
  // Install capture guards before fetching; never fall back to local demo persistence.
- let client=null,data=null,active=new Set(),handlers=new Map();
+ let client=null,data=null,active=new Set(),handlers=new Map(),urls=[];
+ async function refreshGallery(){const album=$("album");if(!album)return;const items=await client.gallery(),next=[];const frag=document.createDocumentFragment();for(const item of items){const url=URL.createObjectURL(await client.image(item.id));next.push(url);const figure=document.createElement("figure"),img=document.createElement("img");img.src=url;img.alt="Fotografía del álbum";figure.append(img);frag.append(figure)}urls.forEach(URL.revokeObjectURL);urls=next;album.replaceChildren(frag)}
+ window.addEventListener("pagehide",()=>urls.forEach(URL.revokeObjectURL),{once:true});
  function invoke(key,status,operation){
   if(active.has(key))return;
   active.add(key);text(status,"busy");
@@ -55,7 +57,7 @@ export async function mountMediterranean(session){
  document.addEventListener("submit",onSubmit,true);
  function calendar(e){if(e.target.closest("#calendar")){e.preventDefault();e.stopImmediatePropagation();invoke("calendar","rsvpStatus",async()=>{const blob=await client.calendar(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="boda.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})}}
  document.addEventListener("click",calendar,true);
- function photo(e){if(e.target.id!=="photoUpload")return;e.stopImmediatePropagation();const files=[...e.target.files];e.target.value="";invoke("photo","memoryText",async()=>{for(const f of files)await client.photo(f)})}
+ function photo(e){if(e.target.id!=="photoUpload")return;e.stopImmediatePropagation();const files=[...e.target.files];e.target.value="";invoke("photo","memoryText",async()=>{for(const f of files)await client.photo(f);await refreshGallery()})}
  document.addEventListener("change",photo,true);
  disableDemoElements();
  client=coreClient(session);data=await client.load();
@@ -72,5 +74,6 @@ export async function mountMediterranean(session){
   if(first)window.OliveRsvp.restore({name:first.name,attending:first.status==="yes"?"Sí":"No",guests:data.rsvp.length,menu:reverse.get(first.menu_id)||"",allergies:first.allergy,companions:data.rsvp.filter(p=>p.slot!==0).map(p=>({name:p.name,menu:reverse.get(p.menu_id)||"",allergies:p.allergy})),consent:false});
  }else $("guestName").value=data.invitation.name;
  const capsule=$("capsule");if(capsule&&!data.data.capsule_unlock)capsule.disabled=true;
+ if(Date.now()>=Date.parse(data.start))await refreshGallery();
  return Object.freeze({composition:session.composition,connected:true});
 }

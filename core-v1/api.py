@@ -1,5 +1,5 @@
 """Loopback-only HTTP transport for the isolated development bank."""
-import argparse,json,sqlite3
+import argparse,json,sqlite3,os,pathlib
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit
 from core import Core,Denied,Conflict
@@ -47,8 +47,11 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,TypeError,KeyError,AttributeError):return self.reply(400,{"error":"invalid_request"})
         except Exception:return self.reply(500,{"error":"server_error"})
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("database");p.add_argument("--bootstrap",action="store_true");p.add_argument("--port",type=int,default=8091);a=p.parse_args()
-    core=Core(a.database)
+    p=argparse.ArgumentParser();p.add_argument("database");p.add_argument("--bootstrap",action="store_true");p.add_argument("--port",type=int,default=8091);p.add_argument("--postgres",action="store_true",help="Use CORE_DSN and database argument as private media directory");a=p.parse_args()
+    if a.postgres:
+        from pg import PgCore
+        core=PgCore(os.environ["CORE_DSN"],pathlib.Path(a.database))
+    else: core=Core(a.database)
     if a.bootstrap:print(core.bootstrap())
     else:
         s=ThreadingHTTPServer(("127.0.0.1",a.port),Handler);s.core=core;s.serve_forever()

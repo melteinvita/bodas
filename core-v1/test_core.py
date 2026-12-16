@@ -36,8 +36,12 @@ class Test(unittest.TestCase):
    with self.assertRaises(Conflict):self.core.memory(self.t,self.w,"message","late")
    with self.assertRaises(Conflict):self.core.song(self.t,self.w,"Late","Artist")
  def test_photo(self):
-  # Signature-only fixture, not a valid complete photo.
-  i=self.core.photo(self.t,self.w,b"\x89PNG\r\n\x1a\nfixture","image/png");s=self.core.grant_service(self.c,self.w)
+  from PIL import Image
+  import io
+  b=io.BytesIO();Image.new("RGB",(2,2),(255,255,255)).save(b,format="PNG")
+  with self.assertRaises(ValueError):self.core.photo(self.t,self.w,b"\x89PNG\r\n\x1a\nfixture","image/png")
+  i=self.core.photo(self.t,self.w,b.getvalue(),"image/png");s=self.core.grant_service(self.c,self.w)
+  mime,clean=self.core.image(self.t,self.w,i);self.assertEqual(mime,"image/jpeg");self.assertTrue(clean.startswith(b"\xff\xd8"))
   self.assertEqual(self.core.gallery(s,self.w),[])
   self.core.moderate(self.c,self.w,i,"approved");self.assertEqual(self.core.gallery(s,self.w)[0]["id"],i)
   with self.assertRaises(Denied):self.core.image(self.w2["couple_token"],self.w2["id"],i)
