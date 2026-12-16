@@ -28,3 +28,5 @@ La base artística queda congelada. Ver [RECOVERY-CORE.md](RECOVERY-CORE.md) par
 
 ## Fase 2 · actualización
 Ver [RECOVERY-CORE.md](RECOVERY-CORE.md). Cuenta Supabase conectada; proyecto histórico activo. Migración aislada aplicada; evidencia SQL en CORE-V1-SUPABASE-EVIDENCE.md. API productiva y módulos UI restantes pendientes. No iniciar fase 3.
+
+Actualización: CI de los 21 módulos comunes y servidor WSGI exitosas. Bucket privado Supabase real creado; adaptador comprobado en laboratorio, alojamiento y secretos pendientes. Ver RECOVERY-CORE.md.

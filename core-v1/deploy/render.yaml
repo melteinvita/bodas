@@ -1,0 +1,22 @@
+# Optional staging blueprint. NOT auto-imported. No paid resources or database creation.
+services:
+  - type: web
+    name: melteinvita-core-staging
+    runtime: python
+    plan: free
+    repo: https://github.com/melteinvita/bodas
+    branch: feature/melteinvita-core-v1
+    rootDir: core-v1
+    autoDeployTrigger: off
+    buildCommand: pip install -r requirements.txt -r requirements-host.txt
+    startCommand: 'gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 "server_wsgi:create_app()"'
+    healthCheckPath: /healthz
+    envVars:
+      - key: CORE_STORAGE
+        value: supabase
+      - key: CORE_SUPABASE_URL
+        value: https://keyeoylikquupystxrdx.supabase.co
+      - key: CORE_DSN
+        sync: false
+      - key: CORE_SUPABASE_STORAGE_SECRET
+        sync: false

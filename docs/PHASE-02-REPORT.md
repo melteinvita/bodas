@@ -27,3 +27,5 @@ CI 49917118256, 8/8: además del RSVP/menú y calendario, las 21 composiciones p
 
 ## Storage real y contrato multimedia
 Bucket privado Supabase creado y verificado, migración 20261216221350. Backend `SupabasePhotoStore` usa objeto boda/ID.jpg y clave privada de servidor; alternativa filesystem persistente. Sin prueba de subida/lectura contra la instancia real por falta de credencial de ejecución y host. El entorno de ejecución local se desconectó, la CI remota permite verificar los cambios. No declarar cierre.
+
+CI final del adaptador de Storage 49918599229 y comprobación de migración inicial 49918599305: success (753162d); la prueba de transporte Storage es simulada, no subida a la instancia. Preparado Blueprint staging gratuito Render con variables secretas sin valor y sin auto-deploy; no se ha conectado ni creado servicio. No basta para cerrar fase 2.
