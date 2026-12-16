@@ -1,0 +1,191 @@
+[
+  {
+    "id": "black-tie.editorial",
+    "identity": "black-tie",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+    "source_path": "prototypes/black-tie/editorial-core.html",
+    "source_git_blob": "df3c3962a113287dcf99b4dc633fe1ecb5a8e65b",
+    "demo_path": "prototypes/black-tie/editorial-core.html"
+  },
+  {
+    "id": "black-tie.private-moment",
+    "identity": "black-tie",
+    "photo_mode": "limited-photos",
+    "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+    "source_path": "prototypes/black-tie/private-moment-core.html",
+    "source_git_blob": "d6c0e97bccac631b8e273da40eac44015df806f7",
+    "demo_path": "prototypes/black-tie/private-moment-core.html"
+  },
+  {
+    "id": "black-tie.signature",
+    "identity": "black-tie",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "5ee95b059b5ce12e497c7a82b8107c369d34d908",
+    "source_path": "prototypes/black-tie/signature-core.html",
+    "source_git_blob": "654a03a0a1afd63b55061c876f5580d16cb95f98",
+    "demo_path": "prototypes/black-tie/signature-core.html"
+  },
+  {
+    "id": "foto-cotidiana.story",
+    "identity": "foto-cotidiana",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+    "source_path": "prototypes/foto-cotidiana/v4.1/index.html",
+    "source_git_blob": "7ffb65469872714289946b0df8b39497da02b3c3",
+    "demo_path": "prototypes/foto-cotidiana/v4.1/index.html"
+  },
+  {
+    "id": "foto-cotidiana.moment",
+    "identity": "foto-cotidiana",
+    "photo_mode": "limited-photos",
+    "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+    "source_path": "prototypes/foto-cotidiana/v5/moment.html",
+    "source_git_blob": "6bbd0c00bb24b0382bdec8326febc10a74928728",
+    "demo_path": "prototypes/foto-cotidiana/v5/moment.html"
+  },
+  {
+    "id": "foto-cotidiana.essence",
+    "identity": "foto-cotidiana",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "c564ff34a943ee6399a24137d3237b8feeb00d55",
+    "source_path": "prototypes/foto-cotidiana/v5/essence.html",
+    "source_git_blob": "4c3c8405fa525ff7a72bf37a8228831508259119",
+    "demo_path": "prototypes/foto-cotidiana/v5/essence.html"
+  },
+  {
+    "id": "french-romance.galerie",
+    "identity": "french-romance",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+    "source_path": "invitacion.html",
+    "source_git_blob": "4f4b2df67820edfe0d3398bb056f45d41cb7bbfb",
+    "demo_path": "invitacion.html?demo=french-romance&composition=galerie&replay=1"
+  },
+  {
+    "id": "french-romance.souvenir",
+    "identity": "french-romance",
+    "photo_mode": "limited-photos",
+    "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+    "source_path": "invitacion.html",
+    "source_git_blob": "4f4b2df67820edfe0d3398bb056f45d41cb7bbfb",
+    "demo_path": "invitacion.html?demo=french-romance&composition=souvenir&replay=1"
+  },
+  {
+    "id": "french-romance.promesses",
+    "identity": "french-romance",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "c7e2cf9f0b237fedf62fbfe6c6df769a1a760976",
+    "source_path": "invitacion.html",
+    "source_git_blob": "4f4b2df67820edfe0d3398bb056f45d41cb7bbfb",
+    "demo_path": "invitacion.html?demo=french-romance&composition=promesses&replay=1"
+  },
+  {
+    "id": "edition-noire.photographic",
+    "identity": "edition-noire",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+    "source_path": "edition-noire/photographic.html",
+    "source_git_blob": "c471d86e8ca2e05cf354fc2363aeeeca49028263",
+    "demo_path": "edition-noire/photographic.html"
+  },
+  {
+    "id": "edition-noire.intimate",
+    "identity": "edition-noire",
+    "photo_mode": "limited-photos",
+    "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+    "source_path": "edition-noire/intimate.html",
+    "source_git_blob": "0cc066029dba69fd91805200237303d8441cabda",
+    "demo_path": "edition-noire/intimate.html"
+  },
+  {
+    "id": "edition-noire.typographic",
+    "identity": "edition-noire",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "e0ebd195589e9dc73b662b58409cf50bef8986a5",
+    "source_path": "edition-noire/typographic.html",
+    "source_git_blob": "26e7c1b7ee1280cf427a7b40ee6dd44aca057920",
+    "demo_path": "edition-noire/typographic.html"
+  },
+  {
+    "id": "after-midnight.portrait",
+    "identity": "after-midnight",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+    "source_path": "after-midnight/portrait.html",
+    "source_git_blob": "f790a941d5a9ac9f49df477b4cce574494614749",
+    "demo_path": "after-midnight/portrait.html"
+  },
+  {
+    "id": "after-midnight.memory",
+    "identity": "after-midnight",
+    "photo_mode": "limited-photos",
+    "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+    "source_path": "after-midnight/memory.html",
+    "source_git_blob": "544184dbfad6de8b0c6c119dc0f177fc553f0e3c",
+    "demo_path": "after-midnight/memory.html"
+  },
+  {
+    "id": "after-midnight.vow",
+    "identity": "after-midnight",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "134c93932d7be04c6f35720304497314a21eec14",
+    "source_path": "after-midnight/vow.html",
+    "source_git_blob": "d7cc0da92cfb4fda66c80ffc9cd257fb983b1d95",
+    "demo_path": "after-midnight/vow.html"
+  },
+  {
+    "id": "mediterranean-organic.roots",
+    "identity": "mediterranean-organic",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+    "source_path": "mediterranean-organic/candidate-core/Mediterranean_Organic_V1.06.html",
+    "source_git_blob": "d3864d284a8aedabb11f7b30f6d509d9852c714b",
+    "demo_path": "mediterranean-organic/candidate-core/Mediterranean_Organic_V1.06.html"
+  },
+  {
+    "id": "mediterranean-organic.keepsake",
+    "identity": "mediterranean-organic",
+    "photo_mode": "limited-photos",
+    "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+    "source_path": "mediterranean-organic/candidate-core/The_Keepsake_V1.06.html",
+    "source_git_blob": "45e9f19e295d0f74b73b169e3894404e98efd329",
+    "demo_path": "mediterranean-organic/candidate-core/The_Keepsake_V1.06.html"
+  },
+  {
+    "id": "mediterranean-organic.promise",
+    "identity": "mediterranean-organic",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "578b8382d86d2640c7c3ca9763f37e1a8918140d",
+    "source_path": "mediterranean-organic/candidate-core/The_Promise_V1.06.html",
+    "source_git_blob": "3cf6a51b29e41d20d9b3cfcd2305c8da18a58bbe",
+    "demo_path": "mediterranean-organic/candidate-core/The_Promise_V1.06.html"
+  },
+  {
+    "id": "blooming-garden.bloom",
+    "identity": "blooming-garden",
+    "photo_mode": "sufficient-photos",
+    "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+    "source_path": "blooming-garden/v1.6/candidate/bloom.html",
+    "source_git_blob": "8a145e37e55721f839d57e02318e201046bb06bd",
+    "demo_path": "blooming-garden/v1.6/candidate/bloom.html"
+  },
+  {
+    "id": "blooming-garden.petal",
+    "identity": "blooming-garden",
+    "photo_mode": "limited-photos",
+    "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+    "source_path": "blooming-garden/v1.6/candidate/petal.html",
+    "source_git_blob": "47a30192a7ad8076527fb3a38fc35878ca707a42",
+    "demo_path": "blooming-garden/v1.6/candidate/petal.html"
+  },
+  {
+    "id": "blooming-garden.vow",
+    "identity": "blooming-garden",
+    "photo_mode": "no-personal-photos",
+    "backup_commit": "8edd678896db3f8476250dec350355e011638219",
+    "source_path": "blooming-garden/v1.6/candidate/vow.html",
+    "source_git_blob": "c6dfadaebbbb9865af72e6922957f1b0112a1444",
+    "demo_path": "blooming-garden/v1.6/candidate/vow.html"
+  }
+]
