@@ -1,0 +1,9 @@
+/* Technical refinements only; approved paper, opening and compositions unchanged. */
+#inside :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid #46563b;outline-offset:4px}
+#inside .bg-footer :focus-visible{outline-color:#fff}
+#inside .bg-form fieldset.bg-companion-card{border:1px solid #8a9a72;padding:12px;margin:12px 0;min-width:0}
+#inside .bg-companion-card legend{padding:0 6px;font-size:1rem}
+#inside .bg-companion-card label{display:block;margin:10px 0}
+#inside .bg-result:not(:empty){display:block;min-height:1.5em}
+#inside .bg-action,#inside summary{min-height:44px}
+#bg-language{position:fixed;z-index:100;top:max(10px,env(safe-area-inset-top));right:12px;min-height:44px;background:#f9f6ef;color:#46563b;border:1px solid #839078;border-radius:4px;padding:5px 8px;font:14px Georgia,serif}
