@@ -1,0 +1,27 @@
+name: Blooming Garden local CORE complete
+on:
+  push:
+    branches: [audit/blooming-garden-cierre-profesional]
+    paths: ['blooming-garden/v1.6/candidate/qa-core-complete.mjs', 'blooming-garden/v1.6/candidate/core-adapter.js', 'blooming-garden/v1.6/candidate/core/core-event.js', '.github/workflows/blooming-garden-core-complete.yml']
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+        working-directory: blooming-garden/v1.6/candidate
+      - run: npx playwright install --with-deps chromium
+        working-directory: blooming-garden/v1.6/candidate
+      - run: node qa-core-complete.mjs
+        working-directory: blooming-garden/v1.6/candidate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blooming-garden-core-complete
+          path: blooming-garden/v1.6/candidate/qa-core-output

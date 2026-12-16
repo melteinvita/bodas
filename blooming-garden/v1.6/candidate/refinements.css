@@ -25,3 +25,4 @@ body.mc-expired #scene,body.mc-expired #inside{display:none!important}.mc-expire
 .heading{isolation:isolate}
 .heading::before{content:"";position:absolute;inset:-22px -20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(17,26,15,.74) 0%,rgba(17,26,15,.65) 48%,rgba(17,26,15,0) 78%);filter:blur(7px)}
 @media (max-width:600px){.ambience{display:none}}
+#inside .bg-core-privacy{padding:10px 24px;text-align:center;background:#f9f6ef}

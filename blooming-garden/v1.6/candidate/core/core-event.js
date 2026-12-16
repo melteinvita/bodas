@@ -70,5 +70,6 @@ document.addEventListener('wedding:rendered',e=>{if(!isGuest||e.detail.data.temp
 window.addEventListener('rsvp:sent',handleRsvp);
 document.addEventListener('idioma:cambiado',e=>{lang=e.detail.lang;renderGuest()});
 window.addEventListener('storage',e=>{if(e.key===core.key){renderGuest();if(document.getElementById('mc-projection'))project()}});
-window.MelCoreEvent={configureWedding,renderGuest,allPhotos,compress};
+async function removeOwnedPhotos(owner){const rows=await allPhotos();for(const photo of rows.filter(x=>x.owner===owner))await dbOp('readwrite',s=>s.delete(photo.id));refreshPhoto();return true;}
+window.MelCoreEvent={configureWedding,renderGuest,allPhotos,compress,removeOwnedPhotos};
 })();

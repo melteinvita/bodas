@@ -1,0 +1,27 @@
+name: Blooming Garden contrast sampling
+on:
+  push:
+    branches: [audit/blooming-garden-cierre-profesional]
+    paths: ['blooming-garden/v1.6/candidate/qa-contrast.mjs', 'blooming-garden/v1.6/candidate/refinements.css', '.github/workflows/blooming-garden-contrast.yml']
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright pngjs
+        working-directory: blooming-garden/v1.6/candidate
+      - run: npx playwright install --with-deps chromium
+        working-directory: blooming-garden/v1.6/candidate
+      - run: node qa-contrast.mjs
+        working-directory: blooming-garden/v1.6/candidate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blooming-garden-contrast
+          path: blooming-garden/v1.6/candidate/qa-contrast-output

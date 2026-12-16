@@ -38,6 +38,7 @@ for mode in ('bloom','petal','vow'):
     intro=re.sub(r'<img[^>]+>',srcset,intro)
     # No source request for invisible interior photos or ornaments until user begins the ritual.
     interior=re.sub(r'<img[^>]*>',lambda m:m.group(0).replace(' src="',' data-deferred-src="',1),interior)
+    interior=re.sub(r'<h3(?=[ >])', '<h3 role="heading" aria-level="2"', interior)
     page=intro+interior
     page=page.replace('</head>','<link rel="icon" type="image/webp" href="../optimizados/09.webp"></head>')
     page=page.replace('</head>','<link rel="stylesheet" href="refinements.css"></head>').replace('</body>','<script src="refinements.js"></script><script src="language.js"></script><script src="core/bootstrap.js"></script><script src="core/core-policy.js"></script><script src="core/core-music.js"></script><script src="core/core-event.js"></script><script src="core-adapter.js"></script><script src="deferred-assets.js"></script><script src="photo-layout.js"></script></body>')
