@@ -39,8 +39,11 @@ class Test(unittest.TestCase):
   from PIL import Image
   import io
   b=io.BytesIO();Image.new("RGB",(2,2),(255,255,255)).save(b,format="PNG")
-  with self.assertRaises(ValueError):self.core.photo(self.t,self.w,b"\x89PNG\r\n\x1a\nfixture","image/png")
-  i=self.core.photo(self.t,self.w,b.getvalue(),"image/png");s=self.core.grant_service(self.c,self.w)
+  with self.assertRaises(Conflict):self.core.photo(self.t,self.w,b.getvalue(),"image/png")
+  with patch("core.now",return_value=self.start+dt.timedelta(seconds=1)):
+   with self.assertRaises(ValueError):self.core.photo(self.t,self.w,b"\x89PNG\r\n\x1a\nfixture","image/png")
+   i=self.core.photo(self.t,self.w,b.getvalue(),"image/png")
+  s=self.core.grant_service(self.c,self.w)
   mime,clean=self.core.image(self.t,self.w,i);self.assertEqual(mime,"image/jpeg");self.assertTrue(clean.startswith(b"\xff\xd8"))
   self.assertEqual(self.core.gallery(s,self.w),[])
   self.core.moderate(self.c,self.w,i,"approved");self.assertEqual(self.core.gallery(s,self.w)[0]["id"],i)

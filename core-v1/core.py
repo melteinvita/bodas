@@ -83,6 +83,9 @@ class Core:
             limit=data.get("song_limit",3)
             if type(limit)!=int or not 1<=limit<=30:raise ValueError("song limit")
             public["song_limit"]=limit
+            photo_open=instant(data.get("photo_open",stamp(start)));photo_close=instant(data.get("photo_close",stamp(expiration)))
+            if not start<=photo_open<photo_close<=expiration:raise ValueError("photo window")
+            public["photo_open"]=stamp(photo_open);public["photo_close"]=stamp(photo_close)
             if data.get("capsule_unlock"):
                 capsule=instant(data["capsule_unlock"])
                 if not start<=capsule<expiration:raise ValueError("capsule unlock")
@@ -102,7 +105,8 @@ class Core:
             a=self._auth(c,t,w,("admin","couple","guest")); r=c.execute("SELECT * FROM wedding WHERE id=?",(w,)).fetchone()
             if not r: raise Denied()
             result={k:r[k] for k in ("id","composition","start","expires","published")}
-            result.update(data=json.loads(r["data"]),features=["rsvp","menus","music","messages","capsule","photos","thanks","calendar"],menus=[dict(x) for x in c.execute("SELECT id,label FROM menu WHERE wedding=?",(w,))])
+            policy=json.loads(r["data"]);current=stamp(now())
+            result.update(data=policy,features=["rsvp","menus","music","messages","capsule","photos","thanks","calendar"],availability={"rsvp":current<policy["rsvp_close"],"music":current<policy["song_close"],"messages":current<r["start"],"capsule":bool(policy.get("capsule_unlock") and current<policy["capsule_unlock"]),"photos":policy["photo_open"]<=current<policy["photo_close"]},menus=[dict(x) for x in c.execute("SELECT id,label FROM menu WHERE wedding=?",(w,))])
             if a["role"]=="guest":
                 result["invitation"]=dict(c.execute("SELECT id,name,seats FROM invitation WHERE wedding=? AND id=?",(w,a["group_id"])).fetchone())
                 result["rsvp"]=[dict(x) for x in c.execute("SELECT slot,name,status,menu_id,allergy FROM attendee WHERE wedding=? AND group_id=?",(w,a["group_id"]))]
@@ -166,6 +170,7 @@ class Core:
             policy=self._policy(c,w)
             if kind=="message" and stamp(now())>=start:raise Conflict("message submission closed")
             if kind=="capsule" and not policy.get("capsule_unlock"):raise ValueError("capsule not configured")
+            if kind=="capsule" and stamp(now())>=policy["capsule_unlock"]:raise Conflict("capsule closed")
             when=policy["message_unlock"] if kind=="message" else policy["capsule_unlock"]
             if kind=="capsule" and unlock and stamp(instant(unlock))!=when:raise ValueError("capsule date differs from policy")
             if when<start or when>=c.execute("SELECT expires FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("unlock outside availability")
@@ -179,7 +184,9 @@ class Core:
         p=None
         try:
             with self.tx() as c:
-                a=self._auth(c,t,w,("guest",));clean=sanitized_photo(blob,mime);i=uid();p=self.media/i
+                a=self._auth(c,t,w,("guest",));policy=self._policy(c,w);current=stamp(now())
+                if not policy["photo_open"]<=current<policy["photo_close"]:raise Conflict("photo window closed")
+                clean=sanitized_photo(blob,mime);i=uid();p=self.media/i
                 c.execute("INSERT INTO photo(wedding,group_id,id,mime) VALUES(?,?,?,?)",(w,a["group_id"],i,"image/jpeg"))
                 with p.open("xb") as f:f.write(clean)
                 return i
@@ -204,7 +211,8 @@ class Core:
     def thanks(self,t,w,g,body,publish):
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple"));when=stamp(instant(publish))
-            if when<c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("before wedding")
+            event=c.execute("SELECT start,expires FROM wedding WHERE id=?",(w,)).fetchone()
+            if not event["start"]<=when<event["expires"]:raise ValueError("thanks availability")
             c.execute("INSERT INTO thanks VALUES(?,?,?,?) ON CONFLICT(wedding,group_id) DO UPDATE SET body=excluded.body,publish=excluded.publish",(w,g,string(body,5000),when))
 
     def edit_art(self,t,w,composition,art):
