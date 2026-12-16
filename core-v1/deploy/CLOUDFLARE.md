@@ -4,7 +4,7 @@ No se despliega Render. El adaptador reutiliza CORE, PgCore y la API WSGI; no mo
 ## Build dirigido
 En core-v1, con Python 3.13, uv y Node disponibles:
 1. `python prepare_cloudflare.py`
-2. `uv run pywrangler deploy --dry-run`
+2. `cd cloudflare_build` y `uv run pywrangler deploy --dry-run`
 3. Resolver dependencias compatibles con WASM si el build no las admite; guardar el lockfile verificado antes de desplegar.
 
 ## Provisionamiento pendiente

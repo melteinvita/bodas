@@ -26,5 +26,5 @@ jobs:
         with:
           node-version: '22'
       - run: uv python install 3.13
-      - run: uv run --python 3.13 python prepare_cloudflare.py
-      - run: uv run --python 3.13 pywrangler deploy --dry-run
+      - run: uv run --no-project --python 3.13 python prepare_cloudflare.py
+      - run: cd cloudflare_build && uv run --python 3.13 pywrangler deploy --dry-run

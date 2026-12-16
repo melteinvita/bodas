@@ -19,6 +19,7 @@ registry = json.loads((root / "registry.json").read_text(encoding="utf-8-sig"))
 assert len(registry) == 21 and len({x["id"] for x in registry}) == 21
 (out / "core.py").write_text(core.replace(marker, "REGISTRY=" + repr({x["id"]:x for x in registry})), encoding="utf-8")
 shutil.copyfile(root / "cloudflare_worker.py", out / "main.py")
+shutil.copyfile(root / "pyproject.toml", out / "pyproject.toml")
 for file in out.glob("*.py"):
     compile(file.read_text(encoding="utf-8"), str(file), "exec")
 
@@ -28,7 +29,7 @@ if not re.fullmatch(r"[a-f0-9]{32}", hd):
     raise ValueError("Invalid Hyperdrive binding ID")
 config = {
     "name": "melteinvita-core-staging",
-    "main": "cloudflare_build/main.py",
+    "main": "main.py",
     "compatibility_date": "2026-12-17",
     "compatibility_flags": ["python_workers"],
     "workers_dev": True,
@@ -36,5 +37,5 @@ config = {
     "vars": {"CORE_SUPABASE_URL": "https://keyeoylikquupystxrdx.supabase.co"},
     "observability": {"enabled": False}
 }
-(root / "wrangler.jsonc").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+(out / "wrangler.jsonc").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 print("CORE cloudflare bundle ready; 21 registry items; syntax OK; no credentials included.")
