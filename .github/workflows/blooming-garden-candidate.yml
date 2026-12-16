@@ -2,6 +2,7 @@ name: Blooming Garden candidate QA
 on:
   push:
     branches: [audit/blooming-garden-cierre-profesional]
+    paths-ignore: ['blooming-garden/v1.6/CANDIDATO-AUDITORIA.md', 'blooming-garden/v1.6/candidate/qa-edge.py', 'blooming-garden/v1.6/candidate/evidence/**', '.github/workflows/blooming-garden-edge.yml']
   workflow_dispatch:
 permissions:
   contents: read
