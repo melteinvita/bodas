@@ -39,6 +39,13 @@ class Test(unittest.TestCase):
   for comp in REGISTRY:
    event=self.core.wedding(self.a,{"composition":comp,"partner1":"X","partner2":"Y","timezone":"UTC","start":stamp(now()),"published":True})
    self.assertEqual(self.core.read(event["couple_token"],event["id"])["composition"],comp)
+ def test_temporal_and_revocation(self):
+  event=self.core.wedding(self.a,{"composition":next(iter(REGISTRY)),"partner1":"X","partner2":"Y","timezone":"UTC","start":stamp(now()+dt.timedelta(days=1)),"published":True})
+  w=event["id"];c=event["couple_token"];g=self.core.invite(c,w,"Guest",1)["guest_token"]
+  self.core.memory(g,w,"message","private")
+  self.assertEqual(self.core.memories(c,w),[])
+  self.core.revoke(c,w,g)
+  with self.assertRaises(Denied):self.core.read(g,w)
  def test_http(self):
   import threading,urllib.request,urllib.error
   from http.server import ThreadingHTTPServer

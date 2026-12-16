@@ -1,2 +1,2 @@
-# Recuperación fase 2
-Hitos 1 y 2 respaldados. Hitos 3 y 4: banco Python/SQLite local con 5 pruebas satisfactorias (dos bodas ficticias, persistencia al reabrir, roles, límites RSVP, mesas, menús, música, secretos, fotos y registro de 21 IDs). Proyecto Supabase no accesible; no es persistencia de producción. Próximo: contrato HTTP y adaptación artística; no considerar integrado ningún HTML todavía.
+# RECOVERY · fase 2 abierta
+Rama feature/melteinvita-core-v1, base 7588874. HEAD: consultar rama. Hito 1 completado; hito 2 modelo preliminar; hitos 3–4 banco local funcional 7/7 pruebas; hitos 5–6 pendientes (21/21 contratos registrados, 0/21 interfaces integradas); hito 7 parcial. Git local sin DNS; proyecto Supabase configurado no disponible. Próxima acción: recuperar acceso al proyecto correcto, worktrees y ejecutar integración piloto; no comenzar fase 3. Ver PHASE-02-REPORT.md, CORE-V1-INTEGRATION.md, core-v1/README.md, PHASE-03-HANDOFF.md (preliminar).

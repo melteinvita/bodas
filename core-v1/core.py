@@ -66,10 +66,13 @@ class Core:
             expiration=instant(data["expires"]) if data.get("expires") else months(start.astimezone(zone),18).astimezone(UTC)
             if expiration<=start: raise ValueError("expiration")
             for k in ("partner1","partner2"): string(data[k],150)
-            if data.get("language","es") not in ("es","en","va"): raise ValueError("language")
+            if data.get("language","es") not in ("es","en","val"): raise ValueError("language")
+            unlock=instant(data.get("message_unlock",stamp(start)))
+            if not start<=unlock<expiration: raise ValueError("message unlock")
             w=uid()
             # Whitelist only public wedding fields. No owner/contact data.
             public={k:data[k] for k in ("partner1","partner2","timezone","language","ceremony","celebration","itinerary","dress_code","translations","art") if k in data}
+            public["message_unlock"]=stamp(unlock)
             c.execute("INSERT INTO wedding(id,composition,data,start,expires,published) VALUES(?,?,?,?,?,?)",(w,composition,json.dumps(public),stamp(start),stamp(expiration),int(data.get("published",False))))
             return {"id":w,"couple_token":self._issue(c,"couple",w,None,now()+dt.timedelta(days=1))}
     def invite(self,t,w,name,seats):
@@ -134,8 +137,9 @@ class Core:
         with self.tx() as c:
             a=self._auth(c,t,w,("guest",));i=uid();start=c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]
             if kind not in ("message","capsule"): raise ValueError("kind")
-            when=start if kind=="message" else stamp(instant(unlock))
-            if when<start:raise ValueError("unlock before wedding")
+            policy=json.loads(c.execute("SELECT data FROM wedding WHERE id=?",(w,)).fetchone()[0])
+            when=policy["message_unlock"] if kind=="message" else stamp(instant(unlock))
+            if when<start or when>=c.execute("SELECT expires FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("unlock outside availability")
             c.execute("INSERT INTO memory(wedding,group_id,id,kind,body,unlock) VALUES(?,?,?,?,?,?)",(w,a["group_id"],i,kind,string(body,5000),when));return i
     def memories(self,t,w):
         with self.tx() as c:
