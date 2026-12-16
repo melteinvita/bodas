@@ -23,8 +23,8 @@ shutil.copyfile(root / "pyproject.toml", out / "pyproject.toml")
 for file in out.glob("*.py"):
     compile(file.read_text(encoding="utf-8"), str(file), "exec")
 
-# Zero ID only allows offline build. Real deployment requires separate credentials.
-hd = os.getenv("MELTE_HYPERDRIVE_ID", "0" * 32)
+# Dedicated staging resource, not a secret. The password stays in Cloudflare.
+hd = os.getenv("MELTE_HYPERDRIVE_ID", "91e7944b42fc4c0b877bd86fd1b61f0f")
 if not re.fullmatch(r"[a-f0-9]{32}", hd):
     raise ValueError("Invalid Hyperdrive binding ID")
 config = {

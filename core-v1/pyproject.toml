@@ -3,10 +3,10 @@ name = "melteinvita-core-worker"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
-  "psycopg>=3.2,<4",
-  "Pillow>=11,<13",
-  "tzdata>=2025.1,<2027",
+  "psycopg==3.3.10",
+  "Pillow==12.2.0",
+  "tzdata==2026.6",
 ]
 
 [dependency-groups]
-dev = ["workers-py", "workers-runtime-sdk"]
+dev = ["workers-py==1.17.10", "workers-runtime-sdk"]

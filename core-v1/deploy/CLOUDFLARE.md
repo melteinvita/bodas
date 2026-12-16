@@ -12,3 +12,8 @@ En core-v1, con Python 3.13, uv y Node disponibles:
 - Establecer MELTE_HYPERDRIVE_ID en el entorno de build y volver a generar wrangler.jsonc; nunca almacenar una contraseña o secreto en GitHub. Configurar CORE_SUPABASE_STORAGE_SECRET como secreto del Worker, no variable pública.
 - Publicar solo el Worker nuevo tras build válido. Verificar /healthz y dos bodas sintéticas: persistencia, acceso independiente, subida/lectura/denegación de fotos y retirada de fixtures. Enrutamiento de invitaciones y API bajo mismo origen antes de publicar la experiencia invitado.
 - Ningún despliegue o cierre está certificado mediante este documento.
+
+## Evidencia 17/12/2026
+- CI 49930058567: bundle Cloudflare compilado correctamente (dry-run). Dependencias WASM resueltas; se fijan versiones reales de Pillow 12.2.0, psycopg 3.3.10 y tzdata 2026.6.
+- Rol dedicado `melte_core_cloudflare` creado en Supabase, acceso heredado a melte_core_app y BYPASSRLS desactivado; Hyperdrive `melteinvita-core-staging` creado con caché desactivada. No se modificó LUDUX ni se activó un plan de pago. ID de binding 91e7944b42fc4c0b877bd86fd1b61f0f; no contiene credenciales.
+- Falta publicar el Worker, secreto de Storage y verificar HTTP, persistencia, aislamiento y foto reales; fase 2 permanece abierta.
