@@ -1,0 +1,1634 @@
+{
+  "a11y": [
+    {
+      "mode": "bloom",
+      "stage": "opening",
+      "passes": 33,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".heading > small"
+            ],
+            [
+              "h1 > span:nth-child(1)"
+            ],
+            [
+              "h1 > span:nth-child(2)"
+            ],
+            [
+              "h1 > span:nth-child(3)"
+            ],
+            [
+              "#open"
+            ],
+            [
+              ".tiny-flourish"
+            ],
+            [
+              "#skip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "bloom",
+      "stage": "inside",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-couple-story > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "legend"
+            ],
+            [
+              ".bg-radio:nth-child(1) > span"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "bloom",
+      "stage": "rsvp-expanded",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-couple-story > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "#bg-rsvp-form > fieldset > legend"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "#bg-attending > label:nth-child(1)"
+            ],
+            [
+              "#bg-attending > label:nth-child(2)"
+            ],
+            [
+              ".bg-companion-card > legend"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(2)"
+            ],
+            [
+              "label:nth-child(3)"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(4)"
+            ],
+            [
+              "#bg-attending > label:nth-child(4)"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "stage": "opening",
+      "passes": 33,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".heading > small"
+            ],
+            [
+              "h1 > span:nth-child(1)"
+            ],
+            [
+              "h1 > span:nth-child(2)"
+            ],
+            [
+              "h1 > span:nth-child(3)"
+            ],
+            [
+              "#open"
+            ],
+            [
+              ".tiny-flourish"
+            ],
+            [
+              "#skip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "stage": "inside",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "legend"
+            ],
+            [
+              ".bg-radio:nth-child(1) > span"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "stage": "rsvp-expanded",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "#bg-rsvp-form > fieldset > legend"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "#bg-attending > label:nth-child(1)"
+            ],
+            [
+              "#bg-attending > label:nth-child(2)"
+            ],
+            [
+              ".bg-companion-card > legend"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(2)"
+            ],
+            [
+              "label:nth-child(3)"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(4)"
+            ],
+            [
+              "#bg-attending > label:nth-child(4)"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "stage": "opening",
+      "passes": 33,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".heading > small"
+            ],
+            [
+              "h1 > span:nth-child(1)"
+            ],
+            [
+              "h1 > span:nth-child(2)"
+            ],
+            [
+              "h1 > span:nth-child(3)"
+            ],
+            [
+              "#open"
+            ],
+            [
+              ".tiny-flourish"
+            ],
+            [
+              "#skip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "stage": "inside",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "i:nth-child(1)"
+            ],
+            [
+              "i:nth-child(2)"
+            ],
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "legend"
+            ],
+            [
+              ".bg-radio:nth-child(1) > span"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "stage": "rsvp-expanded",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "i:nth-child(1)"
+            ],
+            [
+              "i:nth-child(2)"
+            ],
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "#bg-rsvp-form > fieldset > legend"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "#bg-attending > label:nth-child(1)"
+            ],
+            [
+              "#bg-attending > label:nth-child(2)"
+            ],
+            [
+              ".bg-companion-card > legend"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(2)"
+            ],
+            [
+              "label:nth-child(3)"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(4)"
+            ],
+            [
+              "#bg-attending > label:nth-child(4)"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "mode": "bloom",
+      "name": "couple-landscape.webp",
+      "width": 1200,
+      "height": 799,
+      "renderedWidth": 334,
+      "renderedHeight": 222.375,
+      "fit": "contain",
+      "position": "50% 35%",
+      "noOverflow": true,
+      "visible": true
+    },
+    {
+      "mode": "bloom",
+      "name": "couple-portrait.webp",
+      "width": 960,
+      "height": 1200,
+      "renderedWidth": 354,
+      "renderedHeight": 413.546875,
+      "fit": "cover",
+      "position": "50% 35%",
+      "noOverflow": true,
+      "visible": true
+    },
+    {
+      "mode": "bloom",
+      "name": "couple-india.webp",
+      "width": 1200,
+      "height": 800,
+      "renderedWidth": 334,
+      "renderedHeight": 222.65625,
+      "fit": "contain",
+      "position": "50% 35%",
+      "noOverflow": true,
+      "visible": true
+    },
+    {
+      "mode": "bloom",
+      "reset": {
+        "rejected": true,
+        "unchanged": true,
+        "noForcedUpscale": true,
+        "manual": true,
+        "reset": true
+      }
+    },
+    {
+      "mode": "petal",
+      "name": "couple-landscape.webp",
+      "width": 1200,
+      "height": 799,
+      "renderedWidth": 252.56915283203125,
+      "renderedHeight": 179.78924560546875,
+      "fit": "contain",
+      "position": "50% 35%",
+      "noOverflow": true,
+      "visible": true
+    },
+    {
+      "mode": "petal",
+      "name": "couple-portrait.webp",
+      "width": 960,
+      "height": 1200,
+      "renderedWidth": 263.67608642578125,
+      "renderedHeight": 306.7417907714844,
+      "fit": "cover",
+      "position": "50% 35%",
+      "noOverflow": true,
+      "visible": true
+    },
+    {
+      "mode": "petal",
+      "name": "couple-india.webp",
+      "width": 1200,
+      "height": 800,
+      "renderedWidth": 252.58685302734375,
+      "renderedHeight": 179.99160766601562,
+      "fit": "contain",
+      "position": "50% 35%",
+      "noOverflow": true,
+      "visible": true
+    },
+    {
+      "mode": "petal",
+      "reset": {
+        "rejected": true,
+        "unchanged": true,
+        "noForcedUpscale": true,
+        "manual": true,
+        "reset": true
+      }
+    }
+  ],
+  "perf": [
+    {
+      "mode": "bloom",
+      "runs": [
+        {
+          "run": 1,
+          "performance": 0.85,
+          "accessibility": 1,
+          "bestPractices": 1,
+          "fcp": 904.6410000000001,
+          "lcp": 4354.641,
+          "cls": 0.001078142898856719,
+          "tbt": 30.5,
+          "bytes": 1134608,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.4,
+              "display": "4.4 s"
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.8,
+              "display": "4.7 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0.5,
+              "display": "Est savings of 435 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 130 ms"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "performance": 0.99,
+          "accessibility": 1,
+          "bestPractices": 1,
+          "fcp": 937.0903000000001,
+          "lcp": 2178.0903000000003,
+          "cls": 0.001078142898856719,
+          "tbt": 47,
+          "bytes": 1134608,
+          "diagnostics": [
+            {
+              "id": "max-potential-fid",
+              "title": "Max Potential First Input Delay",
+              "score": 0.87,
+              "display": "140 ms"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0.5,
+              "display": "Est savings of 435 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 150 ms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "runs": [
+        {
+          "run": 1,
+          "performance": 0.99,
+          "accessibility": 1,
+          "bestPractices": 1,
+          "fcp": 938.7779,
+          "lcp": 2179.7779,
+          "cls": 0.001100604209249568,
+          "tbt": 45,
+          "bytes": 1134589,
+          "diagnostics": [
+            {
+              "id": "max-potential-fid",
+              "title": "Max Potential First Input Delay",
+              "score": 0.87,
+              "display": "140 ms"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0.5,
+              "display": "Est savings of 435 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 150 ms"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "performance": 0.98,
+          "accessibility": 1,
+          "bestPractices": 1,
+          "fcp": 906.5184999999999,
+          "lcp": 2181.5184999999997,
+          "cls": 0.001078142898856719,
+          "tbt": 93.5,
+          "bytes": 1134589,
+          "diagnostics": [
+            {
+              "id": "max-potential-fid",
+              "title": "Max Potential First Input Delay",
+              "score": 0.77,
+              "display": "170 ms"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0.5,
+              "display": "Est savings of 435 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 100 ms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "runs": [
+        {
+          "run": 1,
+          "performance": 0.98,
+          "accessibility": 1,
+          "bestPractices": 1,
+          "fcp": 905.1395,
+          "lcp": 2180.1394999999998,
+          "cls": 0.001078142898856719,
+          "tbt": 101.5,
+          "bytes": 1134571,
+          "diagnostics": [
+            {
+              "id": "max-potential-fid",
+              "title": "Max Potential First Input Delay",
+              "score": 0.76,
+              "display": "170 ms"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0.5,
+              "display": "Est savings of 435 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 90 ms"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "performance": 0.84,
+          "accessibility": 1,
+          "bestPractices": 1,
+          "fcp": 904.4491,
+          "lcp": 4504.4491,
+          "cls": 0.001078142898856719,
+          "tbt": 53.5,
+          "bytes": 1134571,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.37,
+              "display": "4.5 s"
+            },
+            {
+              "id": "max-potential-fid",
+              "title": "Max Potential First Input Delay",
+              "score": 0.81,
+              "display": "160 ms"
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.77,
+              "display": "5.0 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0.5,
+              "display": "Est savings of 435 KiB"
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 130 ms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

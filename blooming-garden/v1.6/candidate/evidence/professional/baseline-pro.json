@@ -1,0 +1,1816 @@
+{
+  "perf": [
+    {
+      "mode": "bloom",
+      "runs": [
+        {
+          "run": 1,
+          "performance": 0.76,
+          "accessibility": 1,
+          "bestPractices": 0.96,
+          "fcp": 903.9390000000001,
+          "lcp": 7578.938999999999,
+          "cls": 0.001078142898856719,
+          "tbt": 17,
+          "bytes": 2412709,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.04,
+              "display": "7.6 s"
+            },
+            {
+              "id": "errors-in-console",
+              "title": "Browser errors were logged to the console",
+              "score": 0
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.41,
+              "display": "8.2 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0,
+              "display": "Est savings of 812 KiB"
+            },
+            {
+              "id": "lcp-discovery-insight",
+              "title": "LCP request discovery",
+              "score": 0
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 100 ms"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "performance": 0.76,
+          "accessibility": 1,
+          "bestPractices": 0.96,
+          "fcp": 922.829,
+          "lcp": 7427.829000000001,
+          "cls": 0.001078142898856719,
+          "tbt": 40,
+          "bytes": 2412709,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.04,
+              "display": "7.4 s"
+            },
+            {
+              "id": "errors-in-console",
+              "title": "Browser errors were logged to the console",
+              "score": 0
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.42,
+              "display": "8.0 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0,
+              "display": "Est savings of 812 KiB"
+            },
+            {
+              "id": "lcp-discovery-insight",
+              "title": "LCP request discovery",
+              "score": 0
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 130 ms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "runs": [
+        {
+          "run": 1,
+          "performance": 0.76,
+          "accessibility": 1,
+          "bestPractices": 0.96,
+          "fcp": 903.3611000000001,
+          "lcp": 8028.361100000001,
+          "cls": 0.001078142898856719,
+          "tbt": 40.5,
+          "bytes": 2529258,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.02,
+              "display": "8.0 s"
+            },
+            {
+              "id": "max-potential-fid",
+              "title": "Max Potential First Input Delay",
+              "score": 0.89,
+              "display": "130 ms"
+            },
+            {
+              "id": "errors-in-console",
+              "title": "Browser errors were logged to the console",
+              "score": 0
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.36,
+              "display": "8.7 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0,
+              "display": "Est savings of 812 KiB"
+            },
+            {
+              "id": "lcp-discovery-insight",
+              "title": "LCP request discovery",
+              "score": 0
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 100 ms"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "performance": 0.76,
+          "accessibility": 1,
+          "bestPractices": 0.96,
+          "fcp": 902.2923000000001,
+          "lcp": 8104.5846,
+          "cls": 0.001078142898856719,
+          "tbt": 35,
+          "bytes": 2529258,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.02,
+              "display": "8.1 s"
+            },
+            {
+              "id": "errors-in-console",
+              "title": "Browser errors were logged to the console",
+              "score": 0
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.36,
+              "display": "8.8 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0,
+              "display": "Est savings of 812 KiB"
+            },
+            {
+              "id": "lcp-discovery-insight",
+              "title": "LCP request discovery",
+              "score": 0
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 100 ms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "runs": [
+        {
+          "run": 1,
+          "performance": 0.76,
+          "accessibility": 1,
+          "bestPractices": 0.96,
+          "fcp": 922.6845000000001,
+          "lcp": 7882.369000000001,
+          "cls": 0.001078142898856719,
+          "tbt": 28.5,
+          "bytes": 2344278,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.03,
+              "display": "7.9 s"
+            },
+            {
+              "id": "errors-in-console",
+              "title": "Browser errors were logged to the console",
+              "score": 0
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.38,
+              "display": "8.5 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0,
+              "display": "Est savings of 812 KiB"
+            },
+            {
+              "id": "lcp-discovery-insight",
+              "title": "LCP request discovery",
+              "score": 0
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 140 ms"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "performance": 0.86,
+          "accessibility": 1,
+          "bestPractices": 0.96,
+          "fcp": 926.0482,
+          "lcp": 4279.572300000001,
+          "cls": 0.001078142898856719,
+          "tbt": 32,
+          "bytes": 2344278,
+          "diagnostics": [
+            {
+              "id": "largest-contentful-paint",
+              "title": "Largest Contentful Paint",
+              "score": 0.42,
+              "display": "4.3 s"
+            },
+            {
+              "id": "errors-in-console",
+              "title": "Browser errors were logged to the console",
+              "score": 0
+            },
+            {
+              "id": "interactive",
+              "title": "Time to Interactive",
+              "score": 0.76,
+              "display": "5.0 s"
+            },
+            {
+              "id": "unused-css-rules",
+              "title": "Reduce unused CSS",
+              "score": 0.5,
+              "display": "Est savings of 10 KiB"
+            },
+            {
+              "id": "image-delivery-insight",
+              "title": "Improve image delivery",
+              "score": 0,
+              "display": "Est savings of 812 KiB"
+            },
+            {
+              "id": "lcp-discovery-insight",
+              "title": "LCP request discovery",
+              "score": 0
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "title": "Network dependency tree",
+              "score": 0
+            },
+            {
+              "id": "render-blocking-insight",
+              "title": "Render-blocking requests",
+              "score": 0,
+              "display": "Est savings of 150 ms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a11y": [
+    {
+      "mode": "bloom",
+      "stage": "opening",
+      "passes": 33,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".heading > small"
+            ],
+            [
+              "h1 > span:nth-child(1)"
+            ],
+            [
+              "h1 > span:nth-child(2)"
+            ],
+            [
+              "h1 > span:nth-child(3)"
+            ],
+            [
+              "#open"
+            ],
+            [
+              ".tiny-flourish"
+            ],
+            [
+              "#skip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "bloom",
+      "stage": "inside",
+      "passes": 42,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".bg-countdown"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-couple-story > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "legend"
+            ],
+            [
+              ".bg-radio:nth-child(1) > span"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              ".bg-core-clear"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "bloom",
+      "stage": "rsvp-expanded",
+      "passes": 42,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".bg-countdown"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-couple-story > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "#bg-rsvp-form > fieldset > legend"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "#bg-attending > label:nth-child(1)"
+            ],
+            [
+              "#bg-attending > label:nth-child(2)"
+            ],
+            [
+              ".bg-companion-card > legend"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(2)"
+            ],
+            [
+              "label:nth-child(3)"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(4)"
+            ],
+            [
+              "#bg-attending > label:nth-child(4)"
+            ],
+            [
+              ".bg-core-clear"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "stage": "opening",
+      "passes": 33,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".heading > small"
+            ],
+            [
+              "h1 > span:nth-child(1)"
+            ],
+            [
+              "h1 > span:nth-child(2)"
+            ],
+            [
+              "h1 > span:nth-child(3)"
+            ],
+            [
+              "#open"
+            ],
+            [
+              ".tiny-flourish"
+            ],
+            [
+              "#skip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "stage": "inside",
+      "passes": 42,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".bg-countdown"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "legend"
+            ],
+            [
+              ".bg-radio:nth-child(1) > span"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              ".bg-core-clear"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "petal",
+      "stage": "rsvp-expanded",
+      "passes": 42,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".bg-countdown"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "#bg-rsvp-form > fieldset > legend"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "#bg-attending > label:nth-child(1)"
+            ],
+            [
+              "#bg-attending > label:nth-child(2)"
+            ],
+            [
+              ".bg-companion-card > legend"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(2)"
+            ],
+            [
+              "label:nth-child(3)"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(4)"
+            ],
+            [
+              "#bg-attending > label:nth-child(4)"
+            ],
+            [
+              ".bg-core-clear"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "stage": "opening",
+      "passes": 33,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".heading > small"
+            ],
+            [
+              "h1 > span:nth-child(1)"
+            ],
+            [
+              "h1 > span:nth-child(2)"
+            ],
+            [
+              "h1 > span:nth-child(3)"
+            ],
+            [
+              "#open"
+            ],
+            [
+              ".tiny-flourish"
+            ],
+            [
+              "#skip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "stage": "inside",
+      "passes": 42,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".bg-countdown"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "i:nth-child(1)"
+            ],
+            [
+              "i:nth-child(2)"
+            ],
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "legend"
+            ],
+            [
+              ".bg-radio:nth-child(1) > span"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              ".bg-core-clear"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "vow",
+      "stage": "rsvp-expanded",
+      "passes": 42,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "nodes": [
+            {
+              "target": [
+                "#bg-language"
+              ],
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".bg-countdown"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "i:nth-child(1)"
+            ],
+            [
+              "i:nth-child(2)"
+            ],
+            [
+              ".bg-person:nth-child(1)"
+            ],
+            [
+              ".bg-person:nth-child(3)"
+            ],
+            [
+              ".bg-names > .bg-kicker"
+            ],
+            [
+              ".bg-date"
+            ],
+            [
+              ".bg-down"
+            ],
+            [
+              ".bg-story-copy > .bg-kicker"
+            ],
+            [
+              ".bg-story-copy > h3"
+            ],
+            [
+              ".bg-story-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-signature"
+            ],
+            [
+              ".bg-story-garden > .bg-photo-caption"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-path > .bg-scene-copy > p:nth-child(4)"
+            ],
+            [
+              ".bg-day-copy > .bg-kicker"
+            ],
+            [
+              ".bg-day-copy > h3"
+            ],
+            [
+              ".bg-date-line"
+            ],
+            [
+              "strong[data-count=\"days\"]"
+            ],
+            [
+              "div:nth-child(1) > small"
+            ],
+            [
+              "strong[data-count=\"hours\"]"
+            ],
+            [
+              ".bg-countdown > div:nth-child(2) > small"
+            ],
+            [
+              "strong[data-count=\"minutes\"]"
+            ],
+            [
+              "div:nth-child(3) > small"
+            ],
+            [
+              ".bg-schedule > div:nth-child(1) > strong"
+            ],
+            [
+              "div:nth-child(1) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > strong"
+            ],
+            [
+              ".bg-schedule > div:nth-child(2) > span"
+            ],
+            [
+              ".bg-schedule > div:nth-child(3) > strong"
+            ],
+            [
+              "div:nth-child(3) > span"
+            ],
+            [
+              ".bg-day-copy > .bg-note"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > .bg-kicker"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > h3"
+            ],
+            [
+              ".bg-song-layout > div:nth-child(2) > p:nth-child(3)"
+            ],
+            [
+              "#bg-song > label"
+            ],
+            [
+              "#bg-letter-text"
+            ],
+            [
+              "#bg-letter-count"
+            ],
+            [
+              "#bg-message > .bg-action"
+            ],
+            [
+              ".bg-core-capsule > h3"
+            ],
+            [
+              ".bg-core-capsule > p"
+            ],
+            [
+              "form > label > span"
+            ],
+            [
+              ".bg-rsvp-heading > .bg-kicker"
+            ],
+            [
+              ".bg-rsvp-heading > h3"
+            ],
+            [
+              ".bg-rsvp-heading > p:nth-child(3)"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(1)"
+            ],
+            [
+              ".bg-rsvp-overlay > span"
+            ],
+            [
+              ".bg-rsvp-overlay > small:nth-child(3)"
+            ],
+            [
+              ".bg-core-notice"
+            ],
+            [
+              "#bg-rsvp-form > fieldset > legend"
+            ],
+            [
+              ".bg-radio:nth-child(2) > span"
+            ],
+            [
+              "#bg-rsvp-form > label"
+            ],
+            [
+              "#bg-attending > label:nth-child(1)"
+            ],
+            [
+              "#bg-attending > label:nth-child(2)"
+            ],
+            [
+              ".bg-companion-card > legend"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(2)"
+            ],
+            [
+              "label:nth-child(3)"
+            ],
+            [
+              ".bg-companion-card > label:nth-child(4)"
+            ],
+            [
+              "#bg-attending > label:nth-child(4)"
+            ],
+            [
+              ".bg-core-clear"
+            ],
+            [
+              "footer > .bg-scene-copy > .bg-kicker"
+            ],
+            [
+              "footer > .bg-scene-copy > h3"
+            ],
+            [
+              ".bg-farewell-copy"
+            ],
+            [
+              ".bg-farewell-names"
+            ],
+            [
+              ".bg-farewell-date"
+            ],
+            [
+              "#repeat"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

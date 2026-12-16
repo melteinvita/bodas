@@ -82,3 +82,43 @@ https://raw.githack.com/melteinvita/bodas/b2a84042df029a0cea580c283a7e8b9d880631
 | 8 Perfeccionamiento | Completada y verificada en alcance local |
 | 9 Validación | Completada con limitaciones; 135/135 + 3/3, 46/57 notas razonadas y 11 NE |
 | 10 Entrega | Candidato verificado y disponible; respaldo final deliberadamente pendiente de aprobación expresa |
+
+## Addendum de perfeccionamiento profesional (2026-12-16)
+Esta sección actualiza las limitaciones y demos previas. Producto verificable: `3d094f31885d574e0d1ebcf6f1a19117abefa611`. Rama `audit/blooming-garden-cierre-profesional`.
+
+- P1/P2 fotografía: adaptador reversible `photo-layout.js`, selección y ajuste x/y, marco horizontal propio en Bloom cuando corresponde, contención de baja resolución, sin modificar imágenes originales ni el diseño aprobado de muestra. Seis perfiles de fotografías reales licenciadas, además de casos sintéticos históricos.
+- P1 accesibilidad: selector dentro del landmark principal, títulos semánticos, cuenta atrás accesible, ajuste localizado de contraste y preservación de foco/movimiento reducido. 9 estados (sobre, interior, RSVP × 3) con cero infracciones automáticas axe. En los fondos complejos se complementó con 66 muestras de contraste, todas superando su umbral en el percentil 5; no certificación integral WCAG.
+- P1 rendimiento: sobre móvil optimizado, WOFF2 con conservación de métricas y glifos, carga diferida de materiales del interior hasta la apertura, favicon, prioridades de carga. Originales intactos; apertura y coreografía aprobadas preservadas.
+- P1 CORE: RSVP y mesa, consentimiento de álbum, envío local, pendiente/visible tras aprobación simulada, proyección, borrado de foto y RSVP. Las 27 comprobaciones aprobaron. Persistencia local, no backend productivo.
+- Matriz final sobre código de producto: 135/135 perfiles, Chromium/Firefox/WebKit, 320/390/768/1024/1440, ES/EN/VAL; 135/135 sin desbordamiento, imágenes y fuentes correctas, foco presente; sin errores ni solicitudes fallidas registradas. [CI](https://github.com/melteinvita/bodas/actions/runs/49756523147).
+
+### Rendimiento reproducible de laboratorio
+| Composición | Lighthouse anterior | Lighthouse posterior (2 repeticiones) | LCP anterior | LCP posterior | Transferencia inicial antes → después |
+|---|---:|---:|---:|---:|---:|
+| Bloom | 76/100 | 99/100 | 7,43–7,58 s | 2,18 s | 2,41 → 1,13 MB |
+| Petal | 76/100 | 99/100 | 8,03–8,10 s | 2,18 s | 2,53 → 1,13 MB |
+| Vow | 76–86/100 | 99/100 | 4,28–7,88 s | 2,18 s | 2,34 → 1,13 MB |
+
+Lighthouse accesibilidad: 100/100 en las seis mediciones posteriores; no representa auditoría humana completa. Datos de laboratorio con Chromium móvil emulado, no Core Web Vitals de usuarios reales. [Antes](https://github.com/melteinvita/bodas/actions/runs/49755132378) · [Después](https://github.com/melteinvita/bodas/actions/runs/49756523160) · [Contraste](https://github.com/melteinvita/bodas/actions/runs/49756523148) · [CORE](https://github.com/melteinvita/bodas/actions/runs/49756523144).
+Evidencias persistidas en `candidate/evidence/professional/`.
+
+Demos verificadas en navegador desde el commit de producto, sin depender de HTMLPreview:
+- [The Bloom](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/bloom.html)
+- [The Petal](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/petal.html)
+- [The Vow](https://raw.githack.com/melteinvita/bodas/3d094f31885d574e0d1ebcf6f1a19117abefa611/blooming-garden/v1.6/candidate/vow.html)
+
+Limitaciones residuales: dispositivo físico, lector de pantalla exhaustivo, contraste exhaustivo con fotos arbitrarias, validación de mercado, métricas de campo y sistemas centrales reales. No se modificó ninguna otra identidad, ni el panel universal, ni los originales históricos. No se declara la colección definitivamente cerrada: falta aprobación visual del propietario y respaldo final posterior.
+
+### Repetición con criterio de fallo estricto
+[CI 49757086902](https://github.com/melteinvita/bodas/actions/runs/49757086902), commit de pruebas `866f3594fde0cc2be7093cd61e9d353626f4017d`, exitoso. Ambos diseños fotográficos pasan rechazo de archivo inválido, conservación del estado, tamaño natural 110×160 sin ampliación, encuadre manual y restauración. Se corrigió el instrumento: la caja envolvente de la rotación de Petal no es el tamaño de la imagen; se mide clientWidth/clientHeight, sin tocar el producto.
+Nuevamente 9/9 estados axe sin infracciones ni errores. Rendimiento móvil repetido: Bloom 85/99, Petal 99/98, Vow 98/84 (medias 92, 98,5 y 91). LCP entre 2,18 y 4,50 s; accesibilidad Lighthouse 100 en las seis pasadas. Variabilidad de laboratorio explícita: 99 no es un mínimo garantizado, y dos pasadas exceden 2,5 s de LCP. La regresión automática verifica media por composición ≥90, no sustituye medición real en alojamiento. Los datos se conservan íntegros en audit-pro.json.
+
+### Actualización de puntuación acotada al prototipo
+Sustituye los NE anteriores únicamente en el alcance local y de laboratorio; los no evaluables en producción siguen sin certificar. No se modifican las notas artísticas previamente valoradas.
+| Apartado | Bloom | Petal | Vow | Justificación |
+|---|---:|---:|---:|---|
+| Adaptabilidad fotográfica | 9,2 | 9,2 | 9,3 | Seis perfiles reales, límites y restauración comprobados; no exhaustividad demográfica |
+| Accesibilidad | 9,2 | 9,2 | 9,2 | Axe, contraste muestreado, navegación en matriz; sin lector de pantalla físico |
+| CORE local | 9,3 | 9,3 | 9,3 | 27 comprobaciones, más funcionalidades de matriz; no backend ni seguridad de producción |
+| Rendimiento laboratorio | 9,2 | 9,8 | 9,1 | Medias conservadoras de segunda ejecución, no certificación CWV |
+57/57 valoraciones editoriales del prototipo alcanzan 9; las categorías de producción no reciben nota certificada. Fases 4, 5, 6, 7 y 9 verificadas dentro de alcance con las reservas descritas. Fase 10: candidato disponible y resguardado en rama de auditoría; no respaldo definitivo aprobado hasta decisión explícita.

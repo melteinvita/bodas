@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "bloom",
+    "errors": [],
+    "rsvpSaved": true,
+    "seat": true,
+    "consentRequired": true,
+    "uploaded": true,
+    "pendingHidden": true,
+    "approvedVisible": true,
+    "projection": true,
+    "clearPhoto": true,
+    "clearRsvp": true
+  },
+  {
+    "mode": "petal",
+    "errors": [],
+    "rsvpSaved": true,
+    "seat": true,
+    "consentRequired": true,
+    "uploaded": true,
+    "pendingHidden": true,
+    "approvedVisible": true,
+    "projection": true,
+    "clearPhoto": true,
+    "clearRsvp": true
+  },
+  {
+    "mode": "vow",
+    "errors": [],
+    "rsvpSaved": true,
+    "seat": true,
+    "consentRequired": true,
+    "uploaded": true,
+    "pendingHidden": true,
+    "approvedVisible": true,
+    "projection": true,
+    "clearPhoto": true,
+    "clearRsvp": true
+  }
+]

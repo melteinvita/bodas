@@ -1,0 +1,662 @@
+[
+  {
+    "mode": "bloom",
+    "stage": "opening",
+    "selector": ".heading small",
+    "threshold": 4.5,
+    "samples": 172,
+    "p05": 8.78,
+    "minimum": 6.43,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "opening",
+    "selector": ".heading h1",
+    "threshold": 3,
+    "samples": 758,
+    "p05": 9.62,
+    "minimum": 7.21,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "opening",
+    "selector": "#open",
+    "threshold": 3,
+    "samples": 213,
+    "p05": 9.01,
+    "minimum": 4.77,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "opening",
+    "selector": "#skip",
+    "threshold": 4.5,
+    "samples": 58,
+    "p05": 5.6,
+    "minimum": 5.27,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-person",
+    "threshold": 3,
+    "samples": 717,
+    "p05": 8.23,
+    "minimum": 7.71,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-names .bg-kicker",
+    "threshold": 4.5,
+    "samples": 23,
+    "p05": 6.36,
+    "minimum": 6.29,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-date",
+    "threshold": 4.5,
+    "samples": 77,
+    "p05": 8.27,
+    "minimum": 8.23,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-down",
+    "threshold": 4.5,
+    "samples": 52,
+    "p05": 6.29,
+    "minimum": 6.09,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-story-copy h3",
+    "threshold": 3,
+    "samples": 581,
+    "p05": 8.31,
+    "minimum": 8.01,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-story-copy p:nth-child(4)",
+    "threshold": 4.5,
+    "samples": 518,
+    "p05": 8.23,
+    "minimum": 7.78,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-path .bg-scene-copy h3",
+    "threshold": 3,
+    "samples": 1083,
+    "p05": 8.13,
+    "minimum": 5.68,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-path .bg-scene-copy .bg-kicker",
+    "threshold": 4.5,
+    "samples": 410,
+    "p05": 6.14,
+    "minimum": 4.22,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-day-copy h3",
+    "threshold": 3,
+    "samples": 565,
+    "p05": 8.23,
+    "minimum": 7.71,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-note",
+    "threshold": 4.5,
+    "samples": 93,
+    "p05": 6.18,
+    "minimum": 6.06,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-song-layout h3",
+    "threshold": 3,
+    "samples": 627,
+    "p05": 8.23,
+    "minimum": 7.89,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-core-capsule h3",
+    "threshold": 3,
+    "samples": 538,
+    "p05": 8.23,
+    "minimum": 8.08,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-rsvp-heading h3",
+    "threshold": 3,
+    "samples": 471,
+    "p05": 8.25,
+    "minimum": 8.17,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": "#bg-rsvp-form legend",
+    "threshold": 4.5,
+    "samples": 124,
+    "p05": 8.37,
+    "minimum": 8.03,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-core-notice",
+    "threshold": 4.5,
+    "samples": 176,
+    "p05": 6.24,
+    "minimum": 6.17,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": "footer .bg-scene-copy h3",
+    "threshold": 3,
+    "samples": 1612,
+    "p05": 8.31,
+    "minimum": 6.14,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": ".bg-farewell-date",
+    "threshold": 4.5,
+    "samples": 20,
+    "p05": 14.11,
+    "minimum": 14.09,
+    "pass": true
+  },
+  {
+    "mode": "bloom",
+    "stage": "inside",
+    "selector": "#repeat",
+    "threshold": 4.5,
+    "samples": 74,
+    "p05": 6.39,
+    "minimum": 6.35,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "opening",
+    "selector": ".heading small",
+    "threshold": 4.5,
+    "samples": 172,
+    "p05": 8.78,
+    "minimum": 6.43,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "opening",
+    "selector": ".heading h1",
+    "threshold": 3,
+    "samples": 758,
+    "p05": 9.62,
+    "minimum": 7.21,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "opening",
+    "selector": "#open",
+    "threshold": 3,
+    "samples": 213,
+    "p05": 9.01,
+    "minimum": 4.77,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "opening",
+    "selector": "#skip",
+    "threshold": 4.5,
+    "samples": 58,
+    "p05": 5.6,
+    "minimum": 5.27,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-person",
+    "threshold": 3,
+    "samples": 716,
+    "p05": 8.23,
+    "minimum": 7.71,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-names .bg-kicker",
+    "threshold": 4.5,
+    "samples": 23,
+    "p05": 6.35,
+    "minimum": 6.35,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-date",
+    "threshold": 4.5,
+    "samples": 75,
+    "p05": 8.31,
+    "minimum": 8.27,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-down",
+    "threshold": 4.5,
+    "samples": 45,
+    "p05": 7.33,
+    "minimum": 7.33,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-story-copy h3",
+    "threshold": 3,
+    "samples": 583,
+    "p05": 8.23,
+    "minimum": 7.86,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-story-copy p:nth-child(4)",
+    "threshold": 4.5,
+    "samples": 516,
+    "p05": 8.24,
+    "minimum": 7.86,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-path .bg-scene-copy h3",
+    "threshold": 3,
+    "samples": 1086,
+    "p05": 8.25,
+    "minimum": 6.13,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-path .bg-scene-copy .bg-kicker",
+    "threshold": 4.5,
+    "samples": 410,
+    "p05": 6.06,
+    "minimum": 4.25,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-day-copy h3",
+    "threshold": 3,
+    "samples": 566,
+    "p05": 8.16,
+    "minimum": 7.78,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-note",
+    "threshold": 4.5,
+    "samples": 93,
+    "p05": 6.35,
+    "minimum": 6.29,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-song-layout h3",
+    "threshold": 3,
+    "samples": 627,
+    "p05": 8.23,
+    "minimum": 7.93,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-core-capsule h3",
+    "threshold": 3,
+    "samples": 541,
+    "p05": 8.27,
+    "minimum": 7.96,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-rsvp-heading h3",
+    "threshold": 3,
+    "samples": 471,
+    "p05": 8.25,
+    "minimum": 8.17,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": "#bg-rsvp-form legend",
+    "threshold": 4.5,
+    "samples": 124,
+    "p05": 8.37,
+    "minimum": 8.03,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-core-notice",
+    "threshold": 4.5,
+    "samples": 176,
+    "p05": 6.24,
+    "minimum": 6.17,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": "footer .bg-scene-copy h3",
+    "threshold": 3,
+    "samples": 1613,
+    "p05": 8.3,
+    "minimum": 6.08,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": ".bg-farewell-date",
+    "threshold": 4.5,
+    "samples": 20,
+    "p05": 14,
+    "minimum": 13.34,
+    "pass": true
+  },
+  {
+    "mode": "petal",
+    "stage": "inside",
+    "selector": "#repeat",
+    "threshold": 4.5,
+    "samples": 74,
+    "p05": 6.39,
+    "minimum": 6.35,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "opening",
+    "selector": ".heading small",
+    "threshold": 4.5,
+    "samples": 172,
+    "p05": 8.78,
+    "minimum": 6.43,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "opening",
+    "selector": ".heading h1",
+    "threshold": 3,
+    "samples": 758,
+    "p05": 9.62,
+    "minimum": 7.21,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "opening",
+    "selector": "#open",
+    "threshold": 3,
+    "samples": 213,
+    "p05": 9.01,
+    "minimum": 4.77,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "opening",
+    "selector": "#skip",
+    "threshold": 4.5,
+    "samples": 58,
+    "p05": 5.6,
+    "minimum": 5.27,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-person",
+    "threshold": 3,
+    "samples": 714,
+    "p05": 8.31,
+    "minimum": 8.13,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-names .bg-kicker",
+    "threshold": 4.5,
+    "samples": 27,
+    "p05": 6.29,
+    "minimum": 6.29,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-date",
+    "threshold": 4.5,
+    "samples": 76,
+    "p05": 8.08,
+    "minimum": 7.93,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-down",
+    "threshold": 4.5,
+    "samples": 53,
+    "p05": 6.32,
+    "minimum": 6.29,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-story-copy h3",
+    "threshold": 3,
+    "samples": 580,
+    "p05": 8.31,
+    "minimum": 7.93,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-story-copy p:nth-child(4)",
+    "threshold": 4.5,
+    "samples": 514,
+    "p05": 8.31,
+    "minimum": 8.01,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-path .bg-scene-copy h3",
+    "threshold": 3,
+    "samples": 1087,
+    "p05": 8.25,
+    "minimum": 6.13,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-path .bg-scene-copy .bg-kicker",
+    "threshold": 4.5,
+    "samples": 410,
+    "p05": 6.06,
+    "minimum": 4.25,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-day-copy h3",
+    "threshold": 3,
+    "samples": 562,
+    "p05": 8.23,
+    "minimum": 8.08,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-note",
+    "threshold": 4.5,
+    "samples": 93,
+    "p05": 6.24,
+    "minimum": 6.24,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-song-layout h3",
+    "threshold": 3,
+    "samples": 625,
+    "p05": 8.23,
+    "minimum": 8.01,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-core-capsule h3",
+    "threshold": 3,
+    "samples": 538,
+    "p05": 8.24,
+    "minimum": 8.14,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-rsvp-heading h3",
+    "threshold": 3,
+    "samples": 471,
+    "p05": 8.25,
+    "minimum": 8.17,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": "#bg-rsvp-form legend",
+    "threshold": 4.5,
+    "samples": 124,
+    "p05": 8.37,
+    "minimum": 8.03,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-core-notice",
+    "threshold": 4.5,
+    "samples": 176,
+    "p05": 6.24,
+    "minimum": 6.17,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": "footer .bg-scene-copy h3",
+    "threshold": 3,
+    "samples": 1612,
+    "p05": 8.29,
+    "minimum": 6.11,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": ".bg-farewell-date",
+    "threshold": 4.5,
+    "samples": 20,
+    "p05": 14.11,
+    "minimum": 14.08,
+    "pass": true
+  },
+  {
+    "mode": "vow",
+    "stage": "inside",
+    "selector": "#repeat",
+    "threshold": 4.5,
+    "samples": 74,
+    "p05": 6.39,
+    "minimum": 6.35,
+    "pass": true
+  }
+]
