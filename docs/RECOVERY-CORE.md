@@ -1,2 +1,2 @@
 # Recuperación fase 2
-Rama feature/melteinvita-core-v1. Base 7588874bec1fcf85d0a55e7cdc0ee83799a7b989. Hito 1: diagnóstico. Bloqueos: proyecto Supabase configurado no accesible; Git local sin resolución DNS. Próximo: contratos y persistencia aislada; no desplegar.
+Hitos 1 y 2 respaldados. Hitos 3 y 4: banco Python/SQLite local con 5 pruebas satisfactorias (dos bodas ficticias, persistencia al reabrir, roles, límites RSVP, mesas, menús, música, secretos, fotos y registro de 21 IDs). Proyecto Supabase no accesible; no es persistencia de producción. Próximo: contrato HTTP y adaptación artística; no considerar integrado ningún HTML todavía.

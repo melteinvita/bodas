@@ -1,0 +1,170 @@
+"""Isolated CORE development service. Never deploy this test server."""
+import calendar, datetime as dt, hashlib, json, pathlib, secrets, sqlite3, uuid
+from zoneinfo import ZoneInfo
+from contextlib import contextmanager
+UTC=dt.timezone.utc
+ROOT=pathlib.Path(__file__).parent
+REGISTRY={x["id"]:x for x in json.loads((ROOT/"registry.json").read_text(encoding="utf-8-sig"))}
+def now(): return dt.datetime.now(UTC)
+def instant(s):
+    v=dt.datetime.fromisoformat(s)
+    if v.tzinfo is None: raise ValueError("timezone required")
+    return v.astimezone(UTC)
+def stamp(v): return v.astimezone(UTC).isoformat()
+def months(v,n):
+    y,m=divmod(v.year*12+v.month-1+n,12)
+    return v.replace(year=y,month=m+1,day=min(v.day,calendar.monthrange(y,m+1)[1]))
+def uid(): return str(uuid.uuid4())
+def digest(t): return hashlib.sha256(t.encode()).hexdigest()
+def string(s,limit=500):
+    if not isinstance(s,str) or not s.strip() or len(s)>limit: raise ValueError("invalid text")
+    return s.strip()
+class Denied(Exception): pass
+class Conflict(Exception): pass
+
+class Core:
+    def __init__(self, path):
+        self.path=pathlib.Path(path)
+        self.media=self.path.parent/(self.path.stem+"-media")
+        self.media.mkdir(exist_ok=True)
+        with self.tx() as c:
+            c.executescript((ROOT/"001.sql").read_text(encoding="utf-8-sig"))
+    @contextmanager
+    def tx(self):
+        c=sqlite3.connect(self.path,timeout=10)
+        c.row_factory=sqlite3.Row
+        c.execute("PRAGMA foreign_keys=ON")
+        try:
+            c.execute("BEGIN IMMEDIATE")
+            yield c
+            c.commit()
+        except BaseException:
+            c.rollback(); raise
+        finally: c.close()
+    def bootstrap(self):
+        with self.tx() as c:
+            if c.execute("SELECT 1 FROM credential").fetchone(): raise Conflict("already initialized")
+            return self._issue(c,"admin",None,None,now()+dt.timedelta(days=1))
+    def _issue(self,c,role,w,g,expires):
+        token=secrets.token_urlsafe(32)
+        c.execute("INSERT INTO credential(hash,role,wedding,group_id,expires) VALUES(?,?,?,?,?)",(digest(token),role,w,g,stamp(expires)))
+        return token
+    def _auth(self,c,t,w,roles):
+        if not isinstance(t,str) or len(t)>100: raise Denied()
+        row=c.execute("SELECT * FROM credential WHERE hash=? AND revoked=0 AND expires>?",(digest(t),stamp(now()))).fetchone()
+        if not row or row["role"] not in roles or (row["role"]!="admin" and row["wedding"]!=w): raise Denied()
+        if w is not None and row["role"] in ("guest","service"):
+            event=c.execute("SELECT published,expires FROM wedding WHERE id=?",(w,)).fetchone()
+            if not event or not event["published"] or event["expires"]<=stamp(now()): raise Denied()
+        return row
+    def wedding(self,t,data):
+        with self.tx() as c:
+            self._auth(c,t,None,("admin",))
+            composition=data["composition"]
+            if composition not in REGISTRY: raise ValueError("composition")
+            zone=UTC if data["timezone"]=="UTC" else ZoneInfo(data["timezone"]); start=instant(data["start"])
+            expiration=instant(data["expires"]) if data.get("expires") else months(start.astimezone(zone),18).astimezone(UTC)
+            if expiration<=start: raise ValueError("expiration")
+            for k in ("partner1","partner2"): string(data[k],150)
+            if data.get("language","es") not in ("es","en","va"): raise ValueError("language")
+            w=uid()
+            # Whitelist only public wedding fields. No owner/contact data.
+            public={k:data[k] for k in ("partner1","partner2","timezone","language","ceremony","celebration","itinerary","dress_code","translations","art") if k in data}
+            c.execute("INSERT INTO wedding(id,composition,data,start,expires,published) VALUES(?,?,?,?,?,?)",(w,composition,json.dumps(public),stamp(start),stamp(expiration),int(data.get("published",False))))
+            return {"id":w,"couple_token":self._issue(c,"couple",w,None,now()+dt.timedelta(days=1))}
+    def invite(self,t,w,name,seats):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple")); g=uid()
+            c.execute("INSERT INTO invitation VALUES(?,?,?,?)",(w,g,string(name,150),seats))
+            return {"id":g,"guest_token":self._issue(c,"guest",w,g,now()+dt.timedelta(days=30))}
+    def grant_service(self,t,w):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));return self._issue(c,"service",w,None,now()+dt.timedelta(hours=8))
+    def read(self,t,w):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("admin","couple","guest")); r=c.execute("SELECT * FROM wedding WHERE id=?",(w,)).fetchone()
+            if not r: raise Denied()
+            result={k:r[k] for k in ("id","composition","start","expires","published")}
+            result.update(data=json.loads(r["data"]),features=["rsvp","menus","music","messages","capsule","photos","thanks","calendar"],menus=[dict(x) for x in c.execute("SELECT id,label FROM menu WHERE wedding=?",(w,))])
+            if a["role"]=="guest":
+                result["invitation"]=dict(c.execute("SELECT id,name,seats FROM invitation WHERE wedding=? AND id=?",(w,a["group_id"])).fetchone())
+                result["rsvp"]=[dict(x) for x in c.execute("SELECT slot,name,status,menu_id,allergy FROM attendee WHERE wedding=? AND group_id=?",(w,a["group_id"]))]
+                r=c.execute("SELECT body FROM thanks WHERE wedding=? AND group_id=? AND publish<=?",(w,a["group_id"],stamp(now()))).fetchone()
+                result["thanks"]=r["body"] if r else None
+            return result
+    def add_menu(self,t,w,label):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple")); i=uid();c.execute("INSERT INTO menu VALUES(?,?,?)",(w,i,string(label,150)));return i
+    def rsvp(self,t,w,people):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("guest",));g=a["group_id"]
+            cap=c.execute("SELECT seats FROM invitation WHERE wedding=? AND id=?",(w,g)).fetchone()[0]
+            if not isinstance(people,list) or not 1<=len(people)<=cap: raise ValueError("seat limit")
+            slots=set()
+            for item in people:
+                slot=item["slot"]
+                if type(slot)!=int or not 0<=slot<cap or slot in slots: raise ValueError("invalid slot")
+                slots.add(slot)
+                allergy=item.get("allergy","")
+                if not isinstance(allergy,str) or len(allergy)>500: raise ValueError("allergy")
+                c.execute("INSERT INTO attendee VALUES(?,?,?,?,?,?,?) ON CONFLICT(wedding,group_id,slot) DO UPDATE SET name=excluded.name,status=excluded.status,menu_id=excluded.menu_id,allergy=excluded.allergy",(w,g,slot,string(item["name"],150),item["status"],item.get("menu_id"),allergy))
+                if item["status"]!="yes": c.execute("DELETE FROM seating WHERE wedding=? AND group_id=? AND slot=?",(w,g,slot))
+            if 0 not in slots: raise ValueError("primary slot required")
+            for row in c.execute("SELECT slot FROM attendee WHERE wedding=? AND group_id=?",(w,g)).fetchall():
+                if row[0] not in slots:c.execute("DELETE FROM attendee WHERE wedding=? AND group_id=? AND slot=?",(w,g,row[0]))
+            return {"saved":len(slots)}
+    def table(self,t,w,label,capacity):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));i=uid();c.execute("INSERT INTO dining_table VALUES(?,?,?,?)",(w,i,string(label,150),capacity));return i
+    def seat(self,t,w,g,slot,table):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"))
+            r=c.execute("SELECT capacity FROM dining_table WHERE wedding=? AND id=?",(w,table)).fetchone()
+            a=c.execute("SELECT status FROM attendee WHERE wedding=? AND group_id=? AND slot=?",(w,g,slot)).fetchone()
+            if not r or not a or a[0]!="yes":raise ValueError("invalid assignment")
+            count=c.execute("SELECT count(*) FROM seating WHERE wedding=? AND table_id=? AND NOT(group_id=? AND slot=?)",(w,table,g,slot)).fetchone()[0]
+            if count>=r[0]:raise Conflict("table full")
+            c.execute("INSERT INTO seating VALUES(?,?,?,?) ON CONFLICT(wedding,group_id,slot) DO UPDATE SET table_id=excluded.table_id",(w,g,slot,table))
+    def song(self,t,w,title,artist):
+        title=string(title,200);artist=string(artist,200);n=" ".join((title+" "+artist).casefold().split())
+        with self.tx() as c:
+            a=self._auth(c,t,w,("guest",))
+            c.execute("INSERT INTO song(wedding,group_id,title,artist,normalized) VALUES(?,?,?,?,?)",(w,a["group_id"],title,artist,n))
+    def memory(self,t,w,kind,body,unlock=None):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("guest",));i=uid();start=c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]
+            if kind not in ("message","capsule"): raise ValueError("kind")
+            when=start if kind=="message" else stamp(instant(unlock))
+            if when<start:raise ValueError("unlock before wedding")
+            c.execute("INSERT INTO memory(wedding,group_id,id,kind,body,unlock) VALUES(?,?,?,?,?,?)",(w,a["group_id"],i,kind,string(body,5000),when));return i
+    def memories(self,t,w):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));return [dict(x) for x in c.execute("SELECT id,kind,body,unlock FROM memory WHERE wedding=? AND unlock<=?",(w,stamp(now())))]
+    def photo(self,t,w,blob,mime):
+        # Development validation only. Production requires full image decoding, metadata stripping and scanning.
+        if len(blob)>5_000_000 or not ((mime=="image/png" and blob.startswith(b"\x89PNG\r\n\x1a\n")) or (mime=="image/jpeg" and blob.startswith(b"\xff\xd8\xff"))):raise ValueError("invalid image")
+        with self.tx() as c:
+            a=self._auth(c,t,w,("guest",));i=uid();p=self.media/i
+            c.execute("INSERT INTO photo(wedding,group_id,id,mime) VALUES(?,?,?,?)",(w,a["group_id"],i,mime))
+            with p.open("xb") as f:f.write(blob)
+            return i
+    def moderate(self,t,w,i,state):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"))
+            if state not in ("approved","rejected"):raise ValueError("state")
+            if not c.execute("UPDATE photo SET state=? WHERE wedding=? AND id=?",(state,w,i)).rowcount:raise Denied()
+    def gallery(self,t,w):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("admin","couple","guest","service"))
+            return [dict(x) for x in c.execute("SELECT id,mime,state FROM photo WHERE wedding=? AND (state='approved' OR ? IN ('admin','couple') OR group_id=?)",(w,a["role"],a["group_id"]))]
+    def image(self,t,w,i):
+        with self.tx() as c:
+            a=self._auth(c,t,w,("admin","couple","guest","service"))
+            p=c.execute("SELECT * FROM photo WHERE wedding=? AND id=?",(w,i)).fetchone()
+            if not p or not (p["state"]=="approved" or a["role"] in ("admin","couple") or p["group_id"]==a["group_id"]):raise Denied()
+            return p["mime"],(self.media/p["id"]).read_bytes()
+    def thanks(self,t,w,g,body,publish):
+        with self.tx() as c:
+            self._auth(c,t,w,("admin","couple"));when=stamp(instant(publish))
+            if when<c.execute("SELECT start FROM wedding WHERE id=?",(w,)).fetchone()[0]:raise ValueError("before wedding")
+            c.execute("INSERT INTO thanks VALUES(?,?,?,?) ON CONFLICT(wedding,group_id) DO UPDATE SET body=excluded.body,publish=excluded.publish",(w,g,string(body,5000),when))
