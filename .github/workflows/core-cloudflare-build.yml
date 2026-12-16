@@ -1,0 +1,30 @@
+name: CORE Cloudflare build only
+on:
+  push:
+    branches: [feature/melteinvita-core-v1]
+    paths:
+      - 'core-v1/cloudflare_worker.py'
+      - 'core-v1/prepare_cloudflare.py'
+      - 'core-v1/pyproject.toml'
+      - '.github/workflows/core-cloudflare-build.yml'
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: core-v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: core-v1
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: uv python install 3.13
+      - run: uv run --python 3.13 python prepare_cloudflare.py
+      - run: uv run --python 3.13 pywrangler deploy --dry-run
