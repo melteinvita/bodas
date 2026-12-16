@@ -1,0 +1,3 @@
+/* Defer hidden interior photos until the original opening is requested.
+   No alteration of animation timing or artwork. */
+(()=>{'use strict';const inside=document.querySelector('#inside');let activated=false;function activate(){if(activated)return;activated=true;for(const img of inside.querySelectorAll('img[data-deferred-src]')){img.src=img.dataset.deferredSrc;delete img.dataset.deferredSrc;}}for(const id of ['touch','open','skip'])document.getElementById(id)?.addEventListener('click',activate,{capture:true,once:true});new MutationObserver(()=>{if(!inside.hidden)activate()}).observe(inside,{attributes:true,attributeFilter:['hidden']});if(!inside.hidden)activate();})();

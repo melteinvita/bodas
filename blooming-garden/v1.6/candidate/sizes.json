@@ -1,14 +1,14 @@
 {
   "bloom": {
     "autonomous_bytes": 9208543,
-    "web_html_bytes": 75157
+    "web_html_bytes": 77006
   },
   "petal": {
     "autonomous_bytes": 8862889,
-    "web_html_bytes": 75023
+    "web_html_bytes": 76872
   },
   "vow": {
     "autonomous_bytes": 8616495,
-    "web_html_bytes": 74971
+    "web_html_bytes": 76806
   }
 }

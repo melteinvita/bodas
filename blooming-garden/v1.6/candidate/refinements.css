@@ -18,3 +18,10 @@ body.mc-expired #scene,body.mc-expired #inside{display:none!important}.mc-expire
 #inside #mc-day .mc-card{padding:18px;border:1px solid #aeb39c;margin:18px 0}
 #inside #mc-day label{display:block;margin:10px 0}
 #inside #mc-day button{background:#46563b;color:#fff;padding:12px;border:0;min-height:44px}
+/* Personal photos may retain their natural aspect or avoid upscaling. Original demo is unchanged. */
+#inside img[data-custom-photo]{background-color:#f5f0e5}
+@media (max-width:600px){.ambience{background-image:url('mobile/01.webp')}}
+/* Improve text contrast over photographic scenes, without opaque cards. */
+.heading{isolation:isolate}
+.heading::before{content:"";position:absolute;inset:-22px -20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(17,26,15,.74) 0%,rgba(17,26,15,.65) 48%,rgba(17,26,15,0) 78%);filter:blur(7px)}
+@media (max-width:600px){.ambience{display:none}}
