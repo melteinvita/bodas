@@ -10,3 +10,10 @@ Render descartado. Adaptador Python Worker aislado y CI de compilación exitosa 
 Cloudflare Worker `melteinvita-core-staging` creado y conectado al repo oficial. Primer build bff0a590 compiló correctamente y falló únicamente por fecha UTC futura; corregida compatibilidad al 15/12 en commit 44a45c8. Configuración de compilación guardada: rama feature/melteinvita-core-v1, raíz core-v1, `uv run --no-project --python 3.13 python prepare_cloudflare.py`, deploy `cd cloudflare_build && uv run --python 3.13 pywrangler deploy`, sin builds de vista previa. Se autorizó y creó token administrado por Cloudflare. Clave de almacenamiento dedicada pendiente de rotación y vinculación segura; no utilizar ni exponer datos de credenciales. Este commit activa el build de la rama; falta confirmación de publicación, prueba /healthz y pruebas funcionales reales. Fase 2 abierta.
 
 Cloudflare build 319982b5 falló durante instalación automática de psycopg nativo. Corregida raíz a `/` (compilación `cd core-v1 && uv run --no-project --python 3.13 python prepare_cloudflare.py`; deploy `cd core-v1/cloudflare_build && uv run --python 3.13 pywrangler deploy`). Se conserva branch exclusivo. El push activa compilación corregida; aún no certificada.
+
+
+### Último estado (17/12/2026)
+- Commit `188031b955408513ce868b2fdb67279f08221336`: adaptador pg8000 exclusivo del bundle Cloudflare para resolver ausencia de libpq; no cambia el adaptador normal.
+- Cloudflare confirmó el secreto cifrado `CORE_SUPABASE_STORAGE_SECRET` (clave dedicada `melte_core_runtime`).
+- El endpoint real `/healthz` responde `{"error":"core_unavailable"}`. El Worker existe, pero no se ha certificado el acceso efectivo a PostgreSQL/storage ni las pruebas E2E. No declarar Fase 2 cerrada.
+- Próxima acción única: instrumentar fallo por etapa sin exponer credenciales y verificar runtime (Hyperdrive, role assertion, WSGI). No repetir auditorías artísticas o CI ya aprobadas. Revocar clave antigua sobrante `melte_core_cloudflare` tras confirmación inequívoca; no eliminar el usuario PostgreSQL homónimo.
