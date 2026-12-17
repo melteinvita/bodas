@@ -17,3 +17,10 @@ Cloudflare build 319982b5 falló durante instalación automática de psycopg nat
 - Cloudflare confirmó el secreto cifrado `CORE_SUPABASE_STORAGE_SECRET` (clave dedicada `melte_core_runtime`).
 - El endpoint real `/healthz` responde `{"error":"core_unavailable"}`. El Worker existe, pero no se ha certificado el acceso efectivo a PostgreSQL/storage ni las pruebas E2E. No declarar Fase 2 cerrada.
 - Próxima acción única: instrumentar fallo por etapa sin exponer credenciales y verificar runtime (Hyperdrive, role assertion, WSGI). No repetir auditorías artísticas o CI ya aprobadas. Revocar clave antigua sobrante `melte_core_cloudflare` tras confirmación inequívoca; no eliminar el usuario PostgreSQL homónimo.
+
+
+### RESUELTO — conexión real (17/12/2026)
+- Diagnóstico temporal en commit `768a4671cb4e109f5e7d83dac855acdfca399af9`: `storage_config / AttributeError`; el secreto se había perdido con el despliegue. El login PostgreSQL dedicado fue verificado, con permisos de rol limitados y sin BYPASSRLS.
+- Commit `f64b68d6418114f7a051624d25c5c7d3554d8b2a`: `keep_vars: true`, declaración del secreto requerido, secreto restaurado cifrado en Cloudflare; despliegue 525de814 correcto (versión `8cbc1494-0a0d-4aed-b3e1-dd33895bfa1d`).
+- `/healthz`: `{"status":"ok"}` verificado antes y después de dicho despliegue. Este endpoint incluye comprobación del rol real vía Hyperdrive; no acredita operaciones de bucket ni E2E de invitados/novios.
+- Siguiente paso: pruebas funcionales reales E2E con dos bodas de prueba y limpieza, sin volver a las auditorías previas. Retirar diagnóstico temporal público de staging antes del cierre final; revocar clave API sobrante previa autorización inequívoca.
