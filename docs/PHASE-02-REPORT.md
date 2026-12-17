@@ -1,4 +1,4 @@
-# Fase 02 — consolidación técnica adicional, cierre de producción NO realizado
+# Fase 02 — CORE técnico validado; integración de presentación pendiente
 Base fase 1: 7588874; rama feature/melteinvita-core-v1. Código comprobado: bf6ac8494c9fbe98966cd9868ebcb0214c33789e (CI 49874044133, 8/8 jobs exitosos). Revisión temporal adicional: 09535dd0fd9ab29533eded2b7959fea7a176840d, CI 49874301204: al guardar este informe 7/8 jobs exitosos y Édition Noire aún en curso. No se repiten auditorías artísticas.
 | Hito | Resultado |
 |---|---|
@@ -33,3 +33,11 @@ CI final del adaptador de Storage 49918599229 y comprobación de migración inic
 
 ## Cloudflare — 17/12/2026
 Render descartado. Adaptador Python Worker aislado y CI de compilación exitosa 49930654999 (92d673f); suite piloto automática 49930654962 success. Supabase: rol dedicado melte_core_cloudflare creado sin BYPASSRLS ni privilegios administrativos, miembro de melte_core_app y con acceso al esquema privado verificado. Hyperdrive melteinvita-core-staging, ID 91e7944b42fc4c0b877bd86fd1b61f0f, conexión directa aceptada y caché desactivada. No se modificó LUDUX ni se contrató un plan. Cloudflare solo tenía instalada la cuenta personal GitHub; usuario autorizó vincular exclusivamente melteinvita/bodas. El acceso al formulario de inicio de sesión GitHub fue rechazado por autorización del navegador; pendiente completar login e instalación manual del conector para ese único repo. No desplegado aún. Próximo paso: configurar Worker melteinvita-core-staging, rama feature/melteinvita-core-v1, raíz core-v1, build `uv run --no-project --python 3.13 python prepare_cloudflare.py`, deploy `cd cloudflare_build && uv run --python 3.13 pywrangler deploy`, secreto privado Storage y pruebas HTTP reales. Faltan integración nativa restante y cierre. No certificar aún fase 2.
+
+
+## Cierre técnico del CORE — 17/12/2026
+- Cloudflare Worker de staging conectado a Supabase a través de Hyperdrive; `/healthz` real 200 OK. Solución de pg8000 y persistencia de secreto cifrado en despliegues (`f64b68d`).
+- Prueba HTTP real mediante dos bodas sintéticas separadas: autenticación y aislamiento cruzado, invitación, menú, RSVP de titular y acompañante, asignación de mesa, canción, mensaje, cápsula bloqueada, ICS; fotografía privada (subida, estado pendiente, moderación, proyección, descarga JPEG, acceso cruzado denegado), agradecimiento y revocación. Pasaron los siete bloques funcionales. Se corrigió incompatibilidad de construcción Fetch binario mediante Fetch nativo y buffers tipados (`04529ad`).
+- Evidencia adicional Supabase: 2 asistentes, 1 asiento, 2 recuerdos, 1 foto aprobada, 1 agradecimiento, 1 credencial revocada. Eliminadas exclusivamente las dos bodas de QA: 0 bodas, 0 credenciales, 0 objetos de prueba restantes.
+- `d50666516ca7049b26898ce670643aedcf74d580` retira rutas de prueba y diagnóstico público, conserva transporte multimedia comprobado. No se toca `main`, las obras artísticas aprobadas ni LUDUX; no Render ni servicios de pago.
+- Estado: CORE técnico y servicios reales validados; 21 composiciones tienen cobertura del componente común y controles RSVP/menú/calendario. No se certifica integración artística nativa de todos los controles de las otras composiciones, ni editor universal, ni lanzamiento comercial; queda trabajo de integración de presentación antes de declarar el producto listo. Una clave API antigua sobrante requiere revocación autorizada; no confundir con el rol PostgreSQL homónimo.
