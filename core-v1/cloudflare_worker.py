@@ -2,8 +2,8 @@
 import asyncio
 from psycopg.conninfo import make_conninfo
 from workers import Response, WorkerEntrypoint, wsgi
-from pyodide.ffi import run_sync
-from pyodide.http import pyfetch
+from pyodide.ffi import run_sync, to_js
+from js import fetch as js_fetch, Object
 from pg import PgCore
 from urllib.parse import urlsplit
 from photo_store import SupabasePhotoStore, MAX
@@ -43,13 +43,16 @@ class WorkerPhotoStore(SupabasePhotoStore):
             headers["Content-Type"] = mime
         if method == "POST":
             headers["x-upsert"] = "false"
-        options = {"method": method, "headers": headers, "redirect": "error"}
+        options = {"method": method, "headers": headers, "redirect": "manual"}
         if body is not None:
-            options["body"] = body
-        response = run_sync(pyfetch(self.base + path, **options))
-        if not 200 <= response.status < 300:
-            raise StorageStatus(response.status)
-        result = run_sync(response.bytes())
+            options["body"] = to_js(body)
+        async def send():
+            response = await js_fetch(self.base + path, to_js(options, dict_converter=Object.fromEntries))
+            if not 200 <= response.status < 300:
+                raise StorageStatus(response.status)
+            buffer = await response.arrayBuffer()
+            return bytes(buffer.to_py())
+        result = run_sync(send())
         if len(result) > MAX:
             raise ValueError("Oversized storage response")
         return result
