@@ -5,6 +5,7 @@ from workers import Response, WorkerEntrypoint, wsgi
 from pyodide.ffi import run_sync
 from pyodide.http import pyfetch
 from pg import PgCore
+from urllib.parse import urlsplit
 from photo_store import SupabasePhotoStore, MAX
 from server_wsgi import create_app
 
@@ -61,8 +62,27 @@ def failure(status, error):
         "Cache-Control":"no-store", "X-Content-Type-Options":"nosniff",
         "Referrer-Policy":"no-referrer"})
 
+_PHASE2_HTML = "<!doctype html><meta charset=\"utf-8\"><title>CORE staging — una prueba</title><h1>Prueba funcional aislada CORE</h1><label>Credencial temporal de prueba <input id=\"nonce\" type=\"password\" autocomplete=\"off\"></label> <button id=\"go\">Ejecutar prueba</button><pre id=\"result\">Pendiente</pre><script>\nconst A=\"d43d9bb8-3bab-4e25-bad5-4ba82a77f59f\",B=\"b8d923d6-c284-4696-9cc3-a2625ed49a31\", base=\"/v1/weddings/\", out=document.querySelector(\"#result\");\ndocument.querySelector(\"#go\").onclick=async()=>{\nconst n=document.querySelector(\"#nonce\").value.trim();document.querySelector(\"#nonce\").value=\"\";document.querySelector(\"#go\").disabled=true;\nconst a=n+\"a\",b=n+\"b\", checks=[];let stage=\"\", photo=null, ga,gb; function mark(s){checks.push(s);out.textContent=JSON.stringify({passed:checks,stage},null,2)}\nasync function call(w,t,action=\"\",data,expect=200,raw=false){\nconst headers={Authorization:\"Bearer \"+t};let opt={headers};if(data!==undefined){opt.method=\"POST\";if(data instanceof Blob){headers[\"Content-Type\"]=data.type;opt.body=data}else{headers[\"Content-Type\"]=\"application/json\";opt.body=JSON.stringify(data)}}\nconst res=await fetch(base+w+(action?\"/\"+action:\"\"),opt); if(res.status!==expect)throw Error(\"HTTP \"+res.status+\" expected \"+expect);if(raw)return res;if(expect!==200&&expect!==201)return null;return res.json()}\nasync function cleanup(){const r=await fetch(\"/__phase2_cleanup\",{method:\"POST\",headers:{Authorization:\"Bearer \"+b,\"Content-Type\":\"application/json\"},body:\"{}\"});if(!r.ok)throw Error(\"cleanup HTTP \"+r.status);}\ntry{\nstage=\"login and isolation\";await call(A,a);await call(B,b);await call(B,a,\"\",undefined,403);await call(A,b,\"\",undefined,403);mark(stage);\nstage=\"invite menu RSVP\";const m=(await call(A,a,\"menu\",{label:\"Menu QA\"})).result;ga=(await call(A,a,\"invite\",{name:\"Invitado QA\",seats:2})).result;await call(A,ga.guest_token,\"rsvp\",{people:[{slot:0,name:\"Invitado QA\",status:\"yes\",menu_id:m},{slot:1,name:\"Acompanante QA\",status:\"yes\",menu_id:m}]});const check=await call(A,ga.guest_token);if(check.rsvp.length!==2)throw Error(\"RSVP persistence\");mark(stage);\nstage=\"table seating\";const t=(await call(A,a,\"table\",{label:\"Mesa QA\",capacity:2})).result;await call(A,a,\"seat\",{g:ga.id,slot:0,table:t});mark(stage);\nstage=\"song memory capsule calendar\";await call(A,ga.guest_token,\"song\",{title:\"Cancion QA\",artist:\"Artista QA\"});if((await call(A,a,\"songs\")).length!==1)throw Error(\"song persistence\");await call(A,ga.guest_token,\"memory\",{kind:\"message\",body:\"Mensaje QA\"});await call(A,ga.guest_token,\"memory\",{kind:\"capsule\",body:\"Capsula QA\"});if((await call(A,a,\"memories\")).length!==0)throw Error(\"locked memories\");const cal=await call(A,ga.guest_token,\"calendar\",undefined,200,true);if(!(await cal.text()).includes(\"BEGIN:VCALENDAR\"))throw Error(\"calendar\");mark(stage);\nstage=\"photo private upload\";gb=(await call(B,b,\"invite\",{name:\"Invitado foto QA\",seats:1})).result;const canvas=document.createElement(\"canvas\");canvas.width=32;canvas.height=32;const ctx=canvas.getContext(\"2d\");ctx.fillStyle=\"#748291\";ctx.fillRect(0,0,32,32);const blob=await new Promise(r=>canvas.toBlob(r,\"image/jpeg\",.9));photo=(await call(B,gb.guest_token,\"photo\",blob)).result;const pending=await call(B,b,\"gallery\");if(!pending.some(x=>x.id===photo&&x.state===\"pending\"))throw Error(\"pending gallery\");mark(stage);\nstage=\"moderation projection download isolation\";await call(B,b,\"moderate\",{i:photo,state:\"approved\"});const service=(await call(B,b,\"service\",{})).result;const gallery=await call(B,service,\"gallery\");if(!gallery.some(x=>x.id===photo&&x.state===\"approved\"))throw Error(\"projection\");const res=await call(B,service,\"photo/\"+photo,undefined,200,true);if(!res.headers.get(\"content-type\").includes(\"image/jpeg\")||(await res.arrayBuffer()).byteLength<16)throw Error(\"photo bytes\");await call(B,ga.guest_token,\"photo/\"+photo,undefined,403);mark(stage);\nstage=\"thanks and revocation\";await call(B,b,\"thanks\",{g:gb.id,body:\"Gracias QA\",publish:new Date(Date.now()-1000).toISOString()});if((await call(B,gb.guest_token)).thanks!==\"Gracias QA\")throw Error(\"thanks visibility\");await call(B,b,\"revoke\",{token:gb.guest_token});await call(B,gb.guest_token,\"\",undefined,403);mark(stage);\n}catch(e){out.textContent=JSON.stringify({passed:checks,failed:stage,error:e.message},null,2);try{await cleanup();out.textContent+=\"\\nCLEANUP_OK\"}catch{out.textContent+=\"\\nCLEANUP_FAILED\"}return}\ntry{await cleanup();out.textContent=JSON.stringify({passed:checks,cleanup:\"ok\",status:\"PASS\"},null,2)}catch(e){out.textContent=JSON.stringify({passed:checks,cleanup:\"failed\",error:e.message},null,2)}\n};\n</script>"
+_PHASE2_B = "b8d923d6-c284-4696-9cc3-a2625ed49a31"
+
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
+        path = urlsplit(str(request.url)).path
+        if path == "/__phase2_test" and request.method == "GET":
+            return Response(_PHASE2_HTML, headers={"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Referrer-Policy":"no-referrer"})
+        if path == "/__phase2_cleanup" and request.method == "POST":
+            try:
+                auth = request.headers.get("Authorization") or ""
+                async with _lock:
+                    c = runtime_core(self.env)
+                    with c.tx() as tx:
+                        c._auth(tx, auth[7:] if auth.startswith("Bearer ") else "", _PHASE2_B, ("couple",))
+                        ids = [row["id"] for row in tx.execute("SELECT id FROM photo WHERE wedding=?", (_PHASE2_B,))]
+                    for i in ids:
+                        c.photo_store.delete(_PHASE2_B, i)
+                return Response.json({"status":"ok"})
+            except Exception:
+                return failure(403, "cleanup_denied")
         # The existing WSGI route enforces the full bearer and authorization policy.
         # Serialize synchronous DB work in the isolate as required by Python Workers.
         try:
