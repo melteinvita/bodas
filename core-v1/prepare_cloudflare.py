@@ -40,6 +40,8 @@ config = {
     "compatibility_date": "2026-12-15",
     "compatibility_flags": ["python_workers"],
     "workers_dev": True,
+    "keep_vars": True,
+    "secrets": {"required": ["CORE_SUPABASE_STORAGE_SECRET"]},
     "hyperdrive": [{"binding": "CORE_DB", "id": hd}],
     "vars": {"CORE_SUPABASE_URL": "https://keyeoylikquupystxrdx.supabase.co"},
     "observability": {"enabled": False}
