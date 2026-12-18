@@ -6,15 +6,17 @@ const twoPhotos = process.argv.slice(3);
 const browser = await chromium.launch({headless:true});
 try {
   const page = await browser.newPage({viewport:{width:390,height:900},reducedMotion:"reduce"});
+  page.on("pageerror", error => console.error("Page error:", error.message));
   await page.goto("http://127.0.0.1:8097/");
   const signIn = async () => {
     await page.locator("#wedding").fill(event.id);
     await page.locator("#token").fill(event.couple_token);
     await page.locator("#access button").click();
     await page.locator("#studio").waitFor({state:"visible"});
+    await page.locator("#draft-form input[name=composition]").first().waitFor({state:"visible"});
   };
   await signIn();
-  await page.getByLabel("Identidad",{exact:true}).selectOption("mediterranean-organic");
+  await page.locator("#draft-form select").first().selectOption("mediterranean-organic");
   await page.locator('input[value="mediterranean-organic.promise"]').check();
   await page.locator('[data-step=couple]').click();
   await page.getByLabel("Primer nombre",{exact:true}).fill("Ana");
