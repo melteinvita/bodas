@@ -74,3 +74,8 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 - The Story, The Moment y The Essence usan los tres blobs aprobados del respaldo `c564ff3`. El adaptador de la vista privada actualiza el texto del sobre, las escenas existentes, la fecha, la agenda y el encuadre. Las proyecciones privadas de los scripts del sobre y la fecha se generan en memoria.
 - The Story usa dos fotos principales y admite hasta seis adicionales. The Moment usa una principal y admite hasta tres adicionales. The Essence no recibe fotos privadas.
 - Pruebas locales de proyección: 5/5. Pendiente comprobar las tres variantes con Chromium y revisar las capturas. French Romance, Edition Noire, After Midnight y Blooming Garden siguen pendientes.
+
+## French Romance · integración en verificación
+
+- Galerie, Souvenir y Promesses comparten el blob aprobado `4f4b2df` del respaldo `c7e2cf9`. La ruta de vista privada conserva el selector de cada composición. El adaptador usa el renderizador aprobado y la selección de fotos existente.
+- Pruebas locales de proyección y sintaxis. Pendiente confirmar Chromium, revisar capturas y registrar evidencia. Edition Noire, After Midnight y Blooming Garden siguen pendientes.

@@ -14,6 +14,9 @@ const slots = new Map([
   ["foto-cotidiana.story", {min: 2, max: 8}],
   ["foto-cotidiana.moment", {min: 1, max: 4}],
   ["foto-cotidiana.essence", {min: 0, max: 0}],
+  ["french-romance.galerie", {min: 2}],
+  ["french-romance.souvenir", {min: 1, max: 1}],
+  ["french-romance.promesses", {min: 0, max: 0}],
 ]);
 function records(draft, layout) {
   return draft.photos.slice(0, layout.max ?? draft.photos.length);

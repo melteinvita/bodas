@@ -7,7 +7,7 @@ import mimetypes
 from pathlib import Path
 import subprocess
 from threading import Thread
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 from api import Handler, encode_response
 from core import Core, REGISTRY, now, stamp
@@ -19,6 +19,7 @@ NATIVE_BRIDGES = {
     "mediterranean-organic": "mediterranean-bridge.js",
     "black-tie": "black-tie-bridge.js",
     "foto-cotidiana": "foto-cotidiana-bridge.js",
+    "french-romance": "french-romance-bridge.js",
 }
 BRIDGE_PREFIX = "__melte_private_preview/"
 PRIVATE_QUERY = "melte-private-preview=1"
@@ -70,7 +71,8 @@ class Art(Handler):
     def do_GET(self):
         if self.headers.get("Host") != f"{LOOPBACK}:{self.server.server_port}":
             return self.reply(403, {"error": "forbidden"})
-        path = unquote(urlsplit(self.path).path).lstrip("/")
+        request_url = urlsplit(self.path)
+        path = unquote(request_url.path).lstrip("/")
         adapter = self.server.bridge
         adapter_path = BRIDGE_PREFIX + adapter if adapter else None
         if path != adapter_path and (path.startswith(BRIDGE_PREFIX) or path not in self.server.assets):
@@ -86,11 +88,11 @@ class Art(Handler):
             mime = "text/javascript; charset=utf-8"
         else:
             blob = git(self.server.root, "cat-file", "blob", f"{self.server.sha}:{path}")
-            if urlsplit(self.path).query == PRIVATE_QUERY:
-                if path in self.server.native_paths:
-                    blob = inject_native_preview(blob, self.server.editor_port, adapter)
-                elif adapter == "foto-cotidiana-bridge.js" and path in FOTO_SCRIPTS:
-                    blob = foto_preview_script(blob, path)
+            if (path, request_url.query) in self.server.native_routes:
+                blob = inject_native_preview(blob, self.server.editor_port, adapter)
+            elif (request_url.query == PRIVATE_QUERY and adapter == "foto-cotidiana-bridge.js"
+                  and path in FOTO_SCRIPTS):
+                blob = foto_preview_script(blob, path)
         return respond(self, 200, blob, mime, policy)
 
     def do_POST(self):
@@ -131,6 +133,12 @@ def inject_native_preview(blob, editor_port, adapter="mediterranean-bridge.js"):
     return blob.replace(marker, adapter + marker, 1)
 
 
+def private_url(url):
+    parts = urlsplit(url)
+    query = parts.query + "&" + PRIVATE_QUERY if parts.query else PRIVATE_QUERY
+    return urlunsplit(parts._replace(query=query))
+
+
 def art_server(root, entries, editor_port):
     shas = {item["backup_commit"] for item in entries}
     if len(shas) != 1:
@@ -153,7 +161,10 @@ def art_server(root, entries, editor_port):
     server = ThreadingHTTPServer((LOOPBACK, 0), Art)
     server.root, server.sha, server.assets, server.editor_port = root, sha, assets, editor_port
     server.bridge = NATIVE_BRIDGES.get(entries[0]["identity"])
-    server.native_paths = {item["source_path"] for item in entries} if server.bridge else set()
+    server.native_routes = {
+        (item["source_path"], urlsplit(private_url(item["demo_path"])).query)
+        for item in entries if server.bridge
+    }
     return server
 
 
@@ -202,8 +213,8 @@ def workbench(core, port=0, roots=None):
             for item in entries:
                 example = f"http://{LOOPBACK}:{child.server_port}/{item['demo_path']}"
                 server.examples[item["id"]] = example
-                if item["source_path"] in child.native_paths:
-                    server.native_examples[item["id"]] = example + "?" + PRIVATE_QUERY
+                if child.bridge:
+                    server.native_examples[item["id"]] = private_url(example)
         allowed = " ".join(f"http://{LOOPBACK}:{child.server_port}" for child in children) or "'none'"
         server.policy = ("default-src 'none'; script-src 'self'; style-src 'self'; "
                          "connect-src 'self'; img-src 'self' blob:; base-uri 'none'; "

@@ -66,3 +66,12 @@ test("Foto Cotidiana observes the approved photo slots and excludes hidden media
     assert.equal((await nativePreviewPayload(draft,"es",blobs,encode)).config.photos.length,count);
   }
 });
+test("French Romance keeps the selected composition and delivers only its native photo slots", async()=>{
+  for (const [mode, count] of [["galerie",2],["souvenir",1],["promesses",0]]) {
+    const draft = {...sample, composition:"french-romance."+mode};
+    const payload = await nativePreviewPayload(draft,"en",photos,encode);
+    assert.equal(payload.config.mode, mode);
+    assert.equal(payload.config.photos.length,count);
+    assert.equal(payload.copy.story,"Our story");
+  }
+});

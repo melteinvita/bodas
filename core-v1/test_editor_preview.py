@@ -1,5 +1,5 @@
 import unittest
-from editor_preview import inject_native_preview
+from editor_preview import inject_native_preview, private_url
 
 
 class PreviewDerivative(unittest.TestCase):
@@ -15,3 +15,9 @@ class PreviewDerivative(unittest.TestCase):
         for blob in (b"<body>", b"</body></body>"):
             with self.assertRaises(ValueError):
                 inject_native_preview(blob, 8097)
+
+    def test_native_url_keeps_the_approved_variant_and_adds_private_query(self):
+        for mode in ("galerie", "souvenir", "promesses"):
+            url = f"/invitacion.html?demo=french-romance&composition={mode}&replay=1"
+            self.assertEqual(private_url(url), url + "&melte-private-preview=1")
+        self.assertEqual(private_url("/roots.html"), "/roots.html?melte-private-preview=1")
