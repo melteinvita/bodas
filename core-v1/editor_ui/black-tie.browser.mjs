@@ -44,7 +44,8 @@ try {
     await mode(value).check();
     await page.locator("#show-example").click();
     await page.waitForFunction(()=>document.querySelector("#native-status").textContent.includes("personalizada"));
-    await frame.locator("#skip").click();
+    await frame.locator("#case-open").press("Enter");
+    await frame.locator("#intro").waitFor({state:"hidden"});
     assert.equal(await frame.locator("#n1").textContent(),"Ana");
     assert.equal(await frame.locator("#n2").textContent(),"Pablo");
     assert.equal(await frame.locator("#story p[data-t=storyText]").textContent(),"Nuestra <b>historia</b> propia");
