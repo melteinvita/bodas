@@ -28,12 +28,12 @@ try {
   await field("Vuestra historia").fill("Nuestra <b>historia</b> propia");
   await field("Dedicatoria del sobre").fill("Una dedicatoria propia");
   await step("details");
-  await field("Idioma que queréis editar").selectOption("en");
+  await page.locator("#translation-language").selectOption("en");
   await page.getByLabel(/^Vuestra historia · /).fill("Our wedding story");
   await step("day");
   await field("Nombre del lugar").first().fill("Finca de prueba");
   await field("Hora principal").fill("23:30");
-  await field("Zona horaria").selectOption("Europe/Madrid");
+  await page.locator("#draft-form select").selectOption("Europe/Madrid");
   await page.locator("#add-agenda").click();
   await field("Hora del punto 1").fill("22:30");
   await field("Actividad 1").fill("Cena propia");
