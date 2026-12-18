@@ -1,0 +1,67 @@
+name: Phase 03 editor sandbox verification
+on:
+  push:
+    branches: [feature/melteinvita-editor-v1]
+    paths: ['core-v1/**', '.github/workflows/editor-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Isolated contracts including photos
+        run: |
+          python -m pip install -r core-v1/requirements.txt
+          cd core-v1
+          python -m unittest -v test_editor_fields test_editor_preview test_editor test_core test_wsgi test_photo_store
+          node --test editor_ui/model.test.mjs editor_ui/native-preview.test.mjs launch.test.mjs family.test.mjs pilot.test.mjs
+      - name: Materialize exact approved Mediterranean
+        run: |
+          git fetch --depth=1 origin 'backup/mediterranean-organic-final-aprobada-2026-12-16'
+          test "$(git rev-parse FETCH_HEAD)" = '578b8382d86d2640c7c3ca9763f37e1a8918140d'
+          git worktree add --detach "$RUNNER_TEMP/olive" '578b8382d86d2640c7c3ca9763f37e1a8918140d'
+      - name: Native private editor integration
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python -c "from PIL import Image; from pathlib import Path; import os; p=Path(os.environ['RUNNER_TEMP']); Image.new('RGB',(800,1000),'red').save(p/'a.png'); Image.new('RGB',(1000,800),'blue').save(p/'b.png')"
+          python -u core-v1/editor_preview.py "$RUNNER_TEMP/phase3.sqlite" --new-demo --port 8097 --art "mediterranean-organic=$RUNNER_TEMP/olive" > "$RUNNER_TEMP/editor-session.txt" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8097/catalog >/dev/null 2>&1 && break; sleep 1; done
+          node core-v1/editor_ui/mediterranean.browser.mjs "$RUNNER_TEMP/editor-session.txt" "$RUNNER_TEMP/a.png" "$RUNNER_TEMP/b.png"
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: core_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate editor RLS only on disposable PostgreSQL
+        env:
+          PGPASSWORD: local_test_only
+        run: |
+          psql -h localhost -U postgres -d core_test -v ON_ERROR_STOP=1 -c "CREATE ROLE melte_core_app NOLOGIN NOSUPERUSER NOBYPASSRLS; CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;"
+          psql -h localhost -U postgres -d core_test -v ON_ERROR_STOP=1 -f core-v1/postgres-draft.sql
+          psql -h localhost -U postgres -d core_test -v ON_ERROR_STOP=1 -f core-v1/migrations/20261218_editor_private_drafts.sql
+          psql -h localhost -U postgres -d core_test -v ON_ERROR_STOP=1 -f core-v1/migrations/verify_editor_rls.sql
