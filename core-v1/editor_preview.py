@@ -15,6 +15,11 @@ from editor import catalog
 
 UI = Path(__file__).parent / "editor_ui"
 STATIC = {"/": "index.html", "/app.mjs": "app.mjs", "/model.mjs": "model.mjs", "/native-preview.mjs": "native-preview.mjs", "/style.css": "style.css"}
+NATIVE_BRIDGES = {
+    "mediterranean-organic": "mediterranean-bridge.js",
+    "black-tie": "black-tie-bridge.js",
+}
+BRIDGE_PREFIX = "__melte_private_preview/"
 LOOPBACK = "127.0.0.1"
 WEB_ASSETS = {
     ".html", ".js", ".mjs", ".css", ".webp", ".png", ".jpg", ".jpeg", ".gif",
@@ -50,10 +55,9 @@ class Art(Handler):
         if self.headers.get("Host") != f"{LOOPBACK}:{self.server.server_port}":
             return self.reply(403, {"error": "forbidden"})
         path = unquote(urlsplit(self.path).path).lstrip("/")
-        adapter_path = "__melte_private_preview/mediterranean-bridge.js"
-        if path != adapter_path and path not in self.server.assets:
-            return self.reply(404, {"error": "not_found"})
-        if path == adapter_path and not self.server.native_paths:
+        adapter = self.server.bridge
+        adapter_path = BRIDGE_PREFIX + adapter if adapter else None
+        if path != adapter_path and (path.startswith(BRIDGE_PREFIX) or path not in self.server.assets):
             return self.reply(404, {"error": "not_found"})
         mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
         policy = ("default-src 'none'; script-src 'self' 'unsafe-inline'; "
@@ -62,24 +66,26 @@ class Art(Handler):
                   "form-action 'none'; frame-src 'none'; base-uri 'self'; "
                   f"frame-ancestors http://{LOOPBACK}:{self.server.editor_port}")
         if path == adapter_path:
-            blob = (UI / "mediterranean-bridge.js").read_bytes()
+            blob = (UI / adapter).read_bytes()
             mime = "text/javascript; charset=utf-8"
         else:
             blob = git(self.server.root, "cat-file", "blob", f"{self.server.sha}:{path}")
             if path in self.server.native_paths and urlsplit(self.path).query == "melte-private-preview=1":
-                blob = inject_native_preview(blob, self.server.editor_port)
+                blob = inject_native_preview(blob, self.server.editor_port, adapter)
         return respond(self, 200, blob, mime, policy)
 
     def do_POST(self):
         return self.reply(405, {"error": "method_not_allowed"})
 
 
-def inject_native_preview(blob, editor_port):
+def inject_native_preview(blob, editor_port, adapter="mediterranean-bridge.js"):
+    if adapter not in NATIVE_BRIDGES.values():
+        raise ValueError("unexpected private preview adapter")
     # This derivative exists only in the private preview response, not in Git art.
     marker = b"</body>"
     if blob.count(marker) != 1:
         raise ValueError("unexpected approved HTML structure")
-    adapter = (f'<script src="/__melte_private_preview/mediterranean-bridge.js" '
+    adapter = (f'<script src="/{BRIDGE_PREFIX}{adapter}" '
                f'data-parent-origin="http://{LOOPBACK}:{editor_port}"></script>').encode("ascii")
     return blob.replace(marker, adapter + marker, 1)
 
@@ -105,7 +111,8 @@ def art_server(root, entries, editor_port):
                 assets.add(path)
     server = ThreadingHTTPServer((LOOPBACK, 0), Art)
     server.root, server.sha, server.assets, server.editor_port = root, sha, assets, editor_port
-    server.native_paths = {item["source_path"] for item in entries if item["identity"] == "mediterranean-organic"}
+    server.bridge = NATIVE_BRIDGES.get(entries[0]["identity"])
+    server.native_paths = {item["source_path"] for item in entries} if server.bridge else set()
     return server
 
 

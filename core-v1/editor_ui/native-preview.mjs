@@ -1,13 +1,19 @@
 // Private native preview projection. No credentials, persistent storage, or HTML.
 import {orderedNames} from "./model.mjs";
-const family = "mediterranean-organic.";
+
 const fields = ["greeting", "story", "opening_note", "story_title", "story_end", "day_title",
   "rsvp_title", "rsvp_text", "gift_title", "gifts", "closing", "dress_code", "transport",
   "lodging", "useful_info", "contact"];
-const needed = {roots: 2, keepsake: 1, promise: 0};
-function records(draft) {
-  const mode = draft.composition.slice(family.length);
-  return mode === "promise" ? [] : mode === "keepsake" ? draft.photos.slice(0, 1) : draft.photos;
+const slots = new Map([
+  ["mediterranean-organic.roots", {min: 2}],
+  ["mediterranean-organic.keepsake", {min: 1, max: 1}],
+  ["mediterranean-organic.promise", {min: 0, max: 0}],
+  ["black-tie.editorial", {min: 2}],
+  ["black-tie.private-moment", {min: 1}],
+  ["black-tie.signature", {min: 0, max: 0}],
+]);
+function records(draft, layout) {
+  return draft.photos.slice(0, layout.max ?? draft.photos.length);
 }
 export function localInstant(date, time, zone) {
   const target = Date.parse(date + "T" + time + ":00Z");
@@ -24,14 +30,13 @@ export function localInstant(date, time, zone) {
   return epoch;
 }
 export function nativePreviewStatus(draft, blobs) {
-  if (!draft.composition?.startsWith(family)) return "Composicion sin adaptador nativo.";
-  const mode = draft.composition.slice(family.length);
-  if (!(mode in needed)) return "Composicion no reconocida.";
+  const layout = slots.get(draft.composition);
+  if (!layout) return "Composicion sin adaptador nativo.";
   if (orderedNames(draft).length !== 2 || !draft.date || !draft.time) return "Completa los dos nombres, la fecha y la hora.";
   try { localInstant(draft.date, draft.time, draft.timezone); }
   catch { return "Comprueba la fecha, la hora y la zona horaria."; }
-  const photos = records(draft);
-  if (photos.length < needed[mode]) return "Selecciona las fotos de esta composicion antes de abrir la vista real.";
+  const photos = records(draft, layout);
+  if (photos.length < layout.min) return "Selecciona las fotos de esta composicion antes de abrir la vista real.";
   if (photos.some(p => !blobs.has(p.id))) return "Las fotografias privadas todavia no se han cargado.";
   return "";
 }
@@ -51,7 +56,7 @@ export async function nativePreviewPayload(draft, language, blobs, encode = enco
   const reason = nativePreviewStatus(draft, blobs);
   if (reason) throw new Error(reason);
   const [name1, name2] = orderedNames(draft);
-  const mode = draft.composition.slice(family.length);
+  const mode = draft.composition.split(".")[1];
   const lang = language || draft.language;
   const translation = lang === draft.language ? {} : (draft.translations?.[lang] ?? {});
   const copy = Object.fromEntries(fields.map(key => [key, translation[key]?.trim() || draft[key] || ""]));
@@ -61,6 +66,6 @@ export async function nativePreviewPayload(draft, language, blobs, encode = enco
   // Snapshot before waiting on photos. Only selected, sanitized blobs cross the local frame.
   const instant = localInstant(draft.date, draft.time, draft.timezone);
   const config = {name1, name2, date: draft.date, time: draft.time, mode, language: lang === "val" ? "va" : lang};
-  const photos = await Promise.all(records(draft).map(p => encode(blobs.get(p.id), {...p})));
-  return {config: {...config, photos}, copy, places, agenda, instant, initials: draft.initials || ""};
+  const photos = await Promise.all(records(draft, slots.get(draft.composition)).map(p => encode(blobs.get(p.id), {...p})));
+  return {config: {...config, photos}, copy, places, agenda, instant, timezone: draft.timezone, initials: draft.initials || ""};
 }

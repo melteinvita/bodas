@@ -61,3 +61,10 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 - Chromium/Playwright: las tres composiciones mediterraneas aprobadas (worktree exacto), textos personalizados incluyendo texto con marcado tratado literalmente, fotos privadas filtradas por composicion, sobre, datos de lugar y programa, guardar y recuperar el borrador. La prueba comprobaba overflow del editor exterior en movil, no una auditoria visual exhaustiva de las invitaciones.
 - La primera ejecucion fallo por el selector de identidad del ensayo; se sustituyo por un selector estable y la segunda ejecucion completa termino con exito.
 - No se ha tocado el arte original, main, Supabase real ni Cloudflare. Siguiente: aplicar y comprobar el patron en las otras seis identidades, revisar los textos restantes por identidad, auditoria visual con casos limitantes y desarrollar el flujo de publicacion autenticado.
+
+## Black Tie · integración en verificación
+
+- Rama de fase 3. Editorial, Private Moment y Signature se vinculan al renderizador nativo mediante `core-v1/editor_ui/black-tie-bridge.js` y la proyección privada compartida. Los tres blobs de arte coinciden con el registro del respaldo `5ee95b0`.
+- Editorial usa dos ranuras principales más las fotos adicionales. Private Moment admite una foto y fotos adicionales. Signature conserva sus bodegones y no recibe fotos privadas.
+- Local: 16 pruebas JS pasan, incluida la matriz de ranuras, encuadre, traducción y zona horaria. El entorno local no dispone de un intérprete Python utilizable para el servidor. La prueba añadida a GitHub Actions cubre las tres variantes con el respaldo exacto y toma capturas en dos anchos.
+- Pendiente: confirmar Chromium, revisar las capturas y registrar evidencia. Las otras cinco identidades siguen pendientes.

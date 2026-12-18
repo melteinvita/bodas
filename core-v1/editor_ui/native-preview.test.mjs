@@ -37,6 +37,22 @@ test("incomplete or unavailable media never substitutes sample photos or silentl
   assert.ok(nativePreviewStatus({...sample,composition:"mediterranean-organic.roots",photos:[]},photos));
   assert.ok(nativePreviewStatus({...sample,composition:"mediterranean-organic.keepsake"},new Map()));
   assert.ok(nativePreviewStatus({...sample,date:""},photos));
-  assert.ok(nativePreviewStatus({...sample,composition:"black-tie.editorial"},photos));
+  assert.ok(nativePreviewStatus({...sample,composition:"missing.editorial"},photos));
   assert.equal(nativePreviewStatus(sample,new Map()),"");
+});
+
+test("Black Tie preserves the editorial pair, optional moment extras and zero-photo signature", async()=>{
+  const three = [...sample.photos, {id:"private3", x:40, y:60}];
+  const blobs = new Map([...photos, ["private3","blob3"]]);
+  for (const [mode, min, count] of [["editorial",2,3],["private-moment",1,3],["signature",0,0]]) {
+    const draft = {...sample, composition:"black-tie."+mode, photos:three};
+    assert.equal(Boolean(nativePreviewStatus({...draft, photos:[]},blobs)), Boolean(min));
+    assert.equal(Boolean(nativePreviewStatus({...draft, photos:three.slice(0,1)},blobs)), min===2);
+    const payload = await nativePreviewPayload(draft,"val",blobs,encode);
+    assert.equal(payload.config.mode, mode);
+    assert.equal(payload.config.language, "va");
+    assert.equal(payload.timezone, "Europe/Madrid");
+    assert.equal(payload.config.photos.length,count);
+    if (count) assert.deepEqual(payload.config.photos.map(p=>[p.x,p.y]), [[20,90],[95,5],[40,60]]);
+  }
 });
