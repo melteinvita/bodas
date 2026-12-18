@@ -67,31 +67,38 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 - Rama de fase 3. Editorial, Private Moment y Signature se vinculan al renderizador nativo mediante `core-v1/editor_ui/black-tie-bridge.js` y la proyección privada compartida. Los tres blobs de arte coinciden con el registro del respaldo `5ee95b0`.
 - Editorial usa dos ranuras principales más las fotos adicionales. Private Moment admite una foto y fotos adicionales. Signature conserva sus bodegones y no recibe fotos privadas.
 - Local: 16 pruebas JS pasan, incluida la matriz de ranuras, encuadre, traducción y zona horaria. El entorno local no dispone de un intérprete Python utilizable para el servidor. La prueba añadida a GitHub Actions cubre las tres variantes con el respaldo exacto y toma capturas en dos anchos.
-- CI https://github.com/melteinvita/bodas/actions/runs/50405279660, revisión `29431a2`: Chromium y PostgreSQL desechable aprobados. Se generaron capturas móviles y de escritorio. Revisión visual humana pendiente.
+- CI https://github.com/melteinvita/bodas/actions/runs/50405279660, revisión `29431a2`: Chromium y PostgreSQL desechable aprobados. Se generaron capturas móviles y de escritorio para la revisión posterior.
 
-## Foto Cotidiana · integración en verificación
+## Foto Cotidiana · integración técnica verificada
 
 - The Story, The Moment y The Essence usan los tres blobs aprobados del respaldo `c564ff3`. El adaptador de la vista privada actualiza el texto del sobre, las escenas existentes, la fecha, la agenda y el encuadre. Las proyecciones privadas de los scripts del sobre y la fecha se generan en memoria.
 - The Story usa dos fotos principales y admite hasta seis adicionales. The Moment usa una principal y admite hasta tres adicionales. The Essence no recibe fotos privadas.
 - Pruebas locales de proyección: 5/5. CI https://github.com/melteinvita/bodas/actions/runs/50405949388, revisión `ab25961`: Chromium y PostgreSQL desechable aprobados. Evidencia visual generada para revisión.
 
-## French Romance · integración en verificación
+## French Romance · integración técnica verificada
 
 - Galerie, Souvenir y Promesses comparten el blob aprobado `4f4b2df` del respaldo `c7e2cf9`. La ruta de vista privada conserva el selector de cada composición. El adaptador usa el renderizador aprobado y la selección de fotos existente.
 - CI https://github.com/melteinvita/bodas/actions/runs/50406082336, revisión `f0a23ef`: Chromium y PostgreSQL desechable aprobados. Se generaron capturas de las tres variantes para revisión visual.
 
-## Édition Noire · integración en verificación
+## Édition Noire · integración técnica verificada
 
 - Photographic, Intimate y Typographic usan los tres blobs aprobados del respaldo `e0ebd19`. El adaptador reutiliza la composición nativa, su tratamiento fotográfico y el encuadre del editor.
 - CI https://github.com/melteinvita/bodas/actions/runs/50406412257, revisión `8023ed8`: Chromium y PostgreSQL desechable aprobados. Evidencia visual generada para revisión.
 
-## After Midnight · integración en verificación
+## After Midnight · integración técnica verificada
 
 - The Portrait, The Memory y The Vow usan los tres blobs aprobados del respaldo `134c939`. El adaptador engancha el sobre, los nombres, la fecha, la cuenta atrás y el montaje fotográfico nativos.
 - The Portrait usa dos fotos principales y ofrece ranuras adicionales. The Memory muestra una foto en la composición aprobada. The Vow no recibe fotos privadas.
 - CI https://github.com/melteinvita/bodas/actions/runs/50406705312, revisión `327b61a`: Chromium y PostgreSQL desechable aprobados. Evidencia visual generada para revisión.
 
-## Blooming Garden · integración en verificación
+## Blooming Garden · integración técnica verificada
 
 - Bloom, Petal y Vow usan los tres blobs aprobados del respaldo `8edd678`. La vista privada reutiliza sus dos, una y cero ranuras nativas respectivamente. Los ajustes del contador se aplican solo a la respuesta derivada.
 - CI https://github.com/melteinvita/bodas/actions/runs/50407178096, revisión `b17bc0d`, pasó Chromium con las tres variantes de Blooming Garden y las 21 composiciones. La revisión de capturas detectó las iniciales de muestra en Vow y la barra de demostración en Foto Cotidiana. Se corrigieron en los adaptadores y se amplió la captura a un viewport real de escritorio para revisar ambos tamaños.
+
+## Cierre de la integración de las 21 composiciones
+
+- Las 18 composiciones pendientes quedaron conectadas a la vista previa privada y al borrador del editor universal. Los seis respaldos de identidad en la rama de fase 3 son Black Tie `29431a2`, Foto Cotidiana `ab25961`, French Romance `f0a23ef`, Édition Noire `8023ed8`, After Midnight `327b61a` y Blooming Garden `b17bc0d`.
+- Verificación final del código `23a75fd` en [GitHub Actions](https://github.com/melteinvita/bodas/actions/runs/50408642824). 22 pruebas Python, 21 JavaScript, PostgreSQL 17 RLS en base desechable y Chromium contra las 21 composiciones fijadas. Las pruebas de navegador cubren datos ficticios, texto literal y traducciones, fotos privadas y encuadre, agenda, bloqueo de acciones de invitado y recuperación del borrador.
+- Se revisaron las primeras pantallas de las 18 composiciones a tamaños de invitación móvil y escritorio. En las capturas se corrigieron el monograma de Vow y los controles de demostración de Foto Cotidiana. El último ajuste oculta también el selector de composiciones dentro de esa vista privada y se verifica en Chromium. Las capturas completas están en los artefactos de CI. Esta revisión se limita a las vistas capturadas con datos ficticios.
+- El árbol de cambios contiene adaptadores, pruebas, documentación y CI de fase 3. El arte se sirve desde los blobs aprobados. La publicación y las verificaciones de producción quedan fuera de este checkpoint.
