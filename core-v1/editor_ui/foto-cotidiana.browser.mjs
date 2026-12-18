@@ -86,7 +86,7 @@ try {
   await page.waitForFunction(()=>document.querySelector("#save-status").textContent.includes("guardado"));
   await page.locator("#disconnect").click();
   await signIn();
-  assert.equal(await page.locator('input[name=composition]:checked').inputValue(),"foto-cotidiana.editorial");
+  assert.equal(await page.locator('input[name=composition]:checked').inputValue(),"foto-cotidiana.story");
   await show("story",3,desktop);
   assert.deepEqual(errors,[]);
   console.log("Foto Cotidiana: all three pinned compositions, literal text, translations, native photos, read-only RSVP, recovery");
