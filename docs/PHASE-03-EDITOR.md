@@ -94,4 +94,4 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 ## Blooming Garden · integración en verificación
 
 - Bloom, Petal y Vow usan los tres blobs aprobados del respaldo `8edd678`. La vista privada reutiliza sus dos, una y cero ranuras nativas respectivamente. Los ajustes del contador se aplican solo a la respuesta derivada.
-- Pruebas locales de proyección y sintaxis. Pendiente Chromium y revisión visual.
+- CI https://github.com/melteinvita/bodas/actions/runs/50407178096, revisión `b17bc0d`, pasó Chromium con las tres variantes de Blooming Garden y las 21 composiciones. La revisión de capturas detectó las iniciales de muestra en Vow y la barra de demostración en Foto Cotidiana. Se corrigieron en los adaptadores y se amplió la captura a un viewport real de escritorio para revisar ambos tamaños.

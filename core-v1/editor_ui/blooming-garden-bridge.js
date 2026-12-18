@@ -27,6 +27,11 @@
     put("#names .bg-person:first-child",config.name1);
     put("#names .bg-person:last-child",config.name2);
     put(".bg-farewell-names",names);
+    const initials = Array.from(draft.initials.replace(/[\s&]/g,""));
+    const [first, second] = initials.length === 2 ? initials :
+      [Array.from(config.name1)[0],Array.from(config.name2)[0]];
+    put(".bg-monogram > i:first-child",first);
+    put(".bg-monogram > i:nth-child(2)",second);
     document.title = names + " · Blooming Garden";
     const date = new Intl.DateTimeFormat({es:"es-ES",en:"en-GB",val:"ca-ES"}[language],
       {dateStyle:"full",timeZone:timezone}).format(instant);

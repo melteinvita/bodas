@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {join} from "node:path";
+import {captureNativePreview} from "./capture-native-preview.mjs";
 
 const [session, screenshotDir, ...photos] = process.argv.slice(2);
 const event = JSON.parse((await readFile(session, "utf8")).split("\n")[0]);
@@ -58,7 +59,7 @@ try {
     if (count) assert.equal(await approvedPhotos.first().evaluate(im=>im.closest("figure").style.getPropertyValue("--crop-mobile")),"50% 50%");
     assert.equal(await frame.locator("#rsvpForm").evaluate(form =>
       form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))),false);
-    await page.locator("#example").screenshot({path:join(screenshotDir,value+"-"+viewport.width+".png")});
+    await captureNativePreview(page,join(screenshotDir,value+"-"+viewport.width+".png"),viewport);
     await page.locator("#preview-language").selectOption("en");
     await frame.locator("[data-t=storyText]").filter({hasText:"Our wedding story"}).waitFor();
     assert.equal(await frame.locator("html").getAttribute("lang"),"en");

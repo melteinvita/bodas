@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {join} from "node:path";
+import {captureNativePreview} from "./capture-native-preview.mjs";
 
 const [session, screenshotDir, ...photos] = process.argv.slice(2);
 const event = JSON.parse((await readFile(session, "utf8")).split("\n")[0]);
@@ -53,12 +54,13 @@ try {
     assert.equal(await frame.locator("#sec-story .story-copy b").count(),0);
     assert.match(await frame.locator(".programme ol").textContent(),/22:30.*Cena propia/);
     assert.match(await frame.locator("#horarios .place").textContent(),/Finca de prueba/);
+    assert.equal(await frame.locator("#mc-tools").isHidden(),true);
     const approvedPhotos = frame.locator("img[src^='data:image/jpeg']");
     assert.equal(await approvedPhotos.evaluateAll(images=>new Set(images.map(im=>im.src)).size),count);
     if (count) assert.equal(await approvedPhotos.first().evaluate(im=>im.style.objectPosition),"50% 50%");
     assert.equal(await frame.locator("#rsvp-form").evaluate(form =>
       form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))),false);
-    await page.locator("#example").screenshot({path:join(screenshotDir,value+"-"+viewport.width+".png")});
+    await captureNativePreview(page,join(screenshotDir,value+"-"+viewport.width+".png"),viewport);
     await page.locator("#preview-language").selectOption("en");
     await frame.locator(".story-copy").filter({hasText:"Our wedding story"}).waitFor();
     assert.equal(await frame.locator("html").getAttribute("lang"),"en");
