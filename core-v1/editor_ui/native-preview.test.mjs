@@ -83,3 +83,11 @@ test("Édition Noire keeps its printed-photo slots and suppresses personal photo
     assert.equal(payload.config.photos.length,count);
   }
 });
+test("After Midnight uses the visible photo slots of Portrait, Memory and Vow", async()=>{
+  for (const [mode, count] of [["portrait",2],["memory",1],["vow",0]]) {
+    const draft = {...sample, composition:"after-midnight."+mode};
+    const payload = await nativePreviewPayload(draft,"en",photos,encode);
+    assert.equal(payload.config.mode, mode);
+    assert.equal(payload.config.photos.length,count);
+  }
+});

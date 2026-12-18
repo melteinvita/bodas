@@ -84,3 +84,9 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 
 - Photographic, Intimate y Typographic usan los tres blobs aprobados del respaldo `e0ebd19`. El adaptador reutiliza la composición nativa, su tratamiento fotográfico y el encuadre del editor.
 - Pruebas locales de proyección y sintaxis. Pendiente Chromium y revisión visual. After Midnight y Blooming Garden siguen pendientes.
+
+## After Midnight · integración en verificación
+
+- The Portrait, The Memory y The Vow usan los tres blobs aprobados del respaldo `134c939`. El adaptador engancha el sobre, los nombres, la fecha, la cuenta atrás y el montaje fotográfico nativos.
+- The Portrait usa dos fotos principales y ofrece ranuras adicionales. The Memory muestra una foto en la composición aprobada. The Vow no recibe fotos privadas.
+- Pruebas locales de proyección y sintaxis. Pendiente Chromium y revisión visual. Blooming Garden es la siguiente identidad.

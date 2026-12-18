@@ -20,6 +20,9 @@ const slots = new Map([
   ["edition-noire.photographic", {min: 2, max: 10}],
   ["edition-noire.intimate", {min: 1, max: 10}],
   ["edition-noire.typographic", {min: 0, max: 0}],
+  ["after-midnight.portrait", {min: 2, max: 12}],
+  ["after-midnight.memory", {min: 1, max: 1}],
+  ["after-midnight.vow", {min: 0, max: 0}],
 ]);
 function records(draft, layout) {
   return draft.photos.slice(0, layout.max ?? draft.photos.length);
