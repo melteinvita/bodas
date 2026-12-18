@@ -1,0 +1,35 @@
+name: Phase 03 visual review of captured previews
+on:
+  push:
+    branches: [feature/melteinvita-editor-v1]
+    paths: ['.github/workflows/editor-v1-visual-review.yml']
+permissions:
+  actions: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        identity: [black-tie, foto-cotidiana, french-romance, edition-noire, after-midnight, blooming-garden]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '50407178096'
+          name: ${{ matrix.identity }}-private-preview
+          path: ${{ runner.temp }}/visual-captures
+      - name: Produce contact sheet for the six captured preview views
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/visual-captures"
+          test "$(find . -maxdepth 1 -name '*.png' | wc -l)" -eq 6
+          args=()
+          for picture in *-390.png *-1440.png; do
+            args+=(-label "${picture%.png}" "$picture")
+          done
+          montage "${args[@]}" -background white -fill '#222222' -font DejaVu-Sans -pointsize 15 -geometry '360x480+8+8' -tile 3x2 -quality 76 contact.jpg
+          echo MELTE_VISUAL_CONTACT_BEGIN
+          base64 -w 120 contact.jpg
+          echo MELTE_VISUAL_CONTACT_END
