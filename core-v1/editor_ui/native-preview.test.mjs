@@ -91,3 +91,11 @@ test("After Midnight uses the visible photo slots of Portrait, Memory and Vow", 
     assert.equal(payload.config.photos.length,count);
   }
 });
+test("Blooming Garden sends the exact photograph count of Bloom, Petal and Vow", async()=>{
+  for (const [mode, count] of [["bloom",2],["petal",1],["vow",0]]) {
+    const draft = {...sample, composition:"blooming-garden."+mode};
+    const payload = await nativePreviewPayload(draft,"en",photos,encode);
+    assert.equal(payload.config.mode, mode);
+    assert.equal(payload.config.photos.length,count);
+  }
+});

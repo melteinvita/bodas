@@ -22,6 +22,7 @@ NATIVE_BRIDGES = {
     "french-romance": "french-romance-bridge.js",
     "edition-noire": "edition-noire-bridge.js",
     "after-midnight": "after-midnight-bridge.js",
+    "blooming-garden": "blooming-garden-bridge.js",
 }
 BRIDGE_PREFIX = "__melte_private_preview/"
 PRIVATE_QUERY = "melte-private-preview=1"
@@ -95,6 +96,10 @@ class Art(Handler):
             elif (request_url.query == PRIVATE_QUERY and adapter == "foto-cotidiana-bridge.js"
                   and path in FOTO_SCRIPTS):
                 blob = foto_preview_script(blob, path)
+            elif (request_url.query == PRIVATE_QUERY and adapter == "blooming-garden-bridge.js"
+                  and path == "blooming-garden/v1.6/candidate/language.js"):
+                blob = replace_once(blob, b"script,style,#bg-language",
+                                    b"script,style,#bg-language,[data-editor-copy]")
         return respond(self, 200, blob, mime, policy)
 
     def do_POST(self):
@@ -132,6 +137,15 @@ def inject_native_preview(blob, editor_port, adapter="mediterranean-bridge.js"):
             src = f'src="../js/{Path(path).name}"'.encode("ascii")
             private = src[:-1] + f'?{PRIVATE_QUERY}"'.encode("ascii")
             blob = replace_once(blob, src, private)
+    if b"/blooming-garden-bridge.js" in adapter:
+        blob = replace_once(blob, b'src="language.js"', b'src="language.js?melte-private-preview=1"')
+        blob = replace_once(blob,
+                            b"const deadline=new Date('2027-06-19T18:00:00+02:00').getTime(), countdown=",
+                            b"const deadline=()=>window.melteGardenInstant??new Date('2027-06-19T18:00:00+02:00').getTime(), countdown=")
+        blob = replace_once(blob, b"(deadline-Date.now())/60000", b"(deadline()-Date.now())/60000")
+        blob = replace_once(blob, b"if(Date.now()>=deadline){countdown", b"if(Date.now()>=deadline()){countdown")
+        blob = replace_once(blob, b"tick();setInterval(tick,15000);",
+                            b"tick();setInterval(tick,15000);document.addEventListener('melte-private-date',tick);")
     return blob.replace(marker, adapter + marker, 1)
 
 
