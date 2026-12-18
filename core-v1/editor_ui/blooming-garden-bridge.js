@@ -85,7 +85,7 @@
     e.stopImmediatePropagation();
   }, true);
   document.addEventListener("click", e => {
-    if (e.target.closest("#bg-calendar,[download],input[type=file],[id^=mc-] button")) {
+    if (e.target.closest("#bg-calendar,.bg-core-clear,[download],input[type=file],[id^=mc-] button")) {
       e.preventDefault();
       e.stopImmediatePropagation();
     }

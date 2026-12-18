@@ -57,6 +57,8 @@ try {
     const approvedPhotos = frame.locator("img[src^='data:image/jpeg']");
     assert.equal(await approvedPhotos.evaluateAll(images=>new Set(images.map(im=>im.src)).size),count);
     if (count) assert.equal(await approvedPhotos.first().evaluate(im=>im.closest("figure").style.getPropertyValue("--crop-mobile")),"50% 50%");
+    assert.equal(await frame.locator("#next").evaluate(button =>
+      button.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))),false);
     assert.equal(await frame.locator("#rsvpForm").evaluate(form =>
       form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))),false);
     await captureNativePreview(page,join(screenshotDir,value+"-"+viewport.width+".png"),viewport);

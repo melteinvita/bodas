@@ -79,7 +79,7 @@
     e.stopImmediatePropagation();
   }, true);
   document.addEventListener("click", e => {
-    if (e.target.closest("#calendar,[data-lang],input[type=file],[download],[id^=mc-] button")) {
+    if (e.target.closest("#calendar,#next,[data-lang],input[type=file],[download],[id^=mc-] button")) {
       e.preventDefault();
       e.stopImmediatePropagation();
     }
