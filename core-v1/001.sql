@@ -13,3 +13,16 @@ CREATE TABLE IF NOT EXISTS thanks(wedding TEXT NOT NULL REFERENCES wedding(id) O
 CREATE INDEX IF NOT EXISTS seating_capacity ON seating(wedding,table_id);
 CREATE INDEX IF NOT EXISTS memory_unlock ON memory(wedding,unlock);
 CREATE INDEX IF NOT EXISTS photo_state ON photo(wedding,state);
+
+CREATE TABLE IF NOT EXISTS editor_draft (
+    wedding TEXT PRIMARY KEY NOT NULL REFERENCES wedding(id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL CHECK (revision > 0),
+    data TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS editor_photo (
+    wedding TEXT NOT NULL REFERENCES wedding(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    content BLOB NOT NULL CHECK (length(content) BETWEEN 1 AND 2000000),
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (wedding,id)
+);

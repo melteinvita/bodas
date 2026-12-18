@@ -1,0 +1,47 @@
+# Fase 3 · checkpoint del editor universal
+
+La fase queda abierta. La base declarada es feature/melteinvita-core-v1 en la revisión 337f40b91573dbb80c3f3f44dbc98ba08e91f3e0. La terminal quedó sin acceso a GitHub y C:\Desarrollo\MELTEINVITA no contenía un checkout. Se recuperaron los archivos de trabajo por el conector de GitHub. Este checkpoint no sustituye un clon completo.
+
+## Qué se puede probar
+
+- Editor web separado, con cinco pasos para la colección, la pareja, el programa, los detalles y la revisión.
+- Las siete identidades y 21 composiciones salen del registro del CORE. Las opciones con varias fotos, una foto protagonista y sin fotos tienen el mismo peso. El cambio conserva el contenido y la selección.
+- Borrador versionado por boda. El servidor comprueba la revisión y devuelve 409 ante cambios concurrentes. Volver a abrir recupera la versión guardada. El navegador mantiene la credencial en memoria.
+- Nombres, orden, iniciales, textos, fecha y hora, zona horaria, ceremonia, celebración, ubicaciones, programa, vestimenta, transporte, alojamiento, información, contacto, regalos y traducción opcional de textos. La vista del contenido permite alternar idiomas y tamaños.
+- Biblioteca de hasta ocho fotos privadas de la pareja. Usa el decodificador y saneador de fotos del CORE. Conserva el JPEG saneado sin aplicar el encuadre al archivo. El encuadre se guarda como dos porcentajes, y quitar una foto de la selección permite conservarla en la biblioteca hasta que se decida borrarla.
+- Revisión previa en privado. La interfaz indica si ya hay una invitación publicada. Guardar el borrador no cambia las fechas operativas, la invitación publicada, los cierres de RSVP/música ni la base de invitados.
+
+## Arquitectura
+
+El frontend funciona con HTML, CSS y módulos JavaScript, sin dependencias nuevas. editor_fields.py valida el contrato de borrador v1. editor.py reutiliza la transacción, el token de pareja, la autorización por boda, el registro y el saneador multimedia del CORE. Las tablas editor_draft y editor_photo guardan datos privados separados de wedding y de la galería colectiva. Los binarios JPEG están acotados y se guardan con la boda; su lectura y eliminación pasan por la misma autorización del servidor. Se eligió almacenamiento transaccional en esta etapa para mantener el borrador y sus fotos de pareja dentro del aislamiento existente. La migración aditiva contiene políticas PostgreSQL propuestas con RLS forzada. Requiere validación sobre una base desechable antes de cualquier aplicación.
+
+La referencia de arte se sirve en origen independiente desde objetos Git fijados. El servidor local compara HEAD y los blobs con registry.json, y el iframe muestra datos de muestra. La vista personalizada es una prueba de contenido independiente. Los adaptadores nativos aún deben llevar esos datos al arte aprobado y aplicar los límites, las ranuras, los tratamientos y los elementos opcionales que autorice cada identidad. La invitación publicada y los módulos de gestión siguen usando el CORE existente. El editor no concede sesiones ni publica. El acoplamiento con el alta y renovación de cuenta se hará con el flujo de autenticación autorizado del CORE.
+
+## Evidencia
+
+| Comprobación | Resultado |
+| --- | --- |
+| Modelo JavaScript y SQLite local | 4 pruebas aprobadas. Matriz de 21 composiciones, datos incompletos, nombres reordenados, selección, encuadre, recomendación y restricciones de tablas SQLite. |
+| Regresión de launch, pilot y family | 8 pruebas JavaScript existentes aprobadas. |
+| Modelo Python | 4 pruebas aprobadas con Python 3.9 de LibreOffice. Se comprobaron las 21 opciones, validación de fecha y mapa, límite de texto, campos incompletos, idioma y datos compatibles. |
+| Sintaxis y empaquetado | Sintaxis de seis archivos Python, compilación del paquete generado por prepare_cloudflare.py y sintaxis JS comprobadas. La compilación no valida Hyperdrive. |
+| API real, aislamiento y fotos | Suite test_editor.py preparada. Pendiente de ejecución con Python que incluya sqlite3 y las dependencias del CORE. Python de LibreOffice no incluía sqlite3. El límite en SQLite se comprobó con Node. |
+| Navegador | Chrome y Edge abrieron el canal de diagnóstico. Runtime.evaluate agotó el tiempo de espera en ambos. Sin resultado visual, táctil ni de teclado. Se incluye un ensayo con API ficticia y cinco anchos. |
+| Arte aprobado | Las 21 entradas son seleccionables y están cubiertas por el modelo. Sin revisión visual ni verificación de los siete worktrees en esta sesión. El informe de fase 2 sigue siendo la evidencia para sus controles nativos de RSVP, menú y calendario y el componente común. |
+| PostgreSQL y staging | Migración preparada. No aplicada. No se hicieron llamadas de prueba ni despliegues en staging. |
+
+## Recuperación en un checkout con acceso
+
+1. Recuperar el repositorio oficial y la rama feature/melteinvita-core-v1. Verificar que está disponible el commit indicado al principio.
+2. En un checkout limpio, crear una rama local desde esa revisión con git switch -c feature/melteinvita-editor-v1 337f40b91573dbb80c3f3f44dbc98ba08e91f3e0.
+3. Ejecutar git apply --check con la ruta absoluta de fase-03-editor.patch. Aplicar el mismo archivo con git apply y comprobar git diff --check y git status --short. El parche no contiene cambios en los archivos aprobados ni en producción.
+4. En core-v1, con Python 3.12 y las dependencias existentes disponibles, ejecutar python -m unittest -v test_editor_fields test_editor test_core test_wsgi test_photo_store. Con Node 22.13+ ejecutar node --test editor_ui/model.test.mjs launch.test.mjs family.test.mjs pilot.test.mjs.
+5. Arrancar el editor desde core-v1 con python editor_preview.py RUTA_PRIVADA_DEMO.sqlite --new-demo. El archivo debe ser nuevo y estar fuera del contenido servido. Abrir la URL de loopback indicada y usar el ID ficticio y la credencial emitidos al arrancar. Para recuperar esa misma base en otro arranque, pasar la misma ruta sin --new-demo y usar la credencial vigente. Evitar datos reales.
+6. Recuperar los worktrees de los respaldos fijados conforme a docs/RECOVERY.md. Arrancar con un argumento --art IDENTIDAD=RUTA_WORKTREE por identidad disponible. Para probar el frontend con datos ficticios y una API simulada, ejecutar node editor_ui/editor.browser.mjs RUTA_DE_CHROME.
+7. Validar en un PostgreSQL desechable conforme a core-v1/migrations/README.md. Aplicar allí el esquema original y 20261218_editor_private_drafts.sql. Ejecutar core-v1/migrations/verify_editor_rls.sql con psql y ON_ERROR_STOP para comprobar el aislamiento y los roles con rollback. No usar la migración experimental sobre datos reales.
+
+## Siguiente paso
+
+Ejecutar primero test_editor.py sobre SQLite real y las pruebas de PostgreSQL desechable. Después validar en Chromium la ruta local junto a un respaldo exacto, con Mediterranean Organic como primera integración nativa. Vincular vista y formulario con los campos y las ranuras permitidas en cada composición. Mantener publicación desactivada hasta validar la proyección a la invitación, la coherencia de fechas con RSVP y calendario, las fotos autorizadas y la recuperación de sesión. Certificar las demás familias con pruebas de contenido realista y conservar las referencias artísticas intactas.
+
+Rama propuesta para recuperación: feature/melteinvita-editor-v1. Este checkpoint no creó un commit oficial ni publicó la rama.

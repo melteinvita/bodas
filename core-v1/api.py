@@ -15,6 +15,10 @@ def dispatch(c,method,path,headers,raw=b""):
         if parts[:2]!=["v1","weddings"]:return out(404,{"error":"not_found"})
         if len(raw)>MAX_BODY:return out(413,{"error":"too_large"})
         action=parts[3] if len(parts)>3 else ""
+        if len(parts) >= 4 and action in ("editor","editor-photo"):
+            from editor import dispatch as dispatch_editor
+            result = dispatch_editor(c,method,t,parts[2],parts[3:],headers,raw)
+            return result or out(404,{"error":"not_found"})
         payload={}
         if method=="POST" and raw and action!="photo":
             if not headers.get("Content-Type","").startswith("application/json"):return out(415,{"error":"unsupported_media_type"})

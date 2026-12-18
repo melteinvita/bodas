@@ -8,7 +8,7 @@ import re
 root = Path(__file__).resolve().parent
 out = root / "cloudflare_build"
 out.mkdir(exist_ok=True)
-for name in ("api.py", "pg.py", "photo_store.py", "media.py", "server_wsgi.py"):
+for name in ("api.py", "editor.py", "editor_fields.py", "pg.py", "photo_store.py", "media.py", "server_wsgi.py"):
     shutil.copyfile(root / name, out / name)
 
 # Workers bundle Python modules. Embed the canonical registry without altering CORE source.

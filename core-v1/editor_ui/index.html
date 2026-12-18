@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Editar vuestra invitación · MELTEINVITA</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="masthead">
+    <span class="brand">MELTEINVITA</span>
+    <div class="session" id="session" hidden>
+      <span id="save-status" role="status" aria-live="polite"></span>
+      <button id="save" type="button" class="primary">Guardar borrador</button>
+      <button id="disconnect" type="button" class="quiet">Cerrar sesión</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="welcome" id="signin">
+      <h1>Vuestra invitación</h1>
+      <p>Recuperad vuestro borrador para seguir preparando la invitación.</p>
+      <form id="access" autocomplete="off">
+        <label>ID de la boda<input id="wedding" required spellcheck="false" maxlength="36" autocomplete="off"></label>
+        <label>Credencial de pareja<input type="password" id="token" required maxlength="100" autocomplete="off"></label>
+        <button class="primary" type="submit">Abrir el editor</button>
+        <p id="access-status" role="status"></p>
+      </form>
+    </section>
+    <section class="studio" id="studio" hidden>
+      <h1>Vuestra invitación</h1>
+      <p class="notice" id="live-notice" hidden>Hay una invitación publicada. Los cambios de este borrador se guardan en privado.</p>
+      <div class="workspace">
+        <section class="editing" aria-label="Personalización">
+          <nav id="steps" aria-label="Pasos del editor">
+            <button type="button" data-step="collection">Colección</button>
+            <button type="button" data-step="couple">Vuestra historia</button>
+            <button type="button" data-step="day">El día</button>
+            <button type="button" data-step="details">Detalles</button>
+            <button type="button" data-step="review">Revisión</button>
+          </nav>
+          <form id="draft-form" autocomplete="off"></form>
+          <button type="button" class="quiet" id="next">Continuar</button>
+          <button type="button" class="quiet" id="reload" hidden>Cargar la versión del servidor</button>
+          <p id="form-error" class="error" role="alert"></p>
+        </section>
+        <aside class="preview" aria-label="Vista previa">
+          <div class="preview-heading">
+            <h2>Vista previa</h2>
+            <div class="switch" aria-label="Tamaño de vista previa">
+              <button type="button" id="mobile" aria-pressed="true">Móvil</button>
+              <button type="button" id="desktop" aria-pressed="false">Escritorio</button>
+            </div>
+          </div>
+          <p id="preview-label">Contenido del borrador</p>
+          <label id="preview-language-control" hidden>Idioma de la vista previa
+            <select id="preview-language"></select>
+          </label>
+          <div class="preview-stage">
+            <article id="paper" class="paper mobile" aria-label="Contenido del borrador"></article>
+          </div>
+          <button id="show-example" type="button" class="quiet" aria-expanded="false" hidden>Ver la composición con datos de muestra</button>
+          <p id="example-unavailable" class="note">La composición aprobada requiere cargar su respaldo en este entorno.</p>
+          <iframe title="Composición aprobada con datos de muestra" id="example" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

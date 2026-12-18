@@ -1,0 +1,188 @@
+"""Loopback editor workbench. Fictional data only until QA and hosting are complete."""
+import argparse
+import datetime as dt
+from http.server import ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+import subprocess
+from threading import Thread
+from urllib.parse import unquote, urlsplit
+
+from api import Handler, encode_response
+from core import Core, REGISTRY, now, stamp
+from editor import catalog
+
+UI = Path(__file__).parent / "editor_ui"
+STATIC = {"/": "index.html", "/app.mjs": "app.mjs", "/model.mjs": "model.mjs", "/style.css": "style.css"}
+LOOPBACK = "127.0.0.1"
+WEB_ASSETS = {
+    ".html", ".js", ".mjs", ".css", ".webp", ".png", ".jpg", ".jpeg", ".gif",
+    ".woff2", ".woff", ".ttf", ".svg", ".ico", ".avif", ".mp3", ".ogg", ".mp4",
+    ".webm", ".json",
+}
+
+
+def editor_route(path):
+    parts = path.strip("/").split("/")
+    return len(parts) >= 4 and parts[:2] == ["v1", "weddings"] and parts[3] in ("editor", "editor-photo")
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+
+
+def respond(handler, status, body, mime, policy):
+    content = encode_response(body, mime)
+    handler.send_response(status)
+    handler.send_header("Content-Type", mime)
+    handler.send_header("Content-Length", str(len(content)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.send_header("Referrer-Policy", "no-referrer")
+    handler.send_header("X-Content-Type-Options", "nosniff")
+    handler.send_header("Content-Security-Policy", policy)
+    handler.end_headers()
+    handler.wfile.write(content)
+
+
+class Art(Handler):
+    def do_GET(self):
+        if self.headers.get("Host") != f"{LOOPBACK}:{self.server.server_port}":
+            return self.reply(403, {"error": "forbidden"})
+        path = unquote(urlsplit(self.path).path).lstrip("/")
+        if path not in self.server.assets:
+            return self.reply(404, {"error": "not_found"})
+        mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        policy = ("default-src 'none'; script-src 'self' 'unsafe-inline'; "
+                  "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+                  "font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self'; "
+                  "form-action 'none'; frame-src 'none'; base-uri 'self'; "
+                  f"frame-ancestors http://{LOOPBACK}:{self.server.editor_port}")
+        blob = git(self.server.root, "cat-file", "blob", f"{self.server.sha}:{path}")
+        return respond(self, 200, blob, mime, policy)
+
+    def do_POST(self):
+        return self.reply(405, {"error": "method_not_allowed"})
+
+
+def art_server(root, entries, editor_port):
+    shas = {item["backup_commit"] for item in entries}
+    if len(shas) != 1:
+        raise ValueError("ambiguous backup")
+    sha = shas.pop()
+    if git(root, "rev-parse", "HEAD").decode().strip() != sha:
+        raise ValueError(f"{root} no está en {sha}")
+    for item in entries:
+        blob = git(root, "rev-parse", f"{sha}:{item['source_path']}").decode().strip()
+        if blob != item["source_git_blob"]:
+            raise ValueError(f"El archivo aprobado no coincide para {item['id']}")
+    listing = git(root, "ls-tree", "-r", "-z", sha).split(b"\0")
+    assets = set()
+    for entry in filter(None, listing):
+        meta, name = entry.split(b"\t", 1)
+        if meta.startswith((b"100644 blob ", b"100755 blob ")):
+            path = name.decode("utf-8")
+            if Path(path).suffix.lower() in WEB_ASSETS and not any(part.startswith(".") for part in path.split("/")):
+                assets.add(path)
+    server = ThreadingHTTPServer((LOOPBACK, 0), Art)
+    server.root, server.sha, server.assets, server.editor_port = root, sha, assets, editor_port
+    return server
+
+
+class Workbench(Handler):
+    def allowed_host(self):
+        return self.headers.get("Host") == f"{LOOPBACK}:{self.server.server_port}"
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if not self.allowed_host():
+            return self.reply(403, {"error": "forbidden"})
+        if path in STATIC:
+            file = UI / STATIC[path]
+            mime = {".mjs": "text/javascript", ".html": "text/html", ".css": "text/css"}[file.suffix]
+            return respond(self, 200, file.read_bytes(), mime + "; charset=utf-8", self.server.policy)
+        if path == "/catalog":
+            return self.reply(200, {
+                "entries": catalog(), "examples": self.server.examples,
+                "timezones": self.server.timezones,
+            })
+        if editor_route(path):
+            return super().do_GET()
+        return self.reply(404, {"error": "not_found"})
+
+    def do_POST(self):
+        origin = self.headers.get("Origin")
+        if not self.allowed_host() or origin not in (None, f"http://{LOOPBACK}:{self.server.server_port}"):
+            return self.reply(403, {"error": "forbidden"})
+        # The editor host exposes only its own routes; keep CORE admin/guest tools elsewhere.
+        if not editor_route(urlsplit(self.path).path):
+            return self.reply(404, {"error": "not_found"})
+        return super().do_POST()
+
+
+def workbench(core, port=0, roots=None):
+    server = ThreadingHTTPServer((LOOPBACK, port), Workbench)
+    children = []
+    server.core, server.examples = core, {}
+    try:
+        for identity, path in (roots or {}).items():
+            entries = [item for item in REGISTRY.values() if item["identity"] == identity]
+            if not entries:
+                raise ValueError(f"Identidad desconocida: {identity}")
+            child = art_server(path, entries, server.server_port)
+            children.append(child)
+            for item in entries:
+                server.examples[item["id"]] = f"http://{LOOPBACK}:{child.server_port}/{item['demo_path']}"
+        allowed = " ".join(f"http://{LOOPBACK}:{child.server_port}" for child in children) or "'none'"
+        server.policy = ("default-src 'none'; script-src 'self'; style-src 'self'; "
+                         "connect-src 'self'; img-src 'self' blob:; base-uri 'none'; "
+                         "frame-ancestors 'none'; form-action 'none'; "
+                         f"frame-src {allowed}")
+        from zoneinfo import available_timezones
+        server.timezones = sorted(available_timezones() | {"UTC"})
+        return server, children
+    except BaseException:
+        for child in children:
+            child.server_close()
+        server.server_close()
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("database", type=Path, help="SQLite privado para datos ficticios")
+    parser.add_argument("--port", type=int, default=8097)
+    parser.add_argument("--art", action="append", default=[], metavar="IDENTIDAD=WORKTREE")
+    parser.add_argument("--new-demo", action="store_true", help="Crear una boda ficticia en una DB nueva")
+    args = parser.parse_args()
+    args.database.parent.mkdir(parents=True, exist_ok=True)
+    if args.new_demo and args.database.exists():
+        parser.error("--new-demo requiere un archivo SQLite nuevo")
+    core = Core(args.database)
+    event = None
+    if args.new_demo:
+        event = core.wedding(core.bootstrap(), {
+            "composition": "black-tie.editorial", "partner1": "Clara", "partner2": "Álex",
+            "start": stamp(now() + dt.timedelta(days=90)),
+            "timezone": "UTC", "language": "es",
+        })
+    roots = dict(item.split("=", 1) for item in args.art)
+    server, children = workbench(core, args.port, roots)
+    for child in children:
+        Thread(target=child.serve_forever, daemon=True).start()
+    if event:
+        print(json.dumps(event), flush=True)
+    print(f"Editor de prueba: http://{LOOPBACK}:{server.server_port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for child in children:
+            child.shutdown()
+            child.server_close()
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
