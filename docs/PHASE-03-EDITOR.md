@@ -54,3 +54,10 @@ Se amplio el contrato de textos con ocho campos editoriales (dedicatoria, titulo
 
 Evidencia local: 19 de 21 pruebas Python exitosas (dos bloqueadas por Pillow ausente); 15 de 15 pruebas JS exitosas, incluyendo las tres composiciones mediterraneas, seleccion, texto, UTC/Madrid y rechazo de hora inexistente. No se pudo instalar Pillow en el entorno aislado porque el registro de paquetes no es accesible. Chromium local no respondio a Target.getTargets. Python Windows no tiene datos IANA de zonas horarias; validar en Linux y resolver la distribucion de tzdata si se mantiene el editor local Windows. No se ha certificado la apariencia visual ni el funcionamiento real del puente en Chromium.
 Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra el worktree aprobado. Reparar cualquier fallo antes de extender los adaptadores. La publicacion, autenticacion de produccion, visual QA y seis familias restantes permanecen pendientes. No aplicar migraciones reales ni desplegar.
+
+### Evidencia CI verificada (18/12/2026)
+- Rama: feature/melteinvita-editor-v1. Revision de codigo probada: ff7015d10d84ab102f09ec1c25cfa1116dd15bef.
+- GitHub Actions https://github.com/melteinvita/bodas/actions/runs/50400340894: success, 2/2 jobs. Python 21/21, JavaScript 15/15, PostgreSQL 17 RLS en base desechable aprobado.
+- Chromium/Playwright: las tres composiciones mediterraneas aprobadas (worktree exacto), textos personalizados incluyendo texto con marcado tratado literalmente, fotos privadas filtradas por composicion, sobre, datos de lugar y programa, guardar y recuperar el borrador. La prueba comprobaba overflow del editor exterior en movil, no una auditoria visual exhaustiva de las invitaciones.
+- La primera ejecucion fallo por el selector de identidad del ensayo; se sustituyo por un selector estable y la segunda ejecucion completa termino con exito.
+- No se ha tocado el arte original, main, Supabase real ni Cloudflare. Siguiente: aplicar y comprobar el patron en las otras seis identidades, revisar los textos restantes por identidad, auditoria visual con casos limitantes y desarrollar el flujo de publicacion autenticado.
