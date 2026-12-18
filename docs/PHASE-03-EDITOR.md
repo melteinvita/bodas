@@ -62,9 +62,15 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 - La primera ejecucion fallo por el selector de identidad del ensayo; se sustituyo por un selector estable y la segunda ejecucion completa termino con exito.
 - No se ha tocado el arte original, main, Supabase real ni Cloudflare. Siguiente: aplicar y comprobar el patron en las otras seis identidades, revisar los textos restantes por identidad, auditoria visual con casos limitantes y desarrollar el flujo de publicacion autenticado.
 
-## Black Tie · integración en verificación
+## Black Tie · integración técnica verificada
 
 - Rama de fase 3. Editorial, Private Moment y Signature se vinculan al renderizador nativo mediante `core-v1/editor_ui/black-tie-bridge.js` y la proyección privada compartida. Los tres blobs de arte coinciden con el registro del respaldo `5ee95b0`.
 - Editorial usa dos ranuras principales más las fotos adicionales. Private Moment admite una foto y fotos adicionales. Signature conserva sus bodegones y no recibe fotos privadas.
 - Local: 16 pruebas JS pasan, incluida la matriz de ranuras, encuadre, traducción y zona horaria. El entorno local no dispone de un intérprete Python utilizable para el servidor. La prueba añadida a GitHub Actions cubre las tres variantes con el respaldo exacto y toma capturas en dos anchos.
-- Pendiente: confirmar Chromium, revisar las capturas y registrar evidencia. Las otras cinco identidades siguen pendientes.
+- CI https://github.com/melteinvita/bodas/actions/runs/50405279660, revisión `29431a2`: Chromium y PostgreSQL desechable aprobados. Se generaron capturas móviles y de escritorio. Revisión visual humana pendiente.
+
+## Foto Cotidiana · integración en verificación
+
+- The Story, The Moment y The Essence usan los tres blobs aprobados del respaldo `c564ff3`. El adaptador de la vista privada actualiza el texto del sobre, las escenas existentes, la fecha, la agenda y el encuadre. Las proyecciones privadas de los scripts del sobre y la fecha se generan en memoria.
+- The Story usa dos fotos principales y admite hasta seis adicionales. The Moment usa una principal y admite hasta tres adicionales. The Essence no recibe fotos privadas.
+- Pruebas locales de proyección: 5/5. Pendiente comprobar las tres variantes con Chromium y revisar las capturas. French Romance, Edition Noire, After Midnight y Blooming Garden siguen pendientes.

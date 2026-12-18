@@ -56,3 +56,13 @@ test("Black Tie preserves the editorial pair, optional moment extras and zero-ph
     if (count) assert.deepEqual(payload.config.photos.map(p=>[p.x,p.y]), [[20,90],[95,5],[40,60]]);
   }
 });
+test("Foto Cotidiana observes the approved photo slots and excludes hidden media", async()=>{
+  const eight = Array.from({length:8},(_,i)=>({id:"private"+i,x:20,y:90}));
+  const blobs = new Map(eight.map(p=>[p.id,"blob1"]));
+  for (const [mode, min, count] of [["story",2,8],["moment",1,4],["essence",0,0]]) {
+    const draft = {...sample, composition:"foto-cotidiana."+mode, photos:eight};
+    assert.equal(Boolean(nativePreviewStatus({...draft, photos:[]},blobs)), Boolean(min));
+    assert.equal(Boolean(nativePreviewStatus({...draft, photos:eight.slice(0,1)},blobs)), min===2);
+    assert.equal((await nativePreviewPayload(draft,"es",blobs,encode)).config.photos.length,count);
+  }
+});

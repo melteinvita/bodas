@@ -11,6 +11,9 @@ const slots = new Map([
   ["black-tie.editorial", {min: 2}],
   ["black-tie.private-moment", {min: 1}],
   ["black-tie.signature", {min: 0, max: 0}],
+  ["foto-cotidiana.story", {min: 2, max: 8}],
+  ["foto-cotidiana.moment", {min: 1, max: 4}],
+  ["foto-cotidiana.essence", {min: 0, max: 0}],
 ]);
 function records(draft, layout) {
   return draft.photos.slice(0, layout.max ?? draft.photos.length);

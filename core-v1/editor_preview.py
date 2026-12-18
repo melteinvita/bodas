@@ -18,8 +18,24 @@ STATIC = {"/": "index.html", "/app.mjs": "app.mjs", "/model.mjs": "model.mjs", "
 NATIVE_BRIDGES = {
     "mediterranean-organic": "mediterranean-bridge.js",
     "black-tie": "black-tie-bridge.js",
+    "foto-cotidiana": "foto-cotidiana-bridge.js",
 }
 BRIDGE_PREFIX = "__melte_private_preview/"
+PRIVATE_QUERY = "melte-private-preview=1"
+FOTO_SCRIPTS = {
+    "prototypes/foto-cotidiana/js/sobre.js": (
+        b"const first=document.querySelector('#firstName').textContent, second=",
+        b"function envelopeIdentity(){const first=document.querySelector('#firstName').textContent, second=",
+    ),
+    "prototypes/foto-cotidiana/js/idiomas.js": (
+        b"svg,textarea,[data-mel-lang]",
+        b"svg,textarea,[data-editor-copy],[data-mel-lang]",
+    ),
+    "prototypes/foto-cotidiana/js/rsvp.js": (
+        b"const FOTO_WEDDING_START=",
+        b"let FOTO_WEDDING_START=",
+    ),
+}
 LOOPBACK = "127.0.0.1"
 WEB_ASSETS = {
     ".html", ".js", ".mjs", ".css", ".webp", ".png", ".jpg", ".jpeg", ".gif",
@@ -70,12 +86,32 @@ class Art(Handler):
             mime = "text/javascript; charset=utf-8"
         else:
             blob = git(self.server.root, "cat-file", "blob", f"{self.server.sha}:{path}")
-            if path in self.server.native_paths and urlsplit(self.path).query == "melte-private-preview=1":
-                blob = inject_native_preview(blob, self.server.editor_port, adapter)
+            if urlsplit(self.path).query == PRIVATE_QUERY:
+                if path in self.server.native_paths:
+                    blob = inject_native_preview(blob, self.server.editor_port, adapter)
+                elif adapter == "foto-cotidiana-bridge.js" and path in FOTO_SCRIPTS:
+                    blob = foto_preview_script(blob, path)
         return respond(self, 200, blob, mime, policy)
 
     def do_POST(self):
         return self.reply(405, {"error": "method_not_allowed"})
+
+
+def replace_once(blob, before, after):
+    if blob.count(before) != 1:
+        raise ValueError("unexpected approved source structure")
+    return blob.replace(before, after, 1)
+
+
+def foto_preview_script(blob, path):
+    before, after = FOTO_SCRIPTS[path]
+    blob = replace_once(blob, before, after)
+    if path.endswith("/sobre.js"):
+        blob = replace_once(blob, b"date=document.querySelector('#weddingDate').textContent;",
+                            b"date=document.querySelector('#weddingDate').textContent;return {first,second,date};}")
+        blob = replace_once(blob, b"function ink(i){",
+                            b"function ink(i){const {first,second,date}=envelopeIdentity();")
+    return blob
 
 
 def inject_native_preview(blob, editor_port, adapter="mediterranean-bridge.js"):
@@ -87,6 +123,11 @@ def inject_native_preview(blob, editor_port, adapter="mediterranean-bridge.js"):
         raise ValueError("unexpected approved HTML structure")
     adapter = (f'<script src="/{BRIDGE_PREFIX}{adapter}" '
                f'data-parent-origin="http://{LOOPBACK}:{editor_port}"></script>').encode("ascii")
+    if b"/foto-cotidiana-bridge.js" in adapter:
+        for path in FOTO_SCRIPTS:
+            src = f'src="../js/{Path(path).name}"'.encode("ascii")
+            private = src[:-1] + f'?{PRIVATE_QUERY}"'.encode("ascii")
+            blob = replace_once(blob, src, private)
     return blob.replace(marker, adapter + marker, 1)
 
 
@@ -162,7 +203,7 @@ def workbench(core, port=0, roots=None):
                 example = f"http://{LOOPBACK}:{child.server_port}/{item['demo_path']}"
                 server.examples[item["id"]] = example
                 if item["source_path"] in child.native_paths:
-                    server.native_examples[item["id"]] = example + "?melte-private-preview=1"
+                    server.native_examples[item["id"]] = example + "?" + PRIVATE_QUERY
         allowed = " ".join(f"http://{LOOPBACK}:{child.server_port}" for child in children) or "'none'"
         server.policy = ("default-src 'none'; script-src 'self'; style-src 'self'; "
                          "connect-src 'self'; img-src 'self' blob:; base-uri 'none'; "
