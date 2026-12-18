@@ -55,6 +55,7 @@ try {
     assert.match(await frame.locator(".programme ol").textContent(),/22:30.*Cena propia/);
     assert.match(await frame.locator("#horarios .place").textContent(),/Finca de prueba/);
     assert.equal(await frame.locator("#mc-tools").isHidden(),true);
+    assert.equal(await frame.locator("nav.compositions:visible").count(),0);
     const approvedPhotos = frame.locator("img[src^='data:image/jpeg']");
     assert.equal(await approvedPhotos.evaluateAll(images=>new Set(images.map(im=>im.src)).size),count);
     if (count) assert.equal(await approvedPhotos.first().evaluate(im=>im.style.objectPosition),"50% 50%");

@@ -193,10 +193,11 @@
       e.stopImmediatePropagation();
     }
   }, true);
-  const demoTools = q("#mc-tools");
-  demoTools.hidden = true;
-  demoTools.inert = true;
-  demoTools.style.display = "none";
+  for (const demoControl of all("#mc-tools, nav.compositions")) {
+    demoControl.hidden = true;
+    demoControl.inert = true;
+    demoControl.style.display = "none";
+  }
   all("input[type=file],[data-mel-lang]").forEach(el => { el.disabled = true; });
   window.addEventListener("message", e => {
     if (e.source !== window.parent || e.origin !== allowedOrigin) return;
