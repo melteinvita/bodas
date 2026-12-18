@@ -43,6 +43,15 @@ class TestFields(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     normalized(self.draft(**fields), REGISTRY)
 
+    def test_editorial_copy_and_translations(self):
+        draft = self.draft(opening_note="Apertura", story_title="Historia", rsvp_text="Venid",
+                           closing="Hasta pronto", translations={"en": {"closing": "See you"}})
+        result = normalized(draft, REGISTRY)
+        for key in ("opening_note", "story_title", "rsvp_text", "closing", "translations"):
+            self.assertEqual(result[key], draft[key])
+        with self.assertRaises(ValueError):
+            normalized(self.draft(story_title="x" * 121), REGISTRY)
+
     def test_language_program_and_full_place(self):
         data = self.draft(
             date="2028-02-29", time="09:30",

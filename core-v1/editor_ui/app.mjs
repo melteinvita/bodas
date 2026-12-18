@@ -1,3 +1,4 @@
+import {nativePreviewStatus, nativePreviewPayload} from "./native-preview.mjs";
 import {compositionName, identityName, languages, modes, orderedNames, photoMode, review, visiblePhotos} from "./model.mjs";
 
 const el = id => document.getElementById(id);
@@ -6,12 +7,18 @@ const pages = ["collection", "couple", "day", "details", "review"];
 const headings = {collection: "Elegid vuestra composición", couple: "Vuestra historia",
   day: "El día de la boda", details: "Detalles para los invitados", review: "Revisad el borrador"};
 const translatable = {
-  greeting: ["Bienvenida", 500], story: ["Vuestra historia", 4000], dress_code: ["Código de vestimenta", 500],
+  greeting: ["Bienvenida", 500], story: ["Vuestra historia", 4000],
+  opening_note: ["Dedicatoria del sobre", 300], story_title: ["Título de vuestra historia", 120],
+  story_end: ["Frase final de vuestra historia", 300], day_title: ["Título del día", 120],
+  rsvp_title: ["Título de confirmación", 120], rsvp_text: ["Mensaje de confirmación", 500],
+  gift_title: ["Título de regalos", 120], closing: ["Despedida", 300], dress_code: ["Código de vestimenta", 500],
   transport: ["Transporte", 1200], lodging: ["Alojamiento", 1200], useful_info: ["Información de interés", 2000],
   gifts: ["Regalos", 1200]
 };
 const selection = {step: "collection", translation: "", previewLanguage: ""};
 const pictures = new Map();
+const photoBlobs = new Map();
+let nativeTimer, nativeSequence = 0;
 const state = {draft: null, dirty: false, saving: false, busy: false, revision: 0};
 
 function node(tag, content, className) {
@@ -105,12 +112,15 @@ function adopt(envelope) {
 async function fetchPicture(id) {
   if (pictures.has(id)) return;
   const response = await request("editor-photo/" + encodeURIComponent(id));
-  pictures.set(id, URL.createObjectURL(await response.blob()));
+  const blob = await response.blob();
+  photoBlobs.set(id, blob);
+  pictures.set(id, URL.createObjectURL(blob));
 }
 
 function clearPictures() {
   for (const url of pictures.values()) URL.revokeObjectURL(url);
   pictures.clear();
+  photoBlobs.clear();
 }
 
 function render() {
@@ -233,6 +243,7 @@ function photos() {
           state.library = state.library.filter(item => item !== id);
           if (pictures.has(id)) URL.revokeObjectURL(pictures.get(id));
           pictures.delete(id);
+          photoBlobs.delete(id);
         }, "Si la foto pertenecía al borrador guardado, guardad primero la selección actual.");
       });
       remove.disabled = state.busy;
@@ -276,7 +287,7 @@ function couple() {
   form.append(row(bind("Primer nombre", "partner1", {max: 150}), bind("Segundo nombre", "partner2", {max: 150})),
     row(bind("Orden de aparición", "order", {options: [["12", "Primer nombre seguido del segundo"], ["21", "Segundo nombre seguido del primero"]]}),
       bind("Iniciales", "initials", {max: 24})));
-  for (const key of ["greeting", "story"]) {
+  for (const key of ["greeting", "story", "opening_note", "story_title", "story_end"]) {
     const [label, max] = translatable[key];
     form.append(bind(label, key, {long: true, max}));
   }
@@ -331,7 +342,7 @@ function details() {
   }, {options: Object.entries(languages)});
   principal.querySelector("select").id = "main-language";
   form.append(principal);
-  for (const key of ["dress_code", "transport", "lodging", "useful_info", "gifts"]) {
+  for (const key of ["day_title", "rsvp_title", "rsvp_text", "gift_title", "gifts", "closing", "dress_code", "transport", "lodging", "useful_info"]) {
     const [label, max] = translatable[key];
     form.append(bind(label, key, {long: true, max}));
   }
@@ -419,7 +430,7 @@ function renderPreview() {
     schedule.forEach(item => list.append(node("li", [item.time, item.label].filter(Boolean).join(" · "))));
     paper.append(node("h3", "Programa"), list);
   }
-  for (const [key, label] of [...Object.entries(translatable).slice(2).map(([key, [label]]) => [key, label]), ["contact", "Contacto"]]) {
+  for (const [key, label] of [...Object.entries(translatable).filter(([key]) => !["greeting", "story"].includes(key)).map(([key, [label]]) => [key, label]), ["contact", "Contacto"]]) {
     if (translated(key)) paper.append(node("h3", label), node("p", translated(key)));
   }
   const recommend = el("recommendation");
@@ -429,9 +440,51 @@ function renderPreview() {
   el("show-example").hidden = !example;
   el("example-unavailable").hidden = Boolean(example);
   if (el("example").dataset.composition !== draft.composition) closeExample();
+  const native = state.catalog.native_examples?.[draft.composition];
+  const control = el("show-example");
+  control.textContent = native ? "Ver vuestra invitación real (prueba)" : "Ver la composición con datos de muestra";
+  if (native) {
+    const reason = nativePreviewStatus(draft, photoBlobs);
+    el("native-status").textContent = reason || "Vista privada de prueba; no publica ni envía datos.";
+    control.disabled = Boolean(reason);
+    if (reason && !el("example").hidden) closeExample();
+    else if (!el("example").hidden) queueNativePreview();
+  } else {
+    control.disabled = false;
+    el("native-status").textContent = "";
+  }
 }
 
+async function sendNativePreview() {
+  const iframe = el("example");
+  const draft = state.draft;
+  const url = draft && state.catalog.native_examples?.[draft.composition];
+  if (!url || iframe.hidden || iframe.dataset.composition !== draft.composition) return;
+  const sequence = ++nativeSequence;
+  try {
+    const payload = await nativePreviewPayload(draft, selection.previewLanguage, photoBlobs);
+    if (sequence !== nativeSequence || iframe.hidden || state.draft !== draft) return;
+    iframe.contentWindow.postMessage({type: "melte-native-draft-v1", ...payload}, new URL(url).origin);
+  } catch {
+    if (sequence === nativeSequence) el("native-status").textContent = "No se pudo preparar la vista artística.";
+  }
+}
+function queueNativePreview() {
+  clearTimeout(nativeTimer);
+  ++nativeSequence;
+  nativeTimer = setTimeout(sendNativePreview, 300);
+}
+window.addEventListener("message", event => {
+  const iframe = el("example");
+  const url = state.draft && state.catalog.native_examples?.[state.draft.composition];
+  if (!url || iframe.hidden || event.source !== iframe.contentWindow || event.origin !== new URL(url).origin) return;
+  if (event.data?.type === "melte-native-ready-v1") queueNativePreview();
+  if (event.data?.type === "melte-native-rendered-v1") el("native-status").textContent = "Vista privada personalizada; no publicada.";
+  if (event.data?.type === "melte-native-error-v1") el("native-status").textContent = "La composición no pudo mostrar los datos.";
+});
 function closeExample() {
+  clearTimeout(nativeTimer);
+  ++nativeSequence;
   el("show-example").setAttribute("aria-expanded", "false");
   el("example").hidden = true;
   el("example").removeAttribute("src");
@@ -477,6 +530,7 @@ async function refreshPictures() {
     if (!known.has(id)) {
       URL.revokeObjectURL(url);
       pictures.delete(id);
+          photoBlobs.delete(id);
     }
   }
   const images = await Promise.allSettled(state.library.map(fetchPicture));
@@ -555,6 +609,7 @@ el("disconnect").addEventListener("click", () => {
 for (const size of ["mobile", "desktop"]) {
   el(size).addEventListener("click", () => {
     el("paper").classList.toggle("mobile", size === "mobile");
+    el("example").classList.toggle("mobile", size === "mobile");
     for (const control of ["mobile", "desktop"]) el(control).setAttribute("aria-pressed", String(control === size));
   });
 }
@@ -562,8 +617,10 @@ el("show-example").addEventListener("click", () => {
   if (!el("example").hidden) { closeExample(); return; }
   const id = state.draft.composition;
   el("example").dataset.composition = id;
-  el("example").src = state.catalog.examples[id];
+  el("example").title = state.catalog.native_examples?.[id] ? "Vista privada de vuestra invitación" : "Composición aprobada con datos de muestra";
+  el("example").src = state.catalog.native_examples?.[id] || state.catalog.examples[id];
   el("example").hidden = false;
+  if (state.catalog.native_examples?.[id]) queueNativePreview();
   el("show-example").setAttribute("aria-expanded", "true");
 });
 window.addEventListener("beforeunload", event => {

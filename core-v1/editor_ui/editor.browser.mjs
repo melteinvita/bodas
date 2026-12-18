@@ -16,7 +16,7 @@ let saved = {version: 1, revision: 0, live: false, library: [],
   draft: {composition: entries[0].id, partner1: "Clara", partner2: "Álex", language: "es", date: "", timezone: "UTC"}};
 
 const types = {"/": ["index.html", "text/html"], "/style.css": ["style.css", "text/css"],
-  "/app.mjs": ["app.mjs", "text/javascript"], "/model.mjs": ["model.mjs", "text/javascript"]};
+  "/app.mjs": ["app.mjs", "text/javascript"], "/native-preview.mjs": ["native-preview.mjs", "text/javascript"], "/model.mjs": ["model.mjs", "text/javascript"]};
 const server = http.createServer(async (req, res) => {
   const write = (value, status = 200, mime = "application/json") => {
     res.writeHead(status, {"Content-Type": mime + "; charset=utf-8", "Cache-Control": "no-store"});

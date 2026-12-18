@@ -14,7 +14,7 @@ from core import Core, REGISTRY, now, stamp
 from editor import catalog
 
 UI = Path(__file__).parent / "editor_ui"
-STATIC = {"/": "index.html", "/app.mjs": "app.mjs", "/model.mjs": "model.mjs", "/style.css": "style.css"}
+STATIC = {"/": "index.html", "/app.mjs": "app.mjs", "/model.mjs": "model.mjs", "/native-preview.mjs": "native-preview.mjs", "/style.css": "style.css"}
 LOOPBACK = "127.0.0.1"
 WEB_ASSETS = {
     ".html", ".js", ".mjs", ".css", ".webp", ".png", ".jpg", ".jpeg", ".gif",
@@ -50,7 +50,10 @@ class Art(Handler):
         if self.headers.get("Host") != f"{LOOPBACK}:{self.server.server_port}":
             return self.reply(403, {"error": "forbidden"})
         path = unquote(urlsplit(self.path).path).lstrip("/")
-        if path not in self.server.assets:
+        adapter_path = "__melte_private_preview/mediterranean-bridge.js"
+        if path != adapter_path and path not in self.server.assets:
+            return self.reply(404, {"error": "not_found"})
+        if path == adapter_path and not self.server.native_paths:
             return self.reply(404, {"error": "not_found"})
         mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
         policy = ("default-src 'none'; script-src 'self' 'unsafe-inline'; "
@@ -58,11 +61,27 @@ class Art(Handler):
                   "font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self'; "
                   "form-action 'none'; frame-src 'none'; base-uri 'self'; "
                   f"frame-ancestors http://{LOOPBACK}:{self.server.editor_port}")
-        blob = git(self.server.root, "cat-file", "blob", f"{self.server.sha}:{path}")
+        if path == adapter_path:
+            blob = (UI / "mediterranean-bridge.js").read_bytes()
+            mime = "text/javascript; charset=utf-8"
+        else:
+            blob = git(self.server.root, "cat-file", "blob", f"{self.server.sha}:{path}")
+            if path in self.server.native_paths and urlsplit(self.path).query == "melte-private-preview=1":
+                blob = inject_native_preview(blob, self.server.editor_port)
         return respond(self, 200, blob, mime, policy)
 
     def do_POST(self):
         return self.reply(405, {"error": "method_not_allowed"})
+
+
+def inject_native_preview(blob, editor_port):
+    # This derivative exists only in the private preview response, not in Git art.
+    marker = b"</body>"
+    if blob.count(marker) != 1:
+        raise ValueError("unexpected approved HTML structure")
+    adapter = (f'<script src="/__melte_private_preview/mediterranean-bridge.js" '
+               f'data-parent-origin="http://{LOOPBACK}:{editor_port}"></script>').encode("ascii")
+    return blob.replace(marker, adapter + marker, 1)
 
 
 def art_server(root, entries, editor_port):
@@ -86,6 +105,7 @@ def art_server(root, entries, editor_port):
                 assets.add(path)
     server = ThreadingHTTPServer((LOOPBACK, 0), Art)
     server.root, server.sha, server.assets, server.editor_port = root, sha, assets, editor_port
+    server.native_paths = {item["source_path"] for item in entries if item["identity"] == "mediterranean-organic"}
     return server
 
 
@@ -104,7 +124,7 @@ class Workbench(Handler):
         if path == "/catalog":
             return self.reply(200, {
                 "entries": catalog(), "examples": self.server.examples,
-                "timezones": self.server.timezones,
+                "native_examples": self.server.native_examples, "timezones": self.server.timezones,
             })
         if editor_route(path):
             return super().do_GET()
@@ -123,7 +143,7 @@ class Workbench(Handler):
 def workbench(core, port=0, roots=None):
     server = ThreadingHTTPServer((LOOPBACK, port), Workbench)
     children = []
-    server.core, server.examples = core, {}
+    server.core, server.examples, server.native_examples = core, {}, {}
     try:
         for identity, path in (roots or {}).items():
             entries = [item for item in REGISTRY.values() if item["identity"] == identity]
@@ -132,7 +152,10 @@ def workbench(core, port=0, roots=None):
             child = art_server(path, entries, server.server_port)
             children.append(child)
             for item in entries:
-                server.examples[item["id"]] = f"http://{LOOPBACK}:{child.server_port}/{item['demo_path']}"
+                example = f"http://{LOOPBACK}:{child.server_port}/{item['demo_path']}"
+                server.examples[item["id"]] = example
+                if item["source_path"] in child.native_paths:
+                    server.native_examples[item["id"]] = example + "?melte-private-preview=1"
         allowed = " ".join(f"http://{LOOPBACK}:{child.server_port}" for child in children) or "'none'"
         server.policy = ("default-src 'none'; script-src 'self'; style-src 'self'; "
                          "connect-src 'self'; img-src 'self' blob:; base-uri 'none'; "

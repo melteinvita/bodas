@@ -9,11 +9,12 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 LANGUAGES = ("es", "en", "val")
 TEXT_LIMITS = {
     "partner1": 150, "partner2": 150, "initials": 24, "greeting": 500,
-    "story": 4000, "dress_code": 500, "transport": 1200, "lodging": 1200,
+    "story": 4000, "opening_note": 300, "story_title": 120, "story_end": 300,
+    "day_title": 120, "rsvp_title": 120, "rsvp_text": 500, "gift_title": 120, "closing": 300, "dress_code": 500, "transport": 1200, "lodging": 1200,
     "useful_info": 2000, "contact": 500, "gifts": 1200,
 }
 PLACE_LIMITS = {"name": 150, "address": 350, "details": 1200, "map": 1024, "time": 5}
-TRANSLATABLE = ("greeting", "story", "dress_code", "transport", "lodging", "useful_info", "gifts")
+TRANSLATABLE = tuple(key for key in TEXT_LIMITS if key not in ("partner1", "partner2", "initials", "contact"))
 MAX_DRAFT = 65536
 MAX_PHOTOS = 8
 MAX_STORED_PHOTO = 2_000_000

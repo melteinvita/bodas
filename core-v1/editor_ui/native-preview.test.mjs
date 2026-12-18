@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {localInstant, nativePreviewPayload, nativePreviewStatus} from "./native-preview.mjs";
+
+const sample = {composition:"mediterranean-organic.promise", partner1:"Ana <script>", partner2:"Pablo",
+  order:"21", language:"es", date:"2027-06-12", time:"17:30", timezone:"Europe/Madrid",
+  story:"Nuestra historia <img src=x onerror=alert(1)>", closing:"Hasta pronto", initials:"AP",
+  photos:[{id:"private1",x:20,y:90},{id:"private2",x:95,y:5}], itinerary:[{time:"18:00",label:"Cena"}],
+  ceremony:{name:"Finca",address:"Calle 1",time:"17:30",map:"https://example.test/"},
+  translations:{en:{story:"Our story",closing:"See you"}}};
+const photos = new Map([["private1","blob1"],["private2","blob2"]]);
+const encode = async (blob, record) => ({src:"data:image/jpeg;base64,"+blob, x:record.x,y:record.y,width:1200,height:800});
+test("Madrid summer and winter dates use actual offsets; DST gap rejected",()=>{
+  assert.equal(new Date(localInstant("2027-06-12","17:30","Europe/Madrid")).toISOString(),"2027-06-12T15:30:00.000Z");
+  assert.equal(new Date(localInstant("2027-01-12","17:30","Europe/Madrid")).toISOString(),"2027-01-12T16:30:00.000Z");
+  assert.throws(()=>localInstant("2027-03-28","02:30","Europe/Madrid"));
+});
+test("all three native compositions preserve selection and send only visible photo slots", async()=>{
+  for (const [mode, count] of [["roots",2],["keepsake",1],["promise",0]]) {
+    const draft = {...sample, composition:"mediterranean-organic."+mode};
+    const payload = await nativePreviewPayload(draft,"en",photos,encode);
+    assert.equal(payload.config.mode, mode);
+    assert.equal(payload.config.name1,"Pablo");
+    assert.equal(payload.config.name2,"Ana <script>");
+    assert.equal(payload.config.photos.length,count);
+    assert.equal(payload.copy.story,"Our story");
+    assert.equal(payload.copy.closing,"See you");
+    assert.equal(payload.places.ceremony.name,"Finca");
+    assert.equal(payload.agenda[0].label,"Cena");
+    assert.ok(!JSON.stringify(payload).includes("private1"));
+    if(count) assert.equal(payload.config.photos[0].x,20);
+    const original = await nativePreviewPayload(draft,"es",photos,encode);
+    assert.equal(original.copy.story,sample.story);
+  }
+});
+test("incomplete or unavailable media never substitutes sample photos or silently downgrades composition",()=>{
+  assert.ok(nativePreviewStatus({...sample,composition:"mediterranean-organic.roots",photos:[]},photos));
+  assert.ok(nativePreviewStatus({...sample,composition:"mediterranean-organic.keepsake"},new Map()));
+  assert.ok(nativePreviewStatus({...sample,date:""},photos));
+  assert.ok(nativePreviewStatus({...sample,composition:"black-tie.editorial"},photos));
+  assert.equal(nativePreviewStatus(sample,new Map()),"");
+});

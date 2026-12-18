@@ -103,3 +103,6 @@ fieldset > label + label { margin-top: .75rem; }
 @media (max-width: 440px) {
   #save-status { flex-basis: 100%; }
 }
+
+#example.mobile { width: min(100%, 390px); justify-self: center; display: block; margin-inline: auto; }
+#example[hidden] { display: none; }
