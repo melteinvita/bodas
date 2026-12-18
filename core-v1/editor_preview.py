@@ -20,6 +20,7 @@ NATIVE_BRIDGES = {
     "black-tie": "black-tie-bridge.js",
     "foto-cotidiana": "foto-cotidiana-bridge.js",
     "french-romance": "french-romance-bridge.js",
+    "edition-noire": "edition-noire-bridge.js",
 }
 BRIDGE_PREFIX = "__melte_private_preview/"
 PRIVATE_QUERY = "melte-private-preview=1"

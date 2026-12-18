@@ -44,6 +44,11 @@ jobs:
           git fetch --depth=1 origin 'backup/french-romance-final-2026-12-15'
           test "$(git rev-parse FETCH_HEAD)" = 'c7e2cf9f0b237fedf62fbfe6c6df769a1a760976'
           git worktree add --detach "$RUNNER_TEMP/french-romance" 'c7e2cf9f0b237fedf62fbfe6c6df769a1a760976'
+      - name: Materialize exact approved Édition Noire
+        run: |
+          git fetch --depth=1 origin 'backup/edition-noire-final-aprobada-2026-12-15'
+          test "$(git rev-parse FETCH_HEAD)" = 'e0ebd195589e9dc73b662b58409cf50bef8986a5'
+          git worktree add --detach "$RUNNER_TEMP/edition-noire" 'e0ebd195589e9dc73b662b58409cf50bef8986a5'
       - name: Native private editor integration
         run: |
           npm install --no-save playwright@1.58.2
@@ -94,6 +99,19 @@ jobs:
         with:
           name: french-romance-private-preview
           path: ${{ runner.temp }}/french-romance-captures/
+      - name: Édition Noire integration and viewport captures
+        run: |
+          mkdir "$RUNNER_TEMP/edition-noire-captures"
+          python -u core-v1/editor_preview.py "$RUNNER_TEMP/edition-noire.sqlite" --new-demo --port 8097 --art "edition-noire=$RUNNER_TEMP/edition-noire" > "$RUNNER_TEMP/edition-noire-session.txt" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8097/catalog >/dev/null 2>&1 && break; sleep 1; done
+          node core-v1/editor_ui/edition-noire.browser.mjs "$RUNNER_TEMP/edition-noire-session.txt" "$RUNNER_TEMP/edition-noire-captures" "$RUNNER_TEMP/a.png" "$RUNNER_TEMP/b.png" "$RUNNER_TEMP/c.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edition-noire-private-preview
+          path: ${{ runner.temp }}/edition-noire-captures/
   postgres:
     runs-on: ubuntu-24.04
     timeout-minutes: 6

@@ -75,3 +75,11 @@ test("French Romance keeps the selected composition and delivers only its native
     assert.equal(payload.copy.story,"Our story");
   }
 });
+test("Édition Noire keeps its printed-photo slots and suppresses personal photos in Typographic", async()=>{
+  for (const [mode, count] of [["photographic",2],["intimate",2],["typographic",0]]) {
+    const draft = {...sample, composition:"edition-noire."+mode};
+    const payload = await nativePreviewPayload(draft,"en",photos,encode);
+    assert.equal(payload.config.mode, mode);
+    assert.equal(payload.config.photos.length,count);
+  }
+});
