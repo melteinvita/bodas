@@ -1,0 +1,41 @@
+name: Phase 03 HTTPS bundles
+on:
+  push:
+    branches: [feature/melteinvita-editor-v1]
+    paths: ['staging/phase3/**', '.github/workflows/phase3-https-bundle.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch the approved artwork commits
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          with open('core-v1/registry.json', encoding='utf-8-sig') as file:
+              commits = sorted({entry['backup_commit'] for entry in json.load(file)})
+          assert len(commits) == 7
+          subprocess.run(['git', 'fetch', '--depth=1', '--filter=blob:none', 'origin', *commits], check=True)
+          PY
+      - name: Package staging Workers
+        run: |
+          python staging/phase3/build.py --repo . --output "$RUNNER_TEMP/phase3" \
+            --app-origin https://melteinvita-fase3-https.oralejo87.workers.dev \
+            --art-origin https://melteinvita-fase3-arte.oralejo87.workers.dev \
+            --hyperdrive-id 91ecbe8102ac4ccab4f41cd941a2a1bb
+          test "$(find "$RUNNER_TEMP/phase3/art/public" -name '*-invitacion-*.html' | wc -l)" -eq 21
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-https-workers
+          path: ${{ runner.temp }}/phase3
+          retention-days: 2
+          if-no-files-found: error
