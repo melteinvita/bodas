@@ -1,6 +1,6 @@
 # Fase 3 · checkpoint del editor universal
 
-La fase queda abierta. La base declarada es feature/melteinvita-core-v1 en la revisión 337f40b91573dbb80c3f3f44dbc98ba08e91f3e0. La terminal quedó sin acceso a GitHub y C:\Desarrollo\MELTEINVITA no contenía un checkout. Se recuperaron los archivos de trabajo por el conector de GitHub. Este checkpoint no sustituye un clon completo.
+Cierre técnico de publicación verificado en staging efímero de CI. El historial siguiente recoge el checkpoint inicial y las verificaciones posteriores. La base declarada del checkpoint fue feature/melteinvita-core-v1 en la revisión 337f40b91573dbb80c3f3f44dbc98ba08e91f3e0. La terminal quedó sin acceso a GitHub y C:\Desarrollo\MELTEINVITA no contenía un checkout. Se recuperaron los archivos de trabajo por el conector de GitHub.
 
 ## Qué se puede probar
 
@@ -115,7 +115,8 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 | Comprobación | Estado |
 | --- | --- |
 | Regresión local existente | 21/21 Node. Compilación de los Python modificados y comprobación de sintaxis de los módulos del editor y del invitado. |
-| Publicación persistente, permisos, fotos, actualización y fechas | Cubiertas por `test_editor_publication.py`. El job PostgreSQL aplica la migración aditiva a PostgreSQL 17 desechable y ejecuta la suite con un rol sin bypass de RLS. |
-| Publicación y acceso en las 21 composiciones | `published.browser.mjs` comprueba la acción del editor, la publicación de cada composición, el render nativo del invitado, el enlace, las fotos, la continuidad de la versión y un RSVP. El estado de la ejecución se registra en GitHub Actions. |
+| Publicación persistente, permisos, fotos, actualización y fechas | 25 pruebas Python aprobadas en el job del editor. PostgreSQL 17 desechable aprobó la comprobación de RLS y las 3 pruebas de publicación, incluida la matriz de 21 composiciones, con un rol sin bypass de RLS. |
+| Publicación y acceso en las 21 composiciones | 21/21 publicadas y renderizadas en Chromium desde los respaldos fijados en una prueba con datos sintéticos. Se verificaron la acción del editor, el enlace de invitado, el acceso a fotos, la continuidad de la versión, el calendario y el RSVP afirmativo con dos menús y posterior cambio a no asistencia. |
 
-El cierre requiere resultados de las pruebas de publicación en PostgreSQL y Chromium. Esta etapa usa staging de CI y datos sintéticos. La integración con un alojamiento HTTPS de staging, con autenticación y almacenamiento provisionados para ese entorno, queda pendiente.
+- [GitHub Actions 50637001657](https://github.com/melteinvita/bodas/actions/runs/50637001657) completó 2/2 jobs en `d456f008f4b884c7f945cbec78ac1011e64a8622`, con 21 pruebas JavaScript aprobadas. El [primer intento](https://github.com/melteinvita/bodas/actions/runs/50636448835) detectó el fallo de navegación a Revisión. Se corrigió y la nueva ejecución llegó al final del flujo.
+- La validación usó un servidor de loopback y PostgreSQL desechable en CI, con datos ficticios. Queda pendiente integrar y validar la entrega de enlaces, las sesiones y el almacenamiento en un staging HTTPS alojado. Las pruebas de esta fase no aplican la migración ni publican invitaciones en producción.
