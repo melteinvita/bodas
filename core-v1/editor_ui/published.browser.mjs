@@ -32,6 +32,8 @@ const browser = await chromium.launch({headless: true});
 try {
   const editor = await browser.newPage();
   const guestPage = await browser.newPage({viewport: {width: 390, height: 844}});
+  const errors = [];
+  for (const page of [editor, guestPage]) page.on("pageerror", error => errors.push(error.message));
   const date = new Date(Date.now() + 70 * 86400_000).toISOString().slice(0, 10);
   const entries = [...catalog.entries].sort((a, b) => Number(a.photo_mode !== "no-personal-photos") -
     Number(b.photo_mode !== "no-personal-photos"));
@@ -70,13 +72,26 @@ try {
     assert.equal((await request("editor-photo/" + pictures[0].id, guest)).status, 403);
     console.log("Published and rendered:", entry.id);
   }
-  await guestPage.locator('[name="attending"]').selectOption("no");
+  await guestPage.getByRole("button", {name: "Añadir acompañante"}).click();
+  await guestPage.getByLabel("Nombre del acompañante").fill("Acompañante");
+  for (const menu of await guestPage.locator("#attendees select").all()) await menu.selectOption({label: "Estándar"});
+  await guestPage.locator('[name="consent"]').check();
   await guestPage.getByRole("button", {name: "Guardar respuesta"}).click();
   await guestPage.getByText("Respuesta guardada.", {exact: true}).waitFor();
+  const accepted = await (await request("", guest)).json();
+  assert.equal(accepted.rsvp.length, 2);
+  assert.ok(accepted.rsvp.every(person => person.status === "yes" && person.menu_id === accepted.menus[0].id));
+  await guestPage.locator('[name="attending"]').selectOption("no");
+  await Promise.all([
+    guestPage.waitForResponse(response => response.url().endsWith("/rsvp") && response.ok()),
+    guestPage.getByRole("button", {name: "Guardar respuesta"}).click(),
+  ]);
   const {rsvp} = await (await request("", guest)).json();
   assert.equal(rsvp[0].status, "no");
   const calendar = await request("calendar", guest);
   assert.match(await calendar.text(), /SUMMARY:Clara 21 & Álex/);
+} catch (error) {
+  throw new Error([error.message, ...errors].join("\n"), {cause: error});
 } finally {
   await browser.close();
 }

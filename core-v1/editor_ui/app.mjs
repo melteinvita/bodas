@@ -131,7 +131,7 @@ function render() {
     if (step.dataset.step === selection.step) step.setAttribute("aria-current", "step");
     else step.removeAttribute("aria-current");
   }
-  const renderers = {collection, couple, day, details, reviewStep};
+  const renderers = {collection, couple, day, details, review: reviewStep};
   renderers[selection.step]();
   el("next").hidden = selection.step === "review";
   el("next").textContent = selection.step === "details" ? "Ir a revisión" : "Continuar";

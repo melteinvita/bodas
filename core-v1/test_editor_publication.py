@@ -7,13 +7,13 @@ import unittest
 
 from core import Core, Conflict, REGISTRY, now, stamp
 from editor_publication import wedding_start
-from test_editor import TestEditor as EditorFixture
+import test_editor
 
 
 class TestPublication(unittest.TestCase):
-    create = EditorFixture.create
-    call = EditorFixture.call
-    save = EditorFixture.save
+    create = test_editor.TestEditor.create
+    call = test_editor.TestEditor.call
+    save = test_editor.TestEditor.save
 
     def setUp(self):
         import tempfile

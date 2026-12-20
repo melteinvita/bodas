@@ -117,6 +117,7 @@ function mountAttendance(client, data) {
       return entry;
     });
     submit.disabled = true;
+    status.textContent = "Guardando respuesta…";
     try {
       await client.rsvp(people);
       status.textContent = "Respuesta guardada.";
