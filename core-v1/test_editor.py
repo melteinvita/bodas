@@ -58,7 +58,7 @@ class TestEditor(unittest.TestCase):
         for field in ("published", "composition", "data", "features", "invitation"):
             self.assertEqual(after[field], live[field])
 
-    def test_tenant_roles_conflict_and_no_publication(self):
+    def test_tenant_roles_and_draft_conflict(self):
         for token in (self.guest, self.admin, self.service, self.second["couple_token"]):
             self.assertEqual(self.call(token=token)[0], 403)
             self.assertEqual(self.call("POST", token=token, data={"draft": {}})[0], 403)
@@ -67,7 +67,7 @@ class TestEditor(unittest.TestCase):
         self.assertEqual(self.save(draft)[0], 200)
         self.assertEqual(self.save(draft)[0], 409)
         self.assertEqual(self.save({**draft, "published": True}, revision=1)[0], 400)
-        self.assertEqual(self.call("POST", action="editor/publish", data={})[0], 404)
+        self.assertEqual(self.call("POST", action="editor/publish", data={})[0], 400)
 
     def test_rejects_bad_calendar_map_and_options_but_allows_empty_fields(self):
         base = {"composition": "after-midnight.vow", "partner1": "", "date": ""}

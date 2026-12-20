@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invitación · MELTEINVITA</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/published.mjs"></script>
+</head>
+<body>
+  <main class="published">
+    <p id="published-status" role="status">Abriendo la invitación…</p>
+    <nav id="published-links" aria-label="Invitación" hidden>
+      <a href="#attendance">Confirmar asistencia</a>
+    </nav>
+    <iframe id="published-art" title="Invitación de boda" sandbox="allow-scripts allow-same-origin"
+      referrerpolicy="no-referrer" hidden></iframe>
+    <section id="attendance" hidden>
+      <h2>Confirmar asistencia</h2>
+      <p id="attendance-closed" hidden>El plazo de confirmación está cerrado.</p>
+      <form id="attendance-form" autocomplete="off">
+        <label>Asistencia
+          <select name="attending"><option value="yes">Asistiré</option><option value="no">No asistiré</option></select>
+        </label>
+        <button id="add-attendee" type="button">Añadir acompañante</button>
+        <div id="attendees"></div>
+        <button type="submit">Guardar respuesta</button>
+      </form>
+      <p id="attendance-status" role="status"></p>
+    </section>
+    <section id="guest-tools" aria-label="Participación"></section>
+  </main>
+</body>
+</html>

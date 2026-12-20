@@ -66,10 +66,12 @@ def read(core, token, wedding):
         if not row:
             raise Denied()
         draft = draft_row(conn, wedding)
+        publication = conn.execute("SELECT revision FROM editor_publication WHERE wedding=?", (wedding,)).fetchone()
         return {
             "version": 1, "revision": draft["revision"] if draft else 0,
             "draft": json.loads(draft["data"]) if draft else initial(row),
             "library": photo_ids(conn, wedding), "live": bool(row["published"]),
+            "published_revision": publication["revision"] if publication else None,
         }
 
 
@@ -138,6 +140,13 @@ def delete(core, token, wedding, photo):
 
 def dispatch(core, method, token, wedding, segments, headers, raw):
     """Return None for unsupported paths. Existing API handles auth errors and encoding."""
+    if segments == ["editor", "publish"] and method == "POST":
+        from editor_publication import publish
+        if len(raw) > MAX_DRAFT:
+            return 413, {"error": "too_large"}, "application/json"
+        if headers.get("Content-Type", "").split(";")[0] != "application/json":
+            return 415, {"error": "unsupported_media_type"}, "application/json"
+        return 200, publish(core, token, wedding, json.loads(raw)), "application/json"
     if segments == ["editor"]:
         if method == "GET":
             return 200, read(core, token, wedding), "application/json"

@@ -15,6 +15,9 @@ def dispatch(c,method,path,headers,raw=b""):
         if parts[:2]!=["v1","weddings"]:return out(404,{"error":"not_found"})
         if len(raw)>MAX_BODY:return out(413,{"error":"too_large"})
         action=parts[3] if len(parts)>3 else ""
+        if action=="published-invitation" and method=="GET" and len(parts) in (4,6):
+            from editor_publication import guest
+            return guest(c,t,parts[2],parts[4:])
         if len(parts) >= 4 and action in ("editor","editor-photo"):
             from editor import dispatch as dispatch_editor
             result = dispatch_editor(c,method,t,parts[2],parts[3:],headers,raw)
@@ -55,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def reply(self,status,data,mime="application/json"):
         b=encode_response(data,mime)
-        self.send_response(status);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(b)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(b)
+        self.send_response(status);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(b)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Referrer-Policy","no-referrer");self.end_headers();self.wfile.write(b)
     def do_GET(self):self.run_call("GET")
     def do_POST(self):self.run_call("POST")
     def run_call(self,method):

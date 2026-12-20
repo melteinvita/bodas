@@ -105,6 +105,7 @@ function adopt(envelope) {
   state.draft = normalizeDraft(envelope.draft);
   state.revision = envelope.revision;
   state.library = envelope.library;
+  state.publishedRevision = envelope.published_revision;
   state.dirty = false;
   el("live-notice").hidden = !envelope.live;
 }
@@ -376,8 +377,17 @@ function reviewStep() {
   } else {
     summary.append(node("p", "Los datos principales están completos."));
   }
-  summary.append(node("p", "Esta versión guarda el borrador. Para publicar falta certificar cómo la composición muestra la personalización.", "note"));
   form.append(summary, button("Guardar este borrador", save, "primary"));
+  if (state.catalog.publication) {
+    const reason = missing[0] || (!state.catalog.native_examples?.[state.draft.composition]
+      ? "La composición debe estar disponible en este entorno."
+      : nativePreviewStatus(state.draft, photoBlobs));
+    summary.append(node("p", reason || "La revisión guardada se mostrará en los enlaces de invitado existentes."));
+    const control = button(el("live-notice").hidden ? "Publicar invitación" : "Actualizar invitación publicada", publish);
+    control.id = "publish";
+    control.disabled = Boolean(reason);
+    form.append(control);
+  }
 }
 
 function renderPreview() {
@@ -492,7 +502,7 @@ function closeExample() {
 }
 
 async function save() {
-  if (state.saving || !state.draft) return;
+  if (state.saving || state.busy || !state.draft) return;
   state.saving = true;
   el("save").disabled = true;
   el("disconnect").disabled = true;
@@ -521,6 +531,39 @@ async function save() {
     state.saving = false;
     el("save").disabled = false;
     el("disconnect").disabled = state.busy;
+  }
+}
+
+async function publish() {
+  if (state.busy || state.saving || !state.draft) return;
+  if (state.dirty || !state.revision) {
+    showError("Guardad esta revisión antes de publicarla.");
+    return;
+  }
+  const control = el("publish");
+  state.busy = true;
+  control.disabled = el("save").disabled = el("disconnect").disabled = true;
+  showError("");
+  el("reload").hidden = true;
+  status("Publicando revisión " + state.revision + "…");
+  try {
+    const reply = await request("editor/publish", {version: 1, revision: state.revision});
+    state.publishedRevision = (await reply.json()).published_revision;
+    el("live-notice").hidden = false;
+    control.textContent = "Actualizar invitación publicada";
+    status("Invitación publicada · revisión " + state.publishedRevision);
+  } catch (error) {
+    status("Publicación sin confirmar");
+    if (error.status === 409) el("reload").hidden = false;
+    const errors = {
+      400: "Revisad los datos, las fotos y la compatibilidad de la fecha con los plazos de la boda.",
+      403: "La sesión ha caducado o ya no tiene acceso.",
+      409: "La revisión ha cambiado. Cargad la versión guardada antes de publicar.",
+    };
+    showError(errors[error.status] || "No se pudo confirmar la publicación. Volved a intentarlo.");
+  } finally {
+    state.busy = false;
+    control.disabled = el("save").disabled = el("disconnect").disabled = false;
   }
 }
 

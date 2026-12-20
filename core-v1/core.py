@@ -119,7 +119,7 @@ class Core:
             a=self._auth(c,t,w,("admin","couple","guest")); r=c.execute("SELECT * FROM wedding WHERE id=?",(w,)).fetchone()
             if not r: raise Denied()
             result={k:r[k] for k in ("id","composition","start","expires","published")}
-            policy=json.loads(r["data"]);current=stamp(now())
+            policy=json.loads(r["data"]);policy.pop("editor_publication_revision",None);current=stamp(now())
             result.update(data=policy,features=["rsvp","menus","music","messages","capsule","photos","thanks","calendar"],availability={"rsvp":current<policy["rsvp_close"],"music":current<policy["song_close"],"messages":current<r["start"],"capsule":bool(policy.get("capsule_unlock") and current<policy["capsule_unlock"]),"photos":policy["photo_open"]<=current<policy["photo_close"]},menus=[dict(x) for x in c.execute("SELECT id,label FROM menu WHERE wedding=?",(w,))])
             if a["role"]=="guest":
                 result["invitation"]=dict(c.execute("SELECT id,name,seats FROM invitation WHERE wedding=? AND id=?",(w,a["group_id"])).fetchone())
@@ -238,7 +238,9 @@ class Core:
         if "data:" in json.dumps(art).lower():raise ValueError("inline image")
         with self.tx() as c:
             self._auth(c,t,w,("admin","couple"));r=c.execute("SELECT data FROM wedding WHERE id=?",(w,)).fetchone()
-            d=json.loads(r[0]);d["art"]=art
+            d=json.loads(r[0])
+            if "editor_publication_revision" in d:raise Conflict("publish changes from the editor")
+            d["art"]=art
             c.execute("UPDATE wedding SET composition=?,data=?,modified=CURRENT_TIMESTAMP WHERE id=?",(composition,json.dumps(d),w))
     def revoke(self,t,w,token):
         with self.tx() as c:

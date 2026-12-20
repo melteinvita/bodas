@@ -102,3 +102,20 @@ Siguiente: ejecutar CI de editor con PostgreSQL 17 desechable y Chromium contra 
 - Verificación final del código `23a75fd` en [GitHub Actions](https://github.com/melteinvita/bodas/actions/runs/50408642824). 22 pruebas Python, 21 JavaScript, PostgreSQL 17 RLS en base desechable y Chromium contra las 21 composiciones fijadas. Las pruebas de navegador cubren datos ficticios, texto literal y traducciones, fotos privadas y encuadre, agenda, bloqueo de acciones de invitado y recuperación del borrador.
 - Se revisaron las primeras pantallas de las 18 composiciones a tamaños de invitación móvil y escritorio. En las capturas se corrigieron el monograma de Vow y los controles de demostración de Foto Cotidiana. El último ajuste oculta también el selector de composiciones dentro de esa vista privada y se verifica en Chromium. Las capturas completas están en los artefactos de CI. Esta revisión se limita a las vistas capturadas con datos ficticios.
 - El árbol de cambios contiene adaptadores, pruebas, documentación y CI de fase 3. El arte se sirve desde los blobs aprobados. La publicación y las verificaciones de producción quedan fuera de este checkpoint.
+
+## Publicación autenticada en el entorno aislado
+
+- En **Revisión**, la pareja guarda el borrador y publica su revisión exacta. La autorización se limita a su boda y el servidor rechaza revisiones desactualizadas. Volver a enviar una publicación ya confirmada devuelve la misma revisión. Al guardar otro borrador, sigue visible la versión publicada anterior.
+- La transacción actualiza la invitación publicada y los datos operativos del CORE. Conserva los grupos, respuestas y credenciales vigentes. Los plazos que coincidían con el inicio anterior y siguen en el futuro acompañan al nuevo inicio. Los plazos explícitos, el vencimiento y el acceso de cada invitado conservan sus límites. Una combinación incompatible se rechaza. Las horas inexistentes o ambiguas por el cambio horario se rechazan.
+- El invitado usa la ruta de staging `/invitacion?boda=ID#mi=CREDENCIAL` con el token de invitado emitido por CORE. El navegador retira el fragmento antes de pedir la invitación y mantiene el token en memoria. Solo envía al marco aislado los datos de presentación y las fotos saneadas que muestra esa composición. Cada foto publicada requiere una credencial de invitado válida de la misma boda y la revisión vigente. La biblioteca privada y las fotos fuera de la composición quedan en sus tablas privadas.
+- El staging de loopback requiere una base nueva con datos ficticios y los siete respaldos fijados en `registry.json`. La composición se sirve desde sus blobs aprobados y los controles funcionales de RSVP, menú, calendario y participación usan CORE desde la página de invitado. El servidor generará una pareja y un grupo de prueba con `--new-demo --publication-demo`. La credencial del editor y el enlace del grupo son elementos distintos.
+
+### Evidencias de esta revisión
+
+| Comprobación | Estado |
+| --- | --- |
+| Regresión local existente | 21/21 Node. Compilación de los Python modificados y comprobación de sintaxis de los módulos del editor y del invitado. |
+| Publicación persistente, permisos, fotos, actualización y fechas | Cubiertas por `test_editor_publication.py`. El job PostgreSQL aplica la migración aditiva a PostgreSQL 17 desechable y ejecuta la suite con un rol sin bypass de RLS. |
+| Publicación y acceso en las 21 composiciones | `published.browser.mjs` comprueba la acción del editor, la publicación de cada composición, el render nativo del invitado, el enlace, las fotos, la continuidad de la versión y un RSVP. El estado de la ejecución se registra en GitHub Actions. |
+
+El cierre requiere resultados de las pruebas de publicación en PostgreSQL y Chromium. Esta etapa usa staging de CI y datos sintéticos. La integración con un alojamiento HTTPS de staging, con autenticación y almacenamiento provisionados para ese entorno, queda pendiente.

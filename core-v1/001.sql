@@ -26,3 +26,14 @@ CREATE TABLE IF NOT EXISTS editor_photo (
     created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (wedding,id)
 );
+CREATE TABLE IF NOT EXISTS editor_publication (
+    wedding TEXT PRIMARY KEY NOT NULL REFERENCES wedding(id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL CHECK (revision > 0),
+    data TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS editor_published_photo (
+    wedding TEXT NOT NULL REFERENCES editor_publication(wedding) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    content BLOB NOT NULL CHECK (length(content) BETWEEN 1 AND 2000000),
+    PRIMARY KEY (wedding,id)
+);

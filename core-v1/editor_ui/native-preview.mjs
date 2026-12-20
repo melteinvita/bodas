@@ -67,7 +67,7 @@ async function encodePhoto(blob, record) {
   });
   return {src, width, height, x: record.x, y: record.y, treatment: "original"};
 }
-export async function nativePreviewPayload(draft, language, blobs, encode = encodePhoto) {
+export async function nativePreviewPayload(draft, language, blobs, encode = encodePhoto, publishedStart) {
   const reason = nativePreviewStatus(draft, blobs);
   if (reason) throw new Error(reason);
   const [name1, name2] = orderedNames(draft);
@@ -79,7 +79,7 @@ export async function nativePreviewPayload(draft, language, blobs, encode = enco
     Object.fromEntries(["name", "address", "time", "details", "map"].map(k => [k, draft[key]?.[k] || ""]))]));
   const agenda = (draft.itinerary ?? []).filter(p => p.time || p.label).map(({time, label}) => ({time, label}));
   // Snapshot before waiting on photos. Only selected, sanitized blobs cross the local frame.
-  const instant = localInstant(draft.date, draft.time, draft.timezone);
+  const instant = publishedStart ? Date.parse(publishedStart) : localInstant(draft.date, draft.time, draft.timezone);
   const config = {name1, name2, date: draft.date, time: draft.time, mode, language: lang === "val" ? "va" : lang};
   const photos = await Promise.all(records(draft, slots.get(draft.composition)).map(p => encode(blobs.get(p.id), {...p})));
   return {config: {...config, photos}, copy, places, agenda, instant, timezone: draft.timezone, initials: draft.initials || ""};
