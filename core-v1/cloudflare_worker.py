@@ -41,7 +41,7 @@ class StartupError(Exception):
         state = detail.get("C", "") if isinstance(detail, dict) else ""
         self.state = state if isinstance(state, str) and len(state) == 5 and state.isalnum() else None
 
-def runtime_core(env):
+def runtime_core(env, expected_role=None):
     hd = env.CORE_DB
     # Hyperdrive terminates the upstream TLS connection; never use postgres or service_role.
     dsn = make_conninfo(host=str(hd.host), port=int(hd.port), user=str(hd.user),
@@ -54,7 +54,7 @@ def runtime_core(env):
         raise StartupError("storage_config", exc) from None
     core = PgCore(dsn, photo_store=store)
     try:
-        core.assert_runtime_role()
+        core.assert_runtime_role(expected_role)
     except Exception as exc:
         raise StartupError("database", exc) from None
     return core
@@ -65,6 +65,8 @@ def failure(status, error):
         "Referrer-Policy":"no-referrer"})
 
 class Default(WorkerEntrypoint):
+    expected_database_role = None
+
     async def fetch(self, request):
         # The existing WSGI route enforces the full bearer and authorization policy.
         # Serialize synchronous DB work in the isolate as required by Python Workers.
@@ -77,7 +79,7 @@ class Default(WorkerEntrypoint):
         try:
             async with _lock:
                 try:
-                    core = runtime_core(self.env)
+                    core = runtime_core(self.env, self.expected_database_role)
                 except StartupError:
                     raise
                 except Exception as exc:

@@ -28,6 +28,8 @@ HEADERS = {
 
 
 class Default(CoreWorker):
+    expected_database_role = "melte_fase3_staging_worker"
+
     async def fetch(self, request):
         url = urlsplit(request.url)
         if f"{url.scheme}://{url.netloc}" != APP_ORIGIN:
@@ -44,8 +46,5 @@ class Default(CoreWorker):
         if url.path in {"/healthz", "/v1/weddings"} or url.path.startswith("/v1/weddings/"):
             if request.method == "POST" and request.headers.get("Origin") not in (None, APP_ORIGIN):
                 return failure(403, "forbidden")
-            binding = getattr(self.env, "CORE_DB", None)
-            if str(getattr(binding, "user", None)) != "melte_fase3_staging_worker":
-                return failure(503, "core_unavailable")
             return await super().fetch(request)
         return failure(404, "not_found")
