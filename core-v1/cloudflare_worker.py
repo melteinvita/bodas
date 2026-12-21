@@ -3,12 +3,13 @@ import asyncio
 from psycopg.conninfo import make_conninfo
 from workers import Response, WorkerEntrypoint, wsgi
 from pyodide.ffi import run_sync, to_js
-from js import fetch as js_fetch, Object
+from js import fetch as js_fetch, Object, scheduler
 from pg import PgCore
 from photo_store import SupabasePhotoStore, MAX
 from server_wsgi import create_app
 
 _lock = asyncio.Lock()
+
 
 class WorkerPhotoStore(SupabasePhotoStore):
     """Reuse the existing authenticated object contract with Workers' Fetch API."""
@@ -69,7 +70,6 @@ class Default(WorkerEntrypoint):
 
     async def fetch(self, request):
         # The existing WSGI route enforces the full bearer and authorization policy.
-        # Serialize synchronous DB work in the isolate as required by Python Workers.
         try:
             length = request.headers.get("Content-Length")
             if length is not None and not 0 <= int(length) <= MAX:
@@ -77,6 +77,13 @@ class Default(WorkerEntrypoint):
         except (ValueError,TypeError):
             return failure(400, "invalid_request")
         try:
+            # Keep each waiting invocation alive with its own Workers timer.
+            for _ in range(240):
+                if not _lock.locked():
+                    break
+                await scheduler.wait(50)
+            else:
+                return failure(503, "core_unavailable")
             async with _lock:
                 try:
                     core = runtime_core(self.env, self.expected_database_role)
