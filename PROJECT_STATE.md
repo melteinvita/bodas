@@ -17,7 +17,7 @@
 
 ### Limpieza y siguiente paso
 
-- El manifiesto de limpieza identifica dos bodas ficticias y una foto JPEG del ensayo en el bucket privado. Supabase solicita confirmación irreversible para ese único objeto. Una vez retirado, eliminar solo los registros identificados por el manifiesto y verificar la ausencia de los datos de prueba.
+- Limpieza de staging verificada. Supabase Storage confirmó el borrado del único JPEG ficticio y se retiró el marcador vacío de su carpeta. PostgreSQL confirmó 0 bodas del ensayo, 0 filas relacionadas en las tablas CORE, 0 credenciales de administrador del ensayo y 0 objetos de Storage asociados a esas dos bodas.
 - Diagnosticar el HTTP 500 del flujo de invitación y repetir únicamente la comprobación visual afectada antes de declarar cerrada la fase.
 
 ## Continuidad local
